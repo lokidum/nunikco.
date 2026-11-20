@@ -1,0 +1,32 @@
+[
+ {
+  "sentence": "Queensland's fair trading guidance says estimates are often verbal and approximate, while quotes are more specific and itemise the work.",
+  "where": "body",
+  "url": "https://www.qld.gov.au/community/fair-trading/consumer-rights-complaints-and-scams/buying-products-and-services/buying-services/vehicle-services/get-your-car-repaired",
+  "supports": "\"Estimates are often verbal and approximate, while quotes are more specific and itemise the work to be done.\""
+ },
+ {
+  "sentence": "The same Queensland guidance says the repairer may need to look at the car to do a written quote.",
+  "where": "body",
+  "url": "https://www.qld.gov.au/community/fair-trading/consumer-rights-complaints-and-scams/buying-products-and-services/buying-services/vehicle-services/get-your-car-repaired",
+  "supports": "\"The repairer may need to look at your car to do a written quote.\""
+ },
+ {
+  "sentence": "Queensland's guidance says customers should authorise all repairs, including work added to the original quote.",
+  "where": "body",
+  "url": "https://www.qld.gov.au/community/fair-trading/consumer-rights-complaints-and-scams/buying-products-and-services/buying-services/vehicle-services/get-your-car-repaired",
+  "supports": "\"You should authorise all repairs that are going to be done by the repairer.\" and the reference to work additional to the original quote."
+ },
+ {
+  "sentence": "Western Australia's Consumer Protection says that when a customer accepts a quote a contract is formed, and that an estimate is not a fixed price.",
+  "where": "body",
+  "url": "https://consumerprotection.wa.gov.au/publications/repairs-your-motor-vehicle",
+  "supports": "\"When you accept a quote a contract is formed, binding you and the repairer to the details contained in it.\" and \"If you receive an estimate, the price stated is not fixed.\""
+ },
+ {
+  "sentence": "Western Australia's Consumer Protection says a customer does not have to pay for repairs they did not ask for or authorise.",
+  "where": "body",
+  "url": "https://consumerprotection.wa.gov.au/publications/repairs-your-motor-vehicle",
+  "supports": "\"You do not have to pay for repairers you did not ask for or did not authorise.\""
+ }
+]

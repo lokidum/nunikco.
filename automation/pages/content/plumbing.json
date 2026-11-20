@@ -1,0 +1,49 @@
+{
+ "title": "Plumber Website Design and Call-out Intake | Nunik Co.",
+ "description": "For plumbing owners: what a plumber website should show first for a burst pipe, a blocked drain or a renovation, plus questions to ask any provider.",
+ "eyebrow": "Plumber websites",
+ "h1": "Get plumbing call-outs to the right crew",
+ "h1_em": null,
+ "intro": "On a plumber website design, put the call button first for a burst pipe, booking times first for a blocked drain or hot water, and a short brief form first for a renovation. The visitor picks the job and the page puts that block on top. Below: the orders, what to publish, and questions for providers.",
+ "cta_label": "Review your call-out page",
+ "service_name": "Plumber websites and call-out intake",
+ "service_type": "Website design and intake automation for plumbing businesses",
+ "card_blurb": "What a plumber's mobile page should show first for a burst pipe, a drain or a renovation.",
+ "demo": {
+  "name": "Call-first page layout",
+  "heading": "Pick the job and watch the phone page reorder itself",
+  "lede": "A made-up plumber's mobile page. Choose the job, the suburb, the time of day and the crew status, and the blocks reorder. Nothing is dialled, sent or saved, and every name and number is invented."
+ },
+ "faq_heading": "Questions plumbing owners ask about their website",
+ "faq": [
+  {
+   "q": "Should the phone number be the first thing on a plumber's website?",
+   "a": "Only for urgent jobs. Someone with a burst pipe wants a button they can press with wet hands. Someone planning a bathroom renovation wants to describe the job and get a site visit time. Let the visitor say which one they are, then put the call button or the brief form on top. Keep the number reachable on every page either way."
+  },
+  {
+   "q": "Do I have to put my licence number on my website?",
+   "a": "In New South Wales, Fair Trading says the licensee's name and licence number must be shown in all advertising. In Queensland the QBCC counts websites as advertising and says a trading name alone will most likely be non-compliant. Other states differ, so ask your regulator. This is general information, not legal advice."
+  },
+  {
+   "q": "Should I show my home address if I work from home?",
+   "a": "Google's Business Profile guidelines say a service-area business should hide its address from customers and list the areas it serves instead. The areas are set by cities or postcodes, up to 20, not by a radius. Put the same service area, as suburb names, on your website so the two agree."
+  },
+  {
+   "q": "What should the page do when someone is outside my area?",
+   "a": "Tell them before they call. A suburb check near the top that says you cannot attend saves them a call and saves you answering it. Do not hide the call button for people inside your area, and do not make the check a hurdle: it is one line that updates as they type."
+  },
+  {
+   "q": "Will customers ask for a compliance certificate?",
+   "a": "Some will. In Victoria, for plumbing work valued at $750 or more, a licensed plumber gives the customer a signed compliance certificate. New South Wales uses a Notice of Work and Certificate of Compliance. Ask your regulator which jobs need one, and capture who is paying and who owns the property on the planned-work form."
+  }
+ ],
+ "related_heading": "Related pages",
+ "related": [
+  "[Electricians separating urgent faults from planned jobs](/industries/trades/electrical/) face the same split, but their problem is one form carrying both kinds of work.",
+  "[A towing business asking location first](/industries/automotive/towing/) shows what happens when the first question decides whether you can attend at all.",
+  "[Cleaners scoping a recurring clean](/industries/trades/cleaning/) sit at the planned end of this page, where the brief matters more than the call.",
+  "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers what happens before the visitor reaches this layout.",
+  "[How an AI receptionist for tradies handles missed calls](/research/ai-receptionist-for-tradies/) looks at the after-hours call this page tries to avoid losing.",
+  "The [trades hub](/industries/trades/) lists the other trades we have written pages for."
+ ]
+}

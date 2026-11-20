@@ -4,7 +4,7 @@
   "eyebrow": "Pest control websites",
   "h1": "Get the next pest treatment booked on time",
   "h1_em": null,
-  "intro": "Let the completed job set the next due date, then text the customer three real times to choose from. You chase by hand only the customers who stay quiet, on a schedule you set in advance. Below are the full loop, the records each state expects, and questions to ask any provider.",
+  "intro": "A pest control website earns its keep after the first job. Let the completed job set the next due date, then text the customer three real times to choose from. You chase by hand only the customers who stay quiet. Below are the full loop, the records each state expects, and questions to ask any provider.",
   "cta_label": "Map your rebooking flow",
   "service_name": "Pest control websites and rebooking automation",
   "service_type": "Website design and booking automation for pest control businesses",
@@ -37,12 +37,13 @@
       "a": "Job software runs the reminders. The website does the first job: capturing the property type, who pays and consent to text on the very first booking, so the loop has something to work from. Website prices are published, and automation is quoted after a short brief."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[Cleaners scoping a recurring clean](/industries/trades/cleaning/) also depend on repeat visits, but their loop starts with a scope, not a treatment record.",
     "[A workshop moving a booking from request to confirmed to reminded](/industries/automotive/auto-repair/) shows the same stages with a vehicle in place of a property.",
     "[Electricians separating urgent faults from planned jobs](/industries/trades/electrical/) face the same split as an urgent call-out against a planned treatment.",
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers the stage before this loop starts.",
     "The [trades hub](/industries/trades/) lists the other trades we have written pages for."
-  ]
+  ],
+  "build_heading": "Pest control website design: what we build for repeat work",
+  "build_note": "We build a pest control website whose booking path captures the property type, who pays and consent to text, then an [automation](/services/automation/) that reads the completed job and runs steps 2 to 5 above. Whether it connects to your job software depends on what that software allows. We check before we quote."
 }

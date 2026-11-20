@@ -1,0 +1,49 @@
+{
+  "title": "Website Design Adelaide | From $1,250 | Nunik Co.",
+  "description": "For Adelaide small businesses: how a Canberra studio works with you remotely, the 30 minute time difference, a WhatsApp booking flow to copy, and prices.",
+  "eyebrow": "Website design Adelaide",
+  "h1": "Website design for Adelaide small businesses",
+  "h1_em": "Easier to find, easier to book.",
+  "intro": "Yes. Website design for an Adelaide business works well from Canberra: we work remotely, Adelaide is 30 minutes behind us all year, and prices start at $1,250. Below are how the work runs, a WhatsApp booking flow you can copy, South Australian facts to check, and questions for any provider.",
+  "cta_label": "Map your enquiry flow",
+  "service_name": "Website design and booking automation for Adelaide businesses",
+  "service_type": "Website design and enquiry automation for small businesses in Adelaide, delivered remotely from Canberra",
+  "card_blurb": "A Canberra studio working remotely with Adelaide businesses, with a WhatsApp booking flow to copy.",
+  "demo": {
+    "name": "Lesson package and WhatsApp handoff",
+    "heading": "Pick a package, a car type and a suburb, then read the WhatsApp message before it goes",
+    "lede": "A simplified version of the booking pattern used on one of our Adelaide driving school sites. Choose a lesson package, car type, suburb and availability, and see the message that would be prefilled in WhatsApp. The school, packages and prices are made up. Nothing is sent."
+  },
+  "faq_heading": "Questions Adelaide owners ask about hiring a Canberra studio",
+  "faq": [
+    {
+      "q": "Can a Canberra studio really build a website for my Adelaide business?",
+      "a": "Yes. Nunik Co. is based in Canberra and has no office in Adelaide, so everything runs online: a short brief or a 15 minute call, then drafts and changes by message. You deal with the founder, not an account manager. Adelaide is 30 minutes behind Canberra all year, so call times rarely need working out."
+    },
+    {
+      "q": "What does a WhatsApp booking link need to include?",
+      "a": "Three things. The number in international format with no zeroes, brackets or dashes. A message already written in the text box, which WhatsApp supports through the link. And a choice of details that the message carries, such as package, car type and suburb, so the first message is something your office can answer in one reply."
+    },
+    {
+      "q": "Who regulates consumer law and small business disputes in South Australia?",
+      "a": "South Australia applies the Australian Consumer Law through its Fair Trading Act 1987, which Consumer and Business Services administers. The Small Business Commission is a statutory authority that works with small business across the state. This is general information, not legal advice. Check their sites for what each can help with in your situation."
+    },
+    {
+      "q": "What does a website cost for an Adelaide business?",
+      "a": "A small business website starts from $1,250 and a site of 6 to 15 pages is $2,400. The SEO, AEO and GEO foundation is $600 when bundled with a build. Hosting and support is $45 a month. We are not registered for GST, so nothing is added on top, and you own the site and domain once paid."
+    },
+    {
+      "q": "Will a new website bring me the Google clicks you show for Adelaide Confident Driving Academy?",
+      "a": "Not as a promise. That figure is one site, in one 28 day window, after a rebrand and a domain move with redirects, so it is not a monthly rate or a forecast for your business. Ask us what was counted and how, and we will show you."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "The [locations page](/locations/) lists every city we work with and how a call is planned across time zones.",
+    "[Canberra](/locations/canberra/) is the studio's local page, with the price list and a teardown of our own enquiry path.",
+    "[Perth](/locations/perth/) has a bigger time difference to Canberra, which changes how calls and handovers are planned.",
+    "[Mechanics taking workshop bookings with the vehicle details up front](/industries/automotive/auto-repair/) use the same idea as the car type and suburb choices here: collect the details before the first reply.",
+    "[What a website costs in Australia](/research/how-much-does-a-website-cost-australia/) explains what sits behind the published prices.",
+    "[Automation](/services/automation/) covers connecting a message like this one to a list of enquiries so none are missed."
+  ]
+}

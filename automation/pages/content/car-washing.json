@@ -1,0 +1,49 @@
+{
+  "title": "Car Detailing Website Design and Bookings | Nunik Co.",
+  "description": "For car detailers: a booking flow that ranks packages by vehicle size, condition and time, checks mobile coverage, and questions to ask any provider.",
+  "eyebrow": "Car detailing websites",
+  "h1": "Help drivers choose the right detailing package",
+  "h1_em": null,
+  "intro": "Ask four things before you show any package: vehicle size, condition, time available, and whether the car comes to you. Then rank your packages and say why. This car detailing website design guide gives the full flow, the checks for mobile jobs, and the questions to put to any provider.",
+  "cta_label": "Review your packages",
+  "service_name": "Car detailing websites and package booking",
+  "service_type": "Website design and booking automation for car detailing businesses",
+  "card_blurb": "A package recommender that matches vehicle, condition and time, with a mobile coverage check.",
+  "demo": {
+    "name": "Package recommender",
+    "heading": "Change the vehicle, the condition or the time and watch the packages re-rank",
+    "lede": "Pick a vehicle size, how dirty it is, the time the customer has and whether the car is dropped off or the crew comes to them. The cards re-order with the reason, the add-ons and a coverage check. Packages, minutes and the service area are made-up example values."
+  },
+  "faq_heading": "Questions car detailers ask about packages and bookings",
+  "faq": [
+    {
+      "q": "How do I stop a very dirty car being booked into the lightest package?",
+      "a": "Ask about condition before you show the packages, in plain words rather than a scale, and let the answer change the order of the cards. Then state on the confirmation what the chosen package does not cover. If a customer picks a lighter option anyway, they have chosen it with the gap in front of them."
+    },
+    {
+      "q": "How long should each package take?",
+      "a": "There is no standard to copy. Time a real job of each package on each vehicle size you accept, then store one base time per package and one adjustment per vehicle size. The example on this page uses made-up minutes to show the method. Your own timings decide how many jobs fit in a day."
+    },
+    {
+      "q": "Can I run a mobile detailing service in any suburb?",
+      "a": "Not without checking. Wash-water rules sit with each state's environment regulator and with councils. Victoria's EPA, for example, tells operators who cannot take vehicles off site to use a mobile wash mat to collect wastewater. Ask your state regulator and your council what applies, and ask your insurer about mobile work."
+    },
+    {
+      "q": "What if the car is worse than the customer said?",
+      "a": "Decide the rule before it happens. A workable one: the crew checks the car on arrival, and if it is clearly worse, messages the customer before starting with two choices, extend the time for a stated add-on or do the booked package as it is. Keep the reply on the job record so both sides can see what was agreed."
+    },
+    {
+      "q": "Do I need a website, or is a booking app enough?",
+      "a": "A booking app takes the slot. The website's job comes before that: asking the four questions, explaining the packages in plain words and checking whether you cover the customer's suburb. Website prices are published. Automation, such as a reminder when a mobile job's tap and power access is unconfirmed, is quoted after a short brief."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[Salons fitting a two-hour colour into the right gap](/industries/hospitality/salons/) solve the same duration problem, with a stylist's calendar in place of a detailing bay or van.",
+    "[Scratch and dent repairers collecting photos to quote from](/industries/automotive/scratch-and-dent/) show what to do when the condition is hard to describe in words.",
+    "[Workshops taking service bookings online](/industries/automotive/auto-repair/) face the same wrong-job-booked problem with a mechanical fault in place of a dirty car.",
+    "[Cleaners scoping a recurring clean](/industries/trades/cleaning/) ask a similar set of questions to price a job without a visit.",
+    "[What a website costs in Australia](/research/how-much-does-a-website-cost-australia/) sets out the published prices before you brief anyone.",
+    "The [automotive hub](/industries/automotive/) lists the other vehicle businesses we have written pages for."
+  ]
+}

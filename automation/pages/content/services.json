@@ -1,0 +1,25 @@
+{
+ "title": "Web Design, Branding & Automation Services | Nunik Co.",
+ "description": "Not sure whether you need a website, a brand or automation first? See what each fixes, what to have ready and who owns what afterwards.",
+ "eyebrow": "Services",
+ "h1": "Choose the service that fixes your bottleneck",
+ "h1_em": null,
+ "intro": "Start with the service that matches your biggest bottleneck: web design if people find you but do not enquire, automation if enquiries get lost or retyped, brand if you look less capable than your work. These web design, branding and automation services each need different things from you before they begin.",
+ "cta_label": "Choose a service",
+ "card_blurb": "Which of the three services to start with, and what each one needs from you.",
+ "demo": {
+  "name": "Bottleneck picker",
+  "heading": "Tick what is slowing you down and see the order to tackle the three services",
+  "lede": "Ten plain statements. Tick the ones that sound like your business and the example ranks web, automation and brand, with the reason for each place. The statements and scores are example values, and nothing you tick is sent or saved."
+ },
+ "children_eyebrow": "The three services",
+ "children_heading": "Read the full page for the one you need first",
+ "children_lede": "Each page covers what you get, who it suits and the questions to ask before you commit.",
+ "related_heading": "Keep reading",
+ "related": [
+  "[Website prices and what the first year costs](/research/how-much-does-a-website-cost-australia/) lays out the published figures that the web design side of this page points to.",
+  "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) helps if your bottleneck is the gap between a search and an enquiry.",
+  "[Real estate lead automation](/research/real-estate-lead-automation-2026/) shows the retyping and slow reply problem from the agent's side.",
+  "The [Canberra page](/locations/canberra/) lists the published prices in one place."
+ ]
+}

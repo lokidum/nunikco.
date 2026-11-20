@@ -1,0 +1,28 @@
+{
+ "title": "Automotive Website Design and Job Booking | Nunik Co.",
+ "description": "For workshops, detailers, tow operators and removalists: compare a booking form, a photo quote and a dispatch line, then open the page that fits.",
+ "eyebrow": "Automotive websites and job booking",
+ "h1": "Get the right details for the right vehicle job",
+ "h1_em": null,
+ "intro": "Your business needs a booking form if customers pick from a list, a photo quote if the price depends on what the vehicle looks like, and a dispatch line if they need someone sent now. This guide to automotive website design compares the three side by side, field by field.",
+ "cta_label": "Find your intake workflow",
+ "service_name": "Automotive websites and job booking",
+ "service_type": "Website design and intake automation for automotive and vehicle-based businesses",
+ "card_blurb": "Compare a booking form, a photo quote and a dispatch line, and see which fields each one needs.",
+ "demo": {
+  "name": "Three-lane intake comparison",
+  "heading": "Pick a job and see which of three intake lanes it needs",
+  "lede": "Choose what a made-up customer wants and the example highlights one lane, lists the fields that lane asks for and names the page to read next. The data is invented and nothing you press is sent or saved."
+ },
+ "children_eyebrow": "Pick your fit",
+ "children_heading": "Open the page for the job that reaches you",
+ "children_lede": "Each page below takes one of the three lanes and works it through with its own example. Start with the one the comparison pointed to.",
+ "related_heading": "Where to go next",
+ "related": [
+  "The [industries guide](/industries/) sorts businesses by how customers reach them, which helps if you are not sure vehicles are your main line.",
+  "[Tradie websites and lead handling](/industries/trades/) covers quote follow-up and first replies, which suit a mobile detailer or a mobile mechanic as much as a plumber.",
+  "[Restaurants, salons and hotels](/industries/hospitality/) is the hub for businesses that sell time slots, if your workshop is closer to an appointment business.",
+  "[How fast you should reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) looks at the first response, which is the whole job of the urgent lane.",
+  "The [automation service](/services/automation/) page explains how the routing and replies in the example are set up."
+ ]
+}

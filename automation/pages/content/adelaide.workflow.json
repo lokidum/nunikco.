@@ -1,0 +1,268 @@
+{
+  "slug": "adelaide",
+  "buyer_decision": "Can a studio based in Canberra build my Adelaide business a site that brings in bookings, and what does it cost?",
+  "demo_name": "Lesson package and WhatsApp handoff",
+  "interaction": "package selector that composes a prefilled message the visitor can read before it would be sent",
+  "example_business": "Example Driving School",
+  "actors": [
+    "visitor (a prospective student)",
+    "school office",
+    "instructor"
+  ],
+  "inputs": [
+    {
+      "id": "pkg",
+      "label": "Lesson package",
+      "type": "choice",
+      "options": ["Single lesson", "Five-lesson pack", "Ten-lesson pack"],
+      "default": "Five-lesson pack",
+      "note": "Option keys in the logic file: single, five, ten. The label is what the visitor sees. Package names and example prices are made up by the example school (see package_table)."
+    },
+    {
+      "id": "trans",
+      "label": "Car type",
+      "type": "choice",
+      "options": ["Automatic", "Manual"],
+      "default": "Automatic",
+      "note": "Shown as 'Car type' on screen. Changes the transmission phrase in the message and the office checklist (see rules)."
+    },
+    {
+      "id": "suburb",
+      "label": "Pick-up suburb",
+      "type": "choice",
+      "options": ["Salisbury", "Glenelg", "Norwood", "Marion", "Modbury", "Prospect", "Somewhere else"],
+      "default": "Marion",
+      "note": "The first six are the example school's example service area, chosen only to show a list. They do not describe any real school. 'Somewhere else' means the suburb is not on the list."
+    },
+    {
+      "id": "day",
+      "label": "When are you free?",
+      "type": "choice",
+      "options": ["Weekday mornings", "Weekdays after 4 pm", "Saturday mornings", "Any day"],
+      "default": "Weekdays after 4 pm",
+      "note": "Example options. A real school sets its own."
+    },
+    {
+      "id": "name",
+      "label": "First name (optional)",
+      "type": "text",
+      "default": "Sam",
+      "maxlength": 20,
+      "note": "Free text. Cleaned by rule R7 before it is used. May be left empty."
+    }
+  ],
+  "package_table": {
+    "single": {"label": "Single lesson", "phrase": "a single lesson", "lessons": 1, "example_price_aud": 75},
+    "five": {"label": "Five-lesson pack", "phrase": "the five-lesson pack", "lessons": 5, "example_price_aud": 350},
+    "ten": {"label": "Ten-lesson pack", "phrase": "the ten-lesson pack", "lessons": 10, "example_price_aud": 650}
+  },
+  "phrase_tables": {
+    "transmission": {
+      "Automatic": "in an automatic car",
+      "Manual": "in a manual car"
+    },
+    "day": {
+      "Weekday mornings": "I'm free on weekday mornings.",
+      "Weekdays after 4 pm": "I'm free on weekdays after 4 pm.",
+      "Saturday mornings": "I'm free on Saturday mornings.",
+      "Any day": "Any day suits me."
+    }
+  },
+  "rules": [
+    "R1. Example values the school sets, not industry facts: the three package names, lesson counts and example prices (75, 350 and 650 Australian dollars), the six listed suburbs, the four availability options and the 20 character name limit. The page must label all of them as examples. The price is shown beside the package and is never put in the message, so a changed price cannot contradict a message already composed.",
+    "R2. The message is assembled from four parts joined by single spaces, in this order: greeting, request, availability, close. The request is built by R4 or R5 and includes the suburb sentence. Exact templates are under messages.customer_prefill.",
+    "R3. Greeting. If the cleaned name (R7) is not empty, the greeting is \"Hi, it's {name}.\" If it is empty, the greeting is \"Hi there.\"",
+    "R4. Request when the suburb is one of the six listed: \"I'd like to book {package_phrase} {transmission_phrase}, picking up in {suburb}.\" The comma comes after the transmission phrase and the sentence ends with a full stop.",
+    "R5. Request when suburb is 'Somewhere else': \"I'd like to book {package_phrase} {transmission_phrase}. My suburb isn't on your list, do you cover it?\" No suburb name appears in the message.",
+    "R6. Availability is the phrase for the chosen day option from phrase_tables.day. Close is always \"What is your first available time?\"",
+    "R7. Name cleaning, applied in this order: (a) remove every character that is not a Unicode letter, whitespace, apostrophe (') or hyphen (-), so digits, @, <, >, / and similar are dropped; (b) collapse each run of whitespace to one space; (c) trim both ends; (d) if longer than 20 characters, keep the first 20, then trim the end again. The name is not re-capitalised: it is used as typed after cleaning. If the result is empty (nothing typed, only spaces, or only digits), R3 uses 'Hi there.'",
+    "R8. The message is recomposed on every change of any input. The preview shows the message exactly as it would sit in the WhatsApp text box, in the visitor's voice, plus its length in characters.",
+    "R9. Link shape. Show, as plain text (not a link) inside a code element, the form https://wa.me/<number>?text=<encoded message>, where the encoded message is encodeURIComponent applied to the exact message. Never show a real or realistic number: the literal characters <number> are shown. The example does not open, copy or navigate to any WhatsApp or other URL.",
+    "R10. Hand-off screen. The 'Open WhatsApp' button is simulated: it shows a phone-shaped panel with the message in the text box and two buttons, 'Send (simulated)' and 'Close without sending'. The text box is read only in the example, with a note that in WhatsApp the visitor can edit it before sending. 'Send (simulated)' shows 'Sent in this example only. Nothing was sent.' and reveals the school's view (R11, R12). 'Close without sending' shows 'Nothing was sent, so the school sees nothing.' and the state becomes not_sent.",
+    "R11. School's view after a simulated send: a checklist built from the inputs. Always: 'Reply with two times.' Car type: Automatic gives 'Offer an instructor who teaches automatic lessons.'; Manual gives 'Offer an instructor who teaches manual lessons.' Suburb: a listed suburb gives 'Suburb {suburb} is in the example service area.'; Somewhere else gives 'Check the suburb against your service area before offering times.' Package: single gives 'One lesson. Offer a time and mention the packs.'; five and ten give 'Pack of {lessons} lessons. Confirm how payment works before the first lesson.'",
+    "R12. School reply drafts (example text, no real times claimed as availability): a listed suburb uses messages.school_reply_listed; Somewhere else uses messages.school_reply_other.",
+    "R13. States: composing (any input changed, nothing opened), opened (hand-off screen showing), sent (simulated send pressed), not_sent (closed without sending). Changing any input after opening returns the state to composing and closes the hand-off screen.",
+    "R14. Why car type is asked: in South Australia a motor driving instructor who passes the regulator assessment in an automatic vehicle gets a licence that allows instructing in automatic vehicles only (source in sources file). The page states that fact in the body and the example may repeat it in one line, naming South Australia. It must not say what other states do.",
+    "R15. The example sends, stores and requests nothing. 'Sent' means 'would be sent', on screen only. There is no <form>, no network call, no storage, no real number, no WhatsApp or tel link. The only suburbs and the school are examples; the business is called Example Driving School."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "Visitor lands on the booking page and chooses a lesson package.",
+      "customer_sees": "Three packages with the lesson count and an example price beside each.",
+      "staff_see": "Nothing yet.",
+      "failure_path": "Visitor is not sure which pack: a 'Not sure' option is not offered in the example, so the real page needs a one line guide or a way to ask a question instead of choosing."
+    },
+    {
+      "n": 2,
+      "trigger": "Visitor chooses automatic or manual.",
+      "customer_sees": "Two options, with a line saying why the school asks.",
+      "staff_see": "Nothing yet.",
+      "failure_path": "No instructor available for that car type: the office replies with the nearest time for the other car type only if the visitor agrees, never by switching silently."
+    },
+    {
+      "n": 3,
+      "trigger": "Visitor chooses a pick-up suburb from the list.",
+      "customer_sees": "Six suburbs and 'Somewhere else'.",
+      "staff_see": "Nothing yet.",
+      "failure_path": "Suburb not listed: the message asks whether the school covers it, and the office checks before offering times (R5, R11)."
+    },
+    {
+      "n": 4,
+      "trigger": "Visitor chooses when they are free and may add a first name.",
+      "customer_sees": "Four availability options and an optional name box.",
+      "staff_see": "Nothing yet.",
+      "failure_path": "Name box holds digits or symbols: they are removed so a phone number or link never ends up in the message (R7)."
+    },
+    {
+      "n": 5,
+      "trigger": "Any choice changes.",
+      "customer_sees": "The full message, as it would appear in the WhatsApp text box, and its length.",
+      "staff_see": "Nothing yet.",
+      "failure_path": "Message reads wrongly to the visitor: they can change any choice, and in WhatsApp they can edit the text before sending."
+    },
+    {
+      "n": 6,
+      "trigger": "Visitor presses 'Open WhatsApp'.",
+      "customer_sees": "The chat with the message sitting in the text box, ready to read and edit.",
+      "staff_see": "Nothing. The school hears nothing until the visitor presses send in WhatsApp.",
+      "failure_path": "Visitor closes the chat without sending: nothing arrives. The real page needs a second route (call, or a short enquiry form) beside the WhatsApp button."
+    },
+    {
+      "n": 7,
+      "trigger": "Visitor sends the message.",
+      "customer_sees": "Their message in the chat, then the school's reply with two times to choose from.",
+      "staff_see": "A message that already says package, car type, suburb and availability, with the checklist in R11.",
+      "failure_path": "Somewhere else: the office checks the suburb, then replies with times or says it cannot cover it. No reply from the visitor to the school's reply: the office follows up once, by the same chat, and then leaves it."
+    }
+  ],
+  "states": ["composing", "opened", "sent", "not_sent"],
+  "state_changes": {
+    "composing": "Any input changed; nothing opened",
+    "opened": "Open WhatsApp pressed; hand-off screen showing",
+    "sent": "Send (simulated) pressed",
+    "not_sent": "Close without sending pressed"
+  },
+  "sample_run": {
+    "business": "Example Driving School",
+    "inputs": {
+      "pkg": "Five-lesson pack",
+      "trans": "Automatic",
+      "suburb": "Marion",
+      "day": "Weekdays after 4 pm",
+      "name": "Sam"
+    },
+    "results": {
+      "cleaned_name": "Sam",
+      "example_price_shown": "$350 (example price, not in the message)",
+      "message": "Hi, it's Sam. I'd like to book the five-lesson pack in an automatic car, picking up in Marion. I'm free on weekdays after 4 pm. What is your first available time?",
+      "message_length_characters": 162,
+      "link_shape": "https://wa.me/<number>?text=<encoded message>",
+      "encoded_message": "Hi%2C%20it's%20Sam.%20I'd%20like%20to%20book%20the%20five-lesson%20pack%20in%20an%20automatic%20car%2C%20picking%20up%20in%20Marion.%20I'm%20free%20on%20weekdays%20after%204%20pm.%20What%20is%20your%20first%20available%20time%3F",
+      "state_after_send": "sent",
+      "school_checklist": [
+        "Reply with two times.",
+        "Offer an instructor who teaches automatic lessons.",
+        "Suburb Marion is in the example service area.",
+        "Pack of 5 lessons. Confirm how payment works before the first lesson."
+      ],
+      "school_reply": "Thanks for getting in touch. We can offer Tuesday 4:30 pm or Thursday 5:00 pm. Which suits you?"
+    },
+    "alternates": {
+      "somewhere_else": {
+        "inputs_changed": {"suburb": "Somewhere else", "pkg": "Single lesson", "trans": "Manual", "day": "Saturday mornings", "name": ""},
+        "message": "Hi there. I'd like to book a single lesson in a manual car. My suburb isn't on your list, do you cover it? I'm free on Saturday mornings. What is your first available time?",
+        "school_checklist_extra": "Check the suburb against your service area before offering times."
+      },
+      "closed_without_sending": {
+        "state": "not_sent",
+        "school_sees": "nothing"
+      }
+    }
+  },
+  "test_vectors": [
+    {
+      "inputs": {"pkg": "five", "trans": "Automatic", "suburb": "Marion", "day": "Weekdays after 4 pm", "name": "Sam"},
+      "clean_name": "Sam",
+      "message": "Hi, it's Sam. I'd like to book the five-lesson pack in an automatic car, picking up in Marion. I'm free on weekdays after 4 pm. What is your first available time?",
+      "length": 162,
+      "encoded": "Hi%2C%20it's%20Sam.%20I'd%20like%20to%20book%20the%20five-lesson%20pack%20in%20an%20automatic%20car%2C%20picking%20up%20in%20Marion.%20I'm%20free%20on%20weekdays%20after%204%20pm.%20What%20is%20your%20first%20available%20time%3F",
+      "checklist": ["Reply with two times.", "Offer an instructor who teaches automatic lessons.", "Suburb Marion is in the example service area.", "Pack of 5 lessons. Confirm how payment works before the first lesson."]
+    },
+    {
+      "case": "empty name, manual, single lesson",
+      "inputs": {"pkg": "single", "trans": "Manual", "suburb": "Glenelg", "day": "Saturday mornings", "name": ""},
+      "clean_name": "",
+      "message": "Hi there. I'd like to book a single lesson in a manual car, picking up in Glenelg. I'm free on Saturday mornings. What is your first available time?",
+      "length": 148,
+      "checklist": ["Reply with two times.", "Offer an instructor who teaches manual lessons.", "Suburb Glenelg is in the example service area.", "One lesson. Offer a time and mention the packs."]
+    },
+    {
+      "case": "suburb not listed, apostrophe and hyphen kept, spaces collapsed",
+      "inputs": {"pkg": "ten", "trans": "Manual", "suburb": "Somewhere else", "day": "Any day", "name": "Jo-Ann  O'Neil "},
+      "clean_name": "Jo-Ann O'Neil",
+      "message": "Hi, it's Jo-Ann O'Neil. I'd like to book the ten-lesson pack in a manual car. My suburb isn't on your list, do you cover it? Any day suits me. What is your first available time?",
+      "length": 177,
+      "checklist": ["Reply with two times.", "Offer an instructor who teaches manual lessons.", "Check the suburb against your service area before offering times.", "Pack of 10 lessons. Confirm how payment works before the first lesson."]
+    },
+    {
+      "case": "digits stripped so a phone number never enters the message",
+      "inputs": {"pkg": "five", "trans": "Automatic", "suburb": "Norwood", "day": "Weekday mornings", "name": "Sam 0412 345 678"},
+      "clean_name": "Sam",
+      "message": "Hi, it's Sam. I'd like to book the five-lesson pack in an automatic car, picking up in Norwood. I'm free on weekday mornings. What is your first available time?",
+      "length": 160
+    },
+    {
+      "case": "name longer than 20 characters is cut at 20",
+      "inputs": {"pkg": "ten", "trans": "Automatic", "suburb": "Salisbury", "day": "Any day", "name": "Bartholomew Montgomery Smith"},
+      "clean_name": "Bartholomew Montgome",
+      "message": "Hi, it's Bartholomew Montgome. I'd like to book the ten-lesson pack in an automatic car, picking up in Salisbury. Any day suits me. What is your first available time?",
+      "length": 166
+    },
+    {
+      "case": "name of only spaces behaves as empty",
+      "inputs": {"pkg": "single", "trans": "Automatic", "suburb": "Prospect", "day": "Weekday mornings", "name": "   "},
+      "clean_name": "",
+      "message": "Hi there. I'd like to book a single lesson in an automatic car, picking up in Prospect. I'm free on weekday mornings. What is your first available time?",
+      "length": 152
+    },
+    {
+      "case": "name of only digits behaves as empty, with suburb not listed",
+      "inputs": {"pkg": "single", "trans": "Automatic", "suburb": "Somewhere else", "day": "Weekdays after 4 pm", "name": "1234"},
+      "clean_name": "",
+      "message": "Hi there. I'd like to book a single lesson in an automatic car. My suburb isn't on your list, do you cover it? I'm free on weekdays after 4 pm. What is your first available time?",
+      "length": 178,
+      "checklist": ["Reply with two times.", "Offer an instructor who teaches automatic lessons.", "Check the suburb against your service area before offering times.", "One lesson. Offer a time and mention the packs."]
+    }
+  ],
+  "messages": [
+    {
+      "id": "customer_prefill",
+      "channel": "WhatsApp (prefilled in the text box, sent only when the visitor presses send)",
+      "when": "Visitor presses Open WhatsApp",
+      "text": "{greeting} {request} {availability} What is your first available time?",
+      "parts": {
+        "greeting": "Hi, it's {name}.  |  Hi there.",
+        "request_listed": "I'd like to book {package_phrase} {transmission_phrase}, picking up in {suburb}.",
+        "request_other": "I'd like to book {package_phrase} {transmission_phrase}. My suburb isn't on your list, do you cover it?",
+        "availability": "see phrase_tables.day"
+      }
+    },
+    {
+      "id": "school_reply_listed",
+      "channel": "WhatsApp",
+      "when": "School office answers a message with a listed suburb. Times are example text only.",
+      "text": "Thanks for getting in touch. We can offer Tuesday 4:30 pm or Thursday 5:00 pm. Which suits you?"
+    },
+    {
+      "id": "school_reply_other",
+      "channel": "WhatsApp",
+      "when": "School office answers a message from a suburb not on the list",
+      "text": "Thanks for asking. I will check whether we cover your suburb and come back to you with two times or an honest no."
+    }
+  ],
+  "terminology": {
+    "use": ["lesson", "pack", "instructor", "automatic", "manual", "pick-up suburb", "learner", "enquiry", "student"],
+    "avoid": ["guaranteed pass", "fast-track", "lead", "conversion", "funnel"]
+  }
+}

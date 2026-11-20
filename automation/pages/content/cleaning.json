@@ -1,0 +1,44 @@
+{
+  "title": "Cleaning Business Website Design and Quotes | Nunik Co.",
+  "description": "For cleaning business owners: the details to collect so you can quote a recurring or end of lease clean without a visit, and questions for any provider.",
+  "eyebrow": "Cleaning business websites",
+  "h1": "Quote recurring cleaning with the right details",
+  "h1_em": null,
+  "intro": "Ask for the type of clean, size, frequency, access and add-ons before you quote, and send anything unclear back as a question. Good cleaning business website design collects those on the first enquiry and returns one written brief you can quote from. Below are the workflow, what to ask for each type of clean, and questions for providers.",
+  "cta_label": "Try a cleaning quote brief",
+  "service_name": "Cleaning business websites and quote intake",
+  "service_type": "Website design and quote intake automation for cleaning businesses",
+  "card_blurb": "A scope form that returns a written, quote-ready brief, with what to ask for each type of clean.",
+  "demo": {
+    "name": "Recurring-clean scope builder",
+    "heading": "Build a scope and copy the brief you would quote from",
+    "lede": "Choose a type of clean, a size, how often, how the team gets in and any add-ons. The example writes a brief with the questions still to ask and a copy button. It shows no prices, and the business and customer are made up."
+  },
+  "faq_heading": "Questions cleaning owners ask about quoting without a visit",
+  "faq": [
+    {
+      "q": "Can I quote a regular home clean without visiting?",
+      "a": "Often yes, if you ask for the same details every time: bedrooms, bathrooms, storeys, how often, how you get in, pets, parking and add-ons. Set a size above which you ask for photos or a floor plan first, and treat that limit as your own rule. A form that lists what is still unclear stops you quoting a guess."
+    },
+    {
+      "q": "What does 'reasonably clean' mean on an end of lease clean?",
+      "a": "It varies by state. Consumer Affairs Victoria's guideline says cleanliness is measured by average standards in the community, not spotless or pristine, and is judged against the condition report from the start of the tenancy. Queensland's RTA likewise compares the exit report with the entry report. Ask the tenant for their entry report before you quote."
+    },
+    {
+      "q": "Can an agent make a tenant use a professional cleaner?",
+      "a": "It depends on the state and the lease. In Victoria, for agreements entered into after 29 March 2021, professional cleaning can only be required under a prescribed clause. In Queensland the owner or manager cannot require a specific carpet cleaning service or a set fee. Other states differ, so ask the customer for the clause and check with that state's tenancy authority."
+    },
+    {
+      "q": "How should I record keys and alarm codes?",
+      "a": "Keep access in fixed fields on the job record, not in a free-text note: who holds the key, who disarms the alarm, and what to do if it trips. Ask who else has a code. Limit who in your team can see codes, and ask your software provider how codes are stored and how you remove them when a customer leaves."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[Pest controllers rebooking a repeat treatment](/industries/trades/pest-control/) run a similar loop for returning customers, but they start from a completed treatment record, while a cleaner starts from a scope.",
+    "[Landscapers deciding whether a project is worth a site visit](/industries/trades/landscaping/) screen enquiries the same way, so the questions on that page are worth comparing with yours.",
+    "[Removalists collecting a move brief](/industries/automotive/removalists/) also need to quote correctly the first time from what the customer tells them.",
+    "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers what happens before an enquiry like this one arrives.",
+    "The [trades hub](/industries/trades/) lists the other trades pages and where in the job each one helps."
+  ]
+}

@@ -1,0 +1,731 @@
+{
+  "slug": "car-washing",
+  "buyer_decision": "How do I stop customers booking the wrong package for the state of their car?",
+  "demo_name": "Package recommender",
+  "interaction": "recommender cards that re-rank as vehicle size, condition and time change",
+  "example_business": "Example Detailing Co.",
+  "actors": [
+    "customer",
+    "office",
+    "crew (mobile or in the workshop)"
+  ],
+  "inputs": [
+    {
+      "id": "size",
+      "label": "Vehicle size",
+      "type": "choice",
+      "options": [
+        "Small hatch or coupe",
+        "Sedan or wagon",
+        "SUV or dual-cab ute",
+        "Van or seven-seater"
+      ],
+      "default": "SUV or dual-cab ute",
+      "note": "Adds minutes to every package: 0, 15, 30, 45 in that order (example values, the business sets its own)."
+    },
+    {
+      "id": "condition",
+      "label": "Condition",
+      "type": "choice",
+      "options": [
+        "Light: dusty outside, tidy inside",
+        "Normal: a few weeks of use, inside and out",
+        "Heavy: mud, sand, pet hair or food spills",
+        "Neglected: stains, smells or months of build-up"
+      ],
+      "default": "Heavy: mud, sand, pet hair or food spills",
+      "note": "Sets the needed level 1 to 4 in that order. Level 1 needs the outside only. Levels 2 to 4 need inside and outside."
+    },
+    {
+      "id": "time",
+      "label": "Time available",
+      "type": "choice",
+      "options": [
+        "Up to 1.5 hours",
+        "Up to 3 hours",
+        "Up to 5 hours",
+        "A full day, up to 8 hours"
+      ],
+      "default": "Up to 5 hours",
+      "note": "Slot length in minutes: 90, 180, 300, 480."
+    },
+    {
+      "id": "service",
+      "label": "Mobile or drop-off",
+      "type": "choice",
+      "options": [
+        "Mobile",
+        "Drop-off"
+      ],
+      "default": "Mobile",
+      "note": "When Drop-off is chosen, hide and ignore suburb and site."
+    },
+    {
+      "id": "suburb",
+      "label": "Suburb (mobile only)",
+      "type": "choice",
+      "options": [
+        "Exampleton",
+        "Sampleville",
+        "Demoburg",
+        "Testfield",
+        "Suburb not listed"
+      ],
+      "default": "Exampleton",
+      "note": "Made-up suburbs. Exampleton and Sampleville are in the area. Demoburg is the edge of the area. Testfield is outside. Suburb not listed is treated like the edge of the area."
+    },
+    {
+      "id": "site",
+      "label": "What the crew has on site (mobile only)",
+      "type": "choice",
+      "options": [
+        "Tap, power and shade",
+        "Tap and power, open sun",
+        "No tap or power"
+      ],
+      "default": "Tap, power and shade"
+    }
+  ],
+  "packages": [
+    {
+      "key": "A",
+      "name": "Exterior refresh",
+      "base_minutes": 60,
+      "scope": "outside only",
+      "built_for_level": 1,
+      "covers": "Hand wash, wheels, windows, dry."
+    },
+    {
+      "key": "B",
+      "name": "Interior reset",
+      "base_minutes": 90,
+      "scope": "inside only",
+      "built_for_level": 1,
+      "covers": "Vacuum, wipe surfaces, inside windows, mats."
+    },
+    {
+      "key": "C",
+      "name": "Inside and out",
+      "base_minutes": 150,
+      "scope": "inside and outside",
+      "built_for_level": 3,
+      "covers": "Everything in A and B."
+    },
+    {
+      "key": "D",
+      "name": "Deep detail",
+      "base_minutes": 270,
+      "scope": "inside and outside",
+      "built_for_level": 4,
+      "covers": "Everything in C, plus pet hair, seat and carpet stain attention, and wheel arches. Needs shade when done mobile."
+    }
+  ],
+  "addons": [
+    {
+      "name": "Quick interior vacuum",
+      "extra_minutes": 30,
+      "suggested_when": "top package is A"
+    },
+    {
+      "name": "Wheel arches and door jambs",
+      "extra_minutes": 20,
+      "suggested_when": "top package is C and condition level is 2 or 3"
+    },
+    {
+      "name": "Pet hair and sand removal",
+      "extra_minutes": 45,
+      "suggested_when": "top package is C and condition level is 3"
+    }
+  ],
+  "rules": [
+    "R1. Every number is an example value the business sets, not an industry fact: package base minutes (60, 90, 150, 270), size adders (0, 15, 30, 45), slot lengths (90, 180, 300, 480), add-on minutes, the scores below, the suburb list and the site rules. The page must label them as examples. No prices, no claims about products, coatings or results appear anywhere.",
+    "R2. Package minutes = base minutes + size adder. Packages A, B, C, D have bases 60, 90, 150, 270. Adders: Small hatch or coupe 0, Sedan or wagon 15, SUV or dual-cab ute 30, Van or seven-seater 45.",
+    "R3. Needed level from condition: Light 1, Normal 2, Heavy 3, Neglected 4. Needed scope: Light needs outside only; the other three need inside and outside.",
+    "R4. Package levels: A 1, B 1, C 3, D 4. Package scopes: A outside only, B inside only, C and D inside and outside.",
+    "R5. Coverage points. If needed scope is outside only: A 40, B 0, C 25, D 25. If needed scope is inside and outside: A 10, B 10, C 40, D 40.",
+    "R6. Depth points from d = package level minus needed level: d = 0 gives 30; d = -1 gives 15; d <= -2 gives 0; d = +1 gives 20; d >= +2 gives 10.",
+    "R7. Score = coverage points + depth points. Scores by condition (A, B, C, D): Light 70, 30, 35, 35. Normal 25, 25, 60, 50. Heavy 10, 10, 70, 60. Neglected 10, 10, 55, 70.",
+    "R8. Time fit: a package fits when its minutes are less than or equal to the slot. Exactly equal fits. A package that does not fit is tier 1.",
+    "R9. Mobile status, only when service is Mobile (checked in this order): suburb Testfield gives blocked_area. Else site 'No tap or power' gives blocked_site. Else suburb Demoburg or 'Suburb not listed' gives request. Else ok. Drop-off is always ok.",
+    "R10. Packages are tier 2 (unavailable) when mobile status is blocked_area or blocked_site, and, for any mobile job, package D when the site is 'Tap and power, open sun' (example rule: Deep detail needs shade). Tier 2 takes priority over tier 1. All other packages that fit are tier 0.",
+    "R11. Ranking: sort by tier ascending (0, then 1, then 2), then score descending, then package minutes ascending, then package order A, B, C, D. Rank 1 is the recommended card.",
+    "R12. Reason lines on each card, in this order. Coverage line: needed outside only and package outside only: 'Covers the outside, which is what you described.'; needed outside only and package inside and outside: 'Covers the inside as well, which you did not ask for.'; needed outside only and package inside only: 'Covers the inside only. The outside stays untouched.'; needed inside and outside and package outside only: 'Covers the outside only. The inside stays untouched.'; package inside only: 'Covers the inside only. The outside stays untouched.'; package inside and outside: 'Covers the inside and outside.' Depth line by d: 0 'Built for this level of dirt.'; -1 'Built for a lighter state than yours, so some marks may stay.'; <= -2 'Built for a much lighter state than yours.'; +1 'More thorough than your car needs.'; >= +2 'Far more than your car needs.' Time line: tier 0 'Takes about {m} minutes, within your {T} minute slot.'; tier 1 'Takes about {m} minutes, longer than your {T} minute slot.'; tier 2 shows the unavailable reason instead (R13).",
+    "R13. Unavailable reasons: blocked_area 'Mobile service is not offered in {suburb} in this example.'; blocked_site 'The crew needs a tap and power on site in this example.'; package D in open sun 'Deep detail needs shade for mobile jobs in this example.'",
+    "R14. Banners. blocked_area: '{suburb} is outside the example mobile area. Drop-off would put {package} first, at about {m} minutes.' blocked_site: 'Mobile needs a tap and power on site in this example. Drop-off would put {package} first, at about {m} minutes.' The drop-off pick is the rank 1 card computed with service = Drop-off and the same size, condition and time. request: 'Your suburb is at the edge of the area. This is a request. The office confirms the time before it is booked.' Nothing fits (every card is tier 1): 'Nothing fits a {T} minute slot for this vehicle. The shortest package is {package} at about {m} minutes. Choose a longer slot.' The nothing-fits banner takes no add-ons.",
+    "R15. Add-ons are evaluated only when the rank 1 package is tier 0. Rules in the addons list. Each add-on is shown with 'fits' when top package minutes + extra minutes <= slot, otherwise 'does not fit your slot, choose a longer one'. If two or more fit, also show the combined total of the add-ons that fit: 'All together: {n} minutes' and, when that is over the slot, 'Together these run past your slot. Choose one, or a longer slot.' Rank 1 package D shows the line 'Deep detail already includes pet hair and stain work.' and no add-ons. Rank 1 package B shows no add-ons and the line 'Covers the inside only. Book the outside as a second visit.'",
+    "R16. When the rank 1 card is tier 0 and mobile status is request, every tier 0 card gets the tag 'Request, office confirms'. When the status is ok, tier 0 cards get 'Can be booked'. Tier 1 cards get 'Needs a longer slot'. Tier 2 cards are greyed with the tag 'Not available'.",
+    "R17. Selecting a card that is not rank 1 shows the confirmation line 'This leaves out: {what the card does not cover, from R12 coverage line and depth line}. Confirm to continue.' Selecting rank 1 shows no such line.",
+    "R18. Changing any input re-ranks at once with no page reload. Order changes must be announced to assistive technology with a live region reading 'Recommended: {package}'.",
+    "R19. Wash-water line shown under every mobile result, regardless of status: 'Wash-water rules vary by state and council. Ask your state EPA and council what applies.' It is a prompt for the owner, not a rule stated for any one state.",
+    "R20. The demo sends, saves and requests nothing. 'Booked', 'confirmed' and 'sent' mean 'would be'. No real business, phone number, suburb, address or registration plate appears."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "Customer opens the booking page.",
+      "customer_sees": "Four questions in plain words: vehicle size, condition, time available, mobile or drop-off. Condition options describe what the car looks like, not a scale.",
+      "staff_see": "Nothing yet.",
+      "failure_path": "Customer cannot decide on condition: the page says to pick the heavier description and the crew checks on arrival."
+    },
+    {
+      "n": 2,
+      "trigger": "Any answer changes.",
+      "customer_sees": "Package cards re-ranked, each with minutes for that vehicle, what it covers, what it leaves out and one line saying why it ranks where it does.",
+      "staff_see": "Nothing yet.",
+      "failure_path": "No package fits the slot: banner names the shortest package and asks for a longer slot."
+    },
+    {
+      "n": 3,
+      "trigger": "Customer chooses Mobile.",
+      "customer_sees": "A suburb check and a site check, with the result in words.",
+      "staff_see": "Suburb status: in area, request or outside.",
+      "failure_path": "Outside the area, or no tap or power: mobile is not offered and the drop-off pick is shown. Edge of the area: the booking becomes a request the office confirms."
+    },
+    {
+      "n": 4,
+      "trigger": "Customer picks a package and any add-ons.",
+      "customer_sees": "A summary with total minutes. If the pick is not rank 1, a line saying what it leaves out and a confirm button.",
+      "staff_see": "Calendar block of package plus add-on minutes, not a standard hour.",
+      "failure_path": "Chosen add-on does not fit the slot: the page offers a longer slot instead of silently overbooking."
+    },
+    {
+      "n": 5,
+      "trigger": "Booking confirmed.",
+      "customer_sees": "Prep message: what to clear from the car and, for mobile, where to park and what access the crew needs.",
+      "staff_see": "Job card with vehicle size, stated condition, add-ons, total minutes, mobile or drop-off and access notes.",
+      "failure_path": "Mobile job with access unconfirmed the day before: office task to phone the customer."
+    },
+    {
+      "n": 6,
+      "trigger": "Crew inspects the car before starting.",
+      "customer_sees": "Nothing if the car matches. If it is clearly worse: a message offering to extend the time for a stated add-on or do the booked package as it is.",
+      "staff_see": "The customer's reply on the job record.",
+      "failure_path": "No reply to the message: the crew does the booked package as booked and notes what was left."
+    }
+  ],
+  "states": [
+    "enquiring",
+    "ranked",
+    "requested",
+    "booked",
+    "prepped",
+    "inspected",
+    "completed"
+  ],
+  "messages": [
+    {
+      "channel": "Screen",
+      "when": "Customer confirms a rank 1 package",
+      "text": "Example booking: {package}, {minutes} minutes, {mobile or drop-off}. This covers {scope}. It is an example, nothing has been booked or sent."
+    },
+    {
+      "channel": "Screen",
+      "when": "Customer confirms a package that is not rank 1",
+      "text": "This leaves out: {coverage and depth lines}. Confirm to continue."
+    },
+    {
+      "channel": "SMS (simulated)",
+      "when": "Prep message after booking, mobile",
+      "text": "Hi Sam, Example Detailing Co. will arrive between the times booked for your {package}. Please clear personal items from the car, park where the crew can reach a tap and power, and keep pets inside."
+    },
+    {
+      "channel": "SMS (simulated)",
+      "when": "Crew finds the car worse than booked",
+      "text": "Hi Sam, the car needs more than the booked {package}. Reply 1 to add {add-on} for {minutes} extra minutes, or 2 to go ahead as booked. If we hear nothing we will do the booked package."
+    },
+    {
+      "channel": "Screen",
+      "when": "Mobile status request",
+      "text": "Your suburb is at the edge of the area. This is a request. The office confirms the time before it is booked."
+    }
+  ],
+  "terminology": {
+    "use": [
+      "package",
+      "detail",
+      "vehicle",
+      "condition",
+      "drop-off",
+      "mobile",
+      "add-on",
+      "interior",
+      "exterior"
+    ],
+    "avoid": [
+      "ceramic",
+      "coating",
+      "guaranteed finish",
+      "showroom",
+      "premium",
+      "from $"
+    ]
+  },
+  "sample_run": {
+    "business": "Example Detailing Co.",
+    "customer_first_name": "Sam",
+    "inputs": {
+      "size": "SUV or dual-cab ute",
+      "condition": "Heavy: mud, sand, pet hair or food spills",
+      "time": "Up to 5 hours",
+      "service": "Mobile",
+      "suburb": "Exampleton",
+      "site": "Tap, power and shade"
+    },
+    "results": {
+      "mobile_status": "ok (Exampleton is in the example area, tap power and shade on site)",
+      "ranking": [
+        {
+          "rank": 1,
+          "package": "Inside and out",
+          "minutes": 180,
+          "tag": "Can be booked",
+          "reasons": [
+            "Covers the inside and outside.",
+            "Built for this level of dirt.",
+            "Takes about 180 minutes, within your 300 minute slot."
+          ]
+        },
+        {
+          "rank": 2,
+          "package": "Deep detail",
+          "minutes": 300,
+          "tag": "Can be booked",
+          "reasons": [
+            "Covers the inside and outside.",
+            "More thorough than your car needs.",
+            "Takes about 300 minutes, within your 300 minute slot."
+          ]
+        },
+        {
+          "rank": 3,
+          "package": "Exterior refresh",
+          "minutes": 90,
+          "tag": "Can be booked",
+          "reasons": [
+            "Covers the outside only. The inside stays untouched.",
+            "Built for a much lighter state than yours.",
+            "Takes about 90 minutes, within your 300 minute slot."
+          ]
+        },
+        {
+          "rank": 4,
+          "package": "Interior reset",
+          "minutes": 120,
+          "tag": "Can be booked",
+          "reasons": [
+            "Covers the inside only. The outside stays untouched.",
+            "Built for a much lighter state than yours.",
+            "Takes about 120 minutes, within your 300 minute slot."
+          ]
+        }
+      ],
+      "addons": [
+        "Wheel arches and door jambs, +20 minutes, fits",
+        "Pet hair and sand removal, +45 minutes, fits",
+        "All together: 245 minutes"
+      ],
+      "wash_water_line": "Wash-water rules vary by state and council. Ask your state EPA and council what applies.",
+      "if_customer_picks_rank_3": "This leaves out: Covers the outside only. The inside stays untouched. Built for a much lighter state than yours. Confirm to continue."
+    },
+    "alternates": {
+      "outside_area": "Testfield: all cards Not available, banner names the drop-off pick",
+      "no_tap_or_power": "All cards Not available, banner names the drop-off pick",
+      "nothing_fits": "Banner names the shortest package and asks for a longer slot"
+    }
+  },
+  "test_vectors": [
+    {
+      "case": "Sample run: heavy SUV, mobile, everything fits (D lands exactly on the 300 minute boundary)",
+      "inputs": {
+        "size": "SUV or dual-cab ute",
+        "condition": "Heavy: mud, sand, pet hair or food spills",
+        "time": "Up to 5 hours",
+        "service": "Mobile",
+        "suburb": "Exampleton",
+        "site": "Tap, power and shade"
+      },
+      "mobile_status": "ok",
+      "ranking": [
+        {
+          "rank": 1,
+          "package": "Inside and out",
+          "minutes": 180,
+          "score": 70,
+          "tier": 0
+        },
+        {
+          "rank": 2,
+          "package": "Deep detail",
+          "minutes": 300,
+          "score": 60,
+          "tier": 0
+        },
+        {
+          "rank": 3,
+          "package": "Exterior refresh",
+          "minutes": 90,
+          "score": 10,
+          "tier": 0
+        },
+        {
+          "rank": 4,
+          "package": "Interior reset",
+          "minutes": 120,
+          "score": 10,
+          "tier": 0
+        }
+      ],
+      "top_package": "Inside and out",
+      "addons": [
+        {
+          "name": "Wheel arches and door jambs",
+          "extra_minutes": 20,
+          "fits_slot": true
+        },
+        {
+          "name": "Pet hair and sand removal",
+          "extra_minutes": 45,
+          "fits_slot": true
+        }
+      ]
+    },
+    {
+      "case": "Light small car, drop-off, 90 minute slot (B lands exactly on the boundary, C and D too long)",
+      "inputs": {
+        "size": "Small hatch or coupe",
+        "condition": "Light: dusty outside, tidy inside",
+        "time": "Up to 1.5 hours",
+        "service": "Drop-off"
+      },
+      "mobile_status": "ok",
+      "ranking": [
+        {
+          "rank": 1,
+          "package": "Exterior refresh",
+          "minutes": 60,
+          "score": 70,
+          "tier": 0
+        },
+        {
+          "rank": 2,
+          "package": "Interior reset",
+          "minutes": 90,
+          "score": 30,
+          "tier": 0
+        },
+        {
+          "rank": 3,
+          "package": "Inside and out",
+          "minutes": 150,
+          "score": 35,
+          "tier": 1
+        },
+        {
+          "rank": 4,
+          "package": "Deep detail",
+          "minutes": 270,
+          "score": 35,
+          "tier": 1
+        }
+      ],
+      "top_package": "Exterior refresh",
+      "addons": [
+        {
+          "name": "Quick interior vacuum",
+          "extra_minutes": 30,
+          "fits_slot": true
+        }
+      ]
+    },
+    {
+      "case": "Nothing fits: van, 90 minutes",
+      "inputs": {
+        "size": "Van or seven-seater",
+        "condition": "Normal: a few weeks of use, inside and out",
+        "time": "Up to 1.5 hours",
+        "service": "Drop-off"
+      },
+      "mobile_status": "ok",
+      "ranking": [
+        {
+          "rank": 1,
+          "package": "Inside and out",
+          "minutes": 195,
+          "score": 60,
+          "tier": 1
+        },
+        {
+          "rank": 2,
+          "package": "Deep detail",
+          "minutes": 315,
+          "score": 50,
+          "tier": 1
+        },
+        {
+          "rank": 3,
+          "package": "Exterior refresh",
+          "minutes": 105,
+          "score": 25,
+          "tier": 1
+        },
+        {
+          "rank": 4,
+          "package": "Interior reset",
+          "minutes": 135,
+          "score": 25,
+          "tier": 1
+        }
+      ],
+      "top_package": "Inside and out",
+      "addons": [],
+      "banner": "Nothing fits",
+      "shortest": {
+        "package": "Exterior refresh",
+        "minutes": 105
+      }
+    },
+    {
+      "case": "Neglected sedan, full day: Deep detail first, no add-ons",
+      "inputs": {
+        "size": "Sedan or wagon",
+        "condition": "Neglected: stains, smells or months of build-up",
+        "time": "A full day, up to 8 hours",
+        "service": "Drop-off"
+      },
+      "mobile_status": "ok",
+      "ranking": [
+        {
+          "rank": 1,
+          "package": "Deep detail",
+          "minutes": 285,
+          "score": 70,
+          "tier": 0
+        },
+        {
+          "rank": 2,
+          "package": "Inside and out",
+          "minutes": 165,
+          "score": 55,
+          "tier": 0
+        },
+        {
+          "rank": 3,
+          "package": "Exterior refresh",
+          "minutes": 75,
+          "score": 10,
+          "tier": 0
+        },
+        {
+          "rank": 4,
+          "package": "Interior reset",
+          "minutes": 105,
+          "score": 10,
+          "tier": 0
+        }
+      ],
+      "top_package": "Deep detail",
+      "addons": []
+    },
+    {
+      "case": "Mobile, suburb outside the area: all cards unavailable, drop-off pick shown",
+      "inputs": {
+        "size": "Small hatch or coupe",
+        "condition": "Normal: a few weeks of use, inside and out",
+        "time": "Up to 3 hours",
+        "service": "Mobile",
+        "suburb": "Testfield",
+        "site": "Tap, power and shade"
+      },
+      "mobile_status": "blocked_area",
+      "ranking": [
+        {
+          "rank": 1,
+          "package": "Inside and out",
+          "minutes": 150,
+          "score": 60,
+          "tier": 2
+        },
+        {
+          "rank": 2,
+          "package": "Deep detail",
+          "minutes": 270,
+          "score": 50,
+          "tier": 2
+        },
+        {
+          "rank": 3,
+          "package": "Exterior refresh",
+          "minutes": 60,
+          "score": 25,
+          "tier": 2
+        },
+        {
+          "rank": 4,
+          "package": "Interior reset",
+          "minutes": 90,
+          "score": 25,
+          "tier": 2
+        }
+      ],
+      "top_package": "Inside and out",
+      "addons": [],
+      "drop_off_top": {
+        "package": "Inside and out",
+        "minutes": 150
+      }
+    },
+    {
+      "case": "Mobile, edge-of-area suburb, open sun: request only, Deep detail unavailable",
+      "inputs": {
+        "size": "SUV or dual-cab ute",
+        "condition": "Heavy: mud, sand, pet hair or food spills",
+        "time": "Up to 5 hours",
+        "service": "Mobile",
+        "suburb": "Demoburg",
+        "site": "Tap and power, open sun"
+      },
+      "mobile_status": "request",
+      "ranking": [
+        {
+          "rank": 1,
+          "package": "Inside and out",
+          "minutes": 180,
+          "score": 70,
+          "tier": 0
+        },
+        {
+          "rank": 2,
+          "package": "Exterior refresh",
+          "minutes": 90,
+          "score": 10,
+          "tier": 0
+        },
+        {
+          "rank": 3,
+          "package": "Interior reset",
+          "minutes": 120,
+          "score": 10,
+          "tier": 0
+        },
+        {
+          "rank": 4,
+          "package": "Deep detail",
+          "minutes": 300,
+          "score": 60,
+          "tier": 2
+        }
+      ],
+      "top_package": "Inside and out",
+      "addons": [
+        {
+          "name": "Wheel arches and door jambs",
+          "extra_minutes": 20,
+          "fits_slot": true
+        },
+        {
+          "name": "Pet hair and sand removal",
+          "extra_minutes": 45,
+          "fits_slot": true
+        }
+      ]
+    },
+    {
+      "case": "Mobile, no tap or power: blocked, drop-off pick shown",
+      "inputs": {
+        "size": "Small hatch or coupe",
+        "condition": "Light: dusty outside, tidy inside",
+        "time": "A full day, up to 8 hours",
+        "service": "Mobile",
+        "suburb": "Exampleton",
+        "site": "No tap or power"
+      },
+      "mobile_status": "blocked_site",
+      "ranking": [
+        {
+          "rank": 1,
+          "package": "Exterior refresh",
+          "minutes": 60,
+          "score": 70,
+          "tier": 2
+        },
+        {
+          "rank": 2,
+          "package": "Inside and out",
+          "minutes": 150,
+          "score": 35,
+          "tier": 2
+        },
+        {
+          "rank": 3,
+          "package": "Deep detail",
+          "minutes": 270,
+          "score": 35,
+          "tier": 2
+        },
+        {
+          "rank": 4,
+          "package": "Interior reset",
+          "minutes": 90,
+          "score": 30,
+          "tier": 2
+        }
+      ],
+      "top_package": "Exterior refresh",
+      "addons": [],
+      "drop_off_top": {
+        "package": "Exterior refresh",
+        "minutes": 60
+      }
+    },
+    {
+      "case": "Mobile, suburb not listed: request only, add-on does not fit by 5 minutes (165 + 20 = 185 against 180)",
+      "inputs": {
+        "size": "Sedan or wagon",
+        "condition": "Normal: a few weeks of use, inside and out",
+        "time": "Up to 3 hours",
+        "service": "Mobile",
+        "suburb": "Suburb not listed",
+        "site": "Tap, power and shade"
+      },
+      "mobile_status": "request",
+      "ranking": [
+        {
+          "rank": 1,
+          "package": "Inside and out",
+          "minutes": 165,
+          "score": 60,
+          "tier": 0
+        },
+        {
+          "rank": 2,
+          "package": "Exterior refresh",
+          "minutes": 75,
+          "score": 25,
+          "tier": 0
+        },
+        {
+          "rank": 3,
+          "package": "Interior reset",
+          "minutes": 105,
+          "score": 25,
+          "tier": 0
+        },
+        {
+          "rank": 4,
+          "package": "Deep detail",
+          "minutes": 285,
+          "score": 50,
+          "tier": 1
+        }
+      ],
+      "top_package": "Inside and out",
+      "addons": [
+        {
+          "name": "Wheel arches and door jambs",
+          "extra_minutes": 20,
+          "fits_slot": false
+        }
+      ]
+    }
+  ]
+}

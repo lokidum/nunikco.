@@ -1,0 +1,48 @@
+{
+  "title": "Massage Therapy Website Design and Bookings | Nunik Co.",
+  "description": "For massage therapists: a treatment matcher you can copy, how to keep health details out of the booking form, and questions to ask any booking tool.",
+  "eyebrow": "Massage therapy websites",
+  "h1": "Help clients choose and book a massage",
+  "h1_em": null,
+  "intro": "Let clients narrow your treatment list by the pressure they want, how long they have and what access they need, then pass the chosen treatment and length to your booking page. Good massage therapy website design shows why each treatment stays on the list. Below are the flow, what to prepare and questions for any provider.",
+  "cta_label": "Review your treatment booking flow",
+  "service_name": "Massage therapy websites and treatment booking",
+  "service_type": "Website design and booking setup for massage therapy businesses",
+  "card_blurb": "A treatment matcher that narrows the menu by pressure, length and access, then hands off to booking.",
+  "demo": {
+    "name": "Treatment matcher",
+    "heading": "Narrow a treatment list and see why each one stays or goes",
+    "lede": "Choose the pressure, the length and any access needs. The example keeps the treatments that fit, says why, and hands the choice to booking. The studio and menu are made up, and the example asks no health questions."
+  },
+  "faq_heading": "Questions massage therapists ask about online treatment booking",
+  "faq": [
+    {
+      "q": "Should the booking form ask about injuries and health conditions?",
+      "a": "Decide what you need before the appointment and what you can ask in the room. The matcher on this page asks only about pressure, length and access, and stores nothing. If you do collect health details online, they are sensitive. The Office of the Australian Information Commissioner publishes a guide to health privacy. Read it, and ask your adviser, before you build a form."
+    },
+    {
+      "q": "Can I tell clients a treatment is covered by their health fund?",
+      "a": "Only if you have checked with each fund. Cover depends on the fund, the policy and how the fund recognises you as a provider. Massage is not on the Department of Health's list of 16 natural therapies that insurers have not been able to cover since 1 April 2019, but that does not mean every massage is paid. Ask each fund in writing."
+    },
+    {
+      "q": "Do massage therapists have to be registered with Ahpra?",
+      "a": "Massage therapy is not one of the 16 professions Ahpra regulates, and Ahpra says complaints about unregistered practitioners go to a state or territory healthcare complaints organisation. What else applies, such as association membership or state rules, varies. Ask your association and your state or territory body, and only show qualifications and memberships you hold."
+    },
+    {
+      "q": "How should I describe what a treatment does?",
+      "a": "Describe what the therapist does: the area, the pressure, whether the client stays clothed, and how long it takes. Leave out outcomes such as healing or pain relief unless you can back them up and have checked the advertising rules that apply to you. Your association is a good first place to ask."
+    },
+    {
+      "q": "Do I need a booking tool as well as a website?",
+      "a": "Yes, usually. The website explains the treatments and helps the client choose. A booking tool holds your diary, lengths and rooms. The site then passes the choice across. Whether your tool can open on a chosen treatment varies, so check before you plan the page around it."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[Salons stopping a two-hour colour landing in a 45 minute gap](/industries/hospitality/salons/) share your problem of lengths that must fit the diary, but start from duration rather than from what the client wants.",
+    "[Restaurants counting the taps from search to a confirmed table](/industries/hospitality/restaurants/) show the same hand-off from a choice to a booking, with a table in place of a treatment.",
+    "[Cleaners working out what to ask before a quote](/industries/trades/cleaning/) ask a similar set of plain-words questions to avoid a site visit.",
+    "[Choosing a booking path for tables, rooms or appointments](/industries/hospitality/) compares the three kinds of booking in hospitality.",
+    "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers the stage before a booking, which applies here too."
+  ]
+}

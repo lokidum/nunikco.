@@ -1,0 +1,48 @@
+{
+  "title": "Salon Website Design and Appointment Booking | Nunik Co.",
+  "description": "For salon owners: how to offer only gaps long enough for the service, handle colour development time, and questions to ask any booking provider.",
+  "eyebrow": "Salon websites",
+  "h1": "Help clients book the right salon service",
+  "h1_em": null,
+  "intro": "Offer a start time only when the stylist is free for the parts of the service that need them, not just the first fifteen minutes. A two-hour colour then never lands in a 45 minute gap. Below: the booking loop, what to set up first, and questions for any salon website design or booking provider.",
+  "cta_label": "Map salon bookings",
+  "service_name": "Salon websites and appointment booking automation",
+  "service_type": "Website design and booking automation for hair salons",
+  "card_blurb": "A booking calendar that offers only gaps long enough for the service, and how colour time is handled.",
+  "demo": {
+    "name": "Duration-aware booking calendar",
+    "heading": "Pick a service and a stylist, then see which gaps are offered",
+    "lede": "A made-up day for three made-up stylists. Choose a service, a stylist and how colour development time is handled, and the grid greys out every gap that is too short. The durations and the diary are examples, not how your salon works."
+  },
+  "faq_heading": "Questions salon owners ask about online booking and long services",
+  "faq": [
+    {
+      "q": "How should online booking treat the time while colour develops?",
+      "a": "Split the service into the parts that need the stylist and the part that does not. Fresha, for example, separates processing time, where the client stays and the team member can take another appointment, from blocked time, where they cannot. Ask any software you consider whether it does this, and whether it still checks the whole service fits before closing."
+    },
+    {
+      "q": "Should a new client be able to book a full colour online?",
+      "a": "That is your decision, and the page example makes one: a client new to colour books a 30 minute consultation first. Ask your colour brand and your insurer what they expect before a first colour, such as a patch test, and build your own rule from their answer. Nothing here is a requirement."
+    },
+    {
+      "q": "Can clients pick their stylist, and do durations differ by stylist?",
+      "a": "Offering a choice of stylist is common, and so is a junior taking longer than a director for the same cut. Ask whether the software lets you set a duration per stylist for each service, or only one duration for the whole salon. If it is one duration, decide which stylist it is right for."
+    },
+    {
+      "q": "Can I text clients about rebooking?",
+      "a": "The Australian Communications and Media Authority says marketing messages need the consent of each person and an unsubscribe actioned within five working days, and that you stay liable when a provider sends for you. A text that offers a service may count as marketing. This is general information, so check the ACMA guidance."
+    },
+    {
+      "q": "Do I need a new website, or just booking software?",
+      "a": "Booking software holds the diary and the rules. The website decides what a client sees first and whether they can tell a cut from a colour before they choose. Website prices are published. Automation, such as linking your booking tool to reminders, is quoted after a short brief."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[Massage clinics helping a client choose the right treatment and length](/industries/hospitality/massage-parlours/) face the same duration question, with the choice made before the diary is shown.",
+    "[Workshops taking service bookings online](/industries/automotive/auto-repair/) also have to fit jobs of different lengths into one team's day.",
+    "[Pest control owners getting repeat visits rebooked](/industries/trades/pest-control/) rely on the same one-tap rebooking idea, started by a completed job instead of a haircut.",
+    "[Restaurants counting the taps from search to a confirmed table](/industries/hospitality/restaurants/) look at the same front end, for tables instead of chairs.",
+    "The [hospitality hub](/industries/hospitality/) compares tables, rooms and appointments."
+  ]
+}

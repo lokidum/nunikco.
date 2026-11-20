@@ -1,0 +1,74 @@
+[
+  {
+    "sentence": "Adelaide is 30 minutes behind Canberra all year.",
+    "where": "body",
+    "url": "https://dcj.nsw.gov.au/about-us/daylight-saving/definitions-of-time-and-how-time-is-regulated.html",
+    "supports": "NSW Department of Communities and Justice table of standard times: Australian Eastern Standard Time (AEST) is UTC + 10 hours (NSW including the ACT); Australian Central Standard Time (ACST) applies to Broken Hill, South Australia and the Northern Territory and is UTC + 9.5 hours."
+  },
+  {
+    "sentence": "Both places move their clocks on the same dates, the first Sunday in October and the first Sunday in April.",
+    "where": "body",
+    "url": "https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving",
+    "supports": "ACT Government: daylight saving begins at 2am Eastern Standard Time on the first Sunday in October, when clocks go forward one hour, and ends on the first Sunday in April. The page lists South Australia among the places that observe it. The gap holds all year because both zones move by the same one hour."
+  },
+  {
+    "sentence": "Daylight saving is observed in New South Wales, Victoria, South Australia, Tasmania and the ACT.",
+    "where": "workflow",
+    "url": "https://www.nsw.gov.au/about-nsw/daylight-saving",
+    "supports": "NSW Government FAQ: New South Wales, Victoria, South Australia, Tasmania, and the Australian Capital Territory observe daylight saving; Queensland, Western Australia and the Northern Territory do not."
+  },
+  {
+    "sentence": "In South Australia you must hold a current motor driving instructor's licence before you can train any driver for a fee or reward.",
+    "where": "body",
+    "url": "https://www.sa.gov.au/topics/driving-and-transport/industry-services/driving-instructors/apply-for-an-mdi-licence",
+    "supports": "SA.GOV.AU, Apply for an MDI licence: \"You must hold a current motor driving instructor's (MDI) licence before you can train any driver for a fee or reward.\""
+  },
+  {
+    "sentence": "An instructor who passes the regulator assessment in an automatic vehicle gets a licence that allows instructing in automatic vehicles only.",
+    "where": "body",
+    "url": "https://www.sa.gov.au/topics/driving-and-transport/industry-services/driving-instructors/motor-driving-instructor-s-licence/regulator-assessment",
+    "supports": "SA.GOV.AU, Regulator assessment: if any part of the assessment is passed in an automatic vehicle, \"your MDI licence will include a condition that allows you to instruct in automatic vehicles only\"."
+  },
+  {
+    "sentence": "South Australia applies the Australian Consumer Law through the Fair Trading Act 1987.",
+    "where": "body",
+    "url": "https://www.sa.gov.au/topics/business-and-trade/regulation/fair-trading/consumer-law",
+    "supports": "SA.GOV.AU, Consumer law: \"South Australia's Fair Trading Act 1987 applies the Australian Consumer Law as a law of South Australia\"."
+  },
+  {
+    "sentence": "Consumer and Business Services administers the Fair Trading Act 1987 and provides licensing for certain occupations, trades and businesses.",
+    "where": "body",
+    "url": "https://www.cbs.sa.gov.au/about-us",
+    "supports": "Consumer and Business Services (SA) About us: lists the Fair Trading Act 1987 among the Acts it administers and licensing for certain occupations, trades and businesses among its services; says it works to protect consumers and support and regulate business."
+  },
+  {
+    "sentence": "The Small Business Commission is a statutory authority that works with small business across South Australia.",
+    "where": "body",
+    "url": "https://www.sbc.sa.gov.au/about-us",
+    "supports": "Small Business Commission SA About us: \"The Small Business Commission is a statutory authority that works with small business across South Australia.\""
+  },
+  {
+    "sentence": "A WhatsApp link can open a chat with a message already in the text box, and the number must be in international format without zeroes, brackets or dashes.",
+    "where": "body",
+    "url": "https://faq.whatsapp.com/5913398998672934",
+    "supports": "WhatsApp Help Centre, About click to chat: the link form is https://wa.me/<number>?text=<urlencodedtext>, the number is a full phone number in international format without zeroes, brackets or dashes, and the pre-filled message appears in the text field of the chat."
+  },
+  {
+    "sentence": "More than 150 clicks and 7,400 impressions from Google Search in the 28 days to 19 November 2026 (Search Console).",
+    "where": "body",
+    "url": "https://www.adelaideconfidentdriving.com/",
+    "supports": "Studio-supplied Search Console figure for the client site, wording fixed in the project rules (RULES.md section 2). The URL is the client's live site, not a source for the figure. Re-check in Search Console before the page goes live."
+  },
+  {
+    "sentence": "More than 100 Google reviews.",
+    "where": "body",
+    "url": "https://ramsdrivingacademy.com/",
+    "supports": "Studio-supplied figure for the client's Google Business Profile, wording fixed in the project rules (RULES.md section 2). The URL is the client's live site. Re-check the review count before the page goes live."
+  },
+  {
+    "sentence": "The owner reports about 5 new paying students a month from the website.",
+    "where": "body",
+    "url": "https://ramsdrivingacademy.com/",
+    "supports": "Owner-reported figure, wording fixed in the project rules (RULES.md section 2). Not independently measured. Confirm the owner still agrees before the page goes live."
+  }
+]

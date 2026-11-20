@@ -1,0 +1,38 @@
+[
+  {
+    "sentence": "The ACCC says a business must show the total price as a single figure, and that figure must be the minimum total cost including unavoidable or pre-selected fees.",
+    "where": "body",
+    "url": "https://www.accc.gov.au/consumers/pricing/price-displays",
+    "supports": "\"Businesses must display the total price of a product or service as a single figure.\" and \"This price must be the minimum total cost\" including \"any taxes, duties and unavoidable or pre-selected extra fees.\""
+  },
+  {
+    "sentence": "Any price shown is one total for the group (message options_sent); if the business quotes a price the total is one figure that includes unavoidable fees (R13).",
+    "where": "workflow",
+    "url": "https://www.accc.gov.au/consumers/pricing/price-displays",
+    "supports": "ACCC price displays guidance: single total price including unavoidable fees."
+  },
+  {
+    "sentence": "The ACCC says a business must display the total price as one figure, and that figure must be the minimum total cost including unavoidable or pre-selected fees.",
+    "where": "faq",
+    "url": "https://www.accc.gov.au/consumers/pricing/price-displays",
+    "supports": "\"This price must be the minimum total cost\" including \"any taxes, duties and unavoidable or pre-selected extra fees.\""
+  },
+  {
+    "sentence": "The ACMA says a message that offers, advertises or promotes a product or service must comply with spam laws, and you must be able to produce evidence of consent if asked.",
+    "where": "body",
+    "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+    "supports": "\"If your message offers, advertises or promotes a product or service, it must comply with spam laws.\" and \"You must be able to produce the evidence of consent if asked by the ACMA.\""
+  },
+  {
+    "sentence": "The ACMA says a message that offers, advertises or promotes a product or service must comply with spam laws, even if that is only one part of the message, and you must be able to produce evidence of consent.",
+    "where": "faq",
+    "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+    "supports": "\"If your message offers, advertises or promotes a product or service, it must comply with spam laws. Sometimes, this might be just one part of the message, but it is still commercial.\" \"You must be able to produce the evidence of consent if asked by the ACMA.\""
+  },
+  {
+    "sentence": "Consent and unsubscribe rules apply to messages sent about a trip (R14).",
+    "where": "workflow",
+    "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+    "supports": "ACMA fact sheet on email and SMS consent and unsubscribe rules."
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "title": "Electrician Website Design and Job Intake | Nunik Co.",
+  "description": "For electrical contractors: an intake rule that splits faults from planned work by time of day, certificates by state, and questions to ask any provider.",
+  "eyebrow": "Electrician websites",
+  "h1": "Separate urgent call-outs from planned electrical jobs",
+  "h1_em": null,
+  "intro": "Good electrician website design gives a fault, a switchboard or EV charger job and a planned job three separate doors, then lets the time of day change what happens next. In hours, a fault rings the office. After hours, it becomes a callback with a stated time. Below: the rules, certificates by state, and questions for any provider.",
+  "cta_label": "Review your electrical intake",
+  "service_name": "Electrician websites and job intake automation",
+  "service_type": "Website design and job intake automation for electrical contractors",
+  "card_blurb": "Three doors for faults, switchboard work and planned jobs, with an after-hours rule you set.",
+  "demo": {
+    "name": "Electrical job intake router",
+    "heading": "Change the time and watch the same fault take a different route",
+    "lede": "Pick a branch, answer its questions, then change the day and time the request arrives. The example shows the route, the text the customer gets and the job card the office sees. The business, hours and details are made up and nothing is sent."
+  },
+  "faq_heading": "Questions electrical contractors ask about intake and certificates",
+  "faq": [
+    {
+      "q": "Should an urgent fault go through a web form at all?",
+      "a": "Not as the only path. Put a phone number beside the form and a line telling anyone in danger to call 000, which is Energy Safe Victoria's advice. Use the form to sort the rest: it can stop street outages reaching your office and give after-hours faults a named callback time instead of a silent inbox."
+    },
+    {
+      "q": "What should the form say to someone whose power is out?",
+      "a": "Ask whether the neighbours are also out. Energy Safe Victoria says restoring power is the electricity supply company's job, so a street outage belongs with the distributor, not you. If only the property is affected, route it to your phone or an after-hours callback. Check your own state's regulator and distributor for local wording."
+    },
+    {
+      "q": "Which certificate do I give after switchboard or EV charger work?",
+      "a": "It depends on the state. New South Wales uses a CCEW, Victoria a COES, Queensland a certificate of testing and compliance, South Australia an eCoC and the ACT a CES. Deadlines and who receives it also differ. Ask your regulator which applies to the job, and whether your software lodges it or only stores a PDF."
+    },
+    {
+      "q": "Does an EV charger need a licensed electrician?",
+      "a": "The Western Australian Government says a dedicated home charger needs a licensed electrician. Other states have their own licensing rules, so ask your state regulator, and ask your local distributor whether it must be told about a new charger. For intake, the useful part is asking for a switchboard photo and the charger model before the visit."
+    },
+    {
+      "q": "Can I set different after-hours rules for different jobs?",
+      "a": "Yes. The hours, the on-call option and the callback wording in the example are values you choose. A common choice is to let a fault ring through to an on-call phone while switchboard and planned work wait for the next opening with a stated time. Write down who is on call, for how long and what happens when they miss a call."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[Plumbers deciding what a page shows first for a burst pipe or a bathroom renovation](/industries/trades/plumbing/) face the same urgent against planned split, solved by reordering the page rather than routing a form.",
+    "[Pest control owners rebooking repeat treatments](/industries/trades/pest-control/) start from a completed job, where electricians start from an incoming request.",
+    "[Towing operators asking a stranded driver the right questions in order](/industries/automotive/towing/) also have to stop an out-of-scope call becoming a job.",
+    "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers the stage before this form.",
+    "[How fast to reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) helps you decide the callback times you promise.",
+    "The [trades hub](/industries/trades/) lists the other trades we have written pages for."
+  ]
+}

@@ -1,0 +1,929 @@
+{
+  "slug": "travel-agencies",
+  "buyer_decision": "What do I need from a traveller before a quote is worth my time?",
+  "demo_name": "Multi-stop trip brief",
+  "interaction": "add-and-remove list builder with a status tracker",
+  "example_business": "Example Travel Co",
+  "actors": [
+    "traveller",
+    "travel consultant",
+    "office"
+  ],
+  "inputs": [
+    {
+      "id": "stops",
+      "label": "Trip stops, in order",
+      "type": "list",
+      "item_fields": [
+        {
+          "id": "place",
+          "label": "Place",
+          "type": "choice",
+          "options": [
+            "Tokyo",
+            "Kyoto",
+            "Osaka",
+            "Lisbon",
+            "Porto",
+            "Rome",
+            "Florence",
+            "Cairns",
+            "Hobart",
+            "Queenstown"
+          ],
+          "default": "Tokyo"
+        },
+        {
+          "id": "nights",
+          "label": "Nights",
+          "type": "integer",
+          "min": 1,
+          "max": 30,
+          "default": 3
+        }
+      ],
+      "min_items": 0,
+      "max_items": 8,
+      "default": [
+        {
+          "place": "Tokyo",
+          "nights": 5
+        },
+        {
+          "place": "Kyoto",
+          "nights": 3
+        },
+        {
+          "place": "Osaka",
+          "nights": 2
+        }
+      ],
+      "actions": [
+        "add (appends to the end)",
+        "remove (by stop, list closes the gap)",
+        "move up",
+        "move down"
+      ],
+      "note": "Place names are sample destinations only. The max of 8 stops is an example limit the business sets."
+    },
+    {
+      "id": "adults",
+      "label": "Adults",
+      "type": "integer",
+      "min": 0,
+      "max": 9,
+      "default": 2,
+      "note": "0 is allowed in the control so the gap rule can be shown."
+    },
+    {
+      "id": "children",
+      "label": "Children",
+      "type": "integer",
+      "min": 0,
+      "max": 8,
+      "default": 1
+    },
+    {
+      "id": "departure",
+      "label": "Preferred departure date",
+      "type": "date",
+      "default": "2027-09-18",
+      "min": "2027-01-01",
+      "max": "2035-12-31",
+      "note": "Format YYYY-MM-DD. Shown as e.g. Sat 18 Sep 2027. Sample data only."
+    },
+    {
+      "id": "flexibility",
+      "label": "Date flexibility",
+      "type": "choice",
+      "options": [
+        "Exact dates",
+        "Plus or minus 3 days",
+        "Flexible within a month"
+      ],
+      "default": "Plus or minus 3 days"
+    },
+    {
+      "id": "budget",
+      "label": "Budget band for the whole group (example bands, the business sets its own)",
+      "type": "choice",
+      "options": [
+        "Under $3,000",
+        "$3,000 to $6,000",
+        "$6,000 to $10,000",
+        "Over $10,000",
+        "Not sure yet"
+      ],
+      "default": "$6,000 to $10,000"
+    },
+    {
+      "id": "status",
+      "label": "Lead status set by the consultant",
+      "type": "choice",
+      "options": [
+        "Received",
+        "Researching",
+        "Options sent",
+        "Booked"
+      ],
+      "internal_values": [
+        "received",
+        "researching",
+        "options_sent",
+        "booked"
+      ],
+      "default": "Researching"
+    },
+    {
+      "id": "reply",
+      "label": "Traveller reply after options sent",
+      "type": "choice",
+      "options": [
+        "Replied",
+        "No reply after 5 working days"
+      ],
+      "default": "Replied",
+      "note": "Only has an effect when the effective status is Options sent. The 5 working days is an example the business sets."
+    }
+  ],
+  "rules": [
+    "R1. Example values the business sets, not industry facts: maximum 8 stops, nights per stop 1 to 30, the three flexibility options, the five budget bands, the 150 dollar per person per night budget check (R8) and the 5 working day chase (R10). The page must label all of these as examples.",
+    "R2. Add stop: place and nights are chosen from the controls. Nights must be a whole number from 1 to 30. Otherwise the list does not change and the message 'Nights must be a whole number from 1 to 30' is shown. If the list already has 8 stops the list does not change and the message 'A brief holds up to 8 stops (example limit)' is shown. A valid stop is appended to the end.",
+    "R3. Remove stop: deletes that stop; the remaining stops keep their order. Removing the last remaining stop leaves an empty list (allowed, see R6).",
+    "R4. Move up swaps a stop with the one before it; move down swaps it with the one after. Move up on the first stop and move down on the last stop do nothing.",
+    "R5. Total nights = sum of nights. Travellers = adults + children. Arrival at stop 1 = the departure date; arrival at stop n = arrival at stop n-1 plus the nights of stop n-1, counted in calendar days (it crosses month ends, year ends and 29 Feb correctly). Return date, if leaving on the given date = departure date plus total nights. Arrival lines show the weekday and day and month without the year, e.g. 'Sat 18 Sep'. A stop with 1 night reads '1 night', otherwise 'n nights'.",
+    "R6. Blocking gaps, listed in this order when present: (a) 'Add at least one stop' when the list is empty; (b) for each adjacent pair of stops with the same place, in list order, 'Stops n and n+1 are the same place: combine them'; (c) 'At least one adult is needed' when adults is 0; (d) 'Departure date is missing or outside 2027-01-01 to 2035-12-31' when the date is empty, not a real calendar date (e.g. 2027-02-30) or outside that range. The brief is ready only when there are no blocking gaps.",
+    "R7. Open items that do not block the brief, listed in this order when present: (a) 'Children's ages are needed before options can be priced' when children is 1 or more; (b) 'Budget to discuss with the traveller' when the budget is 'Not sure yet'; (c) the budget check in R8.",
+    "R8. Budget check (example rule): the upper edge of the band is Under $3,000 = 3000, $3,000 to $6,000 = 6000, $6,000 to $10,000 = 10000. Over $10,000 and Not sure yet have no upper edge and never trigger the check. When there is an upper edge and total nights is at least 1 and travellers is at least 1, if upper / (travellers x total nights) is less than 150 the open item 'Budget looks tight for N nights: confirm with the traveller' is added, N being total nights. Exactly 150 is not flagged. 150 is an example the business sets, not a price benchmark.",
+    "R9. Flexibility window, given a valid departure date: Exact dates = 'Leave on <date with year>'. Plus or minus 3 days = 'Leave between <date minus 3 days> and <date plus 3 days>'. Flexible within a month = 'Leave between <date> and <date plus 30 days>'. With an invalid date no window, itinerary arrivals or return date are shown, and the page says dates appear once a valid departure date is entered. Dates are shown with the year, e.g. 'Wed 15 Sep 2027'.",
+    "R10. Status tracker has four milestones in order: Received, Researching, Options sent, Booked. The consultant sets the status. Effective status = the chosen status, except that when the brief is not ready (R6) and the chosen status is Options sent or Booked, the effective status is Researching and the warning 'Options cannot be sent while the brief has gaps' is shown. Tracker marks: milestones before the effective one are 'done', the effective one is 'current', later ones are 'pending'; for Booked the first three are done and Booked is current. When the effective status is Options sent and the reply is 'No reply after 5 working days' the office task 'Chase the traveller about the options sent' is created; in every other case there is no office task.",
+    "R11. The brief text shown and copied is built from the current state (see brief_text_format). It is the only output. Copying uses the clipboard only, with a fallback message if that fails.",
+    "R12. This is a brief, not a booking. Nothing is held, priced, ticketed or reserved. 'Booked' is a label the consultant sets after booking in their own booking system, and the example says so on screen next to the tracker. The example sends, stores and requests nothing; messages shown are previews of what would be sent.",
+    "R13. If the business quotes a price, the total is shown as one figure that includes unavoidable fees (ACCC price display guidance). The example shows no prices at all.",
+    "R14. If the business messages travellers by SMS or email about a trip, consent and an unsubscribe step apply under ACMA spam rules; the example shows previews only and the page says to check the ACMA guidance."
+  ],
+  "brief_text_format": [
+    "Line 1: 'Trip brief (example)'",
+    "Line 2: 'Travellers: A adult(s), C child(ren)' using '1 adult' or 'n adults' and omitting the children part when children is 0, e.g. 'Travellers: 2 adults, 1 child'",
+    "Line 3: the flexibility window from R9, or 'Leave: date to be confirmed' when the date is invalid",
+    "Then 'Stops:' and one numbered line per stop, 'n. <place>, <nights text>, arrive <weekday day month>' (R5); when there are no stops the line 'None yet'; when the date is invalid the arrival part is omitted",
+    "Then 'Total: N nights' and, when the date is valid and there is at least one stop, ', back <return date> if leaving on the given date'",
+    "Then 'Budget: <band> for the group'",
+    "Then 'Status: <effective status label>'",
+    "Then 'Open items:' followed by blocking gaps then open items, one per line starting '- ', or the single line '- None' when there are none"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "A traveller opens the trip brief on the website.",
+      "customer_sees": "A list they build stop by stop: add, remove and reorder, then travellers, flexibility and a budget band. A line states that this is a brief and not a booking.",
+      "staff_see": "Nothing yet.",
+      "failure_path": "Nights outside 1 to 30, or a ninth stop: the list does not change and a message says why (R2)."
+    },
+    {
+      "n": 2,
+      "trigger": "The traveller submits the brief.",
+      "customer_sees": "A short acknowledgement that the brief was received and what happens next (message ack_received).",
+      "staff_see": "One structured brief with the itinerary, dates, travellers, budget band and status Received.",
+      "failure_path": "Blocking gaps (R6): the traveller is asked for the one missing item (message ask_missing) and the status stays Received."
+    },
+    {
+      "n": 3,
+      "trigger": "The consultant opens the brief.",
+      "customer_sees": "Nothing, or a request for children's ages.",
+      "staff_see": "Open items from R7, including the budget check.",
+      "failure_path": "Budget looks tight (R8): the consultant confirms the budget with the traveller before researching."
+    },
+    {
+      "n": 4,
+      "trigger": "The consultant sets the status to Researching, then Options sent.",
+      "customer_sees": "The options, with any price shown as one total (message options_sent).",
+      "staff_see": "Tracker moves to Options sent.",
+      "failure_path": "Brief has gaps: the status falls back to Researching (R10). No reply after 5 working days: office task to chase."
+    },
+    {
+      "n": 5,
+      "trigger": "The traveller accepts one option and the consultant books it in their own booking system.",
+      "customer_sees": "A booking confirmation from the consultant (message booked).",
+      "staff_see": "Tracker shows Booked.",
+      "failure_path": "The traveller changes the plan: the status returns to Researching and the brief is edited."
+    }
+  ],
+  "states": [
+    "received",
+    "researching",
+    "options_sent",
+    "booked"
+  ],
+  "sample_run": {
+    "business": "Example Travel Co",
+    "traveller_first_name": "Sam",
+    "inputs": {
+      "stops": [
+        {
+          "place": "Tokyo",
+          "nights": 5
+        },
+        {
+          "place": "Kyoto",
+          "nights": 3
+        },
+        {
+          "place": "Osaka",
+          "nights": 2
+        }
+      ],
+      "adults": 2,
+      "children": 1,
+      "departure": "2027-09-18",
+      "flexibility": "Plus or minus 3 days",
+      "budget": "$6,000 to $10,000",
+      "status": "researching",
+      "reply": "Replied"
+    },
+    "results": {
+      "gaps": [],
+      "notes": [
+        "Children's ages are needed before options can be priced"
+      ],
+      "ready": true,
+      "total_nights": 10,
+      "travellers": 3,
+      "effective_status": "researching",
+      "status_warning": null,
+      "office_task": null,
+      "itinerary": [
+        "Tokyo, 5 nights, arrive Sat 18 Sep",
+        "Kyoto, 3 nights, arrive Thu 23 Sep",
+        "Osaka, 2 nights, arrive Sun 26 Sep"
+      ],
+      "return_if_leaving_on_given_date": "Tue 28 Sep 2027",
+      "window": "Leave between Wed 15 Sep 2027 and Tue 21 Sep 2027",
+      "tracker": [
+        "done",
+        "current",
+        "pending",
+        "pending"
+      ]
+    },
+    "brief_text": "Trip brief (example)\nTravellers: 2 adults, 1 child\nLeave between Wed 15 Sep 2027 and Tue 21 Sep 2027\nStops:\n1. Tokyo, 5 nights, arrive Sat 18 Sep\n2. Kyoto, 3 nights, arrive Thu 23 Sep\n3. Osaka, 2 nights, arrive Sun 26 Sep\nTotal: 10 nights, back Tue 28 Sep 2027 if leaving on the given date\nBudget: $6,000 to $10,000 for the group\nStatus: Researching\nOpen items:\n- Children's ages are needed before options can be priced",
+    "alternates": {
+      "remove_kyoto": "Stops become Tokyo 5 nights (arrive Sat 18 Sep) and Osaka 2 nights (arrive Thu 23 Sep); total 7 nights, back Sat 25 Sep 2027.",
+      "move_osaka_up": "Order Tokyo, Osaka, Kyoto: arrivals Sat 18 Sep, Thu 23 Sep, Sat 25 Sep; total unchanged at 10 nights.",
+      "status_options_sent_no_reply": "Tracker current at Options sent and office task 'Chase the traveller about the options sent'.",
+      "add_nights_31": "Rejected with 'Nights must be a whole number from 1 to 30'."
+    }
+  },
+  "test_vectors": [
+    {
+      "case": "sample run",
+      "inputs": {
+        "stops": [
+          {
+            "place": "Tokyo",
+            "nights": 5
+          },
+          {
+            "place": "Kyoto",
+            "nights": 3
+          },
+          {
+            "place": "Osaka",
+            "nights": 2
+          }
+        ],
+        "adults": 2,
+        "children": 1,
+        "departure": "2027-09-18",
+        "flexibility": "Plus or minus 3 days",
+        "budget": "$6,000 to $10,000",
+        "status": "researching",
+        "reply": "Replied"
+      },
+      "expected": {
+        "gaps": [],
+        "notes": [
+          "Children's ages are needed before options can be priced"
+        ],
+        "ready": true,
+        "total_nights": 10,
+        "travellers": 3,
+        "effective_status": "researching",
+        "status_warning": null,
+        "office_task": null,
+        "itinerary": [
+          "Tokyo, 5 nights, arrive Sat 18 Sep",
+          "Kyoto, 3 nights, arrive Thu 23 Sep",
+          "Osaka, 2 nights, arrive Sun 26 Sep"
+        ],
+        "return_if_leaving_on_given_date": "Tue 28 Sep 2027",
+        "window": "Leave between Wed 15 Sep 2027 and Tue 21 Sep 2027",
+        "tracker": [
+          "done",
+          "current",
+          "pending",
+          "pending"
+        ]
+      }
+    },
+    {
+      "case": "leap year and month end",
+      "inputs": {
+        "stops": [
+          {
+            "place": "Hobart",
+            "nights": 3
+          },
+          {
+            "place": "Cairns",
+            "nights": 2
+          }
+        ],
+        "adults": 2,
+        "children": 0,
+        "departure": "2028-02-27",
+        "flexibility": "Exact dates",
+        "budget": "$3,000 to $6,000",
+        "status": "received",
+        "reply": "Replied"
+      },
+      "expected": {
+        "gaps": [],
+        "notes": [],
+        "ready": true,
+        "total_nights": 5,
+        "travellers": 2,
+        "effective_status": "received",
+        "status_warning": null,
+        "office_task": null,
+        "itinerary": [
+          "Hobart, 3 nights, arrive Sun 27 Feb",
+          "Cairns, 2 nights, arrive Wed 1 Mar"
+        ],
+        "return_if_leaving_on_given_date": "Fri 3 Mar 2028",
+        "window": "Leave on Sun 27 Feb 2028",
+        "tracker": [
+          "current",
+          "pending",
+          "pending",
+          "pending"
+        ]
+      }
+    },
+    {
+      "case": "empty list",
+      "inputs": {
+        "stops": [],
+        "adults": 2,
+        "children": 0,
+        "departure": "2027-09-18",
+        "flexibility": "Exact dates",
+        "budget": "Not sure yet",
+        "status": "received",
+        "reply": "Replied"
+      },
+      "expected": {
+        "gaps": [
+          "Add at least one stop"
+        ],
+        "notes": [
+          "Budget to discuss with the traveller"
+        ],
+        "ready": false,
+        "total_nights": 0,
+        "travellers": 2,
+        "effective_status": "received",
+        "status_warning": null,
+        "office_task": null,
+        "itinerary": [],
+        "return_if_leaving_on_given_date": null,
+        "window": "Leave on Sat 18 Sep 2027",
+        "tracker": [
+          "current",
+          "pending",
+          "pending",
+          "pending"
+        ]
+      }
+    },
+    {
+      "case": "same place twice in a row, bad date",
+      "inputs": {
+        "stops": [
+          {
+            "place": "Rome",
+            "nights": 3
+          },
+          {
+            "place": "Rome",
+            "nights": 2
+          },
+          {
+            "place": "Florence",
+            "nights": 4
+          }
+        ],
+        "adults": 1,
+        "children": 0,
+        "departure": "2027-02-30",
+        "flexibility": "Flexible within a month",
+        "budget": "Over $10,000",
+        "status": "researching",
+        "reply": "Replied"
+      },
+      "expected": {
+        "gaps": [
+          "Stops 1 and 2 are the same place: combine them",
+          "Departure date is missing or outside 2027-01-01 to 2035-12-31"
+        ],
+        "notes": [],
+        "ready": false,
+        "total_nights": 9,
+        "travellers": 1,
+        "effective_status": "researching",
+        "status_warning": null,
+        "office_task": null,
+        "tracker": [
+          "done",
+          "current",
+          "pending",
+          "pending"
+        ]
+      }
+    },
+    {
+      "case": "tight budget",
+      "inputs": {
+        "stops": [
+          {
+            "place": "Lisbon",
+            "nights": 10
+          },
+          {
+            "place": "Porto",
+            "nights": 11
+          }
+        ],
+        "adults": 2,
+        "children": 0,
+        "departure": "2027-12-30",
+        "flexibility": "Flexible within a month",
+        "budget": "Under $3,000",
+        "status": "researching",
+        "reply": "Replied"
+      },
+      "expected": {
+        "gaps": [],
+        "notes": [
+          "Budget looks tight for 21 nights: confirm with the traveller"
+        ],
+        "ready": true,
+        "total_nights": 21,
+        "travellers": 2,
+        "effective_status": "researching",
+        "status_warning": null,
+        "office_task": null,
+        "itinerary": [
+          "Lisbon, 10 nights, arrive Thu 30 Dec",
+          "Porto, 11 nights, arrive Sun 9 Jan"
+        ],
+        "return_if_leaving_on_given_date": "Thu 20 Jan 2028",
+        "window": "Leave between Thu 30 Dec 2027 and Sat 29 Jan 2028",
+        "tracker": [
+          "done",
+          "current",
+          "pending",
+          "pending"
+        ]
+      }
+    },
+    {
+      "case": "budget boundary exactly 150",
+      "inputs": {
+        "stops": [
+          {
+            "place": "Queenstown",
+            "nights": 20
+          }
+        ],
+        "adults": 2,
+        "children": 0,
+        "departure": "2027-12-01",
+        "flexibility": "Exact dates",
+        "budget": "$3,000 to $6,000",
+        "status": "researching",
+        "reply": "Replied"
+      },
+      "expected": {
+        "gaps": [],
+        "notes": [],
+        "ready": true,
+        "total_nights": 20,
+        "travellers": 2,
+        "effective_status": "researching",
+        "status_warning": null,
+        "office_task": null,
+        "itinerary": [
+          "Queenstown, 20 nights, arrive Wed 1 Dec"
+        ],
+        "return_if_leaving_on_given_date": "Tue 21 Dec 2027",
+        "window": "Leave on Wed 1 Dec 2027",
+        "tracker": [
+          "done",
+          "current",
+          "pending",
+          "pending"
+        ]
+      }
+    },
+    {
+      "case": "options sent while brief has gaps",
+      "inputs": {
+        "stops": [],
+        "adults": 1,
+        "children": 0,
+        "departure": "2027-09-18",
+        "flexibility": "Exact dates",
+        "budget": "$3,000 to $6,000",
+        "status": "options_sent",
+        "reply": "Replied"
+      },
+      "expected": {
+        "gaps": [
+          "Add at least one stop"
+        ],
+        "notes": [],
+        "ready": false,
+        "total_nights": 0,
+        "travellers": 1,
+        "effective_status": "researching",
+        "status_warning": "Options cannot be sent while the brief has gaps",
+        "office_task": null,
+        "itinerary": [],
+        "return_if_leaving_on_given_date": null,
+        "window": "Leave on Sat 18 Sep 2027",
+        "tracker": [
+          "done",
+          "current",
+          "pending",
+          "pending"
+        ]
+      }
+    },
+    {
+      "case": "options sent, no reply",
+      "inputs": {
+        "stops": [
+          {
+            "place": "Lisbon",
+            "nights": 4
+          }
+        ],
+        "adults": 2,
+        "children": 2,
+        "departure": "2027-11-05",
+        "flexibility": "Plus or minus 3 days",
+        "budget": "Over $10,000",
+        "status": "options_sent",
+        "reply": "No reply after 5 working days"
+      },
+      "expected": {
+        "gaps": [],
+        "notes": [
+          "Children's ages are needed before options can be priced"
+        ],
+        "ready": true,
+        "total_nights": 4,
+        "travellers": 4,
+        "effective_status": "options_sent",
+        "status_warning": null,
+        "office_task": "Chase the traveller about the options sent",
+        "itinerary": [
+          "Lisbon, 4 nights, arrive Fri 5 Nov"
+        ],
+        "return_if_leaving_on_given_date": "Tue 9 Nov 2027",
+        "window": "Leave between Tue 2 Nov 2027 and Mon 8 Nov 2027",
+        "tracker": [
+          "done",
+          "done",
+          "current",
+          "pending"
+        ]
+      }
+    },
+    {
+      "case": "booked",
+      "inputs": {
+        "stops": [
+          {
+            "place": "Lisbon",
+            "nights": 4
+          }
+        ],
+        "adults": 2,
+        "children": 0,
+        "departure": "2027-11-05",
+        "flexibility": "Exact dates",
+        "budget": "Over $10,000",
+        "status": "booked",
+        "reply": "Replied"
+      },
+      "expected": {
+        "gaps": [],
+        "notes": [],
+        "ready": true,
+        "total_nights": 4,
+        "travellers": 2,
+        "effective_status": "booked",
+        "status_warning": null,
+        "office_task": null,
+        "itinerary": [
+          "Lisbon, 4 nights, arrive Fri 5 Nov"
+        ],
+        "return_if_leaving_on_given_date": "Tue 9 Nov 2027",
+        "window": "Leave on Fri 5 Nov 2027",
+        "tracker": [
+          "done",
+          "done",
+          "done",
+          "current"
+        ]
+      }
+    }
+  ],
+  "add_stop_vectors": [
+    {
+      "case": "valid add",
+      "list": [
+        {
+          "place": "Tokyo",
+          "nights": 5
+        }
+      ],
+      "add": {
+        "place": "Kyoto",
+        "nights": 3
+      },
+      "expected": {
+        "list": [
+          {
+            "place": "Tokyo",
+            "nights": 5
+          },
+          {
+            "place": "Kyoto",
+            "nights": 3
+          }
+        ],
+        "message": null
+      }
+    },
+    {
+      "case": "nights 0",
+      "list": [],
+      "add": {
+        "place": "Tokyo",
+        "nights": 0
+      },
+      "expected": {
+        "list": [],
+        "message": "Nights must be a whole number from 1 to 30"
+      }
+    },
+    {
+      "case": "nights 31",
+      "list": [],
+      "add": {
+        "place": "Tokyo",
+        "nights": 31
+      },
+      "expected": {
+        "list": [],
+        "message": "Nights must be a whole number from 1 to 30"
+      }
+    },
+    {
+      "case": "nights 2.5",
+      "list": [],
+      "add": {
+        "place": "Tokyo",
+        "nights": 2.5
+      },
+      "expected": {
+        "list": [],
+        "message": "Nights must be a whole number from 1 to 30"
+      }
+    },
+    {
+      "case": "nights empty",
+      "list": [],
+      "add": {
+        "place": "Tokyo",
+        "nights": null
+      },
+      "expected": {
+        "list": [],
+        "message": "Nights must be a whole number from 1 to 30"
+      }
+    },
+    {
+      "case": "nights exactly 30 and exactly 1",
+      "list": [],
+      "add": {
+        "place": "Rome",
+        "nights": 30
+      },
+      "expected": {
+        "list": [
+          {
+            "place": "Rome",
+            "nights": 30
+          }
+        ],
+        "message": null
+      }
+    },
+    {
+      "case": "ninth stop",
+      "list": [
+        {
+          "place": "Rome",
+          "nights": 1
+        },
+        {
+          "place": "Florence",
+          "nights": 1
+        },
+        {
+          "place": "Rome",
+          "nights": 1
+        },
+        {
+          "place": "Florence",
+          "nights": 1
+        },
+        {
+          "place": "Rome",
+          "nights": 1
+        },
+        {
+          "place": "Florence",
+          "nights": 1
+        },
+        {
+          "place": "Rome",
+          "nights": 1
+        },
+        {
+          "place": "Florence",
+          "nights": 1
+        }
+      ],
+      "add": {
+        "place": "Rome",
+        "nights": 1
+      },
+      "expected": {
+        "list_unchanged": true,
+        "message": "A brief holds up to 8 stops (example limit)"
+      }
+    }
+  ],
+  "move_vectors": [
+    {
+      "case": "move osaka up",
+      "list": [
+        "Tokyo",
+        "Kyoto",
+        "Osaka"
+      ],
+      "move": {
+        "index": 2,
+        "dir": "up"
+      },
+      "expected": [
+        "Tokyo",
+        "Osaka",
+        "Kyoto"
+      ]
+    },
+    {
+      "case": "first up does nothing",
+      "list": [
+        "Tokyo",
+        "Kyoto"
+      ],
+      "move": {
+        "index": 0,
+        "dir": "up"
+      },
+      "expected": [
+        "Tokyo",
+        "Kyoto"
+      ]
+    },
+    {
+      "case": "last down does nothing",
+      "list": [
+        "Tokyo",
+        "Kyoto"
+      ],
+      "move": {
+        "index": 1,
+        "dir": "down"
+      },
+      "expected": [
+        "Tokyo",
+        "Kyoto"
+      ]
+    },
+    {
+      "case": "remove middle",
+      "list": [
+        "Tokyo",
+        "Kyoto",
+        "Osaka"
+      ],
+      "remove": 1,
+      "expected": [
+        "Tokyo",
+        "Osaka"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "ack_received",
+      "channel": "Email",
+      "when": "Immediately after the brief is submitted",
+      "text": "Hi {first_name}, Example Travel Co here. We have your trip brief: {total_nights} nights across {stop_count} stops, leaving around {departure}. A consultant will look at it and come back with options. This was a brief only. Nothing has been booked or held."
+    },
+    {
+      "id": "ask_missing",
+      "channel": "Email",
+      "when": "The brief has a blocking gap",
+      "text": "Hi {first_name}, thanks for your brief. One thing before we can start: {first_gap}. Reply to this email with it and we will carry on."
+    },
+    {
+      "id": "ask_ages",
+      "channel": "Email",
+      "when": "Children is 1 or more and ages are not yet known",
+      "text": "Hi {first_name}, could you tell us the ages of the children travelling? We need them before we can price options."
+    },
+    {
+      "id": "options_sent",
+      "channel": "Email",
+      "when": "Status becomes Options sent",
+      "text": "Hi {first_name}, your options for {stop_list} are attached. Any price shown is one total for the group. Tell us which you prefer, or what to change."
+    },
+    {
+      "id": "chase",
+      "channel": "Email",
+      "when": "Options sent and no reply after 5 working days (example)",
+      "text": "Hi {first_name}, just checking you received the options for {stop_list}. Happy to change the stops, nights or budget. Nothing is booked until you say so."
+    },
+    {
+      "id": "booked",
+      "channel": "Email",
+      "when": "The consultant has booked in their own system and sets Booked",
+      "text": "Hi {first_name}, your trip is booked: {stop_list}. Your confirmation and documents are in the next email."
+    }
+  ],
+  "message_placeholders": [
+    "first_name (example: Sam)",
+    "total_nights",
+    "stop_count",
+    "departure (the date the traveller entered)",
+    "first_gap (the first item in the gap list)",
+    "stop_list (places joined with ', ' and 'and' before the last)"
+  ],
+  "office_tasks": [
+    "Chase the traveller about the options sent (R10)",
+    "Confirm budget with the traveller when the budget check fires (R8)",
+    "Ask for children's ages (R7)"
+  ],
+  "terminology": {
+    "use": [
+      "trip brief",
+      "stop",
+      "itinerary",
+      "traveller",
+      "consultant",
+      "options",
+      "departure",
+      "nights",
+      "flexible dates",
+      "budget band"
+    ],
+    "avoid": [
+      "dream holiday",
+      "bucket list",
+      "best price",
+      "guaranteed",
+      "instant booking"
+    ]
+  },
+  "facts_sourced": [
+    "R13 and R14 state ACCC and ACMA obligations in general terms; see sources.json."
+  ]
+}

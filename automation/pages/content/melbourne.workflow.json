@@ -1,0 +1,614 @@
+{
+ "slug": "melbourne",
+ "buyer_decision": "Can a studio based in Canberra build my Melbourne business a site, and what happens to enquiries when I am booked out?",
+ "demo_name": "Fully-booked fallback",
+ "interaction": "queue simulation with waitlist, walk-in and accessibility branches",
+ "example_business": "Example Laneway Dining",
+ "actors": [
+  "customer",
+  "host or front-of-house",
+  "owner"
+ ],
+ "venue_example_data": {
+  "note": "All values are made-up example settings for Example Laneway Dining on an example Friday evening. Nothing here is an industry fact.",
+  "slots": [
+   {
+    "time": "6:00 pm",
+    "minutes": 1080,
+    "seats_free": 4,
+    "wheelchair_tables_free": 1,
+    "waitlist": []
+   },
+   {
+    "time": "6:30 pm",
+    "minutes": 1110,
+    "seats_free": 2,
+    "wheelchair_tables_free": 0,
+    "waitlist": []
+   },
+   {
+    "time": "7:00 pm",
+    "minutes": 1140,
+    "seats_free": 0,
+    "wheelchair_tables_free": 0,
+    "waitlist": [
+     {
+      "size": 2,
+      "need": "none"
+     },
+     {
+      "size": 4,
+      "need": "none"
+     },
+     {
+      "size": 2,
+      "need": "wheelchair"
+     }
+    ]
+   },
+   {
+    "time": "7:30 pm",
+    "minutes": 1170,
+    "seats_free": 0,
+    "wheelchair_tables_free": 0,
+    "waitlist": [
+     {
+      "size": 2,
+      "need": "none"
+     },
+     {
+      "size": 6,
+      "need": "none"
+     },
+     {
+      "size": 3,
+      "need": "none"
+     },
+     {
+      "size": 2,
+      "need": "wheelchair"
+     },
+     {
+      "size": 4,
+      "need": "none"
+     }
+    ]
+   },
+   {
+    "time": "8:00 pm",
+    "minutes": 1200,
+    "seats_free": 0,
+    "wheelchair_tables_free": 0,
+    "waitlist": [
+     {
+      "size": 3,
+      "need": "none"
+     },
+     {
+      "size": 2,
+      "need": "none"
+     }
+    ]
+   },
+   {
+    "time": "8:30 pm",
+    "minutes": 1230,
+    "seats_free": 6,
+    "wheelchair_tables_free": 0,
+    "waitlist": []
+   },
+   {
+    "time": "9:00 pm",
+    "minutes": 1260,
+    "seats_free": 8,
+    "wheelchair_tables_free": 1,
+    "waitlist": []
+   }
+  ],
+  "access_details_example": {
+   "Step-free entrance": "Example Laneway Dining: the side entrance from the laneway is level, with no steps from the footpath to the dining room. The accessible toilet is on the ground floor.",
+   "Wheelchair space at the table": "Example Laneway Dining: 2 tables in the dining room have a clear space for a wheelchair, with the entrance route above. Chairs are moved for you on arrival.",
+   "Quiet table": "Example Laneway Dining: the back room has 4 tables with lower background music. A quiet table is requested, not guaranteed, and is confirmed when you arrive."
+  },
+  "door_list_opens": "5:30 pm"
+ },
+ "inputs": [
+  {
+   "id": "party",
+   "label": "Party size",
+   "type": "choice",
+   "options": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "default": 4,
+   "note": "Integer. Parties over 6 are not handled by the example."
+  },
+  {
+   "id": "time",
+   "label": "Requested time (Friday)",
+   "type": "choice",
+   "options": [
+    "6:00 pm",
+    "6:30 pm",
+    "7:00 pm",
+    "7:30 pm",
+    "8:00 pm",
+    "8:30 pm",
+    "9:00 pm"
+   ],
+   "default": "7:00 pm"
+  },
+  {
+   "id": "access",
+   "label": "Access need",
+   "type": "choice",
+   "options": [
+    "None",
+    "Step-free entrance",
+    "Wheelchair space at the table",
+    "Quiet table"
+   ],
+   "default": "Wheelchair space at the table",
+   "note": "Only the wheelchair need changes which slots fit. Step-free entrance and Quiet table are recorded and shown to the host."
+  },
+  {
+   "id": "flexibility",
+   "label": "How flexible are you on time",
+   "type": "choice",
+   "options": [
+    "Exact time only",
+    "Within 1 hour either side",
+    "Any time this evening"
+   ],
+   "default": "Within 1 hour either side",
+   "note": "Radius in minutes: 0, 60, no limit (use 1000000)."
+  },
+  {
+   "id": "choice",
+   "label": "What the customer does next",
+   "type": "choice",
+   "options": [
+    "Take the earlier time",
+    "Take the later time",
+    "Join the waitlist",
+    "Walk in",
+    "Leave without booking"
+   ],
+   "default": "Join the waitlist",
+   "note": "Ignored when the requested time has room. A choice that is not available (for example Take the earlier time when there is none) is shown as unavailable, with the reason, and nothing is booked."
+  },
+  {
+   "id": "release",
+   "label": "Something opens up at the requested time",
+   "type": "choice",
+   "options": [
+    "Nothing released yet",
+    "Ordinary table for 4 is released",
+    "Wheelchair-space table for 4 is released"
+   ],
+   "default": "Wheelchair-space table for 4 is released",
+   "note": "Only used when the customer joined the waitlist. Simulates a cancellation."
+  }
+ ],
+ "rules": [
+  "R1. Example values the business sets, not industry facts: slots every 30 minutes from 6:00 pm to 9:00 pm, the free seats and wheelchair tables per slot, the waitlist cap of 5 parties per slot, the 10 minutes a released table is held, the door list opening at 5:30 pm, the one-hour window, a released table seating 4. The page and the demo must label all of these as examples.",
+  "R2. Party fits a slot when seats_free >= party size AND (access is not 'Wheelchair space at the table' OR wheelchair_tables_free >= 1). Step-free entrance, Quiet table and None never change fit.",
+  "R3. If the requested slot fits, status is available. Show a plain confirmation (message booking_confirmed), show no waitlist, no walk-in text and no other times. The choice and release inputs are disabled.",
+  "R4. Otherwise status is fully_booked. Radius = 0, 60 or 1000000 minutes from flexibility. earlier = the latest fitting slot before the requested time within the radius, else none. later = the earliest fitting slot after the requested time within the radius, else none.",
+  "R5. If later is none and the radius is finite, also compute first_later_any = the earliest fitting slot after the requested time with no radius limit (none if there is no such slot). Show it as 'Nothing later within your window. The first later opening is X.' It is information only, it is not an option that can be taken.",
+  "R6. Waitlist: parties_ahead = number of parties already on the requested slot's list. The list is open when parties_ahead < 5 (example cap). When open, position = parties_ahead + 1. When closed, show 'The list for this time is full' and no position.",
+  "R7. Walk-in guidance (always shown when fully_booked): door list opens at 5:30 pm. If the list is open: 'If you arrive without a booking you join the end of the same list, at position N'. If closed: 'The list for this time is full, so we would ask you to come at one of the times above'. If access is wheelchair, add 'Tell the host about the wheelchair space when you arrive: it goes first to the first waiting party that needs it.' Walk-in is a single list with the online waitlist, in order of joining.",
+  "R8. Access details (when access is not None) are shown in every status, before the customer asks, using venue_example_data.access_details_example. The wheelchair detail also states that tables with wheelchair space are limited, so the page says so rather than implying one is always free.",
+  "R9. Choice outcomes when fully_booked: Take the earlier time books earlier (state booked, message booking_confirmed) or, if earlier is none, state invalid with reason 'No earlier time fits.' Take the later time books later, or state invalid with 'No later time fits within your window.' Join the waitlist: state waitlisted with the position (message waitlist_joined), or state invalid with 'The list for this time is full.' Walk in: state walk_in, shows the R7 text, no message. Leave without booking: state left, no message; the three branches above stay visible to show the customer was never left at a dead end.",
+  "R10. Release (only if state is waitlisted). Queue = the slot's list in order, then you at the end, each with a size and a need (wheelchair only if access is wheelchair, otherwise none). Ordinary table for 4: the first entry with need none and size <= 4 is offered. Wheelchair-space table for 4: the first entry with need wheelchair and size <= 4 is offered; if there is none, the first entry with size <= 4 of any need. If nobody fits, nobody is offered and your position is unchanged.",
+  "R11. After a release: if the offered entry is you, state offered and message table_offered is sent (held 10 minutes, example); position is none. Otherwise the offered entry leaves the queue and your position = your index in the old queue (1-based) minus 1, state stays waitlisted.",
+  "R12. Nothing is sent, stored or requested. Every 'text' is shown on screen as an example. The names, the venue and the free-seat numbers are made up."
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "trigger": "Customer picks a party size and time on the booking page.",
+   "customer_sees": "Immediate answer: a confirmed table, or 'that time is full' with the next steps on the same screen.",
+   "staff_see": "Request logged against the slot with party size and access need.",
+   "failure_path": "Party size over 6: the page asks for a message instead of showing a time."
+  },
+  {
+   "n": 2,
+   "trigger": "The requested slot does not fit the party.",
+   "customer_sees": "Nearest earlier and later times within their window, with seats and any access need already applied.",
+   "staff_see": "Nothing yet.",
+   "failure_path": "No time in the window: the page shows the first later opening, never a dead end."
+  },
+  {
+   "n": 3,
+   "trigger": "Customer joins the waitlist.",
+   "customer_sees": "Their position and a text confirming it.",
+   "staff_see": "The list for that slot in order, with party sizes and access needs.",
+   "failure_path": "List full: the customer is told, and offered the times in step 2 instead."
+  },
+  {
+   "n": 4,
+   "trigger": "A booking is cancelled or a no-show is cleared (example: 15 minutes after the booked time).",
+   "customer_sees": "A text offering the table, held for 10 minutes (example).",
+   "staff_see": "The next fitting party is offered the table. A wheelchair-space table goes first to a waiting party that needs it.",
+   "failure_path": "No reply in 10 minutes: the offer passes to the next fitting party."
+  },
+  {
+   "n": 5,
+   "trigger": "Customer says they will just come in.",
+   "customer_sees": "When the door list opens, their position if they join now, and what to tell the host.",
+   "staff_see": "The door list and the online list are one list.",
+   "failure_path": "List full: the customer is pointed to a time with room."
+  },
+  {
+   "n": 6,
+   "trigger": "Customer has an access need.",
+   "customer_sees": "Entrance, seating and toilet details before they ask, and a way to add detail by replying to the confirmation.",
+   "staff_see": "The need is shown on the booking and on the host's list.",
+   "failure_path": "No wheelchair table free at any time in the window: the page says so, offers the first later opening and the waitlist, which is the only way to be offered the next one in order."
+  }
+ ],
+ "states": [
+  "available",
+  "fully_booked",
+  "booked",
+  "waitlisted",
+  "offered",
+  "walk_in",
+  "left",
+  "invalid"
+ ],
+ "sample_run": {
+  "business": "Example Laneway Dining",
+  "inputs": {
+   "party": 4,
+   "time": "7:00 pm",
+   "access": "Wheelchair space at the table",
+   "flexibility": "Within 1 hour either side",
+   "choice": "Join the waitlist",
+   "release": "Wheelchair-space table for 4 is released"
+  },
+  "results": {
+   "requested_slot": "Friday 7:00 pm: 0 seats free, 0 wheelchair tables free. Status fully_booked.",
+   "earlier": "6:00 pm (4 seats, 1 wheelchair table)",
+   "later": "none within an hour (7:30 pm and 8:00 pm have no seats)",
+   "first_later_any": "9:00 pm",
+   "waitlist": "3 parties ahead, list open, position 4",
+   "walk_in": "Door list opens 5:30 pm. Arriving without a booking, you join the same list at position 4. Tell the host about the wheelchair space.",
+   "access": "Wheelchair-space and step-free entrance details shown.",
+   "state": "waitlisted",
+   "release": "Wheelchair-space table for 4 released: offered to the first waiting party that needs wheelchair space and fits, entry 3 (party of 2). Your position becomes 3."
+  }
+ },
+ "messages": [
+  {
+   "id": "booking_confirmed",
+   "channel": "SMS",
+   "when": "Immediately after a time is booked",
+   "text": "Booked: table for {party} at Example Laneway Dining, Friday {time}. {access_line} Reply CHANGE to move it. Reply STOP to opt out.",
+   "access_lines": {
+    "None": "",
+    "Step-free entrance": "Step-free entrance noted: use the side entrance from the laneway.",
+    "Wheelchair space at the table": "Table with wheelchair space noted.",
+    "Quiet table": "Quiet table requested, confirmed when you arrive."
+   }
+  },
+  {
+   "id": "waitlist_joined",
+   "channel": "SMS",
+   "when": "Immediately after the customer joins the waitlist",
+   "text": "You are number {position} on the waitlist for Friday {time}, party of {party}. We will text if a table opens and hold it for 10 minutes. Reply LEAVE to come off the list. Reply STOP to opt out."
+  },
+  {
+   "id": "table_offered",
+   "channel": "SMS",
+   "when": "When a released table goes to you",
+   "text": "A table for {party} has opened at Example Laneway Dining for {time}. Reply YES within 10 minutes to take it. After that it goes to the next party. Reply STOP to opt out."
+  }
+ ],
+ "on_screen_text": {
+  "fully_booked_heading": "{time} is full for a party of {party}.",
+  "no_later": "Nothing later within your window. The first later opening is {first_later_any}.",
+  "no_time_at_all": "No later opening this evening. Join the list or choose another day.",
+  "waitlist_open": "{ahead} parties ahead. You would be number {position}.",
+  "waitlist_full": "The list for {time} is full.",
+  "walk_in_open": "Door list opens 5:30 pm. If you arrive without a booking you join the end of the same list, at position {position}.",
+  "walk_in_full": "The list for {time} is full, so we would ask you to come at one of the times above.",
+  "walk_in_wheelchair": "Tell the host about the wheelchair space when you arrive: it goes first to the first waiting party that needs it."
+ },
+ "terminology": {
+  "use": [
+   "waitlist",
+   "walk-in",
+   "door list",
+   "party of 4",
+   "table for 4",
+   "step-free",
+   "wheelchair space",
+   "booked out"
+  ],
+  "avoid": [
+   "sold out",
+   "VIP",
+   "slot hacking",
+   "guaranteed table"
+  ]
+ },
+ "test_vectors": [
+  {
+   "name": "Requested time has room",
+   "inputs": {
+    "party": 2,
+    "time": "6:00 pm",
+    "access": "None",
+    "flexibility": "Exact time only",
+    "choice": "Join the waitlist",
+    "release": "Nothing released yet"
+   },
+   "expected": {
+    "status": "available",
+    "booked": "6:00 pm"
+   },
+   "why": "6:00 pm has 4 seats free, party of 2 fits, so the fallback is not shown and the choice is ignored."
+  },
+  {
+   "name": "Default run: wheelchair table, 7:00 pm, join waitlist, wheelchair-space table released",
+   "inputs": {
+    "party": 4,
+    "time": "7:00 pm",
+    "access": "Wheelchair space at the table",
+    "flexibility": "Within 1 hour either side",
+    "choice": "Join the waitlist",
+    "release": "Wheelchair-space table for 4 is released"
+   },
+   "expected": {
+    "status": "fully_booked",
+    "earlier": "6:00 pm",
+    "later": null,
+    "first_later_any": "9:00 pm",
+    "waitlist_open": true,
+    "waitlist_position": 4,
+    "state": "waitlisted",
+    "after_release": {
+     "offered_to": "queue entry 3 (2, w)",
+     "position": 3
+    }
+   },
+   "why": "7:00 pm has 0 seats. Earlier in window: 6:00 pm (4 seats, 1 wheelchair table). Later in window: 7:30 pm and 8:00 pm have 0 seats, so none. First later time anywhere: 9:00 pm. Waitlist has 3 parties, so position 4. Queue is [2 none, 4 none, 2 wheelchair, you]. The wheelchair-space table goes to the first wheelchair party that fits, entry 3. You move to position 3."
+  },
+  {
+   "name": "Same run, ordinary table released",
+   "inputs": {
+    "party": 4,
+    "time": "7:00 pm",
+    "access": "Wheelchair space at the table",
+    "flexibility": "Within 1 hour either side",
+    "choice": "Join the waitlist",
+    "release": "Ordinary table for 4 is released"
+   },
+   "expected": {
+    "status": "fully_booked",
+    "earlier": "6:00 pm",
+    "later": null,
+    "first_later_any": "9:00 pm",
+    "waitlist_open": true,
+    "waitlist_position": 4,
+    "state": "waitlisted",
+    "after_release": {
+     "offered_to": "queue entry 1 (2, n)",
+     "position": 3
+    }
+   },
+   "why": "An ordinary table cannot take a wheelchair party, so entry 1 (2, none) is offered it. You move to position 3."
+  },
+  {
+   "name": "Waitlist full at 7:30 pm",
+   "inputs": {
+    "party": 2,
+    "time": "7:30 pm",
+    "access": "None",
+    "flexibility": "Exact time only",
+    "choice": "Join the waitlist",
+    "release": "Nothing released yet"
+   },
+   "expected": {
+    "status": "fully_booked",
+    "earlier": null,
+    "later": null,
+    "first_later_any": "8:30 pm",
+    "waitlist_open": false,
+    "waitlist_position": null,
+    "state": "invalid"
+   },
+   "why": "7:30 pm has 5 parties waiting, the cap, so the waitlist is closed. Exact time only: nothing earlier or later in the window. First later time anywhere: 8:30 pm. Choosing the waitlist is invalid."
+  },
+  {
+   "name": "Any time this evening, wheelchair table, take earlier",
+   "inputs": {
+    "party": 4,
+    "time": "7:30 pm",
+    "access": "Wheelchair space at the table",
+    "flexibility": "Any time this evening",
+    "choice": "Take the earlier time",
+    "release": "Nothing released yet"
+   },
+   "expected": {
+    "status": "fully_booked",
+    "earlier": "6:00 pm",
+    "later": "9:00 pm",
+    "first_later_any": null,
+    "waitlist_open": false,
+    "waitlist_position": null,
+    "state": "booked",
+    "booked": "6:00 pm"
+   },
+   "why": "Earlier 6:00 pm (4 seats, wheelchair table free), later 9:00 pm. 6:00 pm is booked. first_later_any is null because a later time exists in the window."
+  },
+  {
+   "name": "Party of 5 has no time within an hour",
+   "inputs": {
+    "party": 5,
+    "time": "7:00 pm",
+    "access": "Step-free entrance",
+    "flexibility": "Within 1 hour either side",
+    "choice": "Take the later time",
+    "release": "Nothing released yet"
+   },
+   "expected": {
+    "status": "fully_booked",
+    "earlier": null,
+    "later": null,
+    "first_later_any": "8:30 pm",
+    "waitlist_open": true,
+    "waitlist_position": 4,
+    "state": "invalid",
+    "booked": null
+   },
+   "why": "No slot from 6:00 pm to 8:00 pm has 5 seats. First later time anywhere: 8:30 pm (6 seats). Taking the later time is invalid; the waitlist is open at position 4."
+  },
+  {
+   "name": "Take earlier with no earlier time",
+   "inputs": {
+    "party": 2,
+    "time": "8:00 pm",
+    "access": "Quiet table",
+    "flexibility": "Within 1 hour either side",
+    "choice": "Take the earlier time",
+    "release": "Nothing released yet"
+   },
+   "expected": {
+    "status": "fully_booked",
+    "earlier": null,
+    "later": "8:30 pm",
+    "first_later_any": null,
+    "waitlist_open": true,
+    "waitlist_position": 3,
+    "state": "invalid",
+    "booked": null
+   },
+   "why": "7:00 pm and 7:30 pm have 0 seats, so no earlier time. Later is 8:30 pm. Choosing earlier is invalid."
+  },
+  {
+   "name": "Wheelchair need, 7:30 pm, window of an hour",
+   "inputs": {
+    "party": 2,
+    "time": "7:30 pm",
+    "access": "Wheelchair space at the table",
+    "flexibility": "Within 1 hour either side",
+    "choice": "Take the later time",
+    "release": "Nothing released yet"
+   },
+   "expected": {
+    "status": "fully_booked",
+    "earlier": null,
+    "later": null,
+    "first_later_any": "9:00 pm",
+    "waitlist_open": false,
+    "waitlist_position": null,
+    "state": "invalid",
+    "booked": null
+   },
+   "why": "Slots from 6:30 pm to 8:30 pm: only 6:00 pm and 9:00 pm have a wheelchair table, both outside the window. 8:30 pm has seats but no wheelchair table. Later is null and first later anywhere is 9:00 pm. Waitlist closed (5)."
+  },
+  {
+   "name": "Offered the table",
+   "inputs": {
+    "party": 3,
+    "time": "6:30 pm",
+    "access": "None",
+    "flexibility": "Exact time only",
+    "choice": "Join the waitlist",
+    "release": "Ordinary table for 4 is released"
+   },
+   "expected": {
+    "status": "fully_booked",
+    "earlier": null,
+    "later": null,
+    "first_later_any": "8:30 pm",
+    "waitlist_open": true,
+    "waitlist_position": 1,
+    "state": "offered",
+    "after_release": {
+     "offered_to": "you",
+     "position": null
+    }
+   },
+   "why": "6:30 pm has 2 seats, party of 3 does not fit. Waitlist is empty, so position 1. Ordinary table for 4 released, you are the first fit, so you are offered it."
+  },
+  {
+   "name": "Table released is too small",
+   "inputs": {
+    "party": 6,
+    "time": "6:30 pm",
+    "access": "None",
+    "flexibility": "Exact time only",
+    "choice": "Join the waitlist",
+    "release": "Ordinary table for 4 is released"
+   },
+   "expected": {
+    "status": "fully_booked",
+    "earlier": null,
+    "later": null,
+    "first_later_any": "8:30 pm",
+    "waitlist_open": true,
+    "waitlist_position": 1,
+    "state": "waitlisted",
+    "after_release": {
+     "offered_to": null,
+     "position": 1
+    }
+   },
+   "why": "Party of 6 does not fit a table for 4. Nobody is offered it. You stay at position 1."
+  },
+  {
+   "name": "Wheelchair release with nobody needing it",
+   "inputs": {
+    "party": 3,
+    "time": "8:00 pm",
+    "access": "None",
+    "flexibility": "Within 1 hour either side",
+    "choice": "Join the waitlist",
+    "release": "Wheelchair-space table for 4 is released"
+   },
+   "expected": {
+    "status": "fully_booked",
+    "earlier": null,
+    "later": "8:30 pm",
+    "first_later_any": null,
+    "waitlist_open": true,
+    "waitlist_position": 3,
+    "state": "waitlisted",
+    "after_release": {
+     "offered_to": "queue entry 1 (3, n)",
+     "position": 2
+    }
+   },
+   "why": "Queue at 8:00 pm is [3 none, 2 none, you 3 none]. No wheelchair party waits, so the table goes to the first party it fits, entry 1. You move to position 2. Later in window is 8:30 pm."
+  },
+  {
+   "name": "Walk in when the list is full",
+   "inputs": {
+    "party": 4,
+    "time": "7:30 pm",
+    "access": "None",
+    "flexibility": "Within 1 hour either side",
+    "choice": "Walk in",
+    "release": "Nothing released yet"
+   },
+   "expected": {
+    "status": "fully_booked",
+    "earlier": null,
+    "later": "8:30 pm",
+    "first_later_any": null,
+    "waitlist_open": false,
+    "waitlist_position": null,
+    "state": "walk_in"
+   },
+   "why": "7:30 pm list is full. Walk-in guidance says the list is full and points to 8:30 pm (later, in window)."
+  }
+ ]
+}

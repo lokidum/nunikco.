@@ -1,0 +1,526 @@
+{
+ "slug": "perth",
+ "buyer_decision": "Can a studio based in Canberra build my Perth business a site, given the time difference, and can it collect what I need to quote?",
+ "demo_name": "Quote-request completeness gate",
+ "interaction": "checklist gate that blocks an incomplete request and a clock showing who picks it up across time zones",
+ "example_business": "Example Perth Fabrication",
+ "actors": [
+  "buyer at another business (the requester)",
+  "estimator at the Perth business",
+  "the quote-request form (the gate)"
+ ],
+ "scenario": "Example Perth Fabrication quotes business-to-business jobs. Buyers ask through a web form. The form is a gate: it will not pass a request to the estimator until the details needed to price the job are in. When a request passes, the page shows who picks it up and when, in Perth time and in Canberra time, because a buyer in Canberra and an estimator in Perth are two or three hours apart depending on the season. All names are made up. Nothing is sent, saved or requested.",
+ "inputs": [
+  {
+   "id": "company_name",
+   "label": "Company name",
+   "type": "choice",
+   "options": [
+    "Filled in",
+    "Left blank"
+   ],
+   "default": "Filled in",
+   "note": "Checklist item 1. 'Left blank' means missing."
+  },
+  {
+   "id": "contact_name",
+   "label": "Contact name",
+   "type": "choice",
+   "options": [
+    "Filled in",
+    "Left blank"
+   ],
+   "default": "Filled in",
+   "note": "Checklist item 2."
+  },
+  {
+   "id": "contact_method",
+   "label": "How to reach the buyer",
+   "type": "choice",
+   "options": [
+    "Email",
+    "Phone",
+    "Neither"
+   ],
+   "default": "Email",
+   "note": "Checklist item 3. 'Neither' means missing. Email or Phone passes. Only the wording of the confirmation changes (see messages)."
+  },
+  {
+   "id": "job_type",
+   "label": "Type of job",
+   "type": "choice",
+   "options": [
+    "Not chosen",
+    "Supply only",
+    "Supply and install",
+    "Made to a drawing or spec",
+    "Repair or maintenance"
+   ],
+   "default": "Made to a drawing or spec",
+   "note": "Checklist item 4. 'Not chosen' means missing. Example job types for a fabrication business, the business sets its own."
+  },
+  {
+   "id": "size_or_quantity",
+   "label": "Size or quantity",
+   "type": "choice",
+   "options": [
+    "Filled in",
+    "Left blank"
+   ],
+   "default": "Filled in",
+   "note": "Checklist item 5."
+  },
+  {
+   "id": "site_location",
+   "label": "Delivery or site location",
+   "type": "choice",
+   "options": [
+    "Not given",
+    "Perth metro",
+    "Elsewhere in WA",
+    "Outside WA"
+   ],
+   "default": "Perth metro",
+   "note": "Checklist item 6. 'Not given' means missing. 'Elsewhere in WA' and 'Outside WA' pass but add an office note (rule R6)."
+  },
+  {
+   "id": "needed_by",
+   "label": "Date the buyer needs it by",
+   "type": "choice",
+   "options": [
+    "Filled in",
+    "Left blank"
+   ],
+   "default": "Filled in",
+   "note": "Checklist item 7. 'As soon as possible' typed in counts as filled in."
+  },
+  {
+   "id": "drawing",
+   "label": "Drawing or specification",
+   "type": "choice",
+   "options": [
+    "Attached",
+    "Not attached"
+   ],
+   "default": "Attached",
+   "note": "Checklist item 8. Required only when job_type is 'Made to a drawing or spec'. For any other job type it is optional and never listed as missing. Attaching is simulated: no file is read or uploaded."
+  },
+  {
+   "id": "requester_zone",
+   "label": "Where the buyer is",
+   "type": "choice",
+   "options": [
+    "Canberra",
+    "Perth"
+   ],
+   "default": "Canberra",
+   "note": "Decides which time zone the submitted time is read in: Canberra uses Australia/Canberra (IANA, same rules as Australia/Sydney), Perth uses Australia/Perth. Use the browser's Intl time zone support, never a hard-coded offset."
+  },
+  {
+   "id": "submitted_date",
+   "label": "Date the buyer submits",
+   "type": "date",
+   "default": "2027-02-18",
+   "min": "2026-01-01",
+   "max": "2030-12-31",
+   "note": "YYYY-MM-DD, read in the buyer's time zone. Sample data only."
+  },
+  {
+   "id": "submitted_time",
+   "label": "Time the buyer submits",
+   "type": "time",
+   "default": "20:15",
+   "note": "24 hour HH:MM in the input, shown as am/pm. Read in the buyer's time zone. Empty or unreadable date or time: show 'Enter a date and time' in place of the clock and do not work out a pickup time (rule R11). The gate checklist still works."
+  }
+ ],
+ "checklist_order": [
+  "company_name",
+  "contact_name",
+  "contact_method",
+  "job_type",
+  "size_or_quantity",
+  "site_location",
+  "needed_by",
+  "drawing"
+ ],
+ "missing_labels": {
+  "company_name": "company name",
+  "contact_name": "contact name",
+  "contact_method": "a phone number or an email address",
+  "job_type": "the type of job",
+  "size_or_quantity": "the size or quantity",
+  "site_location": "the delivery or site location",
+  "needed_by": "the date it is needed by",
+  "drawing": "a drawing or specification"
+ },
+ "rules": [
+  "R1. Example values the business sets, not facts about any industry or state: estimator desk open Monday to Friday 8:00 am to 4:30 pm Perth time; the list of eight checklist items; the job types; hold for 5 weekdays. The page must label these as examples. Public holidays are not modelled: the example treats every Monday to Friday as a working day, and the page says so.",
+  "R2. The gate. Walk the checklist in checklist_order. An item is missing when: company_name, contact_name, size_or_quantity or needed_by is 'Left blank'; contact_method is 'Neither'; job_type is 'Not chosen'; site_location is 'Not given'; or drawing is 'Not attached' AND job_type is 'Made to a drawing or spec'. Any other combination is not missing (drawing is never missing for the other three job types, and is ignored when job_type is 'Not chosen').",
+  "R3. If one or more items are missing the gate is 'held'. The request does not reach the estimator, no pickup time is worked out, and the clock panel shows 'Held at the gate. The clock starts when the request is complete.' The missing items are listed in checklist_order using missing_labels, as a bulleted list, and the held message (held_to_buyer) is shown. Nothing is discarded: the page says the buyer keeps what they entered and adds the missing items.",
+  "R4. If nothing is missing the gate is 'complete'. The request passes to the estimator and the clock panel works out the pickup time (R7 to R10). The confirmation message (confirmation_email or confirmation_phone, by contact_method) is shown with the pickup times filled in.",
+  "R5. A held request sits for 5 weekdays (example value). On the next weekday at 8:00 am Perth time the buyer gets one reminder listing what is still missing (held_reminder). If it is still held after 5 weekdays it is closed and the estimator sees it on a closed list, not a work list. The static example describes this in one line; the interactive one need not animate it.",
+  "R6. Location notes. When site_location is 'Elsewhere in WA' the estimator task is 'Check travel or freight to the site before pricing.' When 'Outside WA' the task is 'Check interstate freight before pricing.' For 'Perth metro' there is no extra task. These never block a request.",
+  "R7. Time zones. Read submitted_date and submitted_time in the time zone given by requester_zone to get one instant. Convert it to Perth time (Australia/Perth, UTC+8 all year, no daylight saving) and Canberra time (Australia/Canberra, UTC+10 as AEST, UTC+11 as AEDT, daylight saving from 2 am on the first Sunday in October to 3 am on the first Sunday in April). Show the submitted time in both, each labelled with its own abbreviation (AWST, AEST or AEDT).",
+  "R8. The gap. The gap shown is Canberra's offset minus Perth's offset at the submitted instant: 3 hours while Canberra is on AEDT, 2 hours while on AEST. Show it as 'Canberra is N hours ahead of Perth at this time of year.'",
+  "R9. Pickup. Let p be the instant in Perth local time. If p is Monday to Friday and from 8:00 am (inclusive) to before 4:30 pm (exclusive), the desk is open: pickup = p, 'picked up at once'. Otherwise pickup = the next 8:00 am Perth time on a Monday to Friday after p. (If p is a weekday before 8:00 am, that is the same day. If p is a weekday at or after 4:30 pm, it is the next weekday, and for Friday after 4:30 pm, Saturday or Sunday it is the Monday.)",
+  "R10. Display the pickup in Perth time and in Canberra time, each with its day and date, a 12 hour time with am or pm, and its abbreviation. Convert the Perth pickup instant to Canberra with the real zone rules, so a pickup that falls after a daylight saving change shows the new abbreviation (test vector 7). The sentence is 'Sam, the estimator in Perth, picks this up on {pickup_perth} Perth time, which is {pickup_canberra} in Canberra.' When picked up at once the sentence is 'Sam, the estimator in Perth, picks this up now: the desk is open.'",
+  "R11. Invalid or empty submitted_date or submitted_time: the gate still runs (R2, R3, R4) but no times are shown; the clock panel says 'Enter a date and time'. A complete request with no valid time shows the confirmation message with the line about pickup omitted.",
+  "R12. Date format on screen: 'Thu 18 Feb, 5:15 pm' (weekday, day, month, 12 hour time, lowercase am or pm, no leading zero on the hour, minutes always two digits). Midnight is 12:00 am and noon 12:00 pm.",
+  "R13. Perth and Canberra public holidays are different days (for 2027, Western Australia's Labour Day is Monday 1 March and Western Australia Day is Monday 7 June, while the ACT has Canberra Day on Monday 8 March and the King's Birthday on Monday 14 June). The page states this with its sources. The example does not model holidays, and the interactive example shows the line 'Public holidays are not modelled in this example.' beside the clock.",
+  "R14. The example sends, stores and requests nothing. 'Attach', 'send', 'reminder' and 'picked up' are shown on screen only. No real name, company, email, phone number or address appears; the business, buyer company and people are made up."
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "trigger": "A buyer opens the quote-request form on the Perth business's site.",
+   "customer_sees": "Eight labelled items, with the three that most often get skipped marked as needed to quote (size or quantity, location, date). The drawing item appears only when 'Made to a drawing or spec' is chosen.",
+   "staff_see": "Nothing yet.",
+   "failure_path": "The buyer closes the form: nothing is captured. The form can offer a phone number for people who would rather talk."
+  },
+  {
+   "n": 2,
+   "trigger": "The buyer presses send.",
+   "customer_sees": "Either a list of exactly what is missing, with their entries kept, or the confirmation.",
+   "staff_see": "Only complete requests. Held ones are on a separate list.",
+   "failure_path": "A held request is not answered by the estimator by guesswork: the buyer gets one reminder the next weekday, then it is closed after five weekdays."
+  },
+  {
+   "n": 3,
+   "trigger": "The request is complete.",
+   "customer_sees": "Who picks it up and when, in the buyer's time zone and in Perth time.",
+   "staff_see": "A task with the job type, size or quantity, location, needed-by date and any drawing, plus a location note if outside Perth.",
+   "failure_path": "Submitted after the desk shuts or on a weekend: the confirmation names the next opening instead of promising a reply 'soon'."
+  },
+  {
+   "n": 4,
+   "trigger": "The desk opens, or the request arrives while it is open.",
+   "customer_sees": "A reply from the estimator by email, or a call, as the buyer chose.",
+   "staff_see": "The task at the top of the list, oldest first.",
+   "failure_path": "If the estimator cannot price from what was given, they reply with one specific question rather than a generic 'send more details'."
+  }
+ ],
+ "states": [
+  "held",
+  "complete",
+  "picked_up",
+  "closed"
+ ],
+ "state_changes": [
+  "held to complete when the missing items are added",
+  "held to closed after 5 weekdays",
+  "complete to picked_up at the pickup time"
+ ],
+ "sample_run": {
+  "business": "Example Perth Fabrication",
+  "buyer_company": "Example Buyer Pty Ltd",
+  "buyer_contact_first_name": "Jordan",
+  "estimator_first_name": "Sam",
+  "inputs": {
+   "company_name": "Filled in",
+   "contact_name": "Filled in",
+   "contact_method": "Email",
+   "job_type": "Made to a drawing or spec",
+   "size_or_quantity": "Filled in",
+   "site_location": "Perth metro",
+   "needed_by": "Filled in",
+   "drawing": "Attached",
+   "requester_zone": "Canberra",
+   "submitted_date": "2027-02-18",
+   "submitted_time": "20:15"
+  },
+  "results": {
+   "gate": "complete",
+   "missing": [],
+   "submitted_canberra": "Thu 18 Feb, 8:15 pm AEDT",
+   "submitted_perth": "Thu 18 Feb, 5:15 pm AWST",
+   "gap": "Canberra is 3 hours ahead of Perth at this time of year.",
+   "desk_state": "closed (Perth time is after 4:30 pm)",
+   "pickup_perth": "Fri 19 Feb, 8:00 am AWST",
+   "pickup_canberra": "Fri 19 Feb, 11:00 am AEDT",
+   "sentence": "Sam, the estimator in Perth, picks this up on Fri 19 Feb, 8:00 am Perth time, which is Fri 19 Feb, 11:00 am in Canberra."
+  },
+  "held_variation": {
+   "changes": {
+    "company_name": "Left blank",
+    "job_type": "Not chosen",
+    "drawing": "Not attached",
+    "size_or_quantity": "Left blank"
+   },
+   "gate": "held",
+   "missing": [
+    "company name",
+    "the type of job",
+    "the size or quantity"
+   ],
+   "note": "drawing is not listed because the job type is 'Not chosen' (R2)."
+  }
+ },
+ "test_vectors": [
+  {
+   "name": "1. Default: complete, Canberra buyer after the Perth desk shuts, daylight saving",
+   "inputs": {
+    "company_name": "Filled in",
+    "contact_name": "Filled in",
+    "contact_method": "Email",
+    "job_type": "Made to a drawing or spec",
+    "size_or_quantity": "Filled in",
+    "site_location": "Perth metro",
+    "needed_by": "Filled in",
+    "drawing": "Attached",
+    "requester_zone": "Canberra",
+    "submitted_date": "2027-02-18",
+    "submitted_time": "20:15"
+   },
+   "expected": {
+    "gate": "complete",
+    "missing": [],
+    "gap_hours": 3,
+    "submitted_perth": "Thu 18 Feb, 5:15 pm AWST",
+    "submitted_canberra": "Thu 18 Feb, 8:15 pm AEDT",
+    "picked_up_at_once": false,
+    "pickup_perth": "Fri 19 Feb, 8:00 am AWST",
+    "pickup_canberra": "Fri 19 Feb, 11:00 am AEDT"
+   }
+  },
+  {
+   "name": "2. Held: four items missing, the drawing item ignored because no job type is chosen",
+   "inputs": {
+    "company_name": "Left blank",
+    "contact_name": "Filled in",
+    "contact_method": "Email",
+    "job_type": "Not chosen",
+    "size_or_quantity": "Left blank",
+    "site_location": "Perth metro",
+    "needed_by": "Filled in",
+    "drawing": "Not attached",
+    "requester_zone": "Canberra",
+    "submitted_date": "2027-02-18",
+    "submitted_time": "20:15"
+   },
+   "expected": {
+    "gate": "held",
+    "missing": [
+     "company name",
+     "the type of job",
+     "the size or quantity"
+    ],
+    "clock": "Held at the gate. The clock starts when the request is complete.",
+    "pickup": null
+   }
+  },
+  {
+   "name": "3. Held: drawing job with no drawing, contact method missing",
+   "inputs": {
+    "company_name": "Filled in",
+    "contact_name": "Filled in",
+    "contact_method": "Neither",
+    "job_type": "Made to a drawing or spec",
+    "size_or_quantity": "Filled in",
+    "site_location": "Perth metro",
+    "needed_by": "Filled in",
+    "drawing": "Not attached",
+    "requester_zone": "Perth",
+    "submitted_date": "2027-02-19",
+    "submitted_time": "10:00"
+   },
+   "expected": {
+    "gate": "held",
+    "missing": [
+     "a phone number or an email address",
+     "a drawing or specification"
+    ],
+    "pickup": null
+   }
+  },
+  {
+   "name": "4. Complete: supply only, no drawing, outside WA (not blocked, adds a note)",
+   "inputs": {
+    "company_name": "Filled in",
+    "contact_name": "Filled in",
+    "contact_method": "Phone",
+    "job_type": "Supply only",
+    "size_or_quantity": "Filled in",
+    "site_location": "Outside WA",
+    "needed_by": "Filled in",
+    "drawing": "Not attached",
+    "requester_zone": "Perth",
+    "submitted_date": "2027-02-19",
+    "submitted_time": "16:29"
+   },
+   "expected": {
+    "gate": "complete",
+    "missing": [],
+    "gap_hours": 3,
+    "submitted_canberra": "Fri 19 Feb, 7:29 pm AEDT",
+    "picked_up_at_once": true,
+    "pickup_perth": "Fri 19 Feb, 4:29 pm AWST",
+    "pickup_canberra": "Fri 19 Feb, 7:29 pm AEDT",
+    "estimator_task_note": "Check interstate freight before pricing.",
+    "confirmation": "confirmation_phone"
+   }
+  },
+  {
+   "name": "5. Boundary: Perth buyer at exactly 4:30 pm on a Friday goes to Monday",
+   "inputs": {
+    "company_name": "Filled in",
+    "contact_name": "Filled in",
+    "contact_method": "Email",
+    "job_type": "Made to a drawing or spec",
+    "size_or_quantity": "Filled in",
+    "site_location": "Perth metro",
+    "needed_by": "Filled in",
+    "drawing": "Attached",
+    "requester_zone": "Perth",
+    "submitted_date": "2027-02-19",
+    "submitted_time": "16:30"
+   },
+   "expected": {
+    "gate": "complete",
+    "missing": [],
+    "gap_hours": 3,
+    "picked_up_at_once": false,
+    "pickup_perth": "Mon 22 Feb, 8:00 am AWST",
+    "pickup_canberra": "Mon 22 Feb, 11:00 am AEDT"
+   }
+  },
+  {
+   "name": "6. Weekend submission by a Perth buyer, elsewhere in WA",
+   "inputs": {
+    "company_name": "Filled in",
+    "contact_name": "Filled in",
+    "contact_method": "Email",
+    "job_type": "Made to a drawing or spec",
+    "size_or_quantity": "Filled in",
+    "site_location": "Elsewhere in WA",
+    "needed_by": "Filled in",
+    "drawing": "Attached",
+    "requester_zone": "Perth",
+    "submitted_date": "2027-02-21",
+    "submitted_time": "11:00"
+   },
+   "expected": {
+    "gate": "complete",
+    "missing": [],
+    "submitted_canberra": "Sun 21 Feb, 2:00 pm AEDT",
+    "picked_up_at_once": false,
+    "pickup_perth": "Mon 22 Feb, 8:00 am AWST",
+    "pickup_canberra": "Mon 22 Feb, 11:00 am AEDT",
+    "estimator_task_note": "Check travel or freight to the site before pricing."
+   }
+  },
+  {
+   "name": "7. Daylight saving ends between submission and pickup: gap is 3 hours when submitted, 2 hours at pickup",
+   "inputs": {
+    "company_name": "Filled in",
+    "contact_name": "Filled in",
+    "contact_method": "Email",
+    "job_type": "Made to a drawing or spec",
+    "size_or_quantity": "Filled in",
+    "site_location": "Perth metro",
+    "needed_by": "Filled in",
+    "drawing": "Attached",
+    "requester_zone": "Canberra",
+    "submitted_date": "2027-04-02",
+    "submitted_time": "19:45"
+   },
+   "expected": {
+    "gate": "complete",
+    "missing": [],
+    "gap_hours": 3,
+    "submitted_perth": "Fri 2 Apr, 4:45 pm AWST",
+    "submitted_canberra": "Fri 2 Apr, 7:45 pm AEDT",
+    "picked_up_at_once": false,
+    "pickup_perth": "Mon 5 Apr, 8:00 am AWST",
+    "pickup_canberra": "Mon 5 Apr, 10:00 am AEST"
+   }
+  },
+  {
+   "name": "8. Winter, 2 hour gap: Canberra buyer at 9:00 am is before the Perth desk opens, then empty time input",
+   "inputs": {
+    "company_name": "Filled in",
+    "contact_name": "Filled in",
+    "contact_method": "Email",
+    "job_type": "Made to a drawing or spec",
+    "size_or_quantity": "Filled in",
+    "site_location": "Perth metro",
+    "needed_by": "Filled in",
+    "drawing": "Attached",
+    "requester_zone": "Canberra",
+    "submitted_date": "2027-06-22",
+    "submitted_time": "09:00"
+   },
+   "expected": {
+    "gate": "complete",
+    "missing": [],
+    "gap_hours": 2,
+    "submitted_perth": "Tue 22 Jun, 7:00 am AWST",
+    "submitted_canberra": "Tue 22 Jun, 9:00 am AEST",
+    "picked_up_at_once": false,
+    "pickup_perth": "Tue 22 Jun, 8:00 am AWST",
+    "pickup_canberra": "Tue 22 Jun, 10:00 am AEST",
+    "also": "With submitted_time empty and every other input unchanged: gate complete, clock panel says 'Enter a date and time', no pickup shown."
+   }
+  }
+ ],
+ "messages": [
+  {
+   "id": "held_to_buyer",
+   "channel": "On screen",
+   "when": "Gate is held",
+   "text": "Not sent yet. Example Perth Fabrication needs these before it can quote: {missing_list}. Everything you entered is kept. Add the missing items and send again."
+  },
+  {
+   "id": "confirmation_email",
+   "channel": "Email",
+   "when": "Gate is complete and contact_method is Email",
+   "text": "Hi {first_name}, thanks for your request for {job_type_label}. It has everything we need to quote. {pickup_sentence} We will reply by email."
+  },
+  {
+   "id": "confirmation_phone",
+   "channel": "Phone call (described, not placed)",
+   "when": "Gate is complete and contact_method is Phone",
+   "text": "Hi {first_name}, thanks for your request for {job_type_label}. It has everything we need to quote. {pickup_sentence} We will call you on the number you gave."
+  },
+  {
+   "id": "held_reminder",
+   "channel": "Email",
+   "when": "Next weekday at 8:00 am Perth time after a request was held",
+   "text": "Hi {first_name}, your quote request is still on hold at Example Perth Fabrication. We still need: {missing_list}. Reply with these and we will pick it up."
+  },
+  {
+   "id": "estimator_task",
+   "channel": "Task list",
+   "when": "Gate is complete",
+   "text": "Quote request from {company}: {job_type_label}, {size_note}, site {site_location}, needed by date given. {location_note}"
+  }
+ ],
+ "message_placeholders": {
+  "missing_list": "missing_labels joined with commas and 'and' before the last",
+  "first_name": "Jordan",
+  "job_type_label": "lower-case job_type, e.g. 'a job made to a drawing or spec'",
+  "pickup_sentence": "the R10 sentence",
+  "company": "Example Buyer Pty Ltd",
+  "size_note": "size or quantity as given",
+  "site_location": "the site_location choice",
+  "location_note": "the R6 note or empty"
+ },
+ "terminology": {
+  "use": [
+   "quote request",
+   "estimator",
+   "job type",
+   "drawing or specification",
+   "site",
+   "needed-by date",
+   "held",
+   "picked up"
+  ],
+  "avoid": [
+   "procurement compliance",
+   "tender",
+   "guaranteed response time",
+   "lead scoring",
+   "SLA"
+  ]
+ }
+}

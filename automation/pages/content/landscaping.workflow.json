@@ -1,0 +1,717 @@
+{
+ "slug": "landscaping",
+ "buyer_decision": "How do I tell a real project from a tyre-kicker before I drive out to look?",
+ "demo_name": "Project-fit worksheet",
+ "interaction": "weighted fit worksheet that explains each reason behind its recommendation",
+ "example_business": "Example Landscapes",
+ "actors": [
+  "customer",
+  "office",
+  "site lead (the person who would drive out)"
+ ],
+ "inputs": [
+  {
+   "id": "project_type",
+   "label": "Project type",
+   "type": "choice",
+   "options": [
+    "Planting and garden beds",
+    "Turf and lawn",
+    "Paving or patio",
+    "Retaining wall",
+    "Deck or pergola",
+    "Full garden redesign"
+   ],
+   "default": "Retaining wall",
+   "note": "Sets the project-type points and the example minimum budget band (see rules R2 and R3), and whether a site visit is always needed (R6)."
+  },
+  {
+   "id": "access",
+   "label": "Site access",
+   "type": "choice",
+   "options": [
+    "Open, a vehicle reaches the work area",
+    "Side access, wheelbarrow only",
+    "Steps or a narrow gate, no machine",
+    "Not sure"
+   ],
+   "default": "Side access, wheelbarrow only"
+  },
+  {
+   "id": "slope",
+   "label": "Slope",
+   "type": "choice",
+   "options": [
+    "Flat",
+    "Gentle fall",
+    "Steep or terraced",
+    "Not sure"
+   ],
+   "default": "Steep or terraced"
+  },
+  {
+   "id": "timing",
+   "label": "When do they want it done",
+   "type": "choice",
+   "options": [
+    "Within 4 weeks",
+    "1 to 3 months",
+    "3 to 6 months",
+    "No date, just exploring"
+   ],
+   "default": "1 to 3 months"
+  },
+  {
+   "id": "budget",
+   "label": "Budget band (example bands, the business sets its own)",
+   "type": "choice",
+   "options": [
+    "Under $2,000",
+    "$2,000 to $5,000",
+    "$5,000 to $15,000",
+    "$15,000 to $40,000",
+    "Over $40,000",
+    "Not sure"
+   ],
+   "default": "$5,000 to $15,000",
+   "note": "Show 'Not sure' last in the control. Internally it is band 0."
+  }
+ ],
+ "type_phrases": {
+  "Planting and garden beds": "planting and garden beds",
+  "Turf and lawn": "turf and lawn",
+  "Paving or patio": "paving or patio",
+  "Retaining wall": "retaining wall",
+  "Deck or pergola": "deck or pergola",
+  "Full garden redesign": "full garden redesign"
+ },
+ "rules": [
+  "R1. Example values the business sets, not industry facts: every point weight, every budget band and dollar figure, every example minimum band, the score cut-offs of 40 and 55 and the 5 day wait in step 4. The page must label all of these as examples.",
+  "R2. Score = budget + timing + project type + access + slope. Maximum 100: budget 35, timing 25, project type 15, access 15, slope 10.",
+  "R3. Budget bands in order: 1 Under $2,000, 2 $2,000 to $5,000, 3 $5,000 to $15,000, 4 $15,000 to $40,000, 5 Over $40,000. 'Not sure' is band 0. Example minimum band by project type: Planting and garden beds 1, Turf and lawn 1, Paving or patio 2, Retaining wall 3, Deck or pergola 3, Full garden redesign 4.",
+  "R4. Budget points: 'Not sure' gives 10. Otherwise band at or above the type's minimum gives 35; exactly one band below gives 14; two or more below gives 0.",
+  "R5. Points tables. Timing: Within 4 weeks 18, 1 to 3 months 25, 3 to 6 months 15, No date just exploring 0. Project type: Planting and garden beds 12, Turf and lawn 12, Paving or patio 15, Retaining wall 15, Deck or pergola 15, Full garden redesign 10. Access: Open a vehicle reaches the work area 15, Side access wheelbarrow only 9, Steps or a narrow gate no machine 4, Not sure 6. Slope: Flat 10, Gentle fall 7, Steep or terraced 3, Not sure 4.",
+  "R6. Needs-eyes-on-site reasons, any one is enough: project type is Retaining wall, Deck or pergola or Full garden redesign; slope is Steep or terraced or Not sure; access is Steps or a narrow gate no machine or Not sure.",
+  "R7. Recommendation, applied in this order. Score under 40: Not yet. Score 40 or more with no needs-eyes-on-site reason: Photo quote. Score 55 or more with at least one reason: Site visit. Score 40 to 54 with at least one reason: Photo quote (first, to confirm budget and timing before driving out).",
+  "R8. Every recommendation lists its reasons: one line for each of the five factors in the form given by sample_run.results.reason_lines, then the total, then (when R6 applies) one line per needs-eyes-on-site reason, then the outcome line. A reason line must always name the points given and the maximum.",
+  "R9. Questions to ask, by outcome. Site visit: the three common questions, the one project-type question, then the three deposit and contract questions. Photo quote: the three photo requests, the project-type question, then the state and owner questions. Not yet: the two questions about budget and timing. Exact wording is in sample_run.alternates and test_vectors.",
+  "R10. The worksheet states no deposit amount, no wall or deck height and no approval threshold. The text 'Deposit limits and contract rules differ by state' and 'Height rules differ by state and council' must appear wherever those questions appear.",
+  "R11. Changing any input re-scores at once. The demo shows which factor moved how many points since the last change (for example 'Budget +21'). Reasons in the list that changed are marked.",
+  "R12. A 'Not sure' answer is never treated as a no: it gets points (R4, R5) and appears in the reasons as 'not known yet' so the owner knows to ask.",
+  "R13. The demo sends, saves and requests nothing. 'Reply sent' means 'would be sent' and is shown on screen only. Names, the business and the suburb are made up. No real phone number, address or plan service is contacted."
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "trigger": "An enquiry arrives from the website form or a logged phone call.",
+   "customer_sees": "Five short questions: project type, access, slope, timing, budget band. Each has a 'Not sure' choice.",
+   "staff_see": "A project card with the five answers and the suburb.",
+   "failure_path": "A phone enquiry with blanks: the person taking it asks the five questions instead of leaving them empty."
+  },
+  {
+   "n": 2,
+   "trigger": "All five answers present.",
+   "customer_sees": "Nothing yet.",
+   "staff_see": "A score out of 100 with one reason line per factor (R8).",
+   "failure_path": "Several 'Not sure' answers: the card is flagged 'ask before anything else' and the score is shown with 'not known yet' lines."
+  },
+  {
+   "n": 3,
+   "trigger": "Score worked out.",
+   "customer_sees": "Nothing yet.",
+   "staff_see": "One of Site visit, Photo quote or Not yet, with the reasons (R7).",
+   "failure_path": "Owner disagrees with the recommendation: the owner overrides it and the override is noted on the card."
+  },
+  {
+   "n": 4,
+   "trigger": "Recommendation set.",
+   "customer_sees": "A reply naming what happens next and the questions to answer (messages site_visit, photo_quote, not_yet).",
+   "staff_see": "Card state changes to visit_offered, photo_asked or not_yet.",
+   "failure_path": "No reply in 5 days (example): state parked. No more automatic messages, and the card stays on a list the owner reviews."
+  },
+  {
+   "n": 5,
+   "trigger": "Customer sends the answers or photos.",
+   "customer_sees": "A short acknowledgement.",
+   "staff_see": "Answers and photos on the card. The deposit and contract questions answered or still open.",
+   "failure_path": "Photos unusable (dark, one angle): the photo requests are sent again once. Still unusable: offer a site visit if the score allows, otherwise park."
+  },
+  {
+   "n": 6,
+   "trigger": "Site visit chosen or photo quote ready.",
+   "customer_sees": "A visit time, or a written range with what it assumes.",
+   "staff_see": "Before any digging: a request for underground services plans, and a check of licence and council needs for the job and the state.",
+   "failure_path": "Plans not back yet, or the job needs approval the customer has not got: no start date is offered."
+  },
+  {
+   "n": 7,
+   "trigger": "Quote accepted.",
+   "customer_sees": "A written contract and the deposit, within the limit that applies in the state.",
+   "staff_see": "State quoted becomes accepted. The card closes.",
+   "failure_path": "Quote declined or no answer: state parked, with the reason noted for the owner's review."
+  }
+ ],
+ "states": [
+  "new",
+  "scored",
+  "not_yet",
+  "photo_asked",
+  "visit_offered",
+  "parked",
+  "quoted",
+  "accepted"
+ ],
+ "sample_run": {
+  "business": "Example Landscapes",
+  "customer_first_name": "Jordan",
+  "suburb": "Exampleton",
+  "inputs": {
+   "project_type": "Retaining wall",
+   "access": "Side access, wheelbarrow only",
+   "slope": "Steep or terraced",
+   "timing": "1 to 3 months",
+   "budget": "$5,000 to $15,000"
+  },
+  "results": {
+   "score": 87,
+   "points": {
+    "budget": 35,
+    "timing": 25,
+    "type": 15,
+    "access": 9,
+    "slope": 3
+   },
+   "visit_reasons": [
+    "A retaining wall is always looked at on site.",
+    "The slope is steep or unknown."
+   ],
+   "outcome": "Site visit",
+   "reason_lines": [
+    "Budget: $5,000 to $15,000 meets the example minimum of $5,000 to $15,000 for this project type. 35 of 35.",
+    "Timing: 1 to 3 months. 25 of 25.",
+    "Project type: Retaining wall. 15 of 15.",
+    "Access: Side access, wheelbarrow only. 9 of 15.",
+    "Slope: Steep or terraced. 3 of 10.",
+    "Score: 87 of 100."
+   ],
+   "outcome_line": "Site visit: the score is 55 or more and at least one reason needs eyes on site.",
+   "questions": [
+    "Do you own the property, and who else needs to agree (partner, landlord, body corporate)?",
+    "Do you have a survey or site plan?",
+    "Do you know of any underground pipes, cables or irrigation in the work area?",
+    "How tall do you expect it to be, and does it sit near a boundary, a building or a driveway? Height rules differ by state and council.",
+    "Which state is the property in? Deposit limits and contract rules differ by state, so we check yours before sending a quote.",
+    "Is the person accepting the quote the owner of the property?",
+    "If the work needs council approval or an engineer's certificate, who arranges it and when is the deposit due?"
+   ]
+  },
+  "alternates": {
+   "tyre_kicker": {
+    "note": "alternate: tyre-kicker",
+    "score": 32,
+    "points": {
+     "budget": 0,
+     "timing": 0,
+     "type": 10,
+     "access": 15,
+     "slope": 7
+    },
+    "visit_reasons": [
+     "A full garden redesign is always looked at on site."
+    ],
+    "outcome": "Not yet",
+    "reason_lines": [
+     "Budget: Under $2,000 is two or more bands under the example minimum of $15,000 to $40,000 for this project type. 0 of 35.",
+     "Timing: No date, just exploring. 0 of 25.",
+     "Project type: Full garden redesign. 10 of 15.",
+     "Access: Open, a vehicle reaches the work area. 15 of 15.",
+     "Slope: Gentle fall. 7 of 10.",
+     "Score: 32 of 100."
+    ],
+    "outcome_line": "Not yet: the score is under 40. Ask for budget and timing before spending time.",
+    "inputs": {
+     "project_type": "Full garden redesign",
+     "access": "Open, a vehicle reaches the work area",
+     "slope": "Gentle fall",
+     "timing": "No date, just exploring",
+     "budget": "Under $2,000"
+    },
+    "questions": [
+     "Roughly what budget range are you working with?",
+     "When would you like the work finished?"
+    ]
+   },
+   "simple_job": {
+    "note": "alternate: simple job, photo quote",
+    "score": 93,
+    "points": {
+     "budget": 35,
+     "timing": 18,
+     "type": 15,
+     "access": 15,
+     "slope": 10
+    },
+    "visit_reasons": [],
+    "outcome": "Photo quote",
+    "reason_lines": [
+     "Budget: $2,000 to $5,000 meets the example minimum of $2,000 to $5,000 for this project type. 35 of 35.",
+     "Timing: Within 4 weeks. 18 of 25.",
+     "Project type: Paving or patio. 15 of 15.",
+     "Access: Open, a vehicle reaches the work area. 15 of 15.",
+     "Slope: Flat. 10 of 10.",
+     "Score: 93 of 100."
+    ],
+    "outcome_line": "Photo quote: the score is 40 or more and nothing needs eyes on site.",
+    "inputs": {
+     "project_type": "Paving or patio",
+     "access": "Open, a vehicle reaches the work area",
+     "slope": "Flat",
+     "timing": "Within 4 weeks",
+     "budget": "$2,000 to $5,000"
+    },
+    "questions": [
+     "Send a wide photo of the area from two sides.",
+     "Send a photo of the route from the street to the work area.",
+     "Send a close-up of any slope, wall or drain at the lowest point.",
+     "Where does water run in that area when it rains?",
+     "Which state is the property in? Deposit limits and contract rules differ by state, so we check yours before sending a quote.",
+     "Is the person accepting the quote the owner of the property?"
+    ]
+   },
+   "visit_needed_but_low_score": {
+    "note": "alternate: visit needed but score 51, photo first",
+    "score": 51,
+    "points": {
+     "budget": 14,
+     "timing": 15,
+     "type": 15,
+     "access": 4,
+     "slope": 3
+    },
+    "visit_reasons": [
+     "A deck or pergola is always looked at on site.",
+     "The slope is steep or unknown.",
+     "Access is restricted or unknown."
+    ],
+    "outcome": "Photo quote",
+    "reason_lines": [
+     "Budget: $2,000 to $5,000 is one band under the example minimum of $5,000 to $15,000 for this project type. 14 of 35.",
+     "Timing: 3 to 6 months. 15 of 25.",
+     "Project type: Deck or pergola. 15 of 15.",
+     "Access: Steps or a narrow gate, no machine. 4 of 15.",
+     "Slope: Steep or terraced. 3 of 10.",
+     "Score: 51 of 100."
+    ],
+    "outcome_line": "Photo quote first: a visit is needed, but the score is 40 to 54, so confirm budget and timing from photos before driving out.",
+    "inputs": {
+     "project_type": "Deck or pergola",
+     "access": "Steps or a narrow gate, no machine",
+     "slope": "Steep or terraced",
+     "timing": "3 to 6 months",
+     "budget": "$2,000 to $5,000"
+    },
+    "questions": [
+     "Send a wide photo of the area from two sides.",
+     "Send a photo of the route from the street to the work area.",
+     "Send a close-up of any slope, wall or drain at the lowest point.",
+     "Will it attach to the house or stand alone?",
+     "Which state is the property in? Deposit limits and contract rules differ by state, so we check yours before sending a quote.",
+     "Is the person accepting the quote the owner of the property?"
+    ]
+   },
+   "all_unknown": {
+    "note": "all unknown: not yet, score 35",
+    "score": 35,
+    "points": {
+     "budget": 10,
+     "timing": 0,
+     "type": 15,
+     "access": 6,
+     "slope": 4
+    },
+    "visit_reasons": [
+     "A retaining wall is always looked at on site.",
+     "The slope is steep or unknown.",
+     "Access is restricted or unknown."
+    ],
+    "outcome": "Not yet",
+    "reason_lines": [
+     "Budget: not known yet. 10 of 35.",
+     "Timing: No date, just exploring. 0 of 25.",
+     "Project type: Retaining wall. 15 of 15.",
+     "Access: Not sure. 6 of 15.",
+     "Slope: Not sure. 4 of 10.",
+     "Score: 35 of 100."
+    ],
+    "outcome_line": "Not yet: the score is under 40. Ask for budget and timing before spending time.",
+    "inputs": {
+     "project_type": "Retaining wall",
+     "access": "Not sure",
+     "slope": "Not sure",
+     "timing": "No date, just exploring",
+     "budget": "Not sure"
+    },
+    "questions": [
+     "Roughly what budget range are you working with?",
+     "When would you like the work finished?"
+    ]
+   }
+  }
+ },
+ "messages": [
+  {
+   "id": "site_visit",
+   "channel": "Email or SMS",
+   "when": "Recommendation is Site visit",
+   "text": "Hi {first_name}, Example Landscapes here. Thanks for your {type_lower} enquiry at {suburb}. A site visit is the right next step. Before we visit, please reply with: {questions}. We check for underground services before any digging starts."
+  },
+  {
+   "id": "photo_quote",
+   "channel": "Email or SMS",
+   "when": "Recommendation is Photo quote",
+   "text": "Hi {first_name}, Example Landscapes here. Thanks for your {type_lower} enquiry at {suburb}. We can give you a first range from photos. Please reply with: {questions}. A range is not a fixed price. We confirm it if we need to see the site."
+  },
+  {
+   "id": "not_yet",
+   "channel": "Email or SMS",
+   "when": "Recommendation is Not yet",
+   "text": "Hi {first_name}, Example Landscapes here. Thanks for your {type_lower} enquiry at {suburb}. Before we can say what is possible, please reply with: {questions}. We will pick it up as soon as we hear back."
+  }
+ ],
+ "message_placeholders": {
+  "first_name": "Jordan",
+  "suburb": "Exampleton",
+  "type_lower": "project type lower case, from type_phrases",
+  "questions": "the question list for the outcome (R9), joined as a numbered run-on list '1) ... 2) ...' in the message, or one per line in the on-screen list"
+ },
+ "test_vectors": [
+  {
+   "note": "sample_run",
+   "score": 87,
+   "points": {
+    "budget": 35,
+    "timing": 25,
+    "type": 15,
+    "access": 9,
+    "slope": 3
+   },
+   "visit_reasons": [
+    "A retaining wall is always looked at on site.",
+    "The slope is steep or unknown."
+   ],
+   "outcome": "Site visit",
+   "reason_lines": [
+    "Budget: $5,000 to $15,000 meets the example minimum of $5,000 to $15,000 for this project type. 35 of 35.",
+    "Timing: 1 to 3 months. 25 of 25.",
+    "Project type: Retaining wall. 15 of 15.",
+    "Access: Side access, wheelbarrow only. 9 of 15.",
+    "Slope: Steep or terraced. 3 of 10.",
+    "Score: 87 of 100."
+   ],
+   "outcome_line": "Site visit: the score is 55 or more and at least one reason needs eyes on site.",
+   "inputs": {
+    "project_type": "Retaining wall",
+    "access": "Side access, wheelbarrow only",
+    "slope": "Steep or terraced",
+    "timing": "1 to 3 months",
+    "budget": "$5,000 to $15,000"
+   },
+   "questions": [
+    "Do you own the property, and who else needs to agree (partner, landlord, body corporate)?",
+    "Do you have a survey or site plan?",
+    "Do you know of any underground pipes, cables or irrigation in the work area?",
+    "How tall do you expect it to be, and does it sit near a boundary, a building or a driveway? Height rules differ by state and council.",
+    "Which state is the property in? Deposit limits and contract rules differ by state, so we check yours before sending a quote.",
+    "Is the person accepting the quote the owner of the property?",
+    "If the work needs council approval or an engineer's certificate, who arranges it and when is the deposit due?"
+   ]
+  },
+  {
+   "note": "alternate: tyre-kicker",
+   "score": 32,
+   "points": {
+    "budget": 0,
+    "timing": 0,
+    "type": 10,
+    "access": 15,
+    "slope": 7
+   },
+   "visit_reasons": [
+    "A full garden redesign is always looked at on site."
+   ],
+   "outcome": "Not yet",
+   "reason_lines": [
+    "Budget: Under $2,000 is two or more bands under the example minimum of $15,000 to $40,000 for this project type. 0 of 35.",
+    "Timing: No date, just exploring. 0 of 25.",
+    "Project type: Full garden redesign. 10 of 15.",
+    "Access: Open, a vehicle reaches the work area. 15 of 15.",
+    "Slope: Gentle fall. 7 of 10.",
+    "Score: 32 of 100."
+   ],
+   "outcome_line": "Not yet: the score is under 40. Ask for budget and timing before spending time.",
+   "inputs": {
+    "project_type": "Full garden redesign",
+    "access": "Open, a vehicle reaches the work area",
+    "slope": "Gentle fall",
+    "timing": "No date, just exploring",
+    "budget": "Under $2,000"
+   },
+   "questions": [
+    "Roughly what budget range are you working with?",
+    "When would you like the work finished?"
+   ]
+  },
+  {
+   "note": "alternate: simple job, photo quote",
+   "score": 93,
+   "points": {
+    "budget": 35,
+    "timing": 18,
+    "type": 15,
+    "access": 15,
+    "slope": 10
+   },
+   "visit_reasons": [],
+   "outcome": "Photo quote",
+   "reason_lines": [
+    "Budget: $2,000 to $5,000 meets the example minimum of $2,000 to $5,000 for this project type. 35 of 35.",
+    "Timing: Within 4 weeks. 18 of 25.",
+    "Project type: Paving or patio. 15 of 15.",
+    "Access: Open, a vehicle reaches the work area. 15 of 15.",
+    "Slope: Flat. 10 of 10.",
+    "Score: 93 of 100."
+   ],
+   "outcome_line": "Photo quote: the score is 40 or more and nothing needs eyes on site.",
+   "inputs": {
+    "project_type": "Paving or patio",
+    "access": "Open, a vehicle reaches the work area",
+    "slope": "Flat",
+    "timing": "Within 4 weeks",
+    "budget": "$2,000 to $5,000"
+   },
+   "questions": [
+    "Send a wide photo of the area from two sides.",
+    "Send a photo of the route from the street to the work area.",
+    "Send a close-up of any slope, wall or drain at the lowest point.",
+    "Where does water run in that area when it rains?",
+    "Which state is the property in? Deposit limits and contract rules differ by state, so we check yours before sending a quote.",
+    "Is the person accepting the quote the owner of the property?"
+   ]
+  },
+  {
+   "note": "alternate: visit needed but score 51, photo first",
+   "score": 51,
+   "points": {
+    "budget": 14,
+    "timing": 15,
+    "type": 15,
+    "access": 4,
+    "slope": 3
+   },
+   "visit_reasons": [
+    "A deck or pergola is always looked at on site.",
+    "The slope is steep or unknown.",
+    "Access is restricted or unknown."
+   ],
+   "outcome": "Photo quote",
+   "reason_lines": [
+    "Budget: $2,000 to $5,000 is one band under the example minimum of $5,000 to $15,000 for this project type. 14 of 35.",
+    "Timing: 3 to 6 months. 15 of 25.",
+    "Project type: Deck or pergola. 15 of 15.",
+    "Access: Steps or a narrow gate, no machine. 4 of 15.",
+    "Slope: Steep or terraced. 3 of 10.",
+    "Score: 51 of 100."
+   ],
+   "outcome_line": "Photo quote first: a visit is needed, but the score is 40 to 54, so confirm budget and timing from photos before driving out.",
+   "inputs": {
+    "project_type": "Deck or pergola",
+    "access": "Steps or a narrow gate, no machine",
+    "slope": "Steep or terraced",
+    "timing": "3 to 6 months",
+    "budget": "$2,000 to $5,000"
+   },
+   "questions": [
+    "Send a wide photo of the area from two sides.",
+    "Send a photo of the route from the street to the work area.",
+    "Send a close-up of any slope, wall or drain at the lowest point.",
+    "Will it attach to the house or stand alone?",
+    "Which state is the property in? Deposit limits and contract rules differ by state, so we check yours before sending a quote.",
+    "Is the person accepting the quote the owner of the property?"
+   ]
+  },
+  {
+   "note": "all unknown: not yet, score 35",
+   "score": 35,
+   "points": {
+    "budget": 10,
+    "timing": 0,
+    "type": 15,
+    "access": 6,
+    "slope": 4
+   },
+   "visit_reasons": [
+    "A retaining wall is always looked at on site.",
+    "The slope is steep or unknown.",
+    "Access is restricted or unknown."
+   ],
+   "outcome": "Not yet",
+   "reason_lines": [
+    "Budget: not known yet. 10 of 35.",
+    "Timing: No date, just exploring. 0 of 25.",
+    "Project type: Retaining wall. 15 of 15.",
+    "Access: Not sure. 6 of 15.",
+    "Slope: Not sure. 4 of 10.",
+    "Score: 35 of 100."
+   ],
+   "outcome_line": "Not yet: the score is under 40. Ask for budget and timing before spending time.",
+   "inputs": {
+    "project_type": "Retaining wall",
+    "access": "Not sure",
+    "slope": "Not sure",
+    "timing": "No date, just exploring",
+    "budget": "Not sure"
+   },
+   "questions": [
+    "Roughly what budget range are you working with?",
+    "When would you like the work finished?"
+   ]
+  },
+  {
+   "note": "boundary: 39 is not yet",
+   "score": 39,
+   "points": {
+    "budget": 10,
+    "timing": 0,
+    "type": 15,
+    "access": 4,
+    "slope": 10
+   },
+   "visit_reasons": [
+    "Access is restricted or unknown."
+   ],
+   "outcome": "Not yet",
+   "reason_lines": [
+    "Budget: not known yet. 10 of 35.",
+    "Timing: No date, just exploring. 0 of 25.",
+    "Project type: Paving or patio. 15 of 15.",
+    "Access: Steps or a narrow gate, no machine. 4 of 15.",
+    "Slope: Flat. 10 of 10.",
+    "Score: 39 of 100."
+   ],
+   "outcome_line": "Not yet: the score is under 40. Ask for budget and timing before spending time.",
+   "inputs": {
+    "project_type": "Paving or patio",
+    "access": "Steps or a narrow gate, no machine",
+    "slope": "Flat",
+    "timing": "No date, just exploring",
+    "budget": "Not sure"
+   },
+   "questions": [
+    "Roughly what budget range are you working with?",
+    "When would you like the work finished?"
+   ]
+  },
+  {
+   "note": "boundary: 40 is the lowest photo quote",
+   "score": 40,
+   "points": {
+    "budget": 10,
+    "timing": 0,
+    "type": 12,
+    "access": 15,
+    "slope": 3
+   },
+   "visit_reasons": [
+    "The slope is steep or unknown."
+   ],
+   "outcome": "Photo quote",
+   "reason_lines": [
+    "Budget: not known yet. 10 of 35.",
+    "Timing: No date, just exploring. 0 of 25.",
+    "Project type: Planting and garden beds. 12 of 15.",
+    "Access: Open, a vehicle reaches the work area. 15 of 15.",
+    "Slope: Steep or terraced. 3 of 10.",
+    "Score: 40 of 100."
+   ],
+   "outcome_line": "Photo quote first: a visit is needed, but the score is 40 to 54, so confirm budget and timing from photos before driving out.",
+   "inputs": {
+    "project_type": "Planting and garden beds",
+    "access": "Open, a vehicle reaches the work area",
+    "slope": "Steep or terraced",
+    "timing": "No date, just exploring",
+    "budget": "Not sure"
+   },
+   "questions": [
+    "Send a wide photo of the area from two sides.",
+    "Send a photo of the route from the street to the work area.",
+    "Send a close-up of any slope, wall or drain at the lowest point.",
+    "Is there an irrigation system, and who looks after the garden afterwards?",
+    "Which state is the property in? Deposit limits and contract rules differ by state, so we check yours before sending a quote.",
+    "Is the person accepting the quote the owner of the property?"
+   ]
+  },
+  {
+   "note": "boundary: 55 is the lowest site visit",
+   "score": 55,
+   "points": {
+    "budget": 10,
+    "timing": 15,
+    "type": 12,
+    "access": 15,
+    "slope": 3
+   },
+   "visit_reasons": [
+    "The slope is steep or unknown."
+   ],
+   "outcome": "Site visit",
+   "reason_lines": [
+    "Budget: not known yet. 10 of 35.",
+    "Timing: 3 to 6 months. 15 of 25.",
+    "Project type: Planting and garden beds. 12 of 15.",
+    "Access: Open, a vehicle reaches the work area. 15 of 15.",
+    "Slope: Steep or terraced. 3 of 10.",
+    "Score: 55 of 100."
+   ],
+   "outcome_line": "Site visit: the score is 55 or more and at least one reason needs eyes on site.",
+   "inputs": {
+    "project_type": "Planting and garden beds",
+    "access": "Open, a vehicle reaches the work area",
+    "slope": "Steep or terraced",
+    "timing": "3 to 6 months",
+    "budget": "Not sure"
+   },
+   "questions": [
+    "Do you own the property, and who else needs to agree (partner, landlord, body corporate)?",
+    "Do you have a survey or site plan?",
+    "Do you know of any underground pipes, cables or irrigation in the work area?",
+    "Is there an irrigation system, and who looks after the garden afterwards?",
+    "Which state is the property in? Deposit limits and contract rules differ by state, so we check yours before sending a quote.",
+    "Is the person accepting the quote the owner of the property?",
+    "If the work needs council approval or an engineer's certificate, who arranges it and when is the deposit due?"
+   ]
+  }
+ ],
+ "terminology": {
+  "use": [
+   "site visit",
+   "photo quote",
+   "scope",
+   "brief",
+   "estimate",
+   "access",
+   "fall (slope)",
+   "deposit",
+   "underground services",
+   "council approval",
+   "work area"
+  ],
+  "avoid": [
+   "lead scoring",
+   "qualified lead",
+   "funnel",
+   "tyre-kicker (in customer-facing text)",
+   "guaranteed",
+   "free quote (do not promise)"
+  ]
+ }
+}

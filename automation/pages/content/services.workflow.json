@@ -1,0 +1,407 @@
+{
+ "slug": "services",
+ "buyer_decision": "Which of the three services do I need first?",
+ "demo_name": "Bottleneck picker",
+ "interaction": "multi-select checklist that returns the services in the order to do them",
+ "example_business": "Example Plumbing Co (an obviously made-up business used only for the sample tick-list)",
+ "actors": [
+  "business owner"
+ ],
+ "inputs": [
+  {
+   "id": "ticked",
+   "label": "What is slowing the business down",
+   "type": "multi-select",
+   "options": [
+    {
+     "id": "S1",
+     "statement": "People find us but do not enquire"
+    },
+    {
+     "id": "S2",
+     "statement": "Our website is out of date, or we cannot change it ourselves"
+    },
+    {
+     "id": "S3",
+     "statement": "We retype the same enquiry into three places"
+    },
+    {
+     "id": "S4",
+     "statement": "Enquiries sit for hours before anyone replies"
+    },
+    {
+     "id": "S5",
+     "statement": "Past customers only rebook if someone remembers to chase them"
+    },
+    {
+     "id": "S6",
+     "statement": "Our logo, colours and fonts look different on the van, the invoice and the site"
+    },
+    {
+     "id": "S7",
+     "statement": "We look more basic than the work we do"
+    },
+    {
+     "id": "S8",
+     "statement": "Staff ask a designer every time they need a flyer or a post"
+    },
+    {
+     "id": "S9",
+     "statement": "We do not show up when people search for what we do"
+    },
+    {
+     "id": "S10",
+     "statement": "Quotes and bookings arrive by phone, message and email, and some get lost"
+    }
+   ],
+   "default": [
+    "S1",
+    "S3"
+   ],
+   "note": "Zero or more statements. Each is a checkbox with a visible label. Unknown ids are ignored and a repeated id counts once."
+  }
+ ],
+ "statements": [
+  {
+   "id": "S1",
+   "text": "People find us but do not enquire",
+   "weights": {
+    "web": 3,
+    "automation": 0,
+    "brand": 1
+   }
+  },
+  {
+   "id": "S2",
+   "text": "Our website is out of date, or we cannot change it ourselves",
+   "weights": {
+    "web": 3,
+    "automation": 0,
+    "brand": 0
+   }
+  },
+  {
+   "id": "S3",
+   "text": "We retype the same enquiry into three places",
+   "weights": {
+    "web": 0,
+    "automation": 3,
+    "brand": 0
+   }
+  },
+  {
+   "id": "S4",
+   "text": "Enquiries sit for hours before anyone replies",
+   "weights": {
+    "web": 0,
+    "automation": 3,
+    "brand": 0
+   }
+  },
+  {
+   "id": "S5",
+   "text": "Past customers only rebook if someone remembers to chase them",
+   "weights": {
+    "web": 0,
+    "automation": 3,
+    "brand": 0
+   }
+  },
+  {
+   "id": "S6",
+   "text": "Our logo, colours and fonts look different on the van, the invoice and the site",
+   "weights": {
+    "web": 0,
+    "automation": 0,
+    "brand": 3
+   }
+  },
+  {
+   "id": "S7",
+   "text": "We look more basic than the work we do",
+   "weights": {
+    "web": 1,
+    "automation": 0,
+    "brand": 3
+   }
+  },
+  {
+   "id": "S8",
+   "text": "Staff ask a designer every time they need a flyer or a post",
+   "weights": {
+    "web": 0,
+    "automation": 0,
+    "brand": 3
+   }
+  },
+  {
+   "id": "S9",
+   "text": "We do not show up when people search for what we do",
+   "weights": {
+    "web": 3,
+    "automation": 0,
+    "brand": 0
+   }
+  },
+  {
+   "id": "S10",
+   "text": "Quotes and bookings arrive by phone, message and email, and some get lost",
+   "weights": {
+    "web": 1,
+    "automation": 2,
+    "brand": 0
+   }
+  }
+ ],
+ "services": {
+  "web": {
+   "name": "Web design",
+   "link": "/services/web/"
+  },
+  "automation": {
+   "name": "Automation",
+   "link": "/services/automation/"
+  },
+  "brand": {
+   "name": "Brand identity",
+   "link": "/services/brand/"
+  }
+ },
+ "rules": [
+  "R1. Weights are example scoring chosen for this page, not an industry fact. Each statement adds the points in its weights to each service. Weights are whole numbers from 0 to 3.",
+  "R2. A service's score is the sum of the weights of the ticked statements. A statement counts once however many times it appears in the input.",
+  "R3. Services are ordered by score, highest first.",
+  "R4. Ties are broken by this fixed order: web, then automation, then brand. The page explains that this is the usual order: the website is where enquiries arrive and the automation moves them on.",
+  "R5. All three services are always listed when anything is ticked, in the order given by R3 and R4, each with a link to its service page. A service that scores 0 is still listed and its reason says that nothing ticked points to it.",
+  "R6. The reason for each service lists the ticked statements that point to it, each with its points, and the total. Example reason: 'Ranked 1: you ticked \"People find us but do not enquire\" (3 points) and \"We do not show up when people search for what we do\" (3 points). Total 6.'",
+  "R7. With nothing ticked the result area shows only the prompt 'Tick at least one statement to see an order.' No order, no scores and no links to the service pages are shown. The static worked example is unaffected.",
+  "R8. Nothing is sent, stored or requested. Ticks live only in the page while it is open.",
+  "R9. The result is a suggestion for what to do first, not a quote, a promise of results or a timeframe."
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "trigger": "Visitor presses Try it yourself.",
+   "customer_sees": "Ten labelled checkboxes, none ticked, and the prompt in R7.",
+   "staff_see": "Nothing. The example sends nothing.",
+   "failure_path": "Script fails: the static worked example stays as it was."
+  },
+  {
+   "n": 2,
+   "trigger": "Visitor ticks or unticks a statement.",
+   "customer_sees": "The ordered list of three services updates at once, with the reason and a link for each.",
+   "staff_see": "Nothing.",
+   "failure_path": "All ticks removed: back to the prompt in R7."
+  },
+  {
+   "n": 3,
+   "trigger": "Visitor follows a link.",
+   "customer_sees": "The matching service page.",
+   "staff_see": "Nothing.",
+   "failure_path": "A tie: the order in R4 decides, and the reason shows the equal totals so the visitor can see it was a tie."
+  }
+ ],
+ "states": [
+  "nothing ticked",
+  "ranked"
+ ],
+ "sample_run": {
+  "business": "Example Plumbing Co",
+  "ticked": [
+   "S1",
+   "S3",
+   "S6"
+  ],
+  "scores": {
+   "web": 3,
+   "automation": 3,
+   "brand": 4
+  },
+  "order": [
+   "brand",
+   "web",
+   "automation"
+  ],
+  "note": "Sample ticks shown in the static example."
+ },
+ "messages": [],
+ "terminology": {
+  "use": [
+   "enquiry",
+   "bottleneck",
+   "first",
+   "website",
+   "identity",
+   "handoff"
+  ],
+  "avoid": [
+   "funnel",
+   "synergy",
+   "end to end solution"
+  ]
+ },
+ "test_vectors": [
+  {
+   "ticked": [],
+   "note": "Nothing ticked",
+   "result": "empty",
+   "scores": {
+    "web": 0,
+    "automation": 0,
+    "brand": 0
+   },
+   "order": []
+  },
+  {
+   "ticked": [
+    "S1"
+   ],
+   "note": "One statement that points at two services",
+   "result": "ranked",
+   "scores": {
+    "web": 3,
+    "automation": 0,
+    "brand": 1
+   },
+   "order": [
+    "web",
+    "brand",
+    "automation"
+   ]
+  },
+  {
+   "ticked": [
+    "S3",
+    "S5"
+   ],
+   "note": "Only automation scores, web and brand tie at zero",
+   "result": "ranked",
+   "scores": {
+    "web": 0,
+    "automation": 6,
+    "brand": 0
+   },
+   "order": [
+    "automation",
+    "web",
+    "brand"
+   ]
+  },
+  {
+   "ticked": [
+    "S1",
+    "S6"
+   ],
+   "note": "Brand overtakes web",
+   "result": "ranked",
+   "scores": {
+    "web": 3,
+    "automation": 0,
+    "brand": 4
+   },
+   "order": [
+    "brand",
+    "web",
+    "automation"
+   ]
+  },
+  {
+   "ticked": [
+    "S2",
+    "S6"
+   ],
+   "note": "Tie between web and brand",
+   "result": "ranked",
+   "scores": {
+    "web": 3,
+    "automation": 0,
+    "brand": 3
+   },
+   "order": [
+    "web",
+    "brand",
+    "automation"
+   ]
+  },
+  {
+   "ticked": [
+    "S3",
+    "S7"
+   ],
+   "note": "Tie between automation and brand, web scores 1",
+   "result": "ranked",
+   "scores": {
+    "web": 1,
+    "automation": 3,
+    "brand": 3
+   },
+   "order": [
+    "automation",
+    "brand",
+    "web"
+   ]
+  },
+  {
+   "ticked": [
+    "S10"
+   ],
+   "note": "Split statement",
+   "result": "ranked",
+   "scores": {
+    "web": 1,
+    "automation": 2,
+    "brand": 0
+   },
+   "order": [
+    "automation",
+    "web",
+    "brand"
+   ]
+  },
+  {
+   "ticked": [
+    "S99",
+    "S9",
+    "S9"
+   ],
+   "note": "Unknown id ignored, repeated id counted once",
+   "result": "ranked",
+   "scores": {
+    "web": 3,
+    "automation": 0,
+    "brand": 0
+   },
+   "order": [
+    "web",
+    "automation",
+    "brand"
+   ]
+  },
+  {
+   "ticked": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "note": "Everything ticked, web and automation tie on 11",
+   "result": "ranked",
+   "scores": {
+    "web": 11,
+    "automation": 11,
+    "brand": 10
+   },
+   "order": [
+    "web",
+    "automation",
+    "brand"
+   ]
+  }
+ ]
+}

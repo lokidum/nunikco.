@@ -1,0 +1,321 @@
+{
+  "slug": "locations",
+  "buyer_decision": "Can I work with this studio from my city, and how does that run day to day?",
+  "demo_name": "Call-window planner",
+  "interaction": "time-band chart computed from real time zones for the state the visitor picks",
+  "example_business": "Example Owner (a made-up business owner, the visitor's own business is never named)",
+  "actors": [
+    "business owner in any state or territory",
+    "studio founder in Canberra"
+  ],
+  "inputs": [
+    {
+      "id": "state",
+      "label": "Your state or territory",
+      "type": "choice",
+      "options": [
+        "ACT",
+        "NSW",
+        "VIC",
+        "TAS",
+        "SA",
+        "QLD",
+        "NT",
+        "WA"
+      ],
+      "default": "WA",
+      "note": "Each option maps to the IANA time zone of that jurisdiction's main city (see rules R1). Canberra is always the second clock."
+    },
+    {
+      "id": "date",
+      "label": "Date to check",
+      "type": "date",
+      "default": "2027-01-18",
+      "min": "2020-01-01",
+      "max": "2035-12-31",
+      "note": "Format YYYY-MM-DD. In the live page the default is today by the visitor's clock; the static example uses 2027-01-18. Sample data only."
+    },
+    {
+      "id": "hours",
+      "label": "Your business hours (example values, you set your own)",
+      "type": "choice",
+      "options": [
+        "8:00 to 16:00",
+        "9:00 to 17:00",
+        "10:00 to 18:00"
+      ],
+      "default": "9:00 to 17:00",
+      "note": "Local clock in the chosen state. Monday to Friday is assumed."
+    }
+  ],
+  "rules": [
+    "R1. Time zone per option (IANA names, resolved by the browser's Intl time zone database, never hard-coded offsets): ACT and NSW use Australia/Sydney, VIC Australia/Melbourne, TAS Australia/Hobart, SA Australia/Adelaide, QLD Australia/Brisbane, NT Australia/Darwin, WA Australia/Perth. Canberra uses Australia/Sydney. The demo uses each state's main city clock and says so; a town that keeps different time is a question for the studio.",
+    "R2. Reference instant = 12:00 UTC on the chosen date. For each of the two zones, offset in minutes = the zone's UTC offset at that instant (Intl / Temporal / a pure offset function injected for tests). Do not use the visitor's own zone for anything.",
+    "R3. diff = state offset minus Canberra offset, in minutes. It is zero or negative for every option, because no state is ahead of Canberra.",
+    "R4. Example studio call hours (example values, not published hours): 09:00 to 17:00 Canberra time, 540 to 1020 minutes after midnight.",
+    "R5. Visitor hours in minutes after midnight on the state clock: 8:00 to 16:00 is 480 to 960, 9:00 to 17:00 is 540 to 1020, 10:00 to 18:00 is 600 to 1080.",
+    "R6. Visitor hours on the Canberra clock = visitor start minus diff to visitor end minus diff. Overlap on the Canberra clock = from max(540, visitor start minus diff) to min(1020, visitor end minus diff). Length = max(0, end minus start) in minutes. Overlap on the state clock = overlap on the Canberra clock plus diff.",
+    "R7. Chart: a 24 hour axis for the Canberra day with three bands, the studio hours, the visitor's hours converted to the Canberra clock, and the overlap. Every band has a text equivalent (start and end times) so the chart is readable without colour or sight.",
+    "R8. Gap sentence uses the main city of the state's zone as the name: ACT is the exception (see below), NSW Sydney, VIC Melbourne, TAS Hobart, SA Adelaide, QLD Brisbane, NT Darwin, WA Perth. If diff is 0: 'Canberra and <city> are on the same time on this date.' Otherwise 'Canberra is <H hours M minutes> ahead of <city> on this date.' using '3 hours', '1 hour', '1 hour 30 minutes', '30 minutes'. For ACT: 'You are in Canberra, so there is no gap.'",
+    "R9. Daylight saving line: say whether Canberra is on daylight saving on this date (Canberra offset 660 minutes means yes, 600 means no) and whether the chosen state is (its offset is greater than its standard offset: ACT, NSW, VIC, TAS standard 600, SA standard 570, QLD standard 600, NT standard 570, WA standard 480). Example standard offsets in this rule are only for picking the sentence, and are sourced.",
+    "R10. Label by length: 360 minutes or more is 'Wide window', 180 to 359 is 'Narrow window', 1 to 179 is 'Very narrow window', 0 is 'No overlap'. These labels are the demo's own example thresholds.",
+    "R11. Time display: 12 hour clock with am and pm, '9:00 am', '12:00 pm', '5:00 pm'. Minutes always two digits.",
+    "R12. Weekend: if the chosen date is a Saturday or Sunday, add the line 'This date is a Saturday (or Sunday). Calls are on weekdays, the chart shows how the two clocks line up on this date.' Results are not changed.",
+    "R13. Invalid, empty or out-of-range date: show 'Enter a date between 2020-01-01 and 2035-12-31' in place of results and draw no chart.",
+    "R14. Call message preview uses the start of the overlap as the example call time, shown on both clocks, with the state's full name (for example 'Western Australia') for the second clock, and the line 'Example only. Nothing is sent.'",
+    "R15. The demo sends, saves and requests nothing. No network calls, no storage, no booking link. A button saying 'Book a call' is not part of the demo."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "Owner in any state sends a short brief or asks for a 15 minute call.",
+      "customer_sees": "A confirmation of how the studio will reply and the hours the studio takes calls.",
+      "staff_see": "The enquiry with the owner's state and, where given, their business hours.",
+      "failure_path": "No state given: the studio asks for it before offering call times."
+    },
+    {
+      "n": 2,
+      "trigger": "The owner picks a call time.",
+      "customer_sees": "The time shown in their own time zone and in Canberra time, with the date.",
+      "staff_see": "The booking in Canberra time.",
+      "failure_path": "No shared window on the chosen day: offer the nearest day with one, or move the call to written questions."
+    },
+    {
+      "n": 3,
+      "trigger": "Call held.",
+      "customer_sees": "A written summary of what was agreed, sent after the call.",
+      "staff_see": "Scope notes, open questions and what the owner must supply (logo files, photos, login details to their domain).",
+      "failure_path": "Owner cannot supply something by the agreed date: the studio notes the dependency and the date it moves to."
+    },
+    {
+      "n": 4,
+      "trigger": "Build stage.",
+      "customer_sees": "Drafts to review online in their own time, with a list of the decisions needed.",
+      "staff_see": "Feedback in writing, each item marked done or not.",
+      "failure_path": "No feedback by the agreed day: the studio asks once, then holds the date open rather than guessing."
+    },
+    {
+      "n": 5,
+      "trigger": "Handover.",
+      "customer_sees": "A site they own, with the domain, and written notes on how to change it.",
+      "staff_see": "The owner's confirmation that the site is live.",
+      "failure_path": "Domain access not available: the studio does not go live until the owner or their registrar can give it."
+    }
+  ],
+  "states": [
+    "no_overlap",
+    "very_narrow",
+    "narrow",
+    "wide",
+    "invalid_date"
+  ],
+  "state_changes": {
+    "wide": "Overlap of 360 minutes or more",
+    "narrow": "Overlap of 180 to 359 minutes",
+    "very_narrow": "Overlap of 1 to 179 minutes",
+    "no_overlap": "No shared minutes",
+    "invalid_date": "Date empty or outside the allowed range"
+  },
+  "sample_run": {
+    "business": "Example Owner",
+    "inputs": {
+      "state": "WA",
+      "date": "2027-01-18",
+      "hours": "9:00 to 17:00"
+    },
+    "date_display": "Mon 18 Jan 2027",
+    "results": {
+      "canberra_offset": "UTC+11:00 (daylight saving)",
+      "state_offset": "UTC+8:00 (no daylight saving)",
+      "gap_sentence": "Canberra is 3 hours ahead of Perth on this date.",
+      "studio_hours": "9:00 am to 5:00 pm Canberra time",
+      "your_hours_in_canberra_time": "12:00 pm to 8:00 pm",
+      "overlap_canberra": "12:00 pm to 5:00 pm",
+      "overlap_state": "9:00 am to 2:00 pm",
+      "length": "5 hours",
+      "label": "Narrow window",
+      "call_preview": "Example call at 12:00 pm Canberra time, 9:00 am Western Australia time"
+    },
+    "alternates": {
+      "WA_winter": {
+        "inputs": {
+          "state": "WA",
+          "date": "2027-06-15",
+          "hours": "9:00 to 17:00"
+        },
+        "overlap_canberra": "11:00 am to 5:00 pm",
+        "overlap_state": "9:00 am to 3:00 pm",
+        "label": "Wide window"
+      },
+      "QLD_summer": {
+        "inputs": {
+          "state": "QLD",
+          "date": "2027-01-18",
+          "hours": "9:00 to 17:00"
+        },
+        "overlap_canberra": "10:00 am to 5:00 pm",
+        "label": "Wide window"
+      },
+      "VIC": {
+        "inputs": {
+          "state": "VIC",
+          "date": "2027-01-18",
+          "hours": "9:00 to 17:00"
+        },
+        "gap_sentence": "Canberra and Melbourne are on the same time on this date."
+      }
+    }
+  },
+  "messages": [
+    {
+      "channel": "Email (example, simulated)",
+      "when": "After a call time is picked",
+      "text": "Hi, your 15 minute call is set for 12:00 pm Canberra time, which is 9:00 am in Western Australia, on Mon 18 Jan 2027. Example only. Nothing is sent."
+    },
+    {
+      "channel": "Email (example, simulated)",
+      "when": "No shared window on the chosen day",
+      "text": "There is no shared window on that day. Here are the nearest days that have one, or send your questions in writing and we will answer them in a single reply. Example only."
+    }
+  ],
+  "terminology": {
+    "use": [
+      "time zone",
+      "daylight saving",
+      "AEST",
+      "ACST",
+      "AWST",
+      "call window",
+      "overlap"
+    ],
+    "avoid": [
+      "24/7",
+      "always available",
+      "timezone"
+    ]
+  },
+  "test_vectors": [
+    {
+      "inputs": {
+        "state": "WA",
+        "date": "2027-01-18",
+        "hours": "9:00 to 17:00"
+      },
+      "canberra_offset_min": 660,
+      "state_offset_min": 480,
+      "diff_min": -180,
+      "overlap_canberra": "12:00 pm to 5:00 pm",
+      "overlap_state": "9:00 am to 2:00 pm",
+      "length_min": 300,
+      "label": "Narrow window",
+      "gap_sentence": "Canberra is 3 hours ahead of Perth on this date.",
+      "weekend": false
+    },
+    {
+      "inputs": {
+        "state": "WA",
+        "date": "2027-06-15",
+        "hours": "9:00 to 17:00"
+      },
+      "canberra_offset_min": 600,
+      "state_offset_min": 480,
+      "diff_min": -120,
+      "overlap_canberra": "11:00 am to 5:00 pm",
+      "overlap_state": "9:00 am to 3:00 pm",
+      "length_min": 360,
+      "label": "Wide window",
+      "gap_sentence": "Canberra is 2 hours ahead of Perth on this date.",
+      "weekend": false
+    },
+    {
+      "inputs": {
+        "state": "QLD",
+        "date": "2027-01-18",
+        "hours": "9:00 to 17:00"
+      },
+      "canberra_offset_min": 660,
+      "state_offset_min": 600,
+      "diff_min": -60,
+      "overlap_canberra": "10:00 am to 5:00 pm",
+      "overlap_state": "9:00 am to 4:00 pm",
+      "length_min": 420,
+      "label": "Wide window",
+      "gap_sentence": "Canberra is 1 hour ahead of Brisbane on this date.",
+      "weekend": false
+    },
+    {
+      "inputs": {
+        "state": "QLD",
+        "date": "2027-06-15",
+        "hours": "9:00 to 17:00"
+      },
+      "canberra_offset_min": 600,
+      "state_offset_min": 600,
+      "diff_min": 0,
+      "overlap_canberra": "9:00 am to 5:00 pm",
+      "overlap_state": "9:00 am to 5:00 pm",
+      "length_min": 480,
+      "label": "Wide window",
+      "gap_sentence": "Canberra and Brisbane are on the same time on this date.",
+      "weekend": false
+    },
+    {
+      "inputs": {
+        "state": "NT",
+        "date": "2027-01-18",
+        "hours": "8:00 to 16:00"
+      },
+      "canberra_offset_min": 660,
+      "state_offset_min": 570,
+      "diff_min": -90,
+      "overlap_canberra": "9:30 am to 5:00 pm",
+      "overlap_state": "8:00 am to 3:30 pm",
+      "length_min": 450,
+      "label": "Wide window",
+      "gap_sentence": "Canberra is 1 hour 30 minutes ahead of Darwin on this date.",
+      "weekend": false
+    },
+    {
+      "inputs": {
+        "state": "SA",
+        "date": "2027-04-03",
+        "hours": "9:00 to 17:00"
+      },
+      "canberra_offset_min": 660,
+      "state_offset_min": 630,
+      "diff_min": -30,
+      "overlap_canberra": "9:30 am to 5:00 pm",
+      "overlap_state": "9:00 am to 4:30 pm",
+      "length_min": 450,
+      "label": "Wide window",
+      "gap_sentence": "Canberra is 30 minutes ahead of Adelaide on this date.",
+      "weekend": true,
+      "note": "Saturday 3 Apr 2027, the day before daylight saving ends. 12:00 UTC is still before the changeover, so Canberra is on UTC+11. Weekend line applies."
+    },
+    {
+      "inputs": {
+        "state": "WA",
+        "date": "2027-01-18",
+        "hours": "10:00 to 18:00"
+      },
+      "canberra_offset_min": 660,
+      "state_offset_min": 480,
+      "diff_min": -180,
+      "overlap_canberra": "1:00 pm to 5:00 pm",
+      "overlap_state": "10:00 am to 2:00 pm",
+      "length_min": 240,
+      "label": "Narrow window",
+      "gap_sentence": "Canberra is 3 hours ahead of Perth on this date.",
+      "weekend": false
+    },
+    {
+      "inputs": {
+        "state": "WA",
+        "date": "2027-13-45",
+        "hours": "9:00 to 17:00"
+      },
+      "error": "Enter a date between 2020-01-01 and 2035-12-31",
+      "note": "Invalid calendar date: no results, no chart."
+    }
+  ]
+}

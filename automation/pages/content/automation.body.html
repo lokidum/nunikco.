@@ -1,0 +1,46 @@
+<section data-eyebrow="The pipeline" data-title="Six stages an enquiry passes before it becomes a contact or a task">
+  <p>Every enquiry takes the same road, and the road has a place for the awkward ones. Build these stages in order and the rest of your automation has clean data to work from.</p>
+  <ol>
+    <li><strong>Capture.</strong> Save the raw form first, with an id, before anything changes it. If the CRM is down, the raw copy still exists. In n8n an error workflow can alert a named person when a run fails.</li>
+    <li><strong>Clean.</strong> Trim and lower-case the email, strip spaces from the phone number, and mark what is missing or invalid. Never guess a missing field.</li>
+    <li><strong>Match.</strong> Look for an existing customer by email, then by phone. Do not match on names, because people write them differently. GoHighLevel has a setting that decides whether a new form submission updates an existing contact or creates another one, and n8n has a node that drops items it has already processed.</li>
+    <li><strong>Exception check.</strong> No way to reply, or no request, means a person looks at it. It never goes into the CRM as a contact on a guess.</li>
+    <li><strong>Approval.</strong> Merges and exceptions wait for a person. An n8n workflow can pause at a Wait node until a webhook call tells it to continue. If nobody approves, the item stays waiting. It does not proceed by default.</li>
+    <li><strong>Handover.</strong> A new enquiry becomes a contact and a deal. A duplicate becomes a note on the existing contact and deal, plus a task. An exception becomes a task. A text goes out only when consent was ticked and a mobile number was given.</li>
+  </ol>
+</section>
+
+<section data-eyebrow="Choosing" data-title="Workflow automation for small business: which handoffs to do first" data-layout="wide">
+  <p>Automate a handoff when it repeats, when its rule fits in one sentence, and when a mistake can be undone. Keep a person on anything that fails one of those three tests.</p>
+  <div class="ra-table"><table>
+    <thead><tr><th>Handoff</th><th>Automate it?</th><th>What stays with a person</th></tr></thead>
+    <tbody>
+      <tr><td>Web form to CRM contact</td><td>Yes, start here</td><td>Someone owns the review list of exceptions</td></tr>
+      <tr><td>Duplicate check</td><td>Automate the check only</td><td>Approving the merge, because a wrong merge mixes two customers' histories</td></tr>
+      <tr><td>Acknowledgement text</td><td>Yes, with consent recorded</td><td>You approve the wording once. Every real reply comes from a person</td></tr>
+      <tr><td>Rebooking reminders</td><td>Yes, once the interval is set</td><td>Phoning the customers who stay quiet. See <a href="/industries/trades/pest-control/">the rebooking loop for pest control</a></td></tr>
+      <tr><td>Quote price</td><td>No</td><td>The price is a judgement about the job</td></tr>
+      <tr><td>A complaint or an upset message</td><td>No</td><td>All of it</td></tr>
+      <tr><td>Refunds and payment disputes</td><td>No</td><td>All of it</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section data-eyebrow="Ownership" data-title="Nine questions about ownership, failure and consent">
+  <ul>
+    <li>Whose name are the CRM, n8n and phone number accounts in, and who holds the admin login?</li>
+    <li>Is there a written run sheet saying what each stage does and what to do when it stops?</li>
+    <li>Who gets the alert when a run fails, and what are they meant to do?</li>
+    <li>Can you see a log of what happened to each enquiry and why, as in the example above?</li>
+    <li>What waits for a person, and what happens when nobody approves it?</li>
+    <li>How are duplicates matched, and what stops a wrong merge?</li>
+    <li>Where is consent to text stored? The ACMA says you must be able to produce evidence of consent, and that your business stays liable when a provider sends for you.</li>
+    <li>Does the Privacy Act cover you? Most small businesses with turnover of $3 million or less are outside it, but some are covered, such as health service providers. Ask your adviser.</li>
+    <li>If you part ways with the builder, can you export your contacts, deals and workflows?</li>
+  </ul>
+</section>
+
+<section data-eyebrow="What we build" data-title="What we build with n8n and GoHighLevel, and where the prices are">
+  <p>We build automations with n8n workflows and GoHighLevel. Our suggestion is to start with one handoff, usually the enquiry pipeline above, and add others once that one is quiet. Whether it connects to your existing software depends on what that software allows. We check before we quote.</p>
+  <p>The example above is made up. It is not a client's system. Website prices are published: see <a href="/locations/canberra/#pricing">the price list</a> and <a href="/research/how-much-does-a-website-cost-australia/">what a website costs in Australia</a>. Automation is quoted after a short brief, which you can send at <a href="/contact/">the contact page</a> or talk through on a <a href="/book/">15 minute call</a>.</p>
+</section>

@@ -1,0 +1,49 @@
+{
+  "title": "Workflow Automation for Small Business | Nunik Co.",
+  "description": "For small business owners: which handoffs to automate first, a six-stage enquiry pipeline you can copy, and questions to ask any automation builder.",
+  "eyebrow": "Workflow automation",
+  "h1": "Automate the handoffs that cost you time",
+  "h1_em": null,
+  "intro": "Automate the handoff that repeats every week, follows a rule you can write in one sentence, and can be undone if it goes wrong. For most small businesses that is the enquiry between the web form and the CRM. Below are the stages, what stays with a person, and questions for any builder.",
+  "cta_label": "Map a workflow",
+  "service_name": "Workflow automation with n8n and GoHighLevel",
+  "service_type": "Workflow automation for small businesses",
+  "card_blurb": "Pick the first handoff to automate, with a safe enquiry pipeline you can copy.",
+  "demo": {
+    "name": "Enquiry-to-CRM pipeline",
+    "heading": "Send three enquiries through the pipeline and read what happened to each",
+    "lede": "One new enquiry, one duplicate and one incomplete go through the same stages and end in different places. Change the matching rule and the approval setting to see what slips through. The business and customers are made up."
+  },
+  "faq_heading": "Questions owners ask before automating a handoff",
+  "faq": [
+    {
+      "q": "Which task should I automate first?",
+      "a": "Pick the handoff that repeats every week, follows a rule you can say in one sentence, and can be undone if it goes wrong. For most small businesses that is moving an enquiry from the web form into the CRM with a duplicate check. Leave quoting, complaints and refunds with a person."
+    },
+    {
+      "q": "What should still be done by a person?",
+      "a": "Anything involving judgement or an upset customer: pricing a job, handling a complaint, deciding a refund. In a safe pipeline, merges of duplicate customers and incomplete enquiries also wait for a person to approve, and an unapproved item stays waiting rather than going through by default."
+    },
+    {
+      "q": "What happens when an automation breaks?",
+      "a": "Plan for it before it happens. Save the raw enquiry first so nothing is lost, and name one person who gets an alert when a run fails. n8n can run a separate error workflow for this. Ask any builder who receives the alert and what they are meant to do."
+    },
+    {
+      "q": "Do I need to worry about privacy law if I store enquiries in a CRM?",
+      "a": "It depends on your business. The OAIC says most small businesses with an annual turnover of $3 million or less are outside the Privacy Act, but some are covered, such as health service providers. This is general information, not legal advice, so ask your adviser which applies to you."
+    },
+    {
+      "q": "Do I have to use n8n and GoHighLevel?",
+      "a": "No. They are what we build with. Before you commit to any tool, ask whose name the accounts are in and whether you can export your contacts, deals and workflows. Whether it can connect to the software you already use depends on what that software allows."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "The [services overview](/services/) sets automation beside website and brand work, so you can choose which comes first.",
+    "[Pest control rebooking](/industries/trades/pest-control/) shows what runs after a job closes, where this page covers what runs when an enquiry arrives.",
+    "[Electricians separating urgent faults from planned jobs](/industries/trades/electrical/) face a routing choice at the very first stage of the pipeline.",
+    "[A website designed to capture clean enquiries](/services/web/) is where a pipeline gets its data, so the form decides how much cleaning is needed.",
+    "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers what happens before an enquiry is ever captured.",
+    "[Small business automations to set up first](/research/small-business-automations-to-set-up-first/) is a longer list of candidates beyond enquiries."
+  ]
+}

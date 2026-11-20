@@ -45,6 +45,7 @@ It prints `PROBLEM` lines and exits 1 if anything breaks a rule. The page lands 
 - `inputs`, `rules`, `sample_run` and `messages` are the contract with the demo builder. Be exact: option lists, defaults, how each result is worked out.
 - Add `"test_vectors"`: five to eight worked cases (the inputs and the exact expected results), including the awkward ones (month ends, empty or invalid input, the boundary of every rule). The demo builder turns them into unit tests, so work them out by hand and get them right.
 - Every step has a failure path (no reply, out of area, fully booked, wrong details).
+- You may add keys the example needs (a routing table, slot data, message templates, further vector lists) and use whatever input `type` describes the control (`choice`, `date`, `counter`, `toggle-set`, `list`). The demo builder reads every key literally.
 - `content/pest-control.workflow.json` is the reference for the level of detail expected.
 - Anything in `rules` that states a fact about the industry (an interval, a legal requirement) must also be in `sources.json`. If it is only an example value, say so in the rule ("example interval, the business sets its own").
 
@@ -72,6 +73,8 @@ An empty list is acceptable only when the page states no facts about the industr
   "service_name": "Pest control websites and rebooking automation",
   "service_type": "Website design and booking automation for pest control businesses",
   "card_blurb": "One sentence, under 110 characters, for the card on the hub page.",
+  "build_heading": "Pest control website design: what we build for repeat work",
+  "build_note": "One to three sentences, 75 words at most: what we would build for this workflow, in this page's own terms. No prices, terms or clients here; the build adds the studio's standard prices paragraph straight after it.",
   "demo": {
     "name": "Treatment reminder and rebooking",
     "heading": "A heading for the example section, specific to this page",
@@ -87,6 +90,7 @@ An empty list is acceptable only when the page states no facts about the industr
 }
 ```
 
+- `allowed_amounts`: optional list of dollar amounts on the page that are sourced facts and not our prices (for example `["$750"]` for a regulatory threshold). Each must be in `sources.json`.
 - `related`: three to six sentences. Link syntax is `[anchor](/path/)`. Every target must exist.
 - FAQ answers are plain text (no HTML). The same text is written into the page's structured data, so it must read well on its own.
 - Hubs, the industries index and the locations page use `children_heading` (and optional `children_eyebrow`, `children_lede`) instead of `faq`; their cards are generated from the registry and each child's `card_blurb` and `demo.name`. Do not write those cards yourself.
@@ -116,7 +120,7 @@ Semantic HTML only. Each block is a `<section>` with its own heading; the build 
 - Allowed tags: `section p ul ol li h3 h4 strong em a table thead tbody tr th td div span code br`.
 - Allowed classes: `ra-table`, `ra-stats`, `ra-stat`, `ra-fig`, `ra-lab`, `ra-pull`, `ra-takeaways`, `ra-label`, and `glass-card rounded-xl p-6 md:p-8 ra-card` for one call-out card. No other classes, no inline styles, no images, no scripts.
 - `data-layout="wide"` puts the heading above a full-width block (use it for tables). The default puts the heading on the left and the text on the right.
-- Three to five sections for a niche or city page, in this order: how the workflow runs step by step; what to prepare and what to ask any provider; what we build and what it costs (pointing at the published prices). Add a fourth only if the page needs it.
+- Two to four sections for a niche or city page: how the workflow runs step by step; what to prepare and what to ask any provider; and one more only if the page needs it. Do not write a "what we build" or prices section: that comes from `build_heading` and `build_note` in the JSON, followed by a standard prices paragraph the build adds to every page. Do not restate prices, GST, ownership, lock-in, the founder or which clients Nunik Co. has, anywhere in the body.
 - 450 to 800 words across the sections. Lists and tables over paragraphs where the content is a list.
 
 ## `<slug>.demo.html`

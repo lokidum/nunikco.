@@ -1,0 +1,48 @@
+{
+  "title": "Hotel Website Design and Direct Booking | Nunik Co.",
+  "description": "For hotel and motel owners: what a guest needs to see on a room page to book direct, a workflow you can copy, and questions for booking engine providers.",
+  "eyebrow": "Hotel websites",
+  "h1": "Help guests choose a room and book direct",
+  "h1_em": null,
+  "intro": "Hotel website design that wins direct bookings shows, for each room, the bed setup, how many it sleeps, the access features, the cancellation terms and one total price with compulsory fees. Below are the handoff to your booking engine, a sold-out fallback, and questions to ask any provider.",
+  "cta_label": "Check your direct booking path",
+  "service_name": "Hotel websites and direct-booking handoff",
+  "service_type": "Website design and booking handoff for hotels and accommodation providers",
+  "card_blurb": "A room comparison, a booking engine handoff and a sold-out enquiry, with questions for providers.",
+  "demo": {
+    "name": "Room comparison and direct-booking handoff",
+    "heading": "Compare three rooms, hand off to booking, or fall back to an enquiry",
+    "lede": "Pick dates, guests and an access need. The example compares three rooms side by side, shows the total, passes the choice to a simulated booking engine, and shows the sold-out fallback. The hotel and the rooms are made up."
+  },
+  "faq_heading": "Questions hotel owners ask about taking bookings direct",
+  "faq": [
+    {
+      "q": "Will a better website get guests to book direct instead of on a booking site?",
+      "a": "It can remove reasons to leave, but it cannot promise it. A guest who finds the bed setup, access features, total price and cancellation terms on your page does not need another site to check them. Compare your rooms page with the listing a guest would otherwise open, and fix whatever the other one answers better."
+    },
+    {
+      "q": "Do I have to show the price including fees?",
+      "a": "The ACCC says businesses must display a total price as a single figure, including taxes, duties and unavoidable or pre-selected extra fees. If you also show a part price, the total must be at least as prominent. Its guidance includes a serviced apartment example with a cleaning fee. Check the ACCC page for your case."
+    },
+    {
+      "q": "Can my website show availability without replacing my booking engine?",
+      "a": "Usually the website shows the rooms and passes the dates, guests and room to the engine, which keeps availability and payment. Whether it accepts that depends on the product. Cloudbeds documents a link with check-in and check-out parameters. Ask your provider for the equivalent and test the link before publishing."
+    },
+    {
+      "q": "How should I describe an accessible room?",
+      "a": "Describe what is physically there: floor and lift, step-free entry, shower type, bed setup. Avoid a bare label like \"accessible\", which tells a guest nothing. Ask your builder or an access consultant for measurements you can publish. Photos should match the words, and the enquiry form should ask what access the guest needs."
+    },
+    {
+      "q": "What should a guest see when the dates are sold out?",
+      "a": "Say so plainly, then offer the nearest dates that fit their party and access need, and an enquiry that reaches a person with the dates, party size and needs attached. State when you will reply. A blank results page sends the guest to another site."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[Restaurants measuring taps from search to a confirmed table](/industries/hospitality/restaurants/) face the same drop-off between choosing and confirming, with a table in place of a room.",
+    "[Salons stopping a long service from being booked into a short gap](/industries/hospitality/salons/) check duration against availability much as a hotel checks a minimum stay.",
+    "[Travel agencies collecting a multi-stop trip brief](/industries/hospitality/travel-agencies/) handle the enquiries a hotel gets when its dates are sold out.",
+    "[How fast to reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) bears on the sold-out enquiry, where the reply time is the product.",
+    "The [hospitality hub](/industries/hospitality/) compares tables, rooms and appointments, and the [web design service](/services/web/) covers what we build."
+  ]
+}

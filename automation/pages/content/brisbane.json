@@ -1,0 +1,49 @@
+{
+  "title": "Small Business Website Design Brisbane | Nunik Co.",
+  "description": "For Brisbane field businesses: a plan for moving a day's jobs when weather stops work, Queensland facts, and what a Canberra studio builds remotely.",
+  "eyebrow": "Small business website design Brisbane",
+  "h1": "Small business website design for Brisbane",
+  "h1_em": "That keeps customers informed when plans change.",
+  "intro": "Yes. Nunik Co. is based in Canberra, has no Brisbane office and builds small business websites for Queensland owners remotely. For field businesses, the part worth copying is a plan for the day weather stops work: which jobs move, who has room, and what each customer is told. Try it below.",
+  "cta_label": "Test one disrupted day",
+  "service_name": "Small business website design and customer messaging for Brisbane businesses",
+  "service_type": "Website design and job rescheduling automation for Brisbane small businesses, delivered remotely from Canberra",
+  "card_blurb": "Moving a day's jobs when weather stops work, and telling customers fast. We work from Canberra.",
+  "demo": {
+    "name": "Disrupted-day rescheduler",
+    "heading": "Mark a day as disrupted and watch the jobs move",
+    "lede": "A made-up schedule for three technicians. Mark the day disrupted and the example reassigns outdoor jobs by spare hours, skips weekends and Brisbane-area holidays, and drafts each customer's message. Nothing is sent or saved."
+  },
+  "faq_heading": "Questions Brisbane owners ask before hiring a Canberra studio",
+  "faq": [
+    {
+      "q": "Can a Canberra studio really build a site for a Brisbane business?",
+      "a": "Yes, because the work is a website and a booking and messaging setup, none of which needs an office visit. Nunik Co. has no Brisbane office and works with Queensland businesses remotely. You deal with the founder directly, by a short written brief at the contact page or a 15 minute call. Prices are published and you own the site once it is paid for."
+    },
+    {
+      "q": "What is the time difference between Brisbane and Canberra?",
+      "a": "Queensland does not use daylight saving, but the ACT does. In 2026 to 2027, Canberra is one hour ahead of Brisbane from 4 October 2026 until 4 April 2027, and on the same time for the rest of the year. A 10 am call in Brisbane in January is 11 am in Canberra. Check the time zone shown when you book."
+    },
+    {
+      "q": "Do I need consent to text customers when a job moves?",
+      "a": "Ask the ACMA or your adviser, because this is general information only. The ACMA says a message that offers, advertises or promotes a service must comply with spam laws, that you must be able to show evidence of consent, and that unsubscribe requests must be actioned within five working days. The safe habit is to record consent when the job is booked and include a stop option."
+    },
+    {
+      "q": "Should software decide whether it is safe to work?",
+      "a": "No. That call stays with you or your supervisor. The example only starts once a person marks the day. Weather warnings come from the Bureau of Meteorology, and Brisbane City Council's Flood Awareness Map shows flood probability but not the depth or speed of flood water. Neither tells you a particular job is safe, so keep your own safety procedure."
+    },
+    {
+      "q": "Which days should a rescheduler skip in Brisbane?",
+      "a": "Weekends and public holidays. Queensland's list includes the Royal Queensland Show day, which applies to the Brisbane area only: Wednesday 12 August 2026 and Wednesday 11 August 2027. Other holidays apply statewide. Check the Queensland Government public holidays page each year and load the dates your technicians actually work around into the schedule."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[Melbourne's fully-booked fallback](/locations/melbourne/) covers the same moment from the other side, what a customer sees when there is no room at all.",
+    "[Landscapers deciding which projects are worth a site visit](/industries/trades/landscaping/) also run outdoor work that weather can stop.",
+    "[Pest control rebooking](/industries/trades/pest-control/) shows how a completed job sets its own follow-up and the consent record behind the text.",
+    "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers the stage before a job is on the board.",
+    "[How fast to reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) goes with the same question for new enquiries.",
+    "The [locations hub](/locations/) lists every city we have written for."
+  ]
+}

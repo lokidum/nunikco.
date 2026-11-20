@@ -1,0 +1,48 @@
+{
+  "title": "Brand Identity Design for Small Business | Nunik Co.",
+  "description": "For small business owners: what a brand identity job should hand over, how your team uses it in week one, and questions to ask any designer.",
+  "eyebrow": "Brand identity design",
+  "h1": "A brand your team can actually use",
+  "h1_em": null,
+  "intro": "Brand identity design for small business should end with files and rules your team can use without calling the designer: logo versions, tested colour pairings, fonts, editable templates and a sign-off list. Below is a sample kit to inspect, the first week of using one, and questions to ask any designer.",
+  "cta_label": "Request a brand scope",
+  "service_name": "Brand identity design and handover kits",
+  "service_type": "Brand identity design for small businesses",
+  "card_blurb": "A brand kit your team can use: logo versions, colours, type, templates and the rules for each.",
+  "demo": {
+    "name": "Brand handover kit viewer",
+    "heading": "Inspect each part of a brand kit and read the rule that goes with it",
+    "lede": "Switch between the logo, colour, type, templates and sign-off of a sample kit. The colours, fonts and wordmark are our own. The usage rules are examples, and nothing you choose is sent or saved."
+  },
+  "faq_heading": "Questions owners ask before commissioning a brand",
+  "faq": [
+    {
+      "q": "What do I actually get from a brand identity job?",
+      "a": "A good job hands over files and rules, not only a logo. Our Tech Pack has primary and secondary logo marks in SVG, PNG and PDF, a colour palette with hex, RGB, CMYK and Pantone values, a type system, an icon library, templates for menus, flyers and business cards, social templates with a grid, and usage guidelines as a single PDF. Whoever you hire, check the list against the quote."
+    },
+    {
+      "q": "Who owns the logo once I have paid for it?",
+      "a": "Not automatically you. The Law Handbook, an Australian legal guide, says paying for a work does not by itself mean you own its copyright, and that an assignment must be in writing and signed by the person assigning it. Ask any designer for that assignment before work starts. If you are weighing us, put the question in your brief and ask for the answer in writing before you pay. This is general information, not legal advice."
+    },
+    {
+      "q": "Do I need a trade mark as well as a registered business name?",
+      "a": "They do different jobs. IP Australia says a registered business name only stops someone registering an identical or nearly identical business name, while a registered trade mark can protect a logo. Business Queensland adds that registering a trade mark is a choice, not an obligation. Search IP Australia's free TM Checker first, and ask an intellectual property professional about your own case."
+    },
+    {
+      "q": "How long does a brand build take?",
+      "a": "Four to eight weeks from kickoff to delivery. Discovery and direction take weeks one and two, design rounds weeks three to five, and final files and templates fill the closing weeks. Ask any designer for their own timeline in writing, and ask what happens to it if feedback arrives late."
+    },
+    {
+      "q": "Can you redo an existing brand, and will you show my team how to use it?",
+      "a": "Yes to both. A rebrand starts with an audit of what is working and what is not, so we keep what is right and rebuild what is dragging the business backwards. Every Tech Pack ships with usage guidelines and a short Loom, and a brand training session is a separate engagement."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[The services overview](/services/) puts brand work next to web and automation, so you can see what each one covers.",
+    "[Choosing the size of a website](/services/web/) is the next decision, because the site is where the logo, palette and type rules get used every day.",
+    "[Choosing which repeated handoff to automate first](/services/automation/) applies the same idea to follow-ups: one written rule replaces a habit.",
+    "[The Adelaide Confident Driving Academy case study](/research/case-study-adelaide-confident-driving-academy/) covers the rebrand, domain move and WhatsApp booking site we have published.",
+    "[What a website costs in Australia](/research/how-much-does-a-website-cost-australia/) gives the published prices that sit beside the logo price on this page."
+  ]
+}

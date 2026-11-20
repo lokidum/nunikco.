@@ -1,0 +1,92 @@
+[
+ {
+  "sentence": "A quote is written and itemised.",
+  "where": "body",
+  "url": "https://www.nsw.gov.au/legal-and-justice/consumer-rights-and-protection/be-a-smart-consumer/choosing-a-removalist",
+  "supports": "NSW Government, Choosing a removalist: \"Always ask for a written quote before hiring a removalist company.\" and \"Make sure the quote is itemised and the removalist can account for every charge.\""
+ },
+ {
+  "sentence": "Is the household inventory in the contract?",
+  "where": "body",
+  "url": "https://www.nsw.gov.au/legal-and-justice/consumer-rights-and-protection/be-a-smart-consumer/choosing-a-removalist",
+  "supports": "The contract should include \"a household inventory of goods being moved\"."
+ },
+ {
+  "sentence": "Pick-up and delivery addresses, dates and times, how payment is made and what happens on a delay go in writing.",
+  "where": "workflow",
+  "url": "https://www.nsw.gov.au/legal-and-justice/consumer-rights-and-protection/be-a-smart-consumer/choosing-a-removalist",
+  "supports": "The contract should include \"the pick-up and delivery address, dates and times of the move\", \"how payment is to be made, for example, whether payment is required to be upfront\" and \"whether there are any extra costs for storage in the event of delays.\""
+ },
+ {
+  "sentence": "Is the price based on time or on quantity?",
+  "where": "body",
+  "url": "https://www.qld.gov.au/community/fair-trading/consumer-rights-complaints-and-scams/buying-products-and-services/buying-services/using-a-removalist",
+  "supports": "Queensland Government, Using a removalist: ask \"if the cost is based on the time it takes or the quantity of goods.\""
+ },
+ {
+  "sentence": "Where does the journey cost start and end?",
+  "where": "body",
+  "url": "https://www.qld.gov.au/community/fair-trading/consumer-rights-complaints-and-scams/buying-products-and-services/buying-services/using-a-removalist",
+  "supports": "Ask \"where they deem the cost of the journey to start and end.\""
+ },
+ {
+  "sentence": "Is payment required upfront?",
+  "where": "body",
+  "url": "https://www.qld.gov.au/community/fair-trading/consumer-rights-complaints-and-scams/buying-products-and-services/buying-services/using-a-removalist",
+  "supports": "\"Upfront payments can be risky. Try to find a removalist who doesn't ask for one.\""
+ },
+ {
+  "sentence": "Is payment required upfront?",
+  "where": "body",
+  "url": "https://www.nsw.gov.au/legal-and-justice/consumer-rights-and-protection/be-a-smart-consumer/choosing-a-removalist",
+  "supports": "The contract should say \"whether payment is required to be upfront\"."
+ },
+ {
+  "sentence": "Is there an extra cost for storage if the move is delayed?",
+  "where": "body",
+  "url": "https://www.qld.gov.au/community/fair-trading/consumer-rights-complaints-and-scams/buying-products-and-services/buying-services/using-a-removalist",
+  "supports": "Ask \"if there's extra cost for storage in the event of delays on moving day.\""
+ },
+ {
+  "sentence": "Is there a card surcharge?",
+  "where": "body",
+  "url": "https://www.qld.gov.au/community/fair-trading/consumer-rights-complaints-and-scams/buying-products-and-services/buying-services/using-a-removalist",
+  "supports": "Ask \"what the surcharge cost is for using a credit card or debit card.\""
+ },
+ {
+  "sentence": "What is and is not included, such as packing and unpacking?",
+  "where": "body",
+  "url": "https://www.qld.gov.au/community/fair-trading/consumer-rights-complaints-and-scams/buying-products-and-services/buying-services/using-a-removalist",
+  "supports": "Ask \"what is or isn't included in the price (such as packing and unpacking).\""
+ },
+ {
+  "sentence": "Removalists are not required by law to provide insurance for property during a move, according to NSW Government guidance.",
+  "where": "body",
+  "url": "https://www.nsw.gov.au/legal-and-justice/consumer-rights-and-protection/be-a-smart-consumer/choosing-a-removalist",
+  "supports": "\"Removalists are not required by law to provide insurance for your property during a move.\" and \"It is recommended that you get your own insurance for your move.\""
+ },
+ {
+  "sentence": "Removalists accredited with the Australian Furniture Removers Association can provide transit insurance.",
+  "where": "body",
+  "url": "https://www.nsw.gov.au/legal-and-justice/consumer-rights-and-protection/be-a-smart-consumer/choosing-a-removalist",
+  "supports": "Removalists accredited with AFRA \"can provide transit insurance for all goods being moved.\""
+ },
+ {
+  "sentence": "Customers are told to prepare an inventory, take photos and note scratches before the move.",
+  "where": "faq",
+  "url": "https://www.qld.gov.au/community/fair-trading/consumer-rights-complaints-and-scams/buying-products-and-services/buying-services/using-a-removalist",
+  "supports": "Queensland Government: prepare an inventory, \"noting any scratches or dents,\" and take photos of items and boxes."
+ },
+ {
+  "sentence": "Customers have the same consumer rights as with any other service provider; service providers must use an acceptable level of care and skill.",
+  "where": "faq",
+  "url": "https://www.accc.gov.au/consumers/buying-products-and-services/consumer-guarantees",
+  "supports": "ACCC, Consumer guarantees: \"Service providers must carry out all services using an acceptable level of care and skill.\""
+ },
+ {
+  "sentence": "Consumer Affairs Victoria tells customers not to choose only the cheapest quote and to ask how fragile items will be transported.",
+  "where": "faq",
+  "url": "https://www.consumer.vic.gov.au/latest-news/my-moovers-ajanvi-pty-ltd-media-release",
+  "supports": "Consumer Affairs Victoria media release: \"Don't just choose the cheapest quote\", ask how important or fragile items will be transported, and you have the same consumer rights as with any other service provider."
+ }
+]

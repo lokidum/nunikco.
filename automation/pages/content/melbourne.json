@@ -1,0 +1,49 @@
+{
+  "title": "Small Business Website Design Melbourne | Nunik Co.",
+  "description": "For Melbourne venues and appointment businesses: what your site should offer when you are booked out, Victorian points to check, and published prices.",
+  "eyebrow": "Small business website design Melbourne",
+  "h1": "Small business website design for Melbourne",
+  "h1_em": "That keeps taking bookings when you are full.",
+  "intro": "Yes. Nunik Co. is based in Canberra, has no office in Melbourne and builds sites for Melbourne businesses remotely, on the same clock all year. When you are booked out, a good site offers the next free time, a waitlist position, walk-in guidance and access details. Below: the steps, Victorian points to check, and prices.",
+  "cta_label": "Test a booking on your phone",
+  "service_name": "Website design and booking automation for Melbourne businesses",
+  "service_type": "Website design and booking automation for venues and appointment businesses in Melbourne",
+  "card_blurb": "A Canberra studio working remotely: what your site offers when you are booked out, and the Victorian points.",
+  "demo": {
+    "name": "Fully-booked fallback",
+    "heading": "Fill a Friday evening and see what the customer is offered instead of a dead end",
+    "lede": "Pick a party size, a time and an access need, then choose what the customer does next. The example shows the nearest times, a waitlist position, walk-in guidance and access details. The venue, the numbers and the customers are made up."
+  },
+  "faq_heading": "Questions Melbourne owners ask before hiring a studio in another city",
+  "faq": [
+    {
+      "q": "Do you have an office in Melbourne, and can we meet in person?",
+      "a": "No. Nunik Co. is based in Canberra and has no office in Melbourne. We work with Melbourne businesses remotely, and you deal with the founder. Canberra and Victoria keep the same clocks all year, so there is no time difference. Start with a short written brief or book a 15 minute call."
+    },
+    {
+      "q": "What should my website do when I am fully booked?",
+      "a": "Never stop at \"fully booked\". Show the nearest earlier and later times in the customer's own window, a waitlist with a position and a cap, what walking in means and when the door list opens, and your access details. The worked example on this page runs all four with made-up numbers."
+    },
+    {
+      "q": "Can I charge a deposit to hold a table or appointment?",
+      "a": "Consumer Affairs Victoria's guidance for tourism businesses says deposits above 10 per cent of the total cost of a booking may be treated as prepayments, and recommends a written cancellation policy. That page is written for tourism, so ask Consumer Affairs Victoria whether it applies to your kind of booking."
+    },
+    {
+      "q": "How do I show access details without promising a table I may not have?",
+      "a": "Show the entrance, seating and toilet details on the booking page before anyone asks, and say plainly how many tables have wheelchair space. Let the customer join a waitlist for one when none is free. The Australian Human Rights Commission's 2025 guidelines point to WCAG 2.2 Level AA for the page itself."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "Prices are published. A small business website starts from $1,250, a 6 to 15 page business website is $2,400, and hosting and support is $45 a month. We are not registered for GST, so nothing is added. You own the site and the domain once paid, with no lock-in contract. Automation is quoted after a short brief."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[A restaurant counting taps from search to a confirmed table](/industries/hospitality/restaurants/) covers the booking path before a night fills up, which this page picks up once it has.",
+    "[Salons fitting a two-hour colour into a short gap](/industries/hospitality/salons/) also run out of time, but their limit is appointment length, not seats.",
+    "[Hotels getting guests to book direct](/industries/hospitality/hotels/) face a different version of the same booked-out question, with rooms and nights instead of covers.",
+    "[Our Sydney page](/locations/sydney/) covers a service area spread across a city, where this page deals with a fixed room and a peak hour.",
+    "[How fast to reply to a new lead](/research/how-fast-should-you-reply-to-a-lead/) applies to anyone who lands on your waitlist.",
+    "The [locations page](/locations/) lists the other capital cities we work with remotely."
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "sentence": "Brisbane is on Australian Eastern Standard Time all year, because Queensland does not use daylight saving.",
+    "where": "body",
+    "url": "https://www.nsw.gov.au/about-nsw/daylight-saving",
+    "supports": "NSW Government, Daylight saving: lists Queensland, Western Australia and the Northern Territory as the places that do not observe it."
+  },
+  {
+    "sentence": "Canberra moves one hour forward from 4 October 2026 to 4 April 2027, so it is one hour ahead of Brisbane in that period and on the same time the rest of the year.",
+    "where": "body",
+    "url": "https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving",
+    "supports": "ACT Government: \"In 2026, daylight saving starts at 2am on Sunday 4 October 2026.\" The ACT follows the same dates as New South Wales, Victoria, South Australia and Tasmania."
+  },
+  {
+    "sentence": "Daylight saving ends on Sunday 4 April 2027 (3am, clocks back one hour).",
+    "where": "body",
+    "url": "https://www.nsw.gov.au/about-nsw/daylight-saving",
+    "supports": "NSW Government, Daylight saving: end date Sunday 4 April 2027, 3am AEDT back to 2am; the ACT uses the same dates as NSW."
+  },
+  {
+    "sentence": "The Royal Queensland Show holiday applies to the Brisbane area only: Wednesday 12 August 2026 and Wednesday 11 August 2027.",
+    "where": "body",
+    "url": "https://www.qld.gov.au/recreation/travel/holidays/public",
+    "supports": "Queensland Government, Public holidays: lists \"Royal Queensland Show (Brisbane area only)\" on Wednesday 12 August 2026 and Wednesday 11 August 2027."
+  },
+  {
+    "sentence": "Australia Day falls on Tuesday 26 January 2027 in Queensland.",
+    "where": "workflow",
+    "url": "https://www.qld.gov.au/recreation/travel/holidays/public",
+    "supports": "Queensland Government, Public holidays: Australia Day, Tuesday 26 January 2027."
+  },
+  {
+    "sentence": "Brisbane City Council's Flood Awareness Map shows the probability of flooding from creek, river and storm tide, and the impact of overland flow, but not the depth or speed of flood water.",
+    "where": "body",
+    "url": "https://www.brisbane.qld.gov.au/community-and-safety/community-safety/disasters-and-emergencies/be-prepared/flooding-in-brisbane/flood-awareness-map",
+    "supports": "Brisbane City Council: \"an awareness tool to display the probability of a flood occurring from one or more sources including creek, river and storm tide\" and \"The Flood Awareness Map does not provide information about the depth or speed of flood water.\""
+  },
+  {
+    "sentence": "Business Queensland says your staff and customers need to know how a storm has affected your business, and to check Queensland weather warnings from the Bureau of Meteorology.",
+    "where": "body",
+    "url": "https://www.business.qld.gov.au/running-business/natural-disaster/disaster-hub/severe-storm",
+    "supports": "Business Queensland: \"Your staff and customers need to know how the storm has impacted your business.\" and \"Check Queensland weather warnings from the Bureau of Meteorology.\""
+  },
+  {
+    "sentence": "The Queensland Building and Construction Commission (QBCC) is the Queensland regulator that licenses building and construction contractors.",
+    "where": "body",
+    "url": "https://www.qbcc.qld.gov.au/",
+    "supports": "QBCC home page: licensing of contractors, owner-builder permits, plumbing and pool safety regulation and complaints are listed among its services."
+  },
+  {
+    "sentence": "The ACMA says a message that offers, advertises or promotes a product or service must comply with spam laws, and that you must be able to produce evidence of consent if asked.",
+    "where": "faq",
+    "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+    "supports": "\"If your message offers, advertises or promotes a product or service, it must comply with spam laws.\" and \"You must be able to produce the evidence of consent if asked by the ACMA.\""
+  },
+  {
+    "sentence": "The same fact sheet says unsubscribe requests must be actioned within five working days and that your business stays liable when another provider sends for you.",
+    "where": "faq",
+    "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+    "supports": "Fact sheet: unsubscribe \"is actioned within 5 working days\"; \"Your business is liable, and you cannot outsource your risk.\""
+  },
+  {
+    "sentence": "Example holidays in the rescheduler: Tuesday 26 January 2027 (Australia Day) and Wednesday 11 August 2027 (Royal Queensland Show, Brisbane area only).",
+    "where": "demo",
+    "url": "https://www.qld.gov.au/recreation/travel/holidays/public",
+    "supports": "Queensland Government, Public holidays, 2027 list."
+  },
+  {
+    "sentence": "Prices: small business website from $1,250, 6 to 15 pages $2,400, hosting and support $45 a month.",
+    "where": "body",
+    "url": "https://nunik.co/locations/canberra/#pricing",
+    "supports": "Nunik Co. published price list (RULES.md section 2)."
+  }
+]

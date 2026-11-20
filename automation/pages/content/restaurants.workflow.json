@@ -1,0 +1,480 @@
+{
+  "slug": "restaurants",
+  "buyer_decision": "How many taps does it take a diner to get from finding us to a confirmed table?",
+  "demo_name": "Menu-to-table walkthrough",
+  "interaction": "phone-frame screen walkthrough with a running tap counter",
+  "example_business": "Example Bistro",
+  "actors": [
+    "diner",
+    "host or front of house",
+    "owner or manager"
+  ],
+  "inputs": [
+    {
+      "id": "entry",
+      "label": "How the diner gets from the map listing to the booking",
+      "type": "choice",
+      "options": [
+        "Reserve button on the map listing",
+        "Menu link on the map listing",
+        "Website home page first"
+      ],
+      "default": "Menu link on the map listing",
+      "note": "Route A, B or C in the rules. Decides which screens the phone shows and the taps spent before the booking screen."
+    },
+    {
+      "id": "party",
+      "label": "Party size",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "default": "4",
+      "note": "Whole numbers as text. Parties above the online limit (example: 6) go to a group enquiry instead of a time."
+    },
+    {
+      "id": "party_control",
+      "label": "Party size control on the booking screen",
+      "type": "choice",
+      "options": [
+        "Row of size buttons",
+        "Plus and minus stepper"
+      ],
+      "default": "Row of size buttons",
+      "note": "The booking screen opens on a party of 2 (example default)."
+    },
+    {
+      "id": "day",
+      "label": "Day",
+      "type": "choice",
+      "options": [
+        "Tonight",
+        "Another day"
+      ],
+      "default": "Tonight",
+      "note": "The booking screen opens on tonight."
+    },
+    {
+      "id": "time",
+      "label": "Time the diner picks",
+      "type": "choice",
+      "options": [
+        "6:00 pm",
+        "7:30 pm",
+        "8:30 pm"
+      ],
+      "default": "7:30 pm",
+      "note": "Example times. Display only: every time costs one tap."
+    },
+    {
+      "id": "details",
+      "label": "Contact details",
+      "type": "choice",
+      "options": [
+        "Phone autofill fills name and mobile",
+        "Diner types name and mobile"
+      ],
+      "default": "Phone autofill fills name and mobile",
+      "note": "Typing is not counted, only the tap into each field."
+    },
+    {
+      "id": "allergen_question",
+      "label": "Does the diner have an allergen question?",
+      "type": "choice",
+      "options": [
+        "No allergen question",
+        "Diner has an allergen question"
+      ],
+      "default": "No allergen question"
+    },
+    {
+      "id": "allergen_info",
+      "label": "Where allergen information sits on the site",
+      "type": "choice",
+      "options": [
+        "Link on the menu screen",
+        "Not on the website"
+      ],
+      "default": "Link on the menu screen",
+      "note": "Only matters when the diner has an allergen question."
+    }
+  ],
+  "routes": {
+    "A": {
+      "entry": "Reserve button on the map listing",
+      "entry_taps": 1,
+      "screens": [
+        "Map listing",
+        "Time and party size",
+        "Confirmation"
+      ],
+      "note": "The menu screen is skipped."
+    },
+    "B": {
+      "entry": "Menu link on the map listing",
+      "entry_taps": 2,
+      "screens": [
+        "Map listing",
+        "Menu",
+        "Time and party size",
+        "Confirmation"
+      ],
+      "note": "Tap Menu on the listing, then Book a table on the menu."
+    },
+    "C": {
+      "entry": "Website home page first",
+      "entry_taps": 3,
+      "screens": [
+        "Map listing",
+        "Website home page",
+        "Menu",
+        "Time and party size",
+        "Confirmation"
+      ],
+      "note": "Tap Website, then Menu, then Book a table."
+    }
+  },
+  "rules": [
+    "R1. Example values the business sets, not industry facts: venue Example Bistro; opening hours Tuesday to Sunday 5 pm to 10 pm, closed Monday; times offered 6:00 pm, 7:30 pm and 8:30 pm; booking screen opens on a party of 2 and on tonight; online party limit 6; the three routes below. The page must label all of these as examples.",
+    "R2. Entry taps by route: A (Reserve button) = 1, B (Menu link) = 2, C (Website home page first) = 3. Screens shown by route are in `routes`.",
+    "R3. Party taps. Row of size buttons: 0 if party is 2 (already selected), otherwise 1. Plus and minus stepper: the absolute difference between party and 2, one tap per step.",
+    "R4. Day taps: 0 for Tonight, 1 for Another day (one tap on the date strip).",
+    "R5. Details taps: 0 when phone autofill fills the fields, 2 when the diner types (one tap into the name field, one into the mobile field). Typing itself is not counted.",
+    "R6. Allergen taps. Only when the diner has an allergen question. If allergen information is a link on the menu screen: 3 taps on route A (open the menu from the booking screen, open the allergen list, go back), 1 tap on routes B and C (open the allergen list from the menu screen they already pass). If it is not on the website: 0 taps and the result is flagged 'allergen question unresolved: the diner has to phone or ask when they arrive'. With no allergen question the allergen taps are 0.",
+    "R7. Time tap: party of 6 or fewer gets the three example times and spends 1 tap choosing one. Party of 7 or more is above the online limit: no times are offered and no time tap is spent.",
+    "R8. Final tap: 1. For party of 6 or fewer it is 'Confirm booking' and the diner reaches the Confirmation screen (route 'booked'). For party of 7 or more it is 'Send group enquiry' and the diner reaches the Group enquiry received screen (route 'enquiry'). Both are simulated on screen; nothing is sent.",
+    "R9. Total taps = entry taps + allergen taps + party taps + day taps + time tap + details taps + final tap, where the time tap is 0 on the enquiry route.",
+    "R10. Fewest taps for the same choices = the lowest total when the entry is changed to each of routes A, B and C with every other input unchanged. Taps saved = total minus fewest. Show 'Taps saved by the best route: n' (0 when the chosen route is already the lowest; if routes tie, any of them counts as best).",
+    "R11. The tap counter shows a running count as the visitor moves through the screens: after each screen it shows the taps spent so far, and the last screen shows the total. The counter counts what R2 to R8 say, in the order the screens appear, with allergen taps added on the screen where they happen (menu screen on B and C, booking screen on A).",
+    "R12. Where information sits. Opening hours appear on the map listing and as a line on the booking screen. Allergen information appears as a link on the menu screen (when 'Link on the menu screen'). The demo shows these as labelled markers on the phone screens. The demo gives no allergy advice and states no allergen content for any dish.",
+    "R13. Fixed line on the allergen marker: 'Check your state food authority for what applies to your menu.' The demo must not state that any law requires a specific web page or format.",
+    "R14. The demo sends, saves and requests nothing. Confirm and Send are simulated on screen. The venue, the party and the numbers are made up and there is no real phone number, address or booking system."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "A diner searches for a venue or a type of food and opens the map listing.",
+      "customer_sees": "Name, opening hours, a Menu link and a Reserve button on the listing.",
+      "staff_see": "Nothing yet.",
+      "failure_path": "The hours on the listing are wrong or the Reserve button is missing: the diner phones, tries another venue, or arrives to a closed door. The owner checks the listing's hours and links on a set day each month."
+    },
+    {
+      "n": 2,
+      "trigger": "The diner taps Menu (route B or C) or goes straight to Reserve (route A).",
+      "customer_sees": "A menu page they can read on a phone, a line for allergen information with a link, and a Book a table button.",
+      "staff_see": "Nothing yet.",
+      "failure_path": "The diner has an allergen question and finds nothing on the page: they phone or ask when they arrive. The workflow flags this so it can be fixed."
+    },
+    {
+      "n": 3,
+      "trigger": "The diner taps Book a table.",
+      "customer_sees": "One screen with party size, day and the times that are free, opened on a party of 2 and tonight.",
+      "staff_see": "Nothing yet.",
+      "failure_path": "Party above the online limit: no times are shown, the screen switches to a group enquiry. A time that is full is shown as full, not tappable."
+    },
+    {
+      "n": 4,
+      "trigger": "The diner taps a time and then Confirm booking.",
+      "customer_sees": "A confirmation screen and a confirmation text or email with the venue name, day, time, party size and how to change it.",
+      "staff_see": "The booking appears in the reservation book with party size, time and any note.",
+      "failure_path": "Two diners go for the last table at once: the second sees the time as taken and is offered the next free times. Ask any provider whether a time is held while the diner finishes."
+    },
+    {
+      "n": 5,
+      "trigger": "A group enquiry is sent for a party above the online limit.",
+      "customer_sees": "A screen saying the venue will reply about their group, and what details were passed on.",
+      "staff_see": "An enquiry in the inbox with party size, day and contact details, to answer by hand.",
+      "failure_path": "Nobody answers: the enquiry stays on the manager's open list and is rechecked each morning."
+    },
+    {
+      "n": 6,
+      "trigger": "The day before or the day of the booking.",
+      "customer_sees": "A reminder with a way to change or cancel.",
+      "staff_see": "Changes and cancellations update the reservation book.",
+      "failure_path": "The diner does not arrive: the table is released after the hold time the venue sets, and the no-show is recorded."
+    }
+  ],
+  "states": [
+    "browsing",
+    "booking",
+    "confirmed",
+    "enquiry_sent"
+  ],
+  "state_changes": {
+    "browsing": "The diner is on the listing, the website or the menu",
+    "booking": "The diner is on the booking screen",
+    "confirmed": "Confirm booking tapped, booking is in the book",
+    "enquiry_sent": "Group enquiry tapped, the manager replies by hand"
+  },
+  "sample_run": {
+    "business": "Example Bistro",
+    "inputs": {
+      "entry": "Menu link on the map listing",
+      "party": "4",
+      "party_control": "Row of size buttons",
+      "day": "Tonight",
+      "time": "7:30 pm",
+      "details": "Phone autofill fills name and mobile",
+      "allergen_question": "No allergen question",
+      "allergen_info": "Link on the menu screen"
+    },
+    "screens": [
+      "Map listing",
+      "Menu",
+      "Time and party size",
+      "Confirmation"
+    ],
+    "running_count": [
+      "Map listing: 1 tap (Menu)",
+      "Menu: 2 taps (Book a table)",
+      "Time and party size: 3 taps (party of 4), 4 taps (7:30 pm), 5 taps (Confirm booking)",
+      "Confirmation: total 5 taps"
+    ],
+    "results": {
+      "total_taps": 5,
+      "parts": {
+        "entry": 2,
+        "allergen": 0,
+        "party": 1,
+        "day": 0,
+        "time": 1,
+        "details": 0,
+        "final": 1
+      },
+      "fewest_taps": 4,
+      "best_route": "Reserve button on the map listing",
+      "taps_saved": 1,
+      "route": "booked",
+      "allergen_flag": "none"
+    },
+    "alternates": {
+      "reserve_button_party_2": {
+        "inputs_changed": "entry = Reserve button, party = 2",
+        "total_taps": 3,
+        "taps_saved": 0
+      },
+      "group_of_8": {
+        "inputs_changed": "party = 8, stepper",
+        "total_taps": 9,
+        "route": "enquiry"
+      },
+      "allergen_not_on_site": {
+        "inputs_changed": "allergen question yes, info not on website",
+        "total_taps": 5,
+        "flag": "allergen question unresolved: the diner has to phone or ask when they arrive"
+      }
+    }
+  },
+  "test_vectors": [
+    {
+      "inputs": {
+        "entry": "Menu link on the map listing",
+        "party": "4",
+        "party_control": "Row of size buttons",
+        "day": "Tonight",
+        "time": "7:30 pm",
+        "details": "Phone autofill fills name and mobile",
+        "allergen_question": "No allergen question",
+        "allergen_info": "Link on the menu screen"
+      },
+      "expected": {
+        "total_taps": 5,
+        "fewest_taps": 4,
+        "taps_saved": 1,
+        "route": "booked",
+        "allergen_unresolved": false
+      }
+    },
+    {
+      "inputs": {
+        "entry": "Reserve button on the map listing",
+        "party": "2",
+        "party_control": "Row of size buttons",
+        "day": "Tonight",
+        "time": "7:30 pm",
+        "details": "Phone autofill fills name and mobile",
+        "allergen_question": "No allergen question",
+        "allergen_info": "Link on the menu screen"
+      },
+      "expected": {
+        "total_taps": 3,
+        "fewest_taps": 3,
+        "taps_saved": 0,
+        "route": "booked",
+        "allergen_unresolved": false
+      }
+    },
+    {
+      "inputs": {
+        "entry": "Website home page first",
+        "party": "6",
+        "party_control": "Plus and minus stepper",
+        "day": "Another day",
+        "time": "7:30 pm",
+        "details": "Diner types name and mobile",
+        "allergen_question": "No allergen question",
+        "allergen_info": "Link on the menu screen"
+      },
+      "expected": {
+        "total_taps": 12,
+        "fewest_taps": 10,
+        "taps_saved": 2,
+        "route": "booked",
+        "allergen_unresolved": false
+      }
+    },
+    {
+      "inputs": {
+        "entry": "Reserve button on the map listing",
+        "party": "3",
+        "party_control": "Row of size buttons",
+        "day": "Tonight",
+        "time": "7:30 pm",
+        "details": "Phone autofill fills name and mobile",
+        "allergen_question": "Diner has an allergen question",
+        "allergen_info": "Link on the menu screen"
+      },
+      "expected": {
+        "total_taps": 7,
+        "fewest_taps": 6,
+        "taps_saved": 1,
+        "route": "booked",
+        "allergen_unresolved": false
+      }
+    },
+    {
+      "inputs": {
+        "entry": "Menu link on the map listing",
+        "party": "8",
+        "party_control": "Plus and minus stepper",
+        "day": "Tonight",
+        "time": "7:30 pm",
+        "details": "Phone autofill fills name and mobile",
+        "allergen_question": "No allergen question",
+        "allergen_info": "Link on the menu screen"
+      },
+      "expected": {
+        "total_taps": 9,
+        "fewest_taps": 8,
+        "taps_saved": 1,
+        "route": "enquiry",
+        "allergen_unresolved": false
+      }
+    },
+    {
+      "inputs": {
+        "entry": "Menu link on the map listing",
+        "party": "1",
+        "party_control": "Plus and minus stepper",
+        "day": "Tonight",
+        "time": "7:30 pm",
+        "details": "Phone autofill fills name and mobile",
+        "allergen_question": "Diner has an allergen question",
+        "allergen_info": "Not on the website"
+      },
+      "expected": {
+        "total_taps": 5,
+        "fewest_taps": 4,
+        "taps_saved": 1,
+        "route": "booked",
+        "allergen_unresolved": true
+      }
+    },
+    {
+      "inputs": {
+        "entry": "Website home page first",
+        "party": "7",
+        "party_control": "Row of size buttons",
+        "day": "Another day",
+        "time": "7:30 pm",
+        "details": "Diner types name and mobile",
+        "allergen_question": "Diner has an allergen question",
+        "allergen_info": "Link on the menu screen"
+      },
+      "expected": {
+        "total_taps": 9,
+        "fewest_taps": 8,
+        "taps_saved": 1,
+        "route": "enquiry",
+        "allergen_unresolved": false
+      }
+    },
+    {
+      "inputs": {
+        "entry": "Menu link on the map listing",
+        "party": "2",
+        "party_control": "Plus and minus stepper",
+        "day": "Tonight",
+        "time": "7:30 pm",
+        "details": "Phone autofill fills name and mobile",
+        "allergen_question": "No allergen question",
+        "allergen_info": "Link on the menu screen"
+      },
+      "expected": {
+        "total_taps": 4,
+        "fewest_taps": 3,
+        "taps_saved": 1,
+        "route": "booked",
+        "allergen_unresolved": false
+      }
+    }
+  ],
+  "messages": [
+    {
+      "id": "confirmation",
+      "channel": "SMS",
+      "when": "Immediately after Confirm booking",
+      "text": "Example Bistro: your table for {party} on {day_label} at {time} is booked. To change or cancel, reply CHANGE. Reply STOP to opt out."
+    },
+    {
+      "id": "reminder",
+      "channel": "SMS",
+      "when": "Morning of the booking, example timing the venue sets",
+      "text": "Example Bistro: see you tonight at {time} for {party}. Reply CHANGE to move or cancel your table. Reply STOP to opt out."
+    },
+    {
+      "id": "group_enquiry_ack",
+      "channel": "Email",
+      "when": "Immediately after Send group enquiry",
+      "text": "Subject: We have your group enquiry. Thanks for asking about a table for {party} on {day_label}. A person at Example Bistro will reply about your group. This is an example message; nothing was sent."
+    }
+  ],
+  "message_placeholders": {
+    "party": "the party size, e.g. 4",
+    "day_label": "Tonight, or Another day (the demo does not pick a calendar date)",
+    "time": "the chosen time, e.g. 7:30 pm"
+  },
+  "office_tasks": [
+    "Answer a group enquiry by hand",
+    "Check the listing hours and links each month",
+    "Release a table after the venue's hold time and record the no-show"
+  ],
+  "terminology": {
+    "use": [
+      "table",
+      "booking",
+      "reservation book",
+      "party size",
+      "covers",
+      "walk-in",
+      "menu",
+      "allergen information",
+      "front of house",
+      "venue"
+    ],
+    "avoid": [
+      "guaranteed table",
+      "best restaurant",
+      "foodie",
+      "seamless",
+      "frictionless"
+    ]
+  }
+}

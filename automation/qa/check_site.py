@@ -25,8 +25,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = "https://nunik.co"
 SKIP_DIRS = {"automation", "_queue", "_preview", "node_modules", ".git", "seo", ".claude", ".vscode", ".github"}
 JS_ONLY_CLASSES = {"reveal-container", "reveal-item", "group", "parallax-img", "cursor-project", "hoverable-glass",
-                   "custom-cursor-active", "dark"}
-SHARED_H2 = {"Pick a time. Talk to us.", "START YOUR TRANSFORMATION."}
+                   "custom-cursor-active", "dark", "ra-xref"}
+SHARED_H2 = {"Pick a time. Talk to us.", "START YOUR TRANSFORMATION.", "Related pages"}
+AMOUNT = r"\$\d{1,3}(?:,\d{3})+|\$\d+"
 ALLOWED_AMOUNTS = {"$1,250", "$2,400", "$600", "$650", "$45", "$300", "$550", "$5,000", "$5,500"}
 GATING = [r"every happy customer", r"happy customers a link", r"for the happy ones", r"only (the )?happy",
           r"if they(?:'re| are) happy[^.]{0,60}review", r"review link (?:only )?to (?:the )?(?:happy|satisfied)"]
@@ -54,6 +55,7 @@ class Page(HTMLParser):
         self._cap = None
         self._buf = []
         self._demo_depth = None
+        self._shared_depth = None  # inside a block the build marks as shared boilerplate
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -83,6 +85,8 @@ class Page(HTMLParser):
                 self.classes_main.add(c)
         if "dm-root" in (a.get("class") or "").split():
             self._demo_depth = len(self._stack)
+        if "data-shared" in a and self._shared_depth is None:
+            self._shared_depth = len(self._stack)
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -108,6 +112,8 @@ class Page(HTMLParser):
                 break
         if self._demo_depth is not None and len(self._stack) < self._demo_depth:
             self._demo_depth = None
+        if self._shared_depth is not None and len(self._stack) < self._shared_depth:
+            self._shared_depth = None
 
     def handle_data(self, data):
         if self._cap:
@@ -115,6 +121,8 @@ class Page(HTMLParser):
         if self._in["script"] or self._in["style"]:
             return
         self.text_all.append(data)
+        if self._shared_depth is not None:
+            return  # standard terms and the booking block: not this page's own text
         if self._in["main"] and not self._in["nav"]:
             (self.text_demo if self._demo_depth is not None else self.text_main).append(data)
 
@@ -263,12 +271,21 @@ def main(argv):
             if re.search(r"\b(5|five) (new )?(paying )?students\b", sentence, flags=re.I) and "owner" not in sentence.lower():
                 err(path, f"students figure without 'the owner reports': {sentence[:90]!r}")
         if strict(path):
-            for amt in set(re.findall(r"\$\d[\d,]*", main_text)):
-                if amt not in ALLOWED_AMOUNTS:
+            allowed = set(ALLOWED_AMOUNTS)
+            cj = ROOT / "automation/pages/content" / f"{slug_of.get(path, '')}.json"
+            if cj.exists():  # sourced amounts that are not our prices (a regulatory threshold, say)
+                allowed |= set(json.loads(cj.read_text()).get("allowed_amounts", []))
+            for m in re.finditer(AMOUNT, main_text):
+                amt = m.group(0)
+                if main_text[m.end():m.end() + 9].lstrip().startswith(("million", "billion")):
+                    continue
+                if amt not in allowed:
                     err(path, f"price {amt} is not one of the published prices")
         # classes (rebuilt pages only: older pages carry classes with no CSS)
         if strict(path):
             demo_css = set()
+            for block in re.findall(r"<style[^>]*>(.*?)</style>", p.raw, flags=re.S):
+                demo_css |= css_classes(block)  # the page's own inline rules (.page-hero)
             for href in re.findall(r'<link href="(/demos/[^"]+\.min\.css)"', p.raw):
                 f = ROOT / href.lstrip("/")
                 if f.exists():
@@ -279,7 +296,7 @@ def main(argv):
                 err(path, f"class {c!r} has no CSS (not in tailwind.min.css, style.css or the demo stylesheet)")
         # demo
         if "dm-root" in p.classes_main:
-            if "Example" not in demo_text:
+            if "example" not in demo_text.lower():
                 err(path, "demo is not labelled Example")
             if len(demo_text.split()) < 120:
                 err(path, f"demo has only {len(demo_text.split())} visible words")

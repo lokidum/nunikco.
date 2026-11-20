@@ -1,0 +1,29 @@
+{
+ "title": "Hospitality Website Design and Booking Flows | Nunik Co.",
+ "description": "For restaurants, hotels, salons and massage businesses: pick the booking path that fits, see example step counts, and get questions to ask any provider.",
+ "eyebrow": "Hospitality websites and booking flows",
+ "h1": "Make the next booking easy on mobile",
+ "h1_em": null,
+ "intro": "Give each customer the shortest path to a confirmed booking: a time for a diner, dates and a rate for an overnight guest, a slot long enough for the service for an appointment client. This hospitality website design guide shows each path on a phone, and which page to read for your kind of business.",
+ "cta_label": "Audit your booking path",
+ "service_name": "Hospitality websites and booking flows",
+ "service_type": "Website design and booking automation for hospitality businesses",
+ "card_blurb": "Tables, rooms or appointments: pick the booking path that fits how your customers arrive.",
+ "demo": {
+  "name": "Booking-path matrix",
+  "heading": "Pick who is booking and how they find you, then read the shortest path to a confirmed booking",
+  "lede": "Choose a customer type and a way in. The example shows the steps that customer takes, what your staff see, what goes wrong, and which page to read next. The step counts are drawn for this example, and the business is made up."
+ },
+ "children_heading": "Five niche pages, one for each way a hospitality booking works",
+ "children_eyebrow": "Niche pages",
+ "children_lede": "Start with the row that matches who books with you.",
+ "related_heading": "Where to go next",
+ "related": [
+  "[Restaurants counting the steps from a map listing to a confirmed table](/industries/hospitality/restaurants/) is the page for diners.",
+  "[Hotels deciding what a guest needs to see before booking direct](/industries/hospitality/hotels/) covers the overnight guest row.",
+  "[Salons fitting a long colour into the right gap](/industries/hospitality/salons/) is where a timed service with a varying length goes next.",
+  "[Massage clinics helping a new client pick a treatment without a call](/industries/hospitality/massage-parlours/) suits treatments chosen by need.",
+  "[Travel agencies that need a trip brief before they can quote](/industries/hospitality/travel-agencies/) sit outside the matrix because the customer is asking for a price first.",
+  "The [full industries list](/industries/) shows the other kinds of business we have written pages for."
+ ]
+}

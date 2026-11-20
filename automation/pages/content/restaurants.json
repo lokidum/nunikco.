@@ -1,0 +1,48 @@
+{
+  "title": "Restaurant Website Design and Reservations | Nunik Co.",
+  "description": "For restaurant owners: count the taps from map listing to confirmed table, see where hours and allergen info sit, and get questions for any booking provider.",
+  "eyebrow": "Restaurant websites",
+  "h1": "Let diners see the menu and book in seconds",
+  "h1_em": null,
+  "intro": "Restaurant website design comes down to a tap count: a diner on a phone should reach a confirmed table in as few taps as your booking system allows. Below are the route from map listing to menu to time to confirmation, where hours and allergen information sit, and questions for any provider.",
+  "cta_label": "Review your mobile menu",
+  "service_name": "Restaurant websites and reservation paths",
+  "service_type": "Website design and booking path for restaurants",
+  "card_blurb": "Count the taps from map listing to confirmed table, and see where hours and allergen info sit.",
+  "demo": {
+    "name": "Menu-to-table walkthrough",
+    "heading": "Walk a made-up diner from map listing to confirmed table and count the taps",
+    "lede": "Choose the route, party size and details, and watch a phone move through each screen with a running tap counter. Example Bistro and its diner are made up. Nothing is sent or saved."
+  },
+  "faq_heading": "Questions restaurant owners ask about online reservations",
+  "faq": [
+    {
+      "q": "Should the Reserve button skip the menu?",
+      "a": "It saves taps, but a diner who wants to see the menu first now has to go looking for it. Keep both on your Google listing: it takes a single menu link and separate reservation links, and you can mark one booking link as preferred. Then see which route your diners use before you remove either."
+    },
+    {
+      "q": "Where should allergen information go on the website?",
+      "a": "Put a link on the menu page, so a diner with a question does not leave the booking path. FSANZ says unpackaged food must have allergen information displayed with the food or available on request. Ask your state or territory food authority what applies to your menu. The website should never guess at what is in a dish."
+    },
+    {
+      "q": "What should happen when a big group wants to book?",
+      "a": "Set an online party limit that matches your tables, and let the booking screen switch to a group enquiry above it. The enquiry should carry party size, day and contact details to a person who replies by hand. The limit of 6 in the example is made up. Choose your own."
+    },
+    {
+      "q": "Do I need my own website, or is a booking platform enough?",
+      "a": "A platform handles the booking. Your site handles what comes before it: the menu, hours and the way a diner arrives at the booking screen. Ask any platform whether you can keep your own site, export your bookings and diner contacts, and whether you pay per booking or per cover."
+    },
+    {
+      "q": "How do I keep opening hours right?",
+      "a": "Keep one list of hours, including closed days and public holidays, and update the listing, the site and the booking times from it. Then check all three on a set day each month. A listing that says open when the booking screen has no times is a lost diner."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[Salons fitting a two-hour colour into the right gap](/industries/hospitality/salons/) also have a booking screen where the time offered must match what the business can do.",
+    "[Hotels deciding what a guest needs to see to book direct](/industries/hospitality/hotels/) face the same listing-to-booking handoff, with rooms in place of tables.",
+    "[A workshop taking service bookings online](/industries/automotive/auto-repair/) shows a request-to-confirmed path for a business that also gets phone calls.",
+    "[Page speed and restaurant booking rates](/research/page-speed-restaurant-booking-rates/) covers the load time of the screens before the first tap.",
+    "The [hospitality hub](/industries/hospitality/) compares booking paths for tables, rooms and appointments."
+  ]
+}

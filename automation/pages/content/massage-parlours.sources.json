@@ -1,0 +1,56 @@
+[
+  {
+    "sentence": "Massage therapy is not one of the 16 professions Ahpra regulates.",
+    "where": "body",
+    "url": "https://www.ahpra.gov.au/Registration/Registers-of-practitioners.aspx",
+    "supports": "Ahpra's register page lists the regulated professions: Aboriginal and Torres Strait Islander health practice, Chinese medicine, chiropractic, dental practice, medical practice, medical radiation practice, nursing, midwifery, occupational therapy, optometry, osteopathy, paramedicine, pharmacy, physiotherapy, podiatry and psychology. Massage therapy is not among them."
+  },
+  {
+    "sentence": "Complaints about practitioners who are not registered go to a state or territory healthcare complaints organisation, not Ahpra.",
+    "where": "faq",
+    "url": "https://www.ahpra.gov.au/Registration/Registers-of-practitioners.aspx",
+    "supports": "Ahpra's register page says complaints about unregistered healthcare workers go to state or territory healthcare complaints organisations, with nutritionists, naturopaths and social workers as examples."
+  },
+  {
+    "sentence": "Massage is not on the Department of Health's list of 16 natural therapies that private health insurers have not been able to cover since 1 April 2019.",
+    "where": "faq",
+    "url": "https://www.health.gov.au/topics/private-health-insurance/reforms/natural-therapies-review",
+    "supports": "Natural Therapies Review 2024 page: since 1 April 2019 insurers have not been able to offer cover for Alexander technique, aromatherapy, Bowen therapy, Buteyko, Feldenkrais, homeopathy, iridology, kinesiology, naturopathy, Pilates, reflexology, Rolfing, shiatsu, tai chi, western herbalism and yoga. Massage is not in the list."
+  },
+  {
+    "sentence": "Cliniko's help page says you can choose which practitioners offer an appointment type and whether it shows in online bookings.",
+    "where": "body",
+    "url": "https://help.cliniko.com/en/articles/1023911-set-up-appointment-types",
+    "supports": "Cliniko help, Set up appointment types: \"Choose which practitioners will offer this appointment type\" and \"Display this appointment type in online bookings (or not!)\". Nunik Co. has no partnership with Cliniko."
+  },
+  {
+    "sentence": "Cliniko describes a custom booking link that offers chosen appointment types as an advanced workaround that needs online bookings switched on.",
+    "where": "body",
+    "url": "https://help.cliniko.com/en/articles/3360316-create-a-custom-online-bookings-url-with-specific-appointment-types-advanced",
+    "supports": "Cliniko help: a custom bookings URL with a select group of appointment types, using appointment_type_id; \"this is currently an advanced workaround\"; \"Online bookings will need to be enabled for this to work.\""
+  },
+  {
+    "sentence": "The ACMA says you must be able to produce evidence of consent if asked, and that your business stays liable when another provider sends messages for you.",
+    "where": "body",
+    "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+    "supports": "ACMA fact sheet: \"You must be able to produce the evidence of consent if asked by the ACMA.\" and \"Your business is liable, and you cannot outsource your risk.\""
+  },
+  {
+    "sentence": "A reminder that invites a booking may count as promoting a service.",
+    "where": "body",
+    "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+    "supports": "ACMA fact sheet: \"If your message offers, advertises or promotes a product or service, it must comply with spam laws.\""
+  },
+  {
+    "sentence": "The Office of the Australian Information Commissioner publishes a guide to health privacy for health service providers.",
+    "where": "faq",
+    "url": "https://www.oaic.gov.au/privacy/guidance-and-advice/guide-to-health-privacy/introduction-and-key-concepts/",
+    "supports": "OAIC, Guide to health privacy, introduction and key concepts. The page was listed by search but could not be fetched (HTTP 403) when checked. The page only points to the guide and makes no claim about what it says."
+  },
+  {
+    "sentence": "Consent to text is required, with a stop option actioned within five working days (workflow step 6).",
+    "where": "workflow",
+    "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+    "supports": "ACMA fact sheet on consent and unsubscribe rules for commercial electronic messages."
+  }
+]

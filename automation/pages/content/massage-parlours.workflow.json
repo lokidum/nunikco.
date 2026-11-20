@@ -1,0 +1,736 @@
+{
+  "slug": "massage-parlours",
+  "buyer_decision": "How do I help a new client pick the right treatment and length without a phone call?",
+  "demo_name": "Treatment matcher",
+  "interaction": "filter matcher that narrows a list of treatments and explains why each one stays",
+  "example_business": "Example Massage Studio",
+  "actors": [
+    "client",
+    "therapist",
+    "front desk or owner"
+  ],
+  "inputs": [
+    {
+      "id": "goal",
+      "label": "What do you want from the session?",
+      "type": "choice",
+      "options": [
+        "No preference",
+        "Unwind (light to medium pressure)",
+        "Firm pressure",
+        "One area only"
+      ],
+      "option_ids": [
+        "any",
+        "relax",
+        "firm",
+        "area"
+      ],
+      "default": "Firm pressure",
+      "note": "Plain-words preferences about pressure and focus. Not a health question and never asks why. Unrecognised value is treated as No preference."
+    },
+    {
+      "id": "duration",
+      "label": "How long do you have?",
+      "type": "choice",
+      "options": [
+        "Any length",
+        "20 minutes",
+        "30 minutes",
+        "45 minutes",
+        "60 minutes",
+        "90 minutes"
+      ],
+      "option_ids": [
+        "any",
+        "20",
+        "30",
+        "45",
+        "60",
+        "90"
+      ],
+      "default": "45 minutes",
+      "note": "A treatment stays only if it is offered at exactly this length. Unrecognised value is treated as Any length."
+    },
+    {
+      "id": "step_free",
+      "label": "Step-free room",
+      "type": "toggle",
+      "default": false,
+      "note": "When ticked, a treatment stays only if its room has no step."
+    },
+    {
+      "id": "fully_clothed",
+      "label": "Stay fully clothed",
+      "type": "toggle",
+      "default": false,
+      "note": "When ticked, a treatment stays only if it is done over clothing."
+    },
+    {
+      "id": "low_sensory",
+      "label": "Low-sensory room (quiet, soft light)",
+      "type": "toggle",
+      "default": false,
+      "note": "When ticked, a treatment stays only if a low-sensory room is available for it."
+    }
+  ],
+  "treatment_menu_note": "Example menu for a made-up business. Every treatment, length and access fact below is invented for the example and is not an industry fact. A real business lists its own.",
+  "treatments": [
+    {
+      "id": "seated",
+      "name": "Seated chair massage",
+      "lengths_min": [
+        20,
+        30
+      ],
+      "tags": [
+        "firm",
+        "area"
+      ],
+      "step_free": true,
+      "fully_clothed": true,
+      "low_sensory": false,
+      "summary": "Upper back, neck and shoulders on a massage chair. Over clothing."
+    },
+    {
+      "id": "relax",
+      "name": "Relaxation massage",
+      "lengths_min": [
+        30,
+        60,
+        90
+      ],
+      "tags": [
+        "relax"
+      ],
+      "step_free": true,
+      "fully_clothed": false,
+      "low_sensory": true,
+      "summary": "Whole body, light to medium pressure. Undressed to your comfort, covered by a towel."
+    },
+    {
+      "id": "deep",
+      "name": "Deep tissue massage",
+      "lengths_min": [
+        45,
+        60,
+        90
+      ],
+      "tags": [
+        "firm"
+      ],
+      "step_free": true,
+      "fully_clothed": false,
+      "low_sensory": true,
+      "summary": "Whole body or the areas you choose, firm pressure."
+    },
+    {
+      "id": "neck",
+      "name": "Neck and shoulder focus",
+      "lengths_min": [
+        30,
+        45
+      ],
+      "tags": [
+        "firm",
+        "area"
+      ],
+      "step_free": true,
+      "fully_clothed": true,
+      "low_sensory": true,
+      "summary": "Neck, shoulders and upper back only, firm pressure, over clothing."
+    },
+    {
+      "id": "remedial",
+      "name": "Remedial massage",
+      "lengths_min": [
+        60,
+        90
+      ],
+      "tags": [
+        "firm",
+        "area"
+      ],
+      "step_free": false,
+      "fully_clothed": false,
+      "low_sensory": true,
+      "summary": "Time is spent where you ask for it. The therapist talks it through at the start. Treatment room is up one step."
+    },
+    {
+      "id": "stone",
+      "name": "Hot stone massage",
+      "lengths_min": [
+        60,
+        90
+      ],
+      "tags": [
+        "relax"
+      ],
+      "step_free": false,
+      "fully_clothed": false,
+      "low_sensory": true,
+      "summary": "Whole body with warm stones, light to medium pressure. Treatment room is up one step."
+    },
+    {
+      "id": "foot",
+      "name": "Foot massage",
+      "lengths_min": [
+        30,
+        45
+      ],
+      "tags": [
+        "relax",
+        "area"
+      ],
+      "step_free": true,
+      "fully_clothed": true,
+      "low_sensory": true,
+      "summary": "Feet and lower legs only, light to medium pressure. Shoes off, everything else stays on."
+    }
+  ],
+  "menu_order": [
+    "seated",
+    "relax",
+    "deep",
+    "neck",
+    "remedial",
+    "stone",
+    "foot"
+  ],
+  "rules": [
+    "R1. Example values the business sets, not industry facts: the seven treatments, their lengths, tags, room access facts and summaries in `treatments`. The page must label them as an example menu for a made-up business.",
+    "R2. A treatment stays only if it passes every active filter. Filters are checked in this order: goal, duration, step_free, fully_clothed, low_sensory. Inactive filters (goal 'any', duration 'any', a toggle left off) pass every treatment.",
+    "R3. Goal filter: goal 'relax' passes a treatment whose tags include 'relax'; 'firm' passes tags including 'firm'; 'area' passes tags including 'area'. A treatment may carry more than one tag.",
+    "R4. Duration filter: a chosen length passes a treatment only if that exact number of minutes is in its lengths_min. There is no rounding and no nearest length.",
+    "R5. Access filters: step_free passes only treatments with step_free true; fully_clothed only fully_clothed true; low_sensory only low_sensory true. Ticked filters combine with AND.",
+    "R6. Unrecognised goal or duration values (anything not in option_ids) are treated as 'any'. Toggles are true only when exactly true.",
+    "R7. Results keep menu order (menu_order). Every treatment is shown either as 'stays' or 'removed', so the list always accounts for all seven.",
+    "R8. Why it stays: one line per ACTIVE filter that the treatment passed, using reason_stays text in the order of R2. If no filter is active, the single line is 'No filters set, so every treatment stays.'",
+    "R9. Why it is removed: show only the FIRST failed filter in the order of R2, using reason_removed text. For a duration failure, append the treatment's lengths, e.g. 'Not offered at 45 minutes (offered at 20, 30 minutes).'",
+    "R10. Lengths line for a staying treatment: if a duration is chosen, show 'Length: N minutes'. Otherwise show 'Lengths: a, b, c minutes' in ascending order.",
+    "R11. Summary line: '{n} of 7 example treatments stay.' with n the number staying (0 to 7). The wording is the same for every n.",
+    "R12. Zero results: show message no_match and loosen suggestions. For each ACTIVE filter, count the treatments that would stay if only that filter were switched off and the others kept. List filters whose count is greater than 0, highest count first; ties in the order goal, duration, step_free, fully_clothed, low_sensory. If no filter has a count above 0, show message no_single_fix.",
+    "R13. Hand-off: each staying treatment has a 'Book this' button. Pressing it shows the simulated hand-off message (handoff) on screen. If a duration is chosen the length in the message is that duration; otherwise the message says the length is chosen on the booking page and lists the offered lengths. Nothing is sent, opened or stored.",
+    "R14. The example asks no health questions and collects no health information, no name and no contact details. The line health_notice is always visible. Inputs are not stored; resetting restores the worked example.",
+    "R15. No therapeutic or health claims in any treatment summary or message: describe pressure, area, clothing and room only. Do not name health funds, rebates or registration in the example. Those appear on the page only with the sourced statements in sources.json.",
+    "R16. The example sends, saves and requests nothing. The 'Book this' hand-off is a message on screen only. No real phone number, name, address or link appears."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "A person searches for a massage and lands on the treatment page.",
+      "customer_sees": "Three plain questions above the menu: what they want from the session, how long they have, any access needs. The full menu is still readable underneath.",
+      "staff_see": "Nothing yet.",
+      "failure_path": "The matcher fails to load: the full menu with lengths and access facts is still on the page, so the client can read and choose."
+    },
+    {
+      "n": 2,
+      "trigger": "Client picks what they want in plain words.",
+      "customer_sees": "The list narrows at once. Each remaining treatment says why it stayed.",
+      "staff_see": "Nothing.",
+      "failure_path": "Client picks 'No preference': every treatment stays and the page says no filters are set."
+    },
+    {
+      "n": 3,
+      "trigger": "Client picks a length.",
+      "customer_sees": "Only treatments offered at that exact length stay. Removed ones say what lengths they do come in.",
+      "staff_see": "Nothing.",
+      "failure_path": "A length no treatment offers: the list empties and shows which single change would bring treatments back."
+    },
+    {
+      "n": 4,
+      "trigger": "Client ticks an access need.",
+      "customer_sees": "Treatments whose room or method does not meet it drop off, with the reason in one line.",
+      "staff_see": "Nothing.",
+      "failure_path": "Needs rule out every treatment: the page shows the filters to loosen and says the client can contact the studio instead."
+    },
+    {
+      "n": 5,
+      "trigger": "Client presses Book this on a treatment that stayed.",
+      "customer_sees": "The booking page opens with that treatment and length already chosen.",
+      "staff_see": "A booking request with the treatment and length. No health details were collected on the way.",
+      "failure_path": "The booking tool cannot open on a chosen treatment: the page shows the treatment and length in words for the client to select, and the owner checks what the tool supports."
+    },
+    {
+      "n": 6,
+      "trigger": "Booking confirmed.",
+      "customer_sees": "A confirmation, then a reminder only if they agreed to texts.",
+      "staff_see": "Diary entry with treatment, length and room.",
+      "failure_path": "No consent to text recorded: no text is sent and the confirmation is shown on screen and by email only."
+    },
+    {
+      "n": 7,
+      "trigger": "Client arrives.",
+      "customer_sees": "The therapist asks what they need to know before starting.",
+      "staff_see": "The booked treatment and length; the intake the practice itself uses.",
+      "failure_path": "Client booked the wrong length: the therapist and client agree a change on the day, under the practice's own policy."
+    }
+  ],
+  "states": [
+    "browsing",
+    "narrowed",
+    "no_match",
+    "handed_off"
+  ],
+  "state_changes": [
+    "browsing to narrowed when any filter is set",
+    "narrowed to no_match when zero treatments stay",
+    "no_match to narrowed when a filter is loosened",
+    "narrowed to handed_off when Book this is pressed"
+  ],
+  "sample_run": {
+    "business": "Example Massage Studio",
+    "suburb": "Exampleton",
+    "inputs": {
+      "goal": "Firm pressure",
+      "duration": "45 minutes",
+      "step_free": false,
+      "fully_clothed": false,
+      "low_sensory": false
+    },
+    "summary": "2 of 7 example treatments stay.",
+    "stays": [
+      {
+        "id": "deep",
+        "name": "Deep tissue massage",
+        "lengths_line": "Length: 45 minutes",
+        "reasons": [
+          "Listed as firm pressure.",
+          "Offered at 45 minutes."
+        ]
+      },
+      {
+        "id": "neck",
+        "name": "Neck and shoulder focus",
+        "lengths_line": "Length: 45 minutes",
+        "reasons": [
+          "Listed as firm pressure.",
+          "Offered at 45 minutes."
+        ]
+      }
+    ],
+    "removed": [
+      {
+        "id": "seated",
+        "reason": "Not offered at 45 minutes (offered at 20, 30 minutes)."
+      },
+      {
+        "id": "relax",
+        "reason": "Not listed as firm pressure."
+      },
+      {
+        "id": "remedial",
+        "reason": "Not offered at 45 minutes (offered at 60, 90 minutes)."
+      },
+      {
+        "id": "stone",
+        "reason": "Not listed as firm pressure."
+      },
+      {
+        "id": "foot",
+        "reason": "Not listed as firm pressure."
+      }
+    ],
+    "handoff_if_neck_pressed": "Hand-off (simulated): the booking page opens with Neck and shoulder focus, 45 minutes, already chosen. Nothing was sent or saved.",
+    "alternates": {
+      "tick_fully_clothed": {
+        "stays": [
+          "neck"
+        ],
+        "deep_removed_reason": "Not done fully clothed."
+      },
+      "zero_results": "Goal Unwind and 20 minutes: 0 stay. Suggestions: drop length (3 would stay), drop goal (1 would stay)."
+    }
+  },
+  "reason_stays": {
+    "goal": {
+      "relax": "Listed as light to medium pressure.",
+      "firm": "Listed as firm pressure.",
+      "area": "Works on one area."
+    },
+    "duration": "Offered at {n} minutes.",
+    "step_free": "Step-free room.",
+    "fully_clothed": "Done fully clothed.",
+    "low_sensory": "Low-sensory room available.",
+    "none": "No filters set, so every treatment stays."
+  },
+  "reason_removed": {
+    "goal": {
+      "relax": "Not listed as light to medium pressure.",
+      "firm": "Not listed as firm pressure.",
+      "area": "Not listed as one-area work."
+    },
+    "duration": "Not offered at {n} minutes (offered at {lengths} minutes).",
+    "step_free": "Room has a step.",
+    "fully_clothed": "Not done fully clothed.",
+    "low_sensory": "No low-sensory room for this one."
+  },
+  "loosen_labels": {
+    "goal": "the pressure or focus choice",
+    "duration": "the length",
+    "step_free": "step-free room",
+    "fully_clothed": "fully clothed",
+    "low_sensory": "low-sensory room"
+  },
+  "test_vectors": [
+    {
+      "id": "all_default",
+      "inputs": {
+        "goal": "any",
+        "duration": "any",
+        "step_free": false,
+        "fully_clothed": false,
+        "low_sensory": false
+      },
+      "stay": [
+        "seated",
+        "relax",
+        "deep",
+        "neck",
+        "remedial",
+        "stone",
+        "foot"
+      ],
+      "removed": []
+    },
+    {
+      "id": "firm_45",
+      "inputs": {
+        "goal": "firm",
+        "duration": "45",
+        "step_free": false,
+        "fully_clothed": false,
+        "low_sensory": false
+      },
+      "stay": [
+        "deep",
+        "neck"
+      ],
+      "removed": [
+        {
+          "id": "seated",
+          "first_failed_filter": "duration"
+        },
+        {
+          "id": "relax",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "remedial",
+          "first_failed_filter": "duration"
+        },
+        {
+          "id": "stone",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "foot",
+          "first_failed_filter": "goal"
+        }
+      ]
+    },
+    {
+      "id": "relax_clothed_stepfree",
+      "inputs": {
+        "goal": "relax",
+        "duration": "any",
+        "step_free": true,
+        "fully_clothed": true,
+        "low_sensory": false
+      },
+      "stay": [
+        "foot"
+      ],
+      "removed": [
+        {
+          "id": "seated",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "relax",
+          "first_failed_filter": "clothed"
+        },
+        {
+          "id": "deep",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "neck",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "remedial",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "stone",
+          "first_failed_filter": "stepfree"
+        }
+      ]
+    },
+    {
+      "id": "one_area_90",
+      "inputs": {
+        "goal": "area",
+        "duration": "90",
+        "step_free": false,
+        "fully_clothed": false,
+        "low_sensory": false
+      },
+      "stay": [
+        "remedial"
+      ],
+      "removed": [
+        {
+          "id": "seated",
+          "first_failed_filter": "duration"
+        },
+        {
+          "id": "relax",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "deep",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "neck",
+          "first_failed_filter": "duration"
+        },
+        {
+          "id": "stone",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "foot",
+          "first_failed_filter": "duration"
+        }
+      ]
+    },
+    {
+      "id": "relax_20_zero",
+      "inputs": {
+        "goal": "relax",
+        "duration": "20",
+        "step_free": false,
+        "fully_clothed": false,
+        "low_sensory": false
+      },
+      "stay": [],
+      "removed": [
+        {
+          "id": "seated",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "relax",
+          "first_failed_filter": "duration"
+        },
+        {
+          "id": "deep",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "neck",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "remedial",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "stone",
+          "first_failed_filter": "duration"
+        },
+        {
+          "id": "foot",
+          "first_failed_filter": "duration"
+        }
+      ],
+      "loosen_suggestions": [
+        {
+          "drop": "duration",
+          "would_stay": 3
+        },
+        {
+          "drop": "goal",
+          "would_stay": 1
+        }
+      ]
+    },
+    {
+      "id": "all_access_zero",
+      "inputs": {
+        "goal": "firm",
+        "duration": "60",
+        "step_free": true,
+        "fully_clothed": true,
+        "low_sensory": true
+      },
+      "stay": [],
+      "removed": [
+        {
+          "id": "seated",
+          "first_failed_filter": "duration"
+        },
+        {
+          "id": "relax",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "deep",
+          "first_failed_filter": "clothed"
+        },
+        {
+          "id": "neck",
+          "first_failed_filter": "duration"
+        },
+        {
+          "id": "remedial",
+          "first_failed_filter": "stepfree"
+        },
+        {
+          "id": "stone",
+          "first_failed_filter": "goal"
+        },
+        {
+          "id": "foot",
+          "first_failed_filter": "goal"
+        }
+      ],
+      "loosen_suggestions": [
+        {
+          "drop": "duration",
+          "would_stay": 1
+        },
+        {
+          "drop": "clothed",
+          "would_stay": 1
+        }
+      ]
+    },
+    {
+      "id": "thirty_low_sensory",
+      "inputs": {
+        "goal": "any",
+        "duration": "30",
+        "step_free": false,
+        "fully_clothed": false,
+        "low_sensory": true
+      },
+      "stay": [
+        "relax",
+        "neck",
+        "foot"
+      ],
+      "removed": [
+        {
+          "id": "seated",
+          "first_failed_filter": "lowsensory"
+        },
+        {
+          "id": "deep",
+          "first_failed_filter": "duration"
+        },
+        {
+          "id": "remedial",
+          "first_failed_filter": "duration"
+        },
+        {
+          "id": "stone",
+          "first_failed_filter": "duration"
+        }
+      ]
+    },
+    {
+      "id": "invalid_values",
+      "inputs": {
+        "goal": "xyz",
+        "duration": "75",
+        "step_free": false,
+        "fully_clothed": false,
+        "low_sensory": false
+      },
+      "stay": [
+        "seated",
+        "relax",
+        "deep",
+        "neck",
+        "remedial",
+        "stone",
+        "foot"
+      ],
+      "removed": []
+    }
+  ],
+  "messages": [
+    {
+      "id": "summary",
+      "channel": "on screen",
+      "when": "After every filter change",
+      "text": "{n} of 7 example treatments stay."
+    },
+    {
+      "id": "no_match",
+      "channel": "on screen",
+      "when": "Zero treatments stay",
+      "text": "No example treatment fits all of these. Changing one thing would bring some back:"
+    },
+    {
+      "id": "loosen_line",
+      "channel": "on screen",
+      "when": "Under no_match, one line per suggestion",
+      "text": "Change {label}: {n} would stay."
+    },
+    {
+      "id": "no_single_fix",
+      "channel": "on screen",
+      "when": "Zero stay and no single filter change helps",
+      "text": "No single change brings a treatment back. Try loosening two things, or contact the studio."
+    },
+    {
+      "id": "handoff",
+      "channel": "on screen (simulated)",
+      "when": "Book this pressed, length chosen",
+      "text": "Hand-off (simulated): the booking page opens with {name}, {n} minutes, already chosen. Nothing was sent or saved."
+    },
+    {
+      "id": "handoff_no_length",
+      "channel": "on screen (simulated)",
+      "when": "Book this pressed, any length",
+      "text": "Hand-off (simulated): the booking page opens with {name} chosen. You pick a length there: {lengths} minutes. Nothing was sent or saved."
+    },
+    {
+      "id": "health_notice",
+      "channel": "on screen",
+      "when": "Always visible",
+      "text": "This example asks no health questions and stores nothing. Your therapist will ask what they need to know when you arrive."
+    }
+  ],
+  "message_placeholders": {
+    "n": "a number",
+    "name": "treatment name",
+    "lengths": "ascending lengths joined with a comma and a space, e.g. 60, 90",
+    "label": "from loosen_labels"
+  },
+  "terminology": {
+    "use": [
+      "treatment",
+      "session",
+      "therapist",
+      "pressure",
+      "length",
+      "room",
+      "booking"
+    ],
+    "avoid": [
+      "cure",
+      "heal",
+      "relieve pain",
+      "therapeutic benefit",
+      "detox",
+      "guaranteed",
+      "rebate eligible"
+    ]
+  }
+}

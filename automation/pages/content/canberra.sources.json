@@ -1,0 +1,260 @@
+[
+  {
+    "sentence": "Web Design Canberra | Websites From $1,250 | Nunik Co.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "The <title> element of the page (54 characters)."
+  },
+  {
+    "sentence": "Canberra web design and development from $1,250, no GST and no lock-in. Fast sites with booking, local SEO and AI search setup that bring in enquiries.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "The meta description of the page (151 characters), also og:description."
+  },
+  {
+    "sentence": "nunik.co/locations/canberra/",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "The page's canonical address."
+  },
+  {
+    "sentence": "Canberra web design and development",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "Eyebrow above the H1."
+  },
+  {
+    "sentence": "Web design in Canberra that turns searches into bookings.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "The H1 of the page (two lines on screen: 'Web design in Canberra' and 'that turns searches into bookings.')."
+  },
+  {
+    "sentence": "Websites, local SEO and lead follow-up for ACT businesses",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "Strapline under the H1."
+  },
+  {
+    "sentence": "Small business sites start at $1,250, with no GST on top and no lock-in contract, and you own the site once it is paid for.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "Last sentence of the intro paragraph under the H1."
+  },
+  {
+    "sentence": "Book a 15-minute call",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "First link under the intro, href '#book' (the booking section of the same page). Also a footer link to /book/."
+  },
+  {
+    "sentence": "See the prices",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "Second link under the intro, href '#pricing'."
+  },
+  {
+    "sentence": "How much does web design cost in Canberra?",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#pricing",
+    "supports": "H2 of section 04."
+  },
+  {
+    "sentence": "Small local business website: From $1,250",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#pricing",
+    "supports": "Price table row 1."
+  },
+  {
+    "sentence": "Business website, 6 to 15 pages: $2,400",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#pricing",
+    "supports": "Price table row 2."
+  },
+  {
+    "sentence": "SEO, AEO and GEO foundation (bundled with a build): $600",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#pricing",
+    "supports": "Price table row 3."
+  },
+  {
+    "sentence": "Logo design: $650",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#pricing",
+    "supports": "Price table row 4."
+  },
+  {
+    "sentence": "Hosting and support: $45 a month",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#pricing",
+    "supports": "Price table row 5."
+  },
+  {
+    "sentence": "SEO retainer: $300 or $550 a month, 3 month minimum",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#pricing",
+    "supports": "Price table row 6."
+  },
+  {
+    "sentence": "You own the website and the domain once it is paid for, and there is no lock-in contract.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#pricing",
+    "supports": "Paragraph under the price table."
+  },
+  {
+    "sentence": "every quote is a fixed price in writing",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#pricing",
+    "supports": "Paragraph above the price table: 'every quote is a fixed price in writing.'"
+  },
+  {
+    "sentence": "Results from sites we have built.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "H2 of the Proof section."
+  },
+  {
+    "sentence": "Both are owner-run driving schools in Adelaide.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "Line under the Proof heading."
+  },
+  {
+    "sentence": "A new name, a new domain and a thirteen page site built around a four-step WhatsApp booking. It showed in Google searches more than 7,400 times in the 28 days to 19 November 2026 (Search Console).",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "Adelaide Confident Driving Academy proof card."
+  },
+  {
+    "sentence": "A single-page booking site with a section for every suburb it covers. The school has grown past 100 Google reviews, and the owner reports about five new paying students a month from the website.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "Rams Driving Academy proof card."
+  },
+  {
+    "sentence": "See the before and after, Read the case study, Visit the live site",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "Link labels on the two proof cards."
+  },
+  {
+    "sentence": "Coffee in Canberra. Or a booking link.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#book",
+    "supports": "H2 of the 'Book directly' section."
+  },
+  {
+    "sentence": "If you are in the ACT, we will come to you. If you are remote, the link below picks a fifteen minute window.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#book",
+    "supports": "Paragraph under the H2 of the 'Book directly' section."
+  },
+  {
+    "sentence": "Book a call.",
+    "where": "demo",
+    "url": "https://nunik.co/book/",
+    "supports": "H1 of the booking page."
+  },
+  {
+    "sentence": "No pitch deck. No obligation.",
+    "where": "demo",
+    "url": "https://nunik.co/book/",
+    "supports": "Line under the H1."
+  },
+  {
+    "sentence": "Live availability, shown in your own timezone.",
+    "where": "demo",
+    "url": "https://nunik.co/book/",
+    "supports": "Line above the calendar."
+  },
+  {
+    "sentence": "Calendar not loading? Email hello@nunik.co with two times that suit and we will confirm one.",
+    "where": "demo",
+    "url": "https://nunik.co/book/",
+    "supports": "Fallback line under the calendar."
+  },
+  {
+    "sentence": "Within one working day you have a scoped plan and a fixed price. Take it or leave it.",
+    "where": "demo",
+    "url": "https://nunik.co/book/",
+    "supports": "'On the call' item 03, 'You decide.'"
+  },
+  {
+    "sentence": "Prefer to write it down? Send a brief",
+    "where": "demo",
+    "url": "https://nunik.co/book/",
+    "supports": "Link under the 'On the call' items, href /contact/."
+  },
+  {
+    "sentence": "Connect (menu link)",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "Nav link 'Connect', href '/#connect', the footer form on the home page."
+  },
+  {
+    "sentence": "Send the brief.",
+    "where": "demo",
+    "url": "https://nunik.co/contact/",
+    "supports": "H1 of the contact page."
+  },
+  {
+    "sentence": "Six short screens, about a minute.",
+    "where": "demo",
+    "url": "https://nunik.co/contact/",
+    "supports": "Line above the form."
+  },
+  {
+    "sentence": "What do you need a hand with? Options: A website, A brand identity, Automation and CRM, All of it, Not sure yet.",
+    "where": "demo",
+    "url": "https://nunik.co/contact/",
+    "supports": "Legend and option titles of screen 1."
+  },
+  {
+    "sentence": "Who are we talking to?",
+    "where": "demo",
+    "url": "https://nunik.co/contact/",
+    "supports": "Legend of screen 2."
+  },
+  {
+    "sentence": "Best number for a quick call?",
+    "where": "demo",
+    "url": "https://nunik.co/contact/",
+    "supports": "Legend of screen 3 (the page adds the visitor's first name before the question mark once it is known)."
+  },
+  {
+    "sentence": "Tell us about the business. (All optional.)",
+    "where": "demo",
+    "url": "https://nunik.co/contact/",
+    "supports": "Legend of screen 4; description 'All optional. A website and a location help us do our homework before we reply.'"
+  },
+  {
+    "sentence": "What is the one thing you want fixed? Then: When do you want it done? As soon as possible, In the next 1 to 3 months, Just exploring.",
+    "where": "demo",
+    "url": "https://nunik.co/contact/",
+    "supports": "Legend and timeline options of screen 5 (the legend text changes with the need picked on screen 1; this is the default)."
+  },
+  {
+    "sentence": "Roughly what budget do you have in mind? Under $2k, $2k to $5k, $5k to $15k, $15k and up, Not sure yet.",
+    "where": "demo",
+    "url": "https://nunik.co/contact/",
+    "supports": "Legend and budget options of screen 6."
+  },
+  {
+    "sentence": "Continue, Send the brief, Skip this",
+    "where": "demo",
+    "url": "https://nunik.co/contact/",
+    "supports": "Button labels of the form."
+  },
+  {
+    "sentence": "We will be back within one working day with the right questions and a clear next move.",
+    "where": "demo",
+    "url": "https://nunik.co/contact/",
+    "supports": "Text on the 'Sent.' screen."
+  },
+  {
+    "sentence": "The brief needs at least 10 words for most needs (50 if the visitor picks 'Not sure yet' on screen 1), and the screen shows a counter such as '0 / 10 words'.",
+    "where": "demo",
+    "url": "repo: main.js",
+    "supports": "MIN_WORDS_DEFAULT = 10, MIN_WORDS_OTHER = 50 (the 'Other' need is the 'Not sure yet' option); the counter reads '0 / 10 words' on the contact page."
+  }
+]

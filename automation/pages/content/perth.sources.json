@@ -1,0 +1,56 @@
+[
+ {
+  "sentence": "Perth stays on UTC+8 all year.",
+  "where": "body",
+  "url": "https://www.nsw.gov.au/about-nsw/daylight-saving",
+  "supports": "NSW Government daylight saving page: Queensland, Western Australia and the Northern Territory do not observe daylight saving."
+ },
+ {
+  "sentence": "Canberra goes on daylight saving from 2 am on the first Sunday in October until the first Sunday in April, so the gap moves.",
+  "where": "body",
+  "url": "https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving",
+  "supports": "ACT Government: \"Daylight saving begins at 2am Eastern Standard Time on the first Sunday in October each year.\" 2026 start: Sunday 4 October 2026."
+ },
+ {
+  "sentence": "until the first Sunday in April (clocks go back from 3 am)",
+  "where": "workflow",
+  "url": "https://www.nsw.gov.au/about-nsw/daylight-saving",
+  "supports": "NSW Government: 2027 end is Sunday 4 April 2027 when clocks go back from 3am daylight time. The ACT keeps the same dates as NSW, as in the example's test vector 7."
+ },
+ {
+  "sentence": "In 2027 Western Australia has Labour Day on Monday 1 March, WA Day on Monday 7 June and the King's Birthday on Monday 27 September.",
+  "where": "body",
+  "url": "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia",
+  "supports": "WA Government 2027 public holidays: Labour Day Monday 1 March; Western Australia Day Monday 7 June; King's Birthday Monday 27 September."
+ },
+ {
+  "sentence": "The ACT has Canberra Day on Monday 8 March, the King's Birthday on Monday 14 June and Labour Day on Monday 4 October.",
+  "where": "body",
+  "url": "https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving",
+  "supports": "ACT Government 2027 public holidays: Canberra Day Monday 8 March; King's Birthday Monday 14 June; Labour Day Monday 4 October."
+ },
+ {
+  "sentence": "The Small Business Development Corporation offers free business advice to small businesses in Western Australia, by phone or Microsoft Teams.",
+  "where": "body",
+  "url": "https://www.smallbusiness.wa.gov.au/business-advisory-service",
+  "supports": "SBDC: \"Our business advisory service is free\"; \"Free business advice is available to small businesses (including start ups) in Western Australia\"; appointments are by Microsoft Teams or telephone."
+ },
+ {
+  "sentence": "Its Business Licence Finder gives a downloadable list of the licences, permits and registrations your business needs, with the responsible agency.",
+  "where": "body",
+  "url": "https://www.smallbusiness.wa.gov.au/starting-and-growing/licences-and-permits",
+  "supports": "SBDC: the free online Business Licence Finder gives a customised report with an itemised list of required licences, the responsible agency, costs, and how long each is valid."
+ },
+ {
+  "sentence": "Perth is on AWST (UTC+8, Australia/Perth); Canberra is AEST (UTC+10) or AEDT (UTC+11), so the gap is 2 or 3 hours.",
+  "where": "faq",
+  "url": "https://www.nsw.gov.au/about-nsw/daylight-saving",
+  "supports": "Western Australia does not observe daylight saving; the ACT does, from the first Sunday in October (ACT Government page above) to the first Sunday in April. The hour arithmetic follows from UTC+8 against UTC+10 and UTC+11."
+ },
+ {
+  "sentence": "Public holidays differ between Western Australia and the ACT; the example does not model them.",
+  "where": "workflow",
+  "url": "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia",
+  "supports": "Same 2027 dates as the WA and ACT entries above."
+ }
+]

@@ -1,0 +1,736 @@
+{
+ "slug": "removalists",
+ "buyer_decision": "What do I need to know about a move to quote it properly the first time?",
+ "demo_name": "Move brief",
+ "interaction": "room-by-room counter with access flags that builds a move summary",
+ "example_business": "Example Removals",
+ "actors": [
+  "customer",
+  "office",
+  "estimator",
+  "crew lead"
+ ],
+ "inputs": [
+  {
+   "id": "bedrooms",
+   "label": "Bedrooms",
+   "type": "counter",
+   "min": 0,
+   "max": 10,
+   "default": 3
+  },
+  {
+   "id": "living",
+   "label": "Living and dining areas",
+   "type": "counter",
+   "min": 0,
+   "max": 10,
+   "default": 2
+  },
+  {
+   "id": "study",
+   "label": "Study or home office",
+   "type": "counter",
+   "min": 0,
+   "max": 10,
+   "default": 1
+  },
+  {
+   "id": "garage",
+   "label": "Garage or shed",
+   "type": "counter",
+   "min": 0,
+   "max": 10,
+   "default": 1
+  },
+  {
+   "id": "outdoor",
+   "label": "Outdoor area",
+   "type": "counter",
+   "min": 0,
+   "max": 10,
+   "default": 0,
+   "note": "Plus and minus buttons step by 1 and stop at min and max. The room counters are the only numbers; no volume or price is calculated."
+  },
+  {
+   "id": "bulky",
+   "label": "Bulky items",
+   "type": "multi-choice",
+   "options": [
+    "Piano",
+    "Pool table",
+    "Safe",
+    "Large fridge or freezer",
+    "Gym equipment",
+    "Trampoline or play set"
+   ],
+   "default": [
+    "Piano",
+    "Large fridge or freezer"
+   ],
+   "note": "Zero or more. Order of output follows the option order, not the order ticked."
+  },
+  {
+   "id": "pickup_level",
+   "label": "Pick-up: access to the home",
+   "type": "choice",
+   "options": [
+    "Ground level, no steps",
+    "A few outside steps",
+    "Stairs inside",
+    "Lift"
+   ],
+   "default": "Stairs inside"
+  },
+  {
+   "id": "pickup_parking",
+   "label": "Pick-up: truck parking",
+   "type": "choice",
+   "options": [
+    "Truck at the door",
+    "Short carry from the truck",
+    "Long carry from the truck",
+    "Parking restricted"
+   ],
+   "default": "Parking restricted"
+  },
+  {
+   "id": "delivery_level",
+   "label": "Delivery: access to the home",
+   "type": "choice",
+   "options": [
+    "Ground level, no steps",
+    "A few outside steps",
+    "Stairs inside",
+    "Lift"
+   ],
+   "default": "A few outside steps"
+  },
+  {
+   "id": "delivery_parking",
+   "label": "Delivery: truck parking",
+   "type": "choice",
+   "options": [
+    "Truck at the door",
+    "Short carry from the truck",
+    "Long carry from the truck",
+    "Parking restricted"
+   ],
+   "default": "Short carry from the truck"
+  },
+  {
+   "id": "move_date",
+   "label": "Move date",
+   "type": "date",
+   "default": "2027-05-14",
+   "min": "2020-01-01",
+   "max": "2035-12-31",
+   "note": "Format YYYY-MM-DD. Shown as e.g. Fri 14 May 2027. Sample data only."
+  },
+  {
+   "id": "flex",
+   "label": "How far the date can move",
+   "type": "choice",
+   "options": [
+    "Fixed date",
+    "Flexible by a few days",
+    "Flexible by a week or more"
+   ],
+   "default": "Flexible by a few days"
+  },
+  {
+   "id": "tied",
+   "label": "Date tied to a settlement or lease end",
+   "type": "choice",
+   "options": [
+    "No",
+    "Yes"
+   ],
+   "default": "No"
+  }
+ ],
+ "rules": [
+  "R1. Example values the business sets, not industry facts: the routing thresholds in R9, the list of bulky items, the four access options at each end and the room categories. The page must label them as examples.",
+  "R2. total_rooms = bedrooms + living + study + garage + outdoor. Each counter is a whole number from 0 to 10; pressing minus at 0 or plus at 10 changes nothing.",
+  "R3. The move date is valid only if it is a real calendar date from 2020-01-01 to 2035-12-31 inclusive. An empty value, a non-existent date (2027-02-30) and a date outside the range are all invalid.",
+  "R4. Incomplete brief: if total_rooms is 0, the missing list contains 'Add at least one room.'. If the date is invalid, it contains 'Enter a valid move date.'. Rooms message comes first. If the missing list is not empty the verdict is 'Brief incomplete', no flags or message are produced, and the demo shows the missing list only.",
+  "R5. rooms_line lists each room category with a count above 0 as 'Label: n', in the order bedrooms, living, study, garage, outdoor, joined by '; '. Zero categories are left out.",
+  "R6. Access flags are produced for Pick-up first, then Delivery, each in this order: level then parking. Level: 'Ground level, no steps' gives nothing; 'A few outside steps' gives a note; 'Stairs inside' gives a check; 'Lift' gives a check. Parking: 'Truck at the door' gives nothing; 'Short carry from the truck' gives a note; 'Long carry from the truck' gives a check; 'Parking restricted' gives a check. Exact flag text is in flag_text.",
+  "R7. Bulky items: if one or more are ticked, add one check 'Bulky items listed: n. Notes below.' (n is the count), then one note per ticked item in option order (item_notes). If one or more are ticked and either end has level 'Stairs inside', add one more check 'Bulky items and stairs on the same move. Ask for photos of the stairwell.' straight after the item notes.",
+  "R8. Date flags, after the bulky flags and in this order: if tied is 'Yes', add a check (date_tied). If flex is 'Fixed date', add a note (date_fixed). If the move date is a Saturday or Sunday, add a note (date_weekend). Flexible options add nothing.",
+  "R9. check_count is the number of flags with severity check. Verdict (example thresholds, the business sets its own): 0 checks gives 'Ready to quote from this brief'; 1 or 2 gives 'Quote after confirming the flagged items'; 3 or more gives 'Ask for photos or a video walk-through first'. Notes never change the verdict.",
+  "R10. topics (used by the customer message) are built from the checks in flag order, one topic per check that has a mapping, joined by '; ': stairs at an end gives 'the stairs at pick-up' or 'the stairs at delivery'; lift gives 'the lift at pick-up' or 'the lift at delivery'; long carry gives 'the carry from the truck at pick-up' or '... at delivery'; restricted parking gives 'truck parking at pick-up' or '... at delivery'; the bulky check gives 'your bulky items (A, B)' listing the ticked items in option order separated by ', '; date_tied gives 'your settlement or lease date'. The 'Bulky items and stairs' check has no topic. photo_topics is the same list without the date_tied topic.",
+  "R11. Customer message by verdict: ready uses message ready_message; confirm uses confirm_message with {topics}; photos uses photo_message with {photo_topics}. {move_date} is the display form 'Fri 14 May 2027' (weekday abbreviation, day without leading zero, month abbreviation, year).",
+  "R12. Output sections, in order: verdict, rooms_line and total_rooms, bulky list ('None listed' if empty), flags (checks marked differently from notes), customer message. A 'Copy the summary' button may copy the text of these sections; if the clipboard fails, show a short message.",
+  "R13. The example sends, stores and requests nothing. 'Sent', 'photo request' and 'quote' mean 'would be sent' and appear on screen only. No real name, address, phone number or plate appears; the customer first name Tanvi, the business Example Removals and the suburb names are made up.",
+  "R14. No cubic metres, truck sizes, crew numbers, hours or prices appear anywhere in the example. Whether a flag changes a quote, and by how much, is the estimator's call.",
+  "R15. Facts about the industry on the page (what government agencies tell customers to ask about written quotes, inventory, payment, storage and insurance) are sourced in sources.json. The flag texts are questions for the estimator, not claims about any rule. Council permit, lift and parking rules vary by council and building: the demo shows 'Rules vary.' and states no rule."
+ ],
+ "flag_text": {
+  "stairs": "{End}: stairs inside. Ask how many flights and whether large items fit the stairwell.",
+  "lift": "{End}: lift. Ask whether it must be booked and when it can be used.",
+  "steps": "{End}: a few outside steps. Note how many.",
+  "short_carry": "{End}: short carry from the truck to the door.",
+  "long_carry": "{End}: long carry from the truck. Ask how far and over what ground.",
+  "restricted": "{End}: truck parking is restricted. Ask the council or building manager what permit or booking is needed. Rules vary.",
+  "bulky": "Bulky items listed: {n}. Notes below.",
+  "bulky_stairs": "Bulky items and stairs on the same move. Ask for photos of the stairwell.",
+  "date_tied": "Date is tied to a settlement or lease end. Confirm access times at both ends and ask whether storage may be needed if it slips.",
+  "date_fixed": "Date is fixed. Check crew availability first.",
+  "date_weekend": "Move date is a Saturday or Sunday. Check crew availability.",
+  "note": "{End} is 'Pick-up' or 'Delivery'. Placeholders in braces are filled in; the rest is exact."
+ },
+ "item_notes": {
+  "Piano": "Piano: ask whether it is an upright or a grand, and which stairs it must use.",
+  "Pool table": "Pool table: ask who dismantles and reassembles it.",
+  "Safe": "Safe: ask the make and model, and whether it is bolted down.",
+  "Large fridge or freezer": "Large fridge or freezer: ask the model, and whether it fits through the doors at both ends.",
+  "Gym equipment": "Gym equipment: ask which pieces come apart.",
+  "Trampoline or play set": "Trampoline or play set: ask whether it is already dismantled."
+ },
+ "steps": [
+  {
+   "n": 1,
+   "trigger": "Customer submits the move brief on the website.",
+   "customer_sees": "Counters for rooms, ticks for bulky items, and for each end of the move a choice for access and one for truck parking, then the date and how far it can move.",
+   "staff_see": "Nothing until the brief passes the completeness check (R4).",
+   "failure_path": "No rooms or an unreadable date: the customer sees what is missing and the brief is not sent."
+  },
+  {
+   "n": 2,
+   "trigger": "A complete brief arrives.",
+   "customer_sees": "A confirmation that the brief was received.",
+   "staff_see": "The move summary: total rooms, rooms line, bulky items, and flags split into checks and notes (R5 to R8).",
+   "failure_path": "A customer describes something the form cannot hold (a boat, a horse float): the office reads the free-text notes field and the estimator decides."
+  },
+  {
+   "n": 3,
+   "trigger": "Summary built.",
+   "customer_sees": "One of three messages: a quote is coming, a few details will be confirmed, or photos are wanted (R9, R11).",
+   "staff_see": "The verdict and the list of checks to settle.",
+   "failure_path": "Photos requested and none arrive: one follow-up, then the enquiry is parked for the office to phone, not quoted blind."
+  },
+  {
+   "n": 4,
+   "trigger": "Estimator has settled the checks.",
+   "customer_sees": "A written, itemised quote that repeats the inventory, access and date assumptions from the brief.",
+   "staff_see": "The quote attached to the brief.",
+   "failure_path": "The customer adds rooms or items after the quote: the quote is reissued from an updated brief."
+  },
+  {
+   "n": 5,
+   "trigger": "Customer accepts.",
+   "customer_sees": "Pick-up and delivery addresses, dates and times, how payment is made, and what happens on a delay, in writing.",
+   "staff_see": "Job created with the brief, the quote and the confirmed date.",
+   "failure_path": "The date is no longer free: the office offers the next free days."
+  },
+  {
+   "n": 6,
+   "trigger": "Moving day, crew arrives.",
+   "customer_sees": "The crew lead walking through against the brief.",
+   "staff_see": "The brief on the job sheet, with the access flags.",
+   "failure_path": "Access differs from the brief: the crew lead calls the office before loading, the customer agrees any change before work starts, and the difference is added to the record."
+  }
+ ],
+ "states": [
+  "incomplete",
+  "ready",
+  "confirming",
+  "photos_requested",
+  "parked",
+  "quoted",
+  "booked"
+ ],
+ "sample_run": {
+  "business": "Example Removals",
+  "customer_first_name": "Tanvi",
+  "inputs": {
+   "rooms": {
+    "bedrooms": 3,
+    "living": 2,
+    "study": 1,
+    "garage": 1,
+    "outdoor": 0
+   },
+   "bulky": [
+    "Piano",
+    "Large fridge or freezer"
+   ],
+   "pickup_level": "Stairs inside",
+   "pickup_parking": "Parking restricted",
+   "delivery_level": "A few outside steps",
+   "delivery_parking": "Short carry from the truck",
+   "move_date": "2027-05-14",
+   "flex": "Flexible by a few days",
+   "tied": "No"
+  },
+  "results": {
+   "total_rooms": 7,
+   "rooms_line": "Bedrooms: 3; Living and dining areas: 2; Study or home office: 1; Garage or shed: 1",
+   "bulky": [
+    "Piano",
+    "Large fridge or freezer"
+   ],
+   "move_date_display": "Fri 14 May 2027",
+   "flags": [
+    {
+     "severity": "check",
+     "text": "Pick-up: stairs inside. Ask how many flights and whether large items fit the stairwell."
+    },
+    {
+     "severity": "check",
+     "text": "Pick-up: truck parking is restricted. Ask the council or building manager what permit or booking is needed. Rules vary."
+    },
+    {
+     "severity": "note",
+     "text": "Delivery: a few outside steps. Note how many."
+    },
+    {
+     "severity": "note",
+     "text": "Delivery: short carry from the truck to the door."
+    },
+    {
+     "severity": "check",
+     "text": "Bulky items listed: 2. Notes below."
+    },
+    {
+     "severity": "note",
+     "text": "Piano: ask whether it is an upright or a grand, and which stairs it must use."
+    },
+    {
+     "severity": "note",
+     "text": "Large fridge or freezer: ask the model, and whether it fits through the doors at both ends."
+    },
+    {
+     "severity": "check",
+     "text": "Bulky items and stairs on the same move. Ask for photos of the stairwell."
+    }
+   ],
+   "check_count": 4,
+   "verdict": "Ask for photos or a video walk-through first",
+   "message": "Hi Tanvi, thanks for your move brief. To quote properly we would like photos or a short video of: the stairs at pick-up; truck parking at pick-up; your bulky items (Piano, Large fridge or freezer). Reply with them when you can. Nothing is booked yet."
+  },
+  "alternates": {
+   "ready": "Vector 2: one bedroom, ground level and truck at the door at both ends, flexible, a Wednesday: 0 checks, ready to quote.",
+   "confirm": "Vector 5: lift at pick-up and a date tied to a lease end: 2 checks, confirm first.",
+   "incomplete": "Vector 3: no rooms and no date: both missing messages."
+  }
+ },
+ "messages": [
+  {
+   "id": "ready_message",
+   "channel": "Email",
+   "when": "On a complete brief with 0 checks",
+   "text": "Hi {first_name}, thanks for your move brief. We have what we need and will send a written quote for {move_date}."
+  },
+  {
+   "id": "confirm_message",
+   "channel": "Email",
+   "when": "On a complete brief with 1 or 2 checks",
+   "text": "Hi {first_name}, thanks for your move brief. Before we send a written quote we need to confirm: {topics}. We will contact you to go through them."
+  },
+  {
+   "id": "photo_message",
+   "channel": "Email",
+   "when": "On a complete brief with 3 or more checks",
+   "text": "Hi {first_name}, thanks for your move brief. To quote properly we would like photos or a short video of: {photo_topics}. Reply with them when you can. Nothing is booked yet."
+  }
+ ],
+ "test_vectors": [
+  {
+   "name": "sample run: four checks, photos",
+   "inputs": {
+    "rooms": {
+     "bedrooms": 3,
+     "living": 2,
+     "study": 1,
+     "garage": 1,
+     "outdoor": 0
+    },
+    "bulky": [
+     "Piano",
+     "Large fridge or freezer"
+    ],
+    "pickup_level": "Stairs inside",
+    "pickup_parking": "Parking restricted",
+    "delivery_level": "A few outside steps",
+    "delivery_parking": "Short carry from the truck",
+    "move_date": "2027-05-14",
+    "flex": "Flexible by a few days",
+    "tied": "No"
+   },
+   "expected": {
+    "total_rooms": 7,
+    "rooms_line": "Bedrooms: 3; Living and dining areas: 2; Study or home office: 1; Garage or shed: 1",
+    "bulky": [
+     "Piano",
+     "Large fridge or freezer"
+    ],
+    "move_date_display": "Fri 14 May 2027",
+    "flags": [
+     {
+      "severity": "check",
+      "text": "Pick-up: stairs inside. Ask how many flights and whether large items fit the stairwell."
+     },
+     {
+      "severity": "check",
+      "text": "Pick-up: truck parking is restricted. Ask the council or building manager what permit or booking is needed. Rules vary."
+     },
+     {
+      "severity": "note",
+      "text": "Delivery: a few outside steps. Note how many."
+     },
+     {
+      "severity": "note",
+      "text": "Delivery: short carry from the truck to the door."
+     },
+     {
+      "severity": "check",
+      "text": "Bulky items listed: 2. Notes below."
+     },
+     {
+      "severity": "note",
+      "text": "Piano: ask whether it is an upright or a grand, and which stairs it must use."
+     },
+     {
+      "severity": "note",
+      "text": "Large fridge or freezer: ask the model, and whether it fits through the doors at both ends."
+     },
+     {
+      "severity": "check",
+      "text": "Bulky items and stairs on the same move. Ask for photos of the stairwell."
+     }
+    ],
+    "check_count": 4,
+    "verdict": "Ask for photos or a video walk-through first",
+    "message": "Hi Tanvi, thanks for your move brief. To quote properly we would like photos or a short video of: the stairs at pick-up; truck parking at pick-up; your bulky items (Piano, Large fridge or freezer). Reply with them when you can. Nothing is booked yet."
+   }
+  },
+  {
+   "name": "minimal brief: ready",
+   "inputs": {
+    "rooms": {
+     "bedrooms": 1,
+     "living": 0,
+     "study": 0,
+     "garage": 0,
+     "outdoor": 0
+    },
+    "bulky": [],
+    "pickup_level": "Ground level, no steps",
+    "pickup_parking": "Truck at the door",
+    "delivery_level": "Ground level, no steps",
+    "delivery_parking": "Truck at the door",
+    "move_date": "2027-03-17",
+    "flex": "Flexible by a week or more",
+    "tied": "No"
+   },
+   "expected": {
+    "total_rooms": 1,
+    "rooms_line": "Bedrooms: 1",
+    "bulky": [],
+    "move_date_display": "Wed 17 Mar 2027",
+    "flags": [],
+    "check_count": 0,
+    "verdict": "Ready to quote from this brief",
+    "message": "Hi Tanvi, thanks for your move brief. We have what we need and will send a written quote for Wed 17 Mar 2027."
+   }
+  },
+  {
+   "name": "empty rooms and empty date: incomplete",
+   "inputs": {
+    "rooms": {
+     "bedrooms": 0,
+     "living": 0,
+     "study": 0,
+     "garage": 0,
+     "outdoor": 0
+    },
+    "bulky": [
+     "Piano",
+     "Large fridge or freezer"
+    ],
+    "pickup_level": "Stairs inside",
+    "pickup_parking": "Parking restricted",
+    "delivery_level": "A few outside steps",
+    "delivery_parking": "Short carry from the truck",
+    "move_date": "",
+    "flex": "Flexible by a few days",
+    "tied": "No"
+   },
+   "expected": {
+    "verdict": "Brief incomplete",
+    "missing": [
+     "Add at least one room.",
+     "Enter a valid move date."
+    ]
+   }
+  },
+  {
+   "name": "non-existent date 2027-02-30: only the date is missing",
+   "inputs": {
+    "rooms": {
+     "bedrooms": 3,
+     "living": 2,
+     "study": 1,
+     "garage": 1,
+     "outdoor": 0
+    },
+    "bulky": [
+     "Piano",
+     "Large fridge or freezer"
+    ],
+    "pickup_level": "Stairs inside",
+    "pickup_parking": "Parking restricted",
+    "delivery_level": "A few outside steps",
+    "delivery_parking": "Short carry from the truck",
+    "move_date": "2027-02-30",
+    "flex": "Flexible by a few days",
+    "tied": "No"
+   },
+   "expected": {
+    "verdict": "Brief incomplete",
+    "missing": [
+     "Enter a valid move date."
+    ]
+   }
+  },
+  {
+   "name": "lift, lease-tied date, fixed, Saturday: two checks, confirm",
+   "inputs": {
+    "rooms": {
+     "bedrooms": 3,
+     "living": 2,
+     "study": 1,
+     "garage": 1,
+     "outdoor": 0
+    },
+    "bulky": [],
+    "pickup_level": "Lift",
+    "pickup_parking": "Truck at the door",
+    "delivery_level": "Ground level, no steps",
+    "delivery_parking": "Truck at the door",
+    "move_date": "2027-06-12",
+    "flex": "Fixed date",
+    "tied": "Yes"
+   },
+   "expected": {
+    "total_rooms": 7,
+    "rooms_line": "Bedrooms: 3; Living and dining areas: 2; Study or home office: 1; Garage or shed: 1",
+    "bulky": [],
+    "move_date_display": "Sat 12 Jun 2027",
+    "flags": [
+     {
+      "severity": "check",
+      "text": "Pick-up: lift. Ask whether it must be booked and when it can be used."
+     },
+     {
+      "severity": "check",
+      "text": "Date is tied to a settlement or lease end. Confirm access times at both ends and ask whether storage may be needed if it slips."
+     },
+     {
+      "severity": "note",
+      "text": "Date is fixed. Check crew availability first."
+     },
+     {
+      "severity": "note",
+      "text": "Move date is a Saturday or Sunday. Check crew availability."
+     }
+    ],
+    "check_count": 2,
+    "verdict": "Quote after confirming the flagged items",
+    "message": "Hi Tanvi, thanks for your move brief. Before we send a written quote we need to confirm: the lift at pick-up; your settlement or lease date. We will contact you to go through them."
+   }
+  },
+  {
+   "name": "exactly three checks without bulky items: photos",
+   "inputs": {
+    "rooms": {
+     "bedrooms": 3,
+     "living": 2,
+     "study": 1,
+     "garage": 1,
+     "outdoor": 0
+    },
+    "bulky": [],
+    "pickup_level": "Ground level, no steps",
+    "pickup_parking": "Long carry from the truck",
+    "delivery_level": "Lift",
+    "delivery_parking": "Parking restricted",
+    "move_date": "2027-03-17",
+    "flex": "Flexible by a week or more",
+    "tied": "No"
+   },
+   "expected": {
+    "total_rooms": 7,
+    "rooms_line": "Bedrooms: 3; Living and dining areas: 2; Study or home office: 1; Garage or shed: 1",
+    "bulky": [],
+    "move_date_display": "Wed 17 Mar 2027",
+    "flags": [
+     {
+      "severity": "check",
+      "text": "Pick-up: long carry from the truck. Ask how far and over what ground."
+     },
+     {
+      "severity": "check",
+      "text": "Delivery: lift. Ask whether it must be booked and when it can be used."
+     },
+     {
+      "severity": "check",
+      "text": "Delivery: truck parking is restricted. Ask the council or building manager what permit or booking is needed. Rules vary."
+     }
+    ],
+    "check_count": 3,
+    "verdict": "Ask for photos or a video walk-through first",
+    "message": "Hi Tanvi, thanks for your move brief. To quote properly we would like photos or a short video of: the carry from the truck at pick-up; the lift at delivery; truck parking at delivery. Reply with them when you can. Nothing is booked yet."
+   }
+  },
+  {
+   "name": "maximum counters, all bulky items, stairs at both ends, last valid date, five checks",
+   "inputs": {
+    "rooms": {
+     "bedrooms": 10,
+     "living": 10,
+     "study": 10,
+     "garage": 10,
+     "outdoor": 10
+    },
+    "bulky": [
+     "Piano",
+     "Pool table",
+     "Safe",
+     "Large fridge or freezer",
+     "Gym equipment",
+     "Trampoline or play set"
+    ],
+    "pickup_level": "Stairs inside",
+    "pickup_parking": "Truck at the door",
+    "delivery_level": "Stairs inside",
+    "delivery_parking": "Truck at the door",
+    "move_date": "2035-12-31",
+    "flex": "Fixed date",
+    "tied": "Yes"
+   },
+   "expected": {
+    "total_rooms": 50,
+    "rooms_line": "Bedrooms: 10; Living and dining areas: 10; Study or home office: 10; Garage or shed: 10; Outdoor area: 10",
+    "bulky": [
+     "Piano",
+     "Pool table",
+     "Safe",
+     "Large fridge or freezer",
+     "Gym equipment",
+     "Trampoline or play set"
+    ],
+    "move_date_display": "Mon 31 Dec 2035",
+    "flags": [
+     {
+      "severity": "check",
+      "text": "Pick-up: stairs inside. Ask how many flights and whether large items fit the stairwell."
+     },
+     {
+      "severity": "check",
+      "text": "Delivery: stairs inside. Ask how many flights and whether large items fit the stairwell."
+     },
+     {
+      "severity": "check",
+      "text": "Bulky items listed: 6. Notes below."
+     },
+     {
+      "severity": "note",
+      "text": "Piano: ask whether it is an upright or a grand, and which stairs it must use."
+     },
+     {
+      "severity": "note",
+      "text": "Pool table: ask who dismantles and reassembles it."
+     },
+     {
+      "severity": "note",
+      "text": "Safe: ask the make and model, and whether it is bolted down."
+     },
+     {
+      "severity": "note",
+      "text": "Large fridge or freezer: ask the model, and whether it fits through the doors at both ends."
+     },
+     {
+      "severity": "note",
+      "text": "Gym equipment: ask which pieces come apart."
+     },
+     {
+      "severity": "note",
+      "text": "Trampoline or play set: ask whether it is already dismantled."
+     },
+     {
+      "severity": "check",
+      "text": "Bulky items and stairs on the same move. Ask for photos of the stairwell."
+     },
+     {
+      "severity": "check",
+      "text": "Date is tied to a settlement or lease end. Confirm access times at both ends and ask whether storage may be needed if it slips."
+     },
+     {
+      "severity": "note",
+      "text": "Date is fixed. Check crew availability first."
+     }
+    ],
+    "check_count": 5,
+    "verdict": "Ask for photos or a video walk-through first",
+    "message": "Hi Tanvi, thanks for your move brief. To quote properly we would like photos or a short video of: the stairs at pick-up; the stairs at delivery; your bulky items (Piano, Pool table, Safe, Large fridge or freezer, Gym equipment, Trampoline or play set). Reply with them when you can. Nothing is booked yet."
+   }
+  },
+  {
+   "name": "date 2036-01-01 is outside the range: incomplete",
+   "inputs": {
+    "rooms": {
+     "bedrooms": 3,
+     "living": 2,
+     "study": 1,
+     "garage": 1,
+     "outdoor": 0
+    },
+    "bulky": [
+     "Safe"
+    ],
+    "pickup_level": "Ground level, no steps",
+    "pickup_parking": "Truck at the door",
+    "delivery_level": "Ground level, no steps",
+    "delivery_parking": "Truck at the door",
+    "move_date": "2036-01-01",
+    "flex": "Flexible by a few days",
+    "tied": "No"
+   },
+   "expected": {
+    "verdict": "Brief incomplete",
+    "missing": [
+     "Enter a valid move date."
+    ]
+   }
+  }
+ ],
+ "terminology": {
+  "use": [
+   "move",
+   "brief",
+   "pick-up",
+   "delivery",
+   "inventory",
+   "access",
+   "stairs",
+   "lift",
+   "carry",
+   "bulky item",
+   "estimator",
+   "crew lead",
+   "written quote"
+  ],
+  "avoid": [
+   "cheap",
+   "best price",
+   "instant quote",
+   "guaranteed",
+   "cubic metres",
+   "stress-free",
+   "seamless"
+  ]
+ }
+}

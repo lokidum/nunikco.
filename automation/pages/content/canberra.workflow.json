@@ -1,0 +1,448 @@
+{
+  "slug": "canberra",
+  "buyer_decision": "Is this the right local web designer for my Canberra business?",
+  "demo_name": "Enquiry-path teardown",
+  "interaction": "annotated walkthrough of a real page with numbered hotspots",
+  "example_business": "None invented. The subject is nunik.co itself, labelled as 'our own site, as it is live today'. Every quote is copied from the live pages; see canberra.sources.json. This is the exception to the 'fictional data' rule in RULES.md section 6, and the email address in stop 5 is the real address printed on /book/.",
+  "actors": [
+    "visitor"
+  ],
+  "inputs": [
+    {
+      "id": "stop",
+      "label": "Stop",
+      "type": "integer",
+      "min": 1,
+      "max": 6,
+      "default": 1,
+      "note": "Live mode only. The currently shown stop."
+    }
+  ],
+  "region_order": [
+    "search-result",
+    "hero",
+    "price-table",
+    "proof-cards",
+    "calendar",
+    "form"
+  ],
+  "rules": [
+    "S1. Static example: an introduction, the line about the two endings, then all six stops in order. Each stop is an h3 that starts with its numbered marker (a circled number 1 to 6, drawn with CSS, text in the markup as the digit) and the stop name, followed by three labelled blocks: 'What the visitor sees' (the quoted lines, each with its label), 'What this is for' (decision) and 'Check it on your own site' (check). A stop's note, if any, follows the quotes. Nothing is hidden. The text is exactly sample_run.",
+    "S2. Quotes are set apart (blockquote or a quoted-line block) and are exact copies of the live text. Labels such as 'Title tag' are not part of the quote.",
+    "L1. Nothing is live until the visitor presses 'Try it yourself'. No default state is changed by loading the page.",
+    "L2. Live layout: a drawn outline of a phone screen (inline SVG or CSS, at most 320 px wide, decorative, aria-hidden) with six numbered markers, one per stop, placed top to bottom in region_order: search-result, hero, price-table, proof-cards, calendar, form. The outline is a simple drawing, not a screenshot of the site. Beside it on wide screens, below it on narrow ones, a panel shows the selected stop: its name, 'What the visitor sees' lines, note, 'What this is for' and 'Check it on your own site'. Inside the phone outline only the selected stop's region shows its quoted lines; the others show only their region name in small text.",
+    "L3. The selected stop at start is 1. A line 'Stop {n} of 6: {name}' is shown above the panel.",
+    "L4. Controls: 'Previous stop' and 'Next stop' buttons; each marker is a button labelled 'Stop {n}: {name}' with aria-current='step' on the selected one. Next at stop 6 is disabled (no wrap); Previous at stop 1 is disabled.",
+    "L5. Keys when focus is inside the demo: Arrow Right or Arrow Down = next, Arrow Left or Arrow Up = previous, Home = stop 1, End = stop 6, digits 1 to 6 = that stop. Any other key, digit 0 and digits 7 to 9 do nothing. Keys clamp at the ends and never wrap.",
+    "L6. Announcements through api.announce: 'Stop {n} of 6: {name}.' each time the selected stop changes.",
+    "L7. The panel text for each stop is exactly the static text for that stop. The demo never changes location, never writes a hash, and never stores anything. Links in the text are not needed; the demo makes none.",
+    "L8. 'Show the worked example again' restores the static markup and resets the selected stop to 1.",
+    "L9. Do not state or draw any conversion rate, timing or result. Do not describe any stop as working or successful: each stop says what the design is for.",
+    "L10. Reduced motion: moving between stops changes the highlight only, with no animation."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "Visitor reads the static teardown or presses 'Try it yourself'.",
+      "customer_sees": "Six stops in full, or the phone outline with stop 1 selected.",
+      "staff_see": "Nothing. No data leaves the page.",
+      "failure_path": "Script error: the kit restores the static example."
+    },
+    {
+      "n": 2,
+      "trigger": "Visitor presses Next, Previous, a marker or a key.",
+      "customer_sees": "The selected stop and its quoted lines.",
+      "staff_see": "Nothing.",
+      "failure_path": "Out of range or unknown key: nothing changes."
+    }
+  ],
+  "states": [
+    "static",
+    "live"
+  ],
+  "sample_run": {
+    "tag": "Example",
+    "label": "Our own site, as it is live today",
+    "intro": "This is a teardown of nunik.co's own path from a Google search to a booked call or a sent brief. It is our own site, so every quote below is what is on the pages today. Each stop says what the visitor sees, what that part of a page is for, and one check you can run on your own site in a minute.",
+    "ends": "There are two ways to finish: a booked call (stops 1 to 5) or a sent brief (stops 1 to 4, then 6).",
+    "stops": [
+      {
+        "n": 1,
+        "id": "search-result",
+        "name": "The search result",
+        "region": "search-result",
+        "where": "Title tag and meta description of https://nunik.co/locations/canberra/ (what the page offers Google)",
+        "sees": [
+          {
+            "label": "Address",
+            "text": "nunik.co/locations/canberra/"
+          },
+          {
+            "label": "Title tag",
+            "text": "Web Design Canberra | Websites From $1,250 | Nunik Co."
+          },
+          {
+            "label": "Meta description",
+            "text": "Canberra web design and development from $1,250, no GST and no lock-in. Fast sites with booking, local SEO and AI search setup that bring in enquiries."
+          }
+        ],
+        "note": "Google decides what it shows and may rewrite either line. This is what the page offers.",
+        "decision": "A search result is read in a second, before anyone has seen your site. The title says the service and the place first, then the one fact a buyer checks before clicking, the starting price. The description says what you get and names the two things people worry about, GST and being locked in.",
+        "check": "Search your own business name and town. Read your title and description as a stranger would: can they tell what you sell, where, and roughly what it costs?"
+      },
+      {
+        "n": 2,
+        "id": "first-screen",
+        "name": "The first screen of the page",
+        "region": "hero",
+        "where": "Breadcrumb, eyebrow, H1, strapline, intro paragraph and two links at the top of https://nunik.co/locations/canberra/",
+        "sees": [
+          {
+            "label": "Eyebrow",
+            "text": "Canberra web design and development"
+          },
+          {
+            "label": "H1 (two lines on screen)",
+            "text": "Web design in Canberra that turns searches into bookings."
+          },
+          {
+            "label": "Strapline",
+            "text": "Websites, local SEO and lead follow-up for ACT businesses"
+          },
+          {
+            "label": "Intro, last sentence",
+            "text": "Small business sites start at $1,250, with no GST on top and no lock-in contract, and you own the site once it is paid for."
+          },
+          {
+            "label": "Link",
+            "text": "Book a 15-minute call"
+          },
+          {
+            "label": "Link",
+            "text": "See the prices"
+          }
+        ],
+        "note": "",
+        "decision": "The first screen should repeat what the visitor searched, say who the page is for, and give two exits: one for people ready to talk, one for people who want the price first. Here the H1 repeats the search phrase and the two links go to the calendar and the price list on the same page.",
+        "check": "Open your home page on your phone and do not scroll. Can you say what the business does, where, and what to press next? If not, that is the first thing to change."
+      },
+      {
+        "n": 3,
+        "id": "prices",
+        "name": "The prices",
+        "region": "price-table",
+        "where": "Section 04, 'How much does web design cost in Canberra?', at https://nunik.co/locations/canberra/#pricing",
+        "sees": [
+          {
+            "label": "Heading",
+            "text": "How much does web design cost in Canberra?"
+          },
+          {
+            "label": "Row",
+            "text": "Small local business website: From $1,250"
+          },
+          {
+            "label": "Row",
+            "text": "Business website, 6 to 15 pages: $2,400"
+          },
+          {
+            "label": "Row",
+            "text": "SEO, AEO and GEO foundation (bundled with a build): $600"
+          },
+          {
+            "label": "Row",
+            "text": "Logo design: $650"
+          },
+          {
+            "label": "Row",
+            "text": "Hosting and support: $45 a month"
+          },
+          {
+            "label": "Row",
+            "text": "SEO retainer: $300 or $550 a month, 3 month minimum"
+          },
+          {
+            "label": "Line under the table",
+            "text": "You own the website and the domain once it is paid for, and there is no lock-in contract."
+          }
+        ],
+        "note": "The page also says: every quote is a fixed price in writing.",
+        "decision": "Price is usually the first thing a buyer wants and the last thing a small business shows. Printing it lets a buyer rule themselves in or out before they spend a call, and the ownership and lock-in lines answer the next two questions. The list is plain rows, not a package maze.",
+        "check": "Write down the three questions customers ask first on the phone. Is each answered on your site? Search your pages for a dollar sign."
+      },
+      {
+        "n": 4,
+        "id": "proof",
+        "name": "The proof",
+        "region": "proof-cards",
+        "where": "Section headed 'Results from sites we have built.' at https://nunik.co/locations/canberra/",
+        "sees": [
+          {
+            "label": "Heading",
+            "text": "Results from sites we have built."
+          },
+          {
+            "label": "Line under the heading",
+            "text": "Both are owner-run driving schools in Adelaide."
+          },
+          {
+            "label": "Card 1",
+            "text": "Adelaide Confident Driving Academy. A new name, a new domain and a thirteen page site built around a four-step WhatsApp booking. It showed in Google searches more than 7,400 times in the 28 days to 19 November 2026 (Search Console)."
+          },
+          {
+            "label": "Card 2",
+            "text": "Rams Driving Academy. A single-page booking site with a section for every suburb it covers. The school has grown past 100 Google reviews, and the owner reports about five new paying students a month from the website."
+          },
+          {
+            "label": "Links",
+            "text": "See the before and after, Read the case study, Visit the live site"
+          }
+        ],
+        "note": "",
+        "decision": "Proof is for a buyer asking whether this has worked for anyone like them. Each result here names the business, what was counted, the period and the tool, or says the owner reports it. The page also says both businesses are in Adelaide, not Canberra, so the reader is not left to assume.",
+        "check": "Pick one result on your site. Can a stranger tell who it was for, what was measured, over which dates and where the number came from? If not, add the missing part or cut the claim."
+      },
+      {
+        "n": 5,
+        "id": "calendar",
+        "name": "The booking calendar",
+        "region": "calendar",
+        "where": "Section 'Book directly' at https://nunik.co/locations/canberra/#book, and the page https://nunik.co/book/",
+        "sees": [
+          {
+            "label": "Heading",
+            "text": "Coffee in Canberra. Or a booking link."
+          },
+          {
+            "label": "Line under it",
+            "text": "If you are in the ACT, we will come to you. If you are remote, the link below picks a fifteen minute window."
+          },
+          {
+            "label": "On the booking page, H1",
+            "text": "Book a call."
+          },
+          {
+            "label": "On the booking page",
+            "text": "No pitch deck. No obligation."
+          },
+          {
+            "label": "On the booking page",
+            "text": "Live availability, shown in your own timezone."
+          },
+          {
+            "label": "If the calendar does not load",
+            "text": "Calendar not loading? Email hello@nunik.co with two times that suit and we will confirm one."
+          },
+          {
+            "label": "What the call gives you",
+            "text": "Within one working day you have a scoped plan and a fixed price. Take it or leave it."
+          }
+        ],
+        "note": "The links 'Book a 15-minute call' and 'See the prices' on the first screen both go to a section of this same page.",
+        "decision": "The last step of a page should be one clear action with its size and cost stated: fifteen minutes, no obligation, and what you have afterwards. A calendar embed can fail to load, so a plain email fallback sits beside it.",
+        "check": "Open your booking or contact link in a private window on your phone. Count the taps from your home page to a confirmed time, and check there is a plain email or phone fallback beside it."
+      },
+      {
+        "n": 6,
+        "id": "brief",
+        "name": "The brief, for people who would rather write",
+        "region": "form",
+        "where": "The enquiry form at https://nunik.co/contact/, reached from the link 'Prefer to write it down? Send a brief' on https://nunik.co/book/ or from 'Connect' in the menu (the same form sits in the footer of the home page)",
+        "sees": [
+          {
+            "label": "Page heading",
+            "text": "Send the brief."
+          },
+          {
+            "label": "Line under it",
+            "text": "Six short screens, about a minute."
+          },
+          {
+            "label": "Screen 1",
+            "text": "What do you need a hand with? Options: A website, A brand identity, Automation and CRM, All of it, Not sure yet."
+          },
+          {
+            "label": "Screen 2",
+            "text": "Who are we talking to?"
+          },
+          {
+            "label": "Screen 3",
+            "text": "Best number for a quick call?"
+          },
+          {
+            "label": "Screen 4",
+            "text": "Tell us about the business. (All optional.)"
+          },
+          {
+            "label": "Screen 5",
+            "text": "What is the one thing you want fixed? Then: When do you want it done? As soon as possible, In the next 1 to 3 months, Just exploring."
+          },
+          {
+            "label": "Screen 6",
+            "text": "Roughly what budget do you have in mind? Under $2k, $2k to $5k, $5k to $15k, $15k and up, Not sure yet."
+          },
+          {
+            "label": "Buttons",
+            "text": "Continue, Send the brief, Skip this"
+          },
+          {
+            "label": "After sending",
+            "text": "We will be back within one working day with the right questions and a clear next move."
+          }
+        ],
+        "note": "The brief needs at least 10 words for most needs (50 if the visitor picks 'Not sure yet' on screen 1), and the screen shows a counter such as '0 / 10 words'.",
+        "decision": "A form asks for the least first: screen 1 is a single tap. Each later screen asks one thing, the section that is not needed to reply says 'All optional', and the budget is a band with a 'Not sure yet' so nobody has to invent a number.",
+        "check": "Count the fields on your own enquiry form. Mark each one 'needed to reply' or 'nice to have', then remove the nice-to-haves or label them optional. Time yourself filling it in on a phone."
+      }
+    ],
+    "note": "Example data only. Nothing you enter is sent or saved."
+  },
+  "terminology": {
+    "use": [
+      "search result",
+      "title tag",
+      "enquiry",
+      "booking",
+      "brief",
+      "price list",
+      "proof"
+    ],
+    "avoid": [
+      "conversion rate",
+      "converts",
+      "optimised",
+      "success",
+      "winning",
+      "seamless",
+      "funnel results"
+    ]
+  },
+  "test_vectors": [
+    {
+      "name": "start",
+      "action": "press Try it yourself",
+      "expect": {
+        "stop": 1,
+        "line": "Stop 1 of 6: The search result",
+        "previous_disabled": true,
+        "next_disabled": false
+      }
+    },
+    {
+      "name": "next from 1",
+      "stop": 1,
+      "key": "ArrowRight",
+      "expect": {
+        "stop": 2
+      }
+    },
+    {
+      "name": "down arrow is next",
+      "stop": 3,
+      "key": "ArrowDown",
+      "expect": {
+        "stop": 4
+      }
+    },
+    {
+      "name": "previous from 4",
+      "stop": 4,
+      "key": "ArrowLeft",
+      "expect": {
+        "stop": 3
+      }
+    },
+    {
+      "name": "up arrow is previous",
+      "stop": 2,
+      "key": "ArrowUp",
+      "expect": {
+        "stop": 1
+      }
+    },
+    {
+      "name": "previous at 1 clamps",
+      "stop": 1,
+      "key": "ArrowLeft",
+      "expect": {
+        "stop": 1
+      }
+    },
+    {
+      "name": "next at 6 clamps",
+      "stop": 6,
+      "key": "ArrowRight",
+      "expect": {
+        "stop": 6,
+        "next_disabled": true
+      }
+    },
+    {
+      "name": "Home and End",
+      "stop": 3,
+      "keys": [
+        "End",
+        "Home"
+      ],
+      "expect": {
+        "after_End": 6,
+        "after_Home": 1
+      }
+    },
+    {
+      "name": "digit keys",
+      "stop": 1,
+      "keys": [
+        "5",
+        "6",
+        "1"
+      ],
+      "expect": {
+        "after_5": 5,
+        "after_6": 6,
+        "after_1": 1
+      }
+    },
+    {
+      "name": "out of range digits",
+      "stop": 3,
+      "keys": [
+        "0",
+        "7",
+        "9"
+      ],
+      "expect": {
+        "after_0": 3,
+        "after_7": 3,
+        "after_9": 3
+      }
+    },
+    {
+      "name": "marker click",
+      "stop": 1,
+      "action": "press marker 'Stop 5: The booking calendar'",
+      "expect": {
+        "stop": 5,
+        "aria_current": "Stop 5: The booking calendar",
+        "announce": "Stop 5 of 6: The booking calendar."
+      }
+    },
+    {
+      "name": "unrelated key",
+      "stop": 4,
+      "key": "a",
+      "expect": {
+        "stop": 4
+      }
+    },
+    {
+      "name": "reset",
+      "stop": 5,
+      "action": "press Show the worked example again",
+      "expect": {
+        "stop": 1,
+        "static_markup_restored": true
+      }
+    }
+  ]
+}

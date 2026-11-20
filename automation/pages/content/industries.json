@@ -1,0 +1,26 @@
+{
+  "title": "Websites and Automation by Industry | Nunik Co.",
+  "description": "Not sure where to start? Sort your business by how customers reach you, an urgent call, a reservation or a quote request, and find the matching page.",
+  "eyebrow": "By industry",
+  "h1": "Find the right setup for your business",
+  "h1_em": null,
+  "intro": "Match the setup to the first thing your customer does: ring in a hurry, pick a time, or ask for a price. This page sorts websites and automation by industry using that first move, then points you to the page and worked example closest to your business. Answer up to three questions to find it.",
+  "cta_label": "Pick your industry",
+  "card_blurb": "Answer up to three questions and get the page that matches how your customers reach you.",
+  "demo": {
+    "name": "How do customers reach you?",
+    "heading": "Answer up to three questions and see which page fits your business",
+    "lede": "Say how a new customer first gets in touch, then what they are asking for. The example names one page to read first and why. The routes are our own judgement, and nothing you choose is sent or saved."
+  },
+  "children_eyebrow": "Pick your fit",
+  "children_heading": "Choose a hub, then the page for your business",
+  "children_lede": "Each hub groups businesses of a similar kind. Every page ends with a made-up worked example you can try.",
+  "related_heading": "Where to go next",
+  "related": [
+    "[Trades and tradie websites](/industries/trades/) is the place for call-outs and quote requests at a customer's property, with a yes or no audit of where jobs leak.",
+    "[Hospitality](/industries/hospitality/) compares the booking path for a diner, an overnight guest and an appointment client.",
+    "[Automotive](/industries/automotive/) sets a booked service, a photo quote and an urgent dispatch line side by side.",
+    "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) explains what happens before any of these routes begins.",
+    "If you already know the job you want done, [automation](/services/automation/) covers the handoffs behind each route."
+  ]
+}

@@ -1,0 +1,1191 @@
+{
+  "slug": "brisbane",
+  "buyer_decision": "Can a studio based in Canberra build my Brisbane business a site, and can it tell customers quickly when a day's jobs move?",
+  "demo_name": "Disrupted-day rescheduler",
+  "interaction": "schedule board where marking a day as disrupted reassigns jobs by capacity and drafts the customer message",
+  "example_business": "Example Roof and Gutter Co.",
+  "actors": [
+    "customer",
+    "office",
+    "technician",
+    "owner or supervisor who decides whether work stops"
+  ],
+  "board_layout": "One column per technician (A, B, C) for the chosen day, each job a card showing start time, hours, type (outdoor or indoor), customer first name and suburb. Under the board, three narrow strips for the next three working days, each showing every technician's spare hours as a bar out of 6. A single toggle 'Mark this day as disrupted' switches the day_status input. When disrupted, affected cards are marked, then slide to the day and technician they are placed on, and the strips update. Unplaced cards go into a 'Needs a phone call' tray. A message list below shows one drafted message per affected customer. Everything is simulated: 'send' means 'would be sent'.",
+  "inputs": [
+    {
+      "id": "day_status",
+      "label": "Day status",
+      "type": "choice",
+      "options": [
+        "Normal",
+        "Disrupted"
+      ],
+      "default": "Disrupted",
+      "note": "The person marks the day. The example never decides that work is unsafe."
+    },
+    {
+      "id": "day",
+      "label": "Day (example dates)",
+      "type": "choice",
+      "options": [
+        "2027-01-25",
+        "2027-01-28",
+        "2027-08-10"
+      ],
+      "default": "2027-01-25",
+      "display": {
+        "2027-01-25": "Mon 25 Jan 2027",
+        "2027-01-28": "Thu 28 Jan 2027",
+        "2027-08-10": "Tue 10 Aug 2027"
+      },
+      "note": "Fixed list so every result can be checked. Empty or any other value is an error: 'Choose a day to mark as disrupted.'"
+    },
+    {
+      "id": "extent",
+      "label": "How long it lasts",
+      "type": "choice",
+      "options": [
+        "Whole day",
+        "Morning only"
+      ],
+      "default": "Whole day"
+    },
+    {
+      "id": "technician_b",
+      "label": "Technician B",
+      "type": "choice",
+      "options": [
+        "Working",
+        "Cannot get to work"
+      ],
+      "default": "Working"
+    },
+    {
+      "id": "reason",
+      "label": "Reason used in the message",
+      "type": "choice",
+      "options": [
+        "Severe weather",
+        "Flooded roads"
+      ],
+      "default": "Severe weather",
+      "note": "Changes one phrase in the message: 'severe weather' or 'flooded roads'. Not a forecast or a claim about any real warning."
+    },
+    {
+      "id": "load",
+      "label": "How full the next three working days already are (example)",
+      "type": "choice",
+      "options": [
+        "Usual",
+        "Heavy"
+      ],
+      "default": "Usual"
+    }
+  ],
+  "jobs_on_the_day": [
+    {
+      "id": "J1",
+      "technician": "A",
+      "start": "08:00",
+      "hours": 2,
+      "type": "outdoor",
+      "first_name": "Priya",
+      "service": "gutter clean",
+      "suburb": "Exampleton",
+      "text_consent": true
+    },
+    {
+      "id": "J2",
+      "technician": "A",
+      "start": "10:30",
+      "hours": 1,
+      "type": "indoor",
+      "first_name": "Marcus",
+      "service": "ceiling leak inspection",
+      "suburb": "Sampleby",
+      "text_consent": true
+    },
+    {
+      "id": "J3",
+      "technician": "A",
+      "start": "13:00",
+      "hours": 3,
+      "type": "outdoor",
+      "first_name": "Dana",
+      "service": "gutter repair",
+      "suburb": "Testville",
+      "text_consent": true
+    },
+    {
+      "id": "J4",
+      "technician": "B",
+      "start": "08:00",
+      "hours": 3,
+      "type": "outdoor",
+      "first_name": "Kerry",
+      "service": "pressure wash",
+      "suburb": "Demoford",
+      "text_consent": false
+    },
+    {
+      "id": "J5",
+      "technician": "B",
+      "start": "12:00",
+      "hours": 2,
+      "type": "indoor",
+      "first_name": "Wen",
+      "service": "internal damp check",
+      "suburb": "Exampleton",
+      "text_consent": true
+    },
+    {
+      "id": "J6",
+      "technician": "C",
+      "start": "08:30",
+      "hours": 2,
+      "type": "outdoor",
+      "first_name": "Tomas",
+      "service": "gutter guard fit",
+      "suburb": "Sampleby",
+      "text_consent": true
+    },
+    {
+      "id": "J7",
+      "technician": "C",
+      "start": "13:00",
+      "hours": 2,
+      "type": "outdoor",
+      "first_name": "Hana",
+      "service": "pressure wash",
+      "suburb": "Testville",
+      "text_consent": true
+    }
+  ],
+  "already_booked_hours_on_next_working_days": {
+    "note": "Example values. Hours already booked per technician on working day 1, 2 and 3 after the disrupted day. These do not depend on the date chosen.",
+    "Usual": {
+      "day_1": {
+        "A": 4,
+        "B": 2,
+        "C": 5
+      },
+      "day_2": {
+        "A": 3,
+        "B": 3,
+        "C": 3
+      },
+      "day_3": {
+        "A": 5,
+        "B": 4,
+        "C": 6
+      }
+    },
+    "Heavy": {
+      "day_1": {
+        "A": 6,
+        "B": 4,
+        "C": 6
+      },
+      "day_2": {
+        "A": 5,
+        "B": 5,
+        "C": 5
+      },
+      "day_3": {
+        "A": 6,
+        "B": 6,
+        "C": 6
+      }
+    }
+  },
+  "example_public_holidays": [
+    "2027-01-26 Australia Day (Queensland)",
+    "2027-08-11 Royal Queensland Show, Brisbane area only"
+  ],
+  "rules": [
+    "R1. Example values the business sets, not facts about any industry: 6 bookable hours per technician per day, the three technicians, the job list, the booked hours on the next three working days, outdoor jobs being the weather-sensitive ones, a morning being a start before 12:00, looking ahead three working days, and the message wording. The page must label them as examples.",
+    "R2. day_status Normal: nothing moves, no messages, no tasks. The board shows the original day. Only day_status Disrupted runs R3 to R12.",
+    "R3. Which jobs are affected. If extent is Whole day, every outdoor job is affected. If extent is Morning only, an outdoor job is affected only if its start is before 12:00. Indoor jobs are never affected by the weather. Exception: if technician_b is 'Cannot get to work', every job assigned to technician B is affected, indoor or outdoor, whatever the extent. Unaffected jobs stay exactly as booked.",
+    "R4. Next working days. Starting the day after the disrupted day, take the next three days that are Monday to Friday and not in example_public_holidays. Call them working day 1, 2 and 3. A Brisbane-area public holiday such as the Royal Queensland Show day is skipped like a weekend. Dates are shown as e.g. Wed 27 Jan.",
+    "R5. Spare hours. For working day n and technician T, spare = 6 minus the booked hours for the chosen load (table above). With load Heavy the table already has the extra hours applied. Spare hours are reduced as jobs are placed.",
+    "R6. Order of placement. Sort affected jobs by start time ascending, ties by technician A, B, C. Place one job at a time in that order.",
+    "R7. Placing one job. For working day 1, then 2, then 3: try the job's original technician first, then the other two technicians ordered by most spare hours (ties A, B, C). The first technician whose spare hours are at least the job's hours takes it: reduce that spare by the job's hours, record the day and technician, and stop. If no technician on any of the three days has room, the job is unplaced. Technician B is available on the next working days even when B cannot get to work on the disrupted day.",
+    "R8. Window. A job keeps its part of the day: start before 12:00 is 'morning', otherwise 'afternoon'. The example does not assign exact times on the new day.",
+    "R9. Messages. For each affected job whose customer has text consent: placed gives template 'moved', unplaced gives template 'no_room'. The reason phrase is 'severe weather' or 'flooded roads' (lower case, as in the template). Old day is the disrupted day, e.g. Mon 25 Jan. Messages are listed in placement order (R6).",
+    "R10. No consent. If the customer has no text consent (job J4), no message is drafted. Placed: office task 'Phone {first_name}: offer {new_day}, {window}'. Unplaced: office task 'Phone {first_name} to find a new day'.",
+    "R11. Unplaced jobs also create office task 'Phone {first_name} to find a new day' (once per job, including those that were sent the no_room text), and appear in the 'Needs a phone call' tray. The example never promises a day it could not place.",
+    "R12. Replies are not simulated. The messages say reply 1 to keep, 2 for a different day: reply 2 would create the office task 'Phone {first_name} to find a new day'. STOP would mark the customer do not text. The example states this on screen in one line and sends, stores and requests nothing.",
+    "R13. The example never forecasts weather and never says a day is or is not safe. The line 'The decision to stop work is yours. Weather warnings come from the Bureau of Meteorology and flood information from Brisbane City Council.' is always visible next to the status toggle.",
+    "R14. Public holidays differ by place and year. The example line 'Check the Queensland public holidays page each year: some, like the Royal Queensland Show day, apply to the Brisbane area only.' is always visible. The two example holidays are real 2027 Queensland public holidays and are sourced.",
+    "R15. Input validation. If day is empty or not one of the three options, show 'Choose a day to mark as disrupted.' and change nothing. Unknown values for the other inputs fall back to their defaults."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "The owner or supervisor decides outdoor work should stop and marks the day, whole or morning only.",
+      "customer_sees": "Nothing yet.",
+      "staff_see": "The day's board with affected jobs marked.",
+      "failure_path": "Nobody marks the day: customers hear nothing until a technician calls. The workflow cannot start itself, by design."
+    },
+    {
+      "n": 2,
+      "trigger": "Day marked.",
+      "customer_sees": "Nothing.",
+      "staff_see": "Affected jobs listed in order of start time (R3, R6).",
+      "failure_path": "A technician cannot get to work: their indoor jobs are affected too (R3)."
+    },
+    {
+      "n": 3,
+      "trigger": "Affected list ready.",
+      "customer_sees": "Nothing.",
+      "staff_see": "Spare hours for each technician across the next three working days (R4, R5).",
+      "failure_path": "A public holiday or weekend falls in the window: it is skipped (R4)."
+    },
+    {
+      "n": 4,
+      "trigger": "Spare hours known.",
+      "customer_sees": "Nothing.",
+      "staff_see": "Each job placed on a day and technician, original technician first (R7).",
+      "failure_path": "No room in three working days: the job goes to the phone tray (R11)."
+    },
+    {
+      "n": 5,
+      "trigger": "Job placed or unplaced.",
+      "customer_sees": "A text with the new day and morning or afternoon, or a text saying the office will phone.",
+      "staff_see": "The drafted messages, and office tasks for customers without text consent (R9, R10).",
+      "failure_path": "No text consent: no text, a phone task instead (R10)."
+    },
+    {
+      "n": 6,
+      "trigger": "Customer replies.",
+      "customer_sees": "Keep, or ask for a different day.",
+      "staff_see": "A phone task for any reply 2 (R12).",
+      "failure_path": "No reply: the new day stands, and the technician confirms on the way."
+    }
+  ],
+  "states": [
+    "normal",
+    "disrupted",
+    "moved",
+    "kept",
+    "needs_phone_call"
+  ],
+  "state_changes": [
+    "normal to disrupted when the owner marks the day",
+    "affected job to moved when placed",
+    "affected job to needs_phone_call when unplaced or no text consent and placed",
+    "unaffected job stays kept"
+  ],
+  "sample_run": {
+    "business": "Example Roof and Gutter Co.",
+    "inputs": {
+      "day_status": "Disrupted",
+      "day": "2027-01-25",
+      "extent": "Whole day",
+      "technician_b": "Working",
+      "reason": "Severe weather",
+      "load": "Usual"
+    },
+    "disrupted_day_display": "Mon 25 Jan",
+    "next_working_days": [
+      "Wed 27 Jan",
+      "Thu 28 Jan",
+      "Fri 29 Jan"
+    ],
+    "note_on_holiday": "Tue 26 Jan 2027 is Australia Day, so working day 1 is Wed 27 Jan.",
+    "results": {
+      "affected_in_order": [
+        "J1",
+        "J4",
+        "J6",
+        "J3",
+        "J7"
+      ],
+      "moved": [
+        {
+          "job": "J1",
+          "customer": "Priya",
+          "hours": 2,
+          "from_technician": "A",
+          "new_day": "Wed 27 Jan",
+          "new_technician": "A",
+          "window": "morning"
+        },
+        {
+          "job": "J4",
+          "customer": "Kerry",
+          "hours": 3,
+          "from_technician": "B",
+          "new_day": "Wed 27 Jan",
+          "new_technician": "B",
+          "window": "morning"
+        },
+        {
+          "job": "J6",
+          "customer": "Tomas",
+          "hours": 2,
+          "from_technician": "C",
+          "new_day": "Thu 28 Jan",
+          "new_technician": "C",
+          "window": "morning"
+        },
+        {
+          "job": "J3",
+          "customer": "Dana",
+          "hours": 3,
+          "from_technician": "A",
+          "new_day": "Thu 28 Jan",
+          "new_technician": "A",
+          "window": "afternoon"
+        },
+        {
+          "job": "J7",
+          "customer": "Hana",
+          "hours": 2,
+          "from_technician": "C",
+          "new_day": "Thu 28 Jan",
+          "new_technician": "B",
+          "window": "afternoon"
+        }
+      ],
+      "office_tasks": [
+        {
+          "job": "J4",
+          "task": "Phone Kerry: offer Wed 27 Jan, morning"
+        }
+      ],
+      "spare_hours_after": [
+        {
+          "day": "Wed 27 Jan",
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        {
+          "day": "Thu 28 Jan",
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        {
+          "day": "Fri 29 Jan",
+          "A": 1,
+          "B": 2,
+          "C": 0
+        }
+      ],
+      "unaffected_jobs": [
+        "J2 (indoor, stays)",
+        "J5 (indoor, stays)"
+      ]
+    },
+    "alternates": {
+      "morning_only": "V2",
+      "technician_b_cannot_get_to_work": "V3",
+      "heavy_load_no_room": "V5",
+      "holiday_skipped_ekka": "V4"
+    }
+  },
+  "test_vectors": [
+    {
+      "inputs": {
+        "day_status": "Disrupted",
+        "day": "2027-01-25",
+        "extent": "Whole day",
+        "technician_b": "Working",
+        "reason": "Severe weather",
+        "load": "Usual"
+      },
+      "disrupted_day_display": "Mon 25 Jan",
+      "next_working_days": [
+        "Wed 27 Jan",
+        "Thu 28 Jan",
+        "Fri 29 Jan"
+      ],
+      "affected_in_order": [
+        "J1",
+        "J4",
+        "J6",
+        "J3",
+        "J7"
+      ],
+      "moved": [
+        {
+          "job": "J1",
+          "customer": "Priya",
+          "hours": 2,
+          "from_technician": "A",
+          "new_day": "Wed 27 Jan",
+          "new_technician": "A",
+          "window": "morning"
+        },
+        {
+          "job": "J4",
+          "customer": "Kerry",
+          "hours": 3,
+          "from_technician": "B",
+          "new_day": "Wed 27 Jan",
+          "new_technician": "B",
+          "window": "morning"
+        },
+        {
+          "job": "J6",
+          "customer": "Tomas",
+          "hours": 2,
+          "from_technician": "C",
+          "new_day": "Thu 28 Jan",
+          "new_technician": "C",
+          "window": "morning"
+        },
+        {
+          "job": "J3",
+          "customer": "Dana",
+          "hours": 3,
+          "from_technician": "A",
+          "new_day": "Thu 28 Jan",
+          "new_technician": "A",
+          "window": "afternoon"
+        },
+        {
+          "job": "J7",
+          "customer": "Hana",
+          "hours": 2,
+          "from_technician": "C",
+          "new_day": "Thu 28 Jan",
+          "new_technician": "B",
+          "window": "afternoon"
+        }
+      ],
+      "messages": [
+        {
+          "job": "J1",
+          "template": "moved",
+          "text": "Hi Priya, Example Roof and Gutter Co. here. Because of severe weather, we have moved your gutter clean at Exampleton from Mon 25 Jan to Wed 27 Jan, morning. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J6",
+          "template": "moved",
+          "text": "Hi Tomas, Example Roof and Gutter Co. here. Because of severe weather, we have moved your gutter guard fit at Sampleby from Mon 25 Jan to Thu 28 Jan, morning. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J3",
+          "template": "moved",
+          "text": "Hi Dana, Example Roof and Gutter Co. here. Because of severe weather, we have moved your gutter repair at Testville from Mon 25 Jan to Thu 28 Jan, afternoon. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J7",
+          "template": "moved",
+          "text": "Hi Hana, Example Roof and Gutter Co. here. Because of severe weather, we have moved your pressure wash at Testville from Mon 25 Jan to Thu 28 Jan, afternoon. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        }
+      ],
+      "office_tasks": [
+        {
+          "job": "J4",
+          "task": "Phone Kerry: offer Wed 27 Jan, morning"
+        }
+      ],
+      "spare_hours_after": [
+        {
+          "day": "Wed 27 Jan",
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        {
+          "day": "Thu 28 Jan",
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        {
+          "day": "Fri 29 Jan",
+          "A": 1,
+          "B": 2,
+          "C": 0
+        }
+      ],
+      "id": "V1"
+    },
+    {
+      "inputs": {
+        "day_status": "Disrupted",
+        "day": "2027-01-25",
+        "extent": "Morning only",
+        "technician_b": "Working",
+        "reason": "Flooded roads",
+        "load": "Usual"
+      },
+      "disrupted_day_display": "Mon 25 Jan",
+      "next_working_days": [
+        "Wed 27 Jan",
+        "Thu 28 Jan",
+        "Fri 29 Jan"
+      ],
+      "affected_in_order": [
+        "J1",
+        "J4",
+        "J6"
+      ],
+      "moved": [
+        {
+          "job": "J1",
+          "customer": "Priya",
+          "hours": 2,
+          "from_technician": "A",
+          "new_day": "Wed 27 Jan",
+          "new_technician": "A",
+          "window": "morning"
+        },
+        {
+          "job": "J4",
+          "customer": "Kerry",
+          "hours": 3,
+          "from_technician": "B",
+          "new_day": "Wed 27 Jan",
+          "new_technician": "B",
+          "window": "morning"
+        },
+        {
+          "job": "J6",
+          "customer": "Tomas",
+          "hours": 2,
+          "from_technician": "C",
+          "new_day": "Thu 28 Jan",
+          "new_technician": "C",
+          "window": "morning"
+        }
+      ],
+      "messages": [
+        {
+          "job": "J1",
+          "template": "moved",
+          "text": "Hi Priya, Example Roof and Gutter Co. here. Because of flooded roads, we have moved your gutter clean at Exampleton from Mon 25 Jan to Wed 27 Jan, morning. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J6",
+          "template": "moved",
+          "text": "Hi Tomas, Example Roof and Gutter Co. here. Because of flooded roads, we have moved your gutter guard fit at Sampleby from Mon 25 Jan to Thu 28 Jan, morning. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        }
+      ],
+      "office_tasks": [
+        {
+          "job": "J4",
+          "task": "Phone Kerry: offer Wed 27 Jan, morning"
+        }
+      ],
+      "spare_hours_after": [
+        {
+          "day": "Wed 27 Jan",
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        {
+          "day": "Thu 28 Jan",
+          "A": 3,
+          "B": 3,
+          "C": 1
+        },
+        {
+          "day": "Fri 29 Jan",
+          "A": 1,
+          "B": 2,
+          "C": 0
+        }
+      ],
+      "id": "V2"
+    },
+    {
+      "inputs": {
+        "day_status": "Disrupted",
+        "day": "2027-01-28",
+        "extent": "Whole day",
+        "technician_b": "Cannot get to work",
+        "reason": "Severe weather",
+        "load": "Usual"
+      },
+      "disrupted_day_display": "Thu 28 Jan",
+      "next_working_days": [
+        "Fri 29 Jan",
+        "Mon 1 Feb",
+        "Tue 2 Feb"
+      ],
+      "affected_in_order": [
+        "J1",
+        "J4",
+        "J6",
+        "J5",
+        "J3",
+        "J7"
+      ],
+      "moved": [
+        {
+          "job": "J1",
+          "customer": "Priya",
+          "hours": 2,
+          "from_technician": "A",
+          "new_day": "Fri 29 Jan",
+          "new_technician": "A",
+          "window": "morning"
+        },
+        {
+          "job": "J4",
+          "customer": "Kerry",
+          "hours": 3,
+          "from_technician": "B",
+          "new_day": "Fri 29 Jan",
+          "new_technician": "B",
+          "window": "morning"
+        },
+        {
+          "job": "J6",
+          "customer": "Tomas",
+          "hours": 2,
+          "from_technician": "C",
+          "new_day": "Mon 1 Feb",
+          "new_technician": "C",
+          "window": "morning"
+        },
+        {
+          "job": "J5",
+          "customer": "Wen",
+          "hours": 2,
+          "from_technician": "B",
+          "new_day": "Mon 1 Feb",
+          "new_technician": "B",
+          "window": "afternoon"
+        },
+        {
+          "job": "J3",
+          "customer": "Dana",
+          "hours": 3,
+          "from_technician": "A",
+          "new_day": "Mon 1 Feb",
+          "new_technician": "A",
+          "window": "afternoon"
+        },
+        {
+          "job": "J7",
+          "customer": "Hana",
+          "hours": 2,
+          "from_technician": "C",
+          "new_day": "Tue 2 Feb",
+          "new_technician": "B",
+          "window": "afternoon"
+        }
+      ],
+      "messages": [
+        {
+          "job": "J1",
+          "template": "moved",
+          "text": "Hi Priya, Example Roof and Gutter Co. here. Because of severe weather, we have moved your gutter clean at Exampleton from Thu 28 Jan to Fri 29 Jan, morning. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J6",
+          "template": "moved",
+          "text": "Hi Tomas, Example Roof and Gutter Co. here. Because of severe weather, we have moved your gutter guard fit at Sampleby from Thu 28 Jan to Mon 1 Feb, morning. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J5",
+          "template": "moved",
+          "text": "Hi Wen, Example Roof and Gutter Co. here. Because of severe weather, we have moved your internal damp check at Exampleton from Thu 28 Jan to Mon 1 Feb, afternoon. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J3",
+          "template": "moved",
+          "text": "Hi Dana, Example Roof and Gutter Co. here. Because of severe weather, we have moved your gutter repair at Testville from Thu 28 Jan to Mon 1 Feb, afternoon. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J7",
+          "template": "moved",
+          "text": "Hi Hana, Example Roof and Gutter Co. here. Because of severe weather, we have moved your pressure wash at Testville from Thu 28 Jan to Tue 2 Feb, afternoon. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        }
+      ],
+      "office_tasks": [
+        {
+          "job": "J4",
+          "task": "Phone Kerry: offer Fri 29 Jan, morning"
+        }
+      ],
+      "spare_hours_after": [
+        {
+          "day": "Fri 29 Jan",
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        {
+          "day": "Mon 1 Feb",
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        {
+          "day": "Tue 2 Feb",
+          "A": 1,
+          "B": 0,
+          "C": 0
+        }
+      ],
+      "id": "V3"
+    },
+    {
+      "inputs": {
+        "day_status": "Disrupted",
+        "day": "2027-08-10",
+        "extent": "Whole day",
+        "technician_b": "Cannot get to work",
+        "reason": "Flooded roads",
+        "load": "Usual"
+      },
+      "disrupted_day_display": "Tue 10 Aug",
+      "next_working_days": [
+        "Thu 12 Aug",
+        "Fri 13 Aug",
+        "Mon 16 Aug"
+      ],
+      "affected_in_order": [
+        "J1",
+        "J4",
+        "J6",
+        "J5",
+        "J3",
+        "J7"
+      ],
+      "moved": [
+        {
+          "job": "J1",
+          "customer": "Priya",
+          "hours": 2,
+          "from_technician": "A",
+          "new_day": "Thu 12 Aug",
+          "new_technician": "A",
+          "window": "morning"
+        },
+        {
+          "job": "J4",
+          "customer": "Kerry",
+          "hours": 3,
+          "from_technician": "B",
+          "new_day": "Thu 12 Aug",
+          "new_technician": "B",
+          "window": "morning"
+        },
+        {
+          "job": "J6",
+          "customer": "Tomas",
+          "hours": 2,
+          "from_technician": "C",
+          "new_day": "Fri 13 Aug",
+          "new_technician": "C",
+          "window": "morning"
+        },
+        {
+          "job": "J5",
+          "customer": "Wen",
+          "hours": 2,
+          "from_technician": "B",
+          "new_day": "Fri 13 Aug",
+          "new_technician": "B",
+          "window": "afternoon"
+        },
+        {
+          "job": "J3",
+          "customer": "Dana",
+          "hours": 3,
+          "from_technician": "A",
+          "new_day": "Fri 13 Aug",
+          "new_technician": "A",
+          "window": "afternoon"
+        },
+        {
+          "job": "J7",
+          "customer": "Hana",
+          "hours": 2,
+          "from_technician": "C",
+          "new_day": "Mon 16 Aug",
+          "new_technician": "B",
+          "window": "afternoon"
+        }
+      ],
+      "messages": [
+        {
+          "job": "J1",
+          "template": "moved",
+          "text": "Hi Priya, Example Roof and Gutter Co. here. Because of flooded roads, we have moved your gutter clean at Exampleton from Tue 10 Aug to Thu 12 Aug, morning. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J6",
+          "template": "moved",
+          "text": "Hi Tomas, Example Roof and Gutter Co. here. Because of flooded roads, we have moved your gutter guard fit at Sampleby from Tue 10 Aug to Fri 13 Aug, morning. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J5",
+          "template": "moved",
+          "text": "Hi Wen, Example Roof and Gutter Co. here. Because of flooded roads, we have moved your internal damp check at Exampleton from Tue 10 Aug to Fri 13 Aug, afternoon. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J3",
+          "template": "moved",
+          "text": "Hi Dana, Example Roof and Gutter Co. here. Because of flooded roads, we have moved your gutter repair at Testville from Tue 10 Aug to Fri 13 Aug, afternoon. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J7",
+          "template": "moved",
+          "text": "Hi Hana, Example Roof and Gutter Co. here. Because of flooded roads, we have moved your pressure wash at Testville from Tue 10 Aug to Mon 16 Aug, afternoon. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        }
+      ],
+      "office_tasks": [
+        {
+          "job": "J4",
+          "task": "Phone Kerry: offer Thu 12 Aug, morning"
+        }
+      ],
+      "spare_hours_after": [
+        {
+          "day": "Thu 12 Aug",
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        {
+          "day": "Fri 13 Aug",
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        {
+          "day": "Mon 16 Aug",
+          "A": 1,
+          "B": 0,
+          "C": 0
+        }
+      ],
+      "id": "V4"
+    },
+    {
+      "inputs": {
+        "day_status": "Disrupted",
+        "day": "2027-01-28",
+        "extent": "Whole day",
+        "technician_b": "Working",
+        "reason": "Severe weather",
+        "load": "Heavy"
+      },
+      "disrupted_day_display": "Thu 28 Jan",
+      "next_working_days": [
+        "Fri 29 Jan",
+        "Mon 1 Feb",
+        "Tue 2 Feb"
+      ],
+      "affected_in_order": [
+        "J1",
+        "J4",
+        "J6",
+        "J3",
+        "J7"
+      ],
+      "moved": [
+        {
+          "job": "J1",
+          "customer": "Priya",
+          "hours": 2,
+          "from_technician": "A",
+          "new_day": "Fri 29 Jan",
+          "new_technician": "B",
+          "window": "morning"
+        },
+        {
+          "job": "J4",
+          "customer": "Kerry",
+          "hours": 3,
+          "from_technician": "B",
+          "new_day": null,
+          "new_technician": null,
+          "window": "morning"
+        },
+        {
+          "job": "J6",
+          "customer": "Tomas",
+          "hours": 2,
+          "from_technician": "C",
+          "new_day": null,
+          "new_technician": null,
+          "window": "morning"
+        },
+        {
+          "job": "J3",
+          "customer": "Dana",
+          "hours": 3,
+          "from_technician": "A",
+          "new_day": null,
+          "new_technician": null,
+          "window": "afternoon"
+        },
+        {
+          "job": "J7",
+          "customer": "Hana",
+          "hours": 2,
+          "from_technician": "C",
+          "new_day": null,
+          "new_technician": null,
+          "window": "afternoon"
+        }
+      ],
+      "messages": [
+        {
+          "job": "J1",
+          "template": "moved",
+          "text": "Hi Priya, Example Roof and Gutter Co. here. Because of severe weather, we have moved your gutter clean at Exampleton from Thu 28 Jan to Fri 29 Jan, morning. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J6",
+          "template": "no_room",
+          "text": "Hi Tomas, Example Roof and Gutter Co. here. Because of severe weather, we cannot do your gutter guard fit at Sampleby on Thu 28 Jan. We will phone you to find a new day. Reply STOP to opt out."
+        },
+        {
+          "job": "J3",
+          "template": "no_room",
+          "text": "Hi Dana, Example Roof and Gutter Co. here. Because of severe weather, we cannot do your gutter repair at Testville on Thu 28 Jan. We will phone you to find a new day. Reply STOP to opt out."
+        },
+        {
+          "job": "J7",
+          "template": "no_room",
+          "text": "Hi Hana, Example Roof and Gutter Co. here. Because of severe weather, we cannot do your pressure wash at Testville on Thu 28 Jan. We will phone you to find a new day. Reply STOP to opt out."
+        }
+      ],
+      "office_tasks": [
+        {
+          "job": "J4",
+          "task": "Phone Kerry to find a new day"
+        },
+        {
+          "job": "J6",
+          "task": "Phone Tomas to find a new day"
+        },
+        {
+          "job": "J3",
+          "task": "Phone Dana to find a new day"
+        },
+        {
+          "job": "J7",
+          "task": "Phone Hana to find a new day"
+        }
+      ],
+      "spare_hours_after": [
+        {
+          "day": "Fri 29 Jan",
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        {
+          "day": "Mon 1 Feb",
+          "A": 1,
+          "B": 1,
+          "C": 1
+        },
+        {
+          "day": "Tue 2 Feb",
+          "A": 0,
+          "B": 0,
+          "C": 0
+        }
+      ],
+      "id": "V5"
+    },
+    {
+      "inputs": {
+        "day_status": "Disrupted",
+        "day": "2027-08-10",
+        "extent": "Morning only",
+        "technician_b": "Cannot get to work",
+        "reason": "Severe weather",
+        "load": "Heavy"
+      },
+      "disrupted_day_display": "Tue 10 Aug",
+      "next_working_days": [
+        "Thu 12 Aug",
+        "Fri 13 Aug",
+        "Mon 16 Aug"
+      ],
+      "affected_in_order": [
+        "J1",
+        "J4",
+        "J6",
+        "J5"
+      ],
+      "moved": [
+        {
+          "job": "J1",
+          "customer": "Priya",
+          "hours": 2,
+          "from_technician": "A",
+          "new_day": "Thu 12 Aug",
+          "new_technician": "B",
+          "window": "morning"
+        },
+        {
+          "job": "J4",
+          "customer": "Kerry",
+          "hours": 3,
+          "from_technician": "B",
+          "new_day": null,
+          "new_technician": null,
+          "window": "morning"
+        },
+        {
+          "job": "J6",
+          "customer": "Tomas",
+          "hours": 2,
+          "from_technician": "C",
+          "new_day": null,
+          "new_technician": null,
+          "window": "morning"
+        },
+        {
+          "job": "J5",
+          "customer": "Wen",
+          "hours": 2,
+          "from_technician": "B",
+          "new_day": null,
+          "new_technician": null,
+          "window": "afternoon"
+        }
+      ],
+      "messages": [
+        {
+          "job": "J1",
+          "template": "moved",
+          "text": "Hi Priya, Example Roof and Gutter Co. here. Because of severe weather, we have moved your gutter clean at Exampleton from Tue 10 Aug to Thu 12 Aug, morning. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+        },
+        {
+          "job": "J6",
+          "template": "no_room",
+          "text": "Hi Tomas, Example Roof and Gutter Co. here. Because of severe weather, we cannot do your gutter guard fit at Sampleby on Tue 10 Aug. We will phone you to find a new day. Reply STOP to opt out."
+        },
+        {
+          "job": "J5",
+          "template": "no_room",
+          "text": "Hi Wen, Example Roof and Gutter Co. here. Because of severe weather, we cannot do your internal damp check at Exampleton on Tue 10 Aug. We will phone you to find a new day. Reply STOP to opt out."
+        }
+      ],
+      "office_tasks": [
+        {
+          "job": "J4",
+          "task": "Phone Kerry to find a new day"
+        },
+        {
+          "job": "J6",
+          "task": "Phone Tomas to find a new day"
+        },
+        {
+          "job": "J5",
+          "task": "Phone Wen to find a new day"
+        }
+      ],
+      "spare_hours_after": [
+        {
+          "day": "Thu 12 Aug",
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        {
+          "day": "Fri 13 Aug",
+          "A": 1,
+          "B": 1,
+          "C": 1
+        },
+        {
+          "day": "Mon 16 Aug",
+          "A": 0,
+          "B": 0,
+          "C": 0
+        }
+      ],
+      "id": "V6"
+    },
+    {
+      "inputs": {
+        "day_status": "Normal",
+        "day": "2027-01-25",
+        "extent": "Whole day",
+        "technician_b": "Working",
+        "reason": "Severe weather",
+        "load": "Usual"
+      },
+      "affected": [],
+      "moved": [],
+      "messages": [],
+      "office_tasks": [],
+      "note": "Nothing moves. The board shows the original day.",
+      "id": "V7"
+    },
+    {
+      "inputs": {
+        "day_status": "Disrupted",
+        "day": "",
+        "extent": "Whole day",
+        "technician_b": "Working",
+        "reason": "Severe weather",
+        "load": "Usual"
+      },
+      "error": "Choose a day to mark as disrupted.",
+      "moved": [],
+      "messages": [],
+      "office_tasks": [],
+      "id": "V8"
+    }
+  ],
+  "messages": [
+    {
+      "id": "moved",
+      "channel": "SMS",
+      "when": "Placed job, customer has text consent",
+      "text": "Hi {first_name}, Example Roof and Gutter Co. here. Because of {reason}, we have moved your {service} at {suburb} from {old_day} to {new_day}, {window}. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out."
+    },
+    {
+      "id": "no_room",
+      "channel": "SMS",
+      "when": "Unplaced job, customer has text consent",
+      "text": "Hi {first_name}, Example Roof and Gutter Co. here. Because of {reason}, we cannot do your {service} at {suburb} on {old_day}. We will phone you to find a new day. Reply STOP to opt out."
+    }
+  ],
+  "message_placeholders": {
+    "first_name": "customer first name from the job",
+    "reason": "'severe weather' or 'flooded roads'",
+    "service": "service name from the job",
+    "suburb": "made-up suburb from the job",
+    "old_day": "disrupted day, e.g. Mon 25 Jan",
+    "new_day": "placed day, e.g. Wed 27 Jan",
+    "window": "morning or afternoon"
+  },
+  "office_tasks": [
+    "Phone {first_name}: offer {new_day}, {window}",
+    "Phone {first_name} to find a new day"
+  ],
+  "terminology": {
+    "use": [
+      "job",
+      "call-out",
+      "technician",
+      "crew",
+      "booking",
+      "reschedule",
+      "spare hours",
+      "working day",
+      "outdoor job",
+      "public holiday"
+    ],
+    "avoid": [
+      "guaranteed",
+      "forecast",
+      "safe to work",
+      "AI scheduling",
+      "optimise",
+      "churn",
+      "24/7"
+    ]
+  }
+}

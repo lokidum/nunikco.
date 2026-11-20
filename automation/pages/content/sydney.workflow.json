@@ -1,0 +1,276 @@
+{
+  "slug": "sydney",
+  "buyer_decision": "Can a studio based in Canberra build my Sydney business a site, and how would it cope with a service area this spread out?",
+  "demo_name": "Multi-area enquiry routing",
+  "interaction": "editable routing table that assigns sample enquiries to teams by area and flags duplicates",
+  "example_business": "Example Property Services",
+  "actors": ["customer", "office", "area team"],
+  "inputs": [
+    {
+      "id": "areas",
+      "label": "Service areas (editable table: three rows, each with a team name and a list of suburbs)",
+      "type": "table",
+      "rows": 3,
+      "default": [
+        {"area": "West", "team": "West team", "suburbs": ["Parramatta", "Blacktown", "Penrith", "Castle Hill"]},
+        {"area": "North", "team": "North team", "suburbs": ["Chatswood", "Manly", "Mosman", "Hornsby"]},
+        {"area": "South", "team": "South team", "suburbs": ["Cronulla", "Sutherland", "Miranda", "Kogarah"]}
+      ],
+      "note": "The visitor can add a suburb to a row, remove one, or move it to another row. Suburb names are examples only: they are not a claim about how any business should divide Sydney. Row order matters (see S4). Row count stays at three."
+    },
+    {
+      "id": "window_hours",
+      "label": "Duplicate window in hours (example value, the business sets its own)",
+      "type": "choice",
+      "options": ["24", "48", "72"],
+      "default": "48",
+      "note": "Not an industry fact. Controls how close in time two enquiries from the same contact about the same job must be to count as one job sent twice."
+    },
+    {
+      "id": "enquiries",
+      "label": "Sample enquiries (fixed list, shown in time order)",
+      "type": "fixed_list",
+      "default": [
+        {"n": 1, "when": "Mon 08:10", "minutes": 490, "name": "Priya", "contact_ref": "C-101", "suburb": "Parramatta", "job": "Gutter clean"},
+        {"n": 2, "when": "Mon 09:45", "minutes": 585, "name": "Tom", "contact_ref": "C-102", "suburb": "Chatswood", "job": "Pressure wash"},
+        {"n": 3, "when": "Mon 11:30", "minutes": 690, "name": "Mei", "contact_ref": "C-103", "suburb": "Newcastle", "job": "Fence repair"},
+        {"n": 4, "when": "Tue 08:00", "minutes": 1920, "name": "Priya", "contact_ref": "C-101", "suburb": "Parramatta", "job": "Gutter clean"},
+        {"n": 5, "when": "Tue 10:15", "minutes": 2055, "name": "Sam", "contact_ref": "C-104", "suburb": "Cronulla", "job": "Gutter clean"},
+        {"n": 6, "when": "Wed 12:00", "minutes": 3600, "name": "Dana", "contact_ref": "C-105", "suburb": " mosman ", "job": "Fence repair"},
+        {"n": 7, "when": "Thu 09:00", "minutes": 4860, "name": "Tom", "contact_ref": "C-102", "suburb": "Chatswood", "job": "Pressure wash"}
+      ],
+      "note": "minutes = minutes since Monday 00:00. contact_ref is a made-up stand-in for a phone number or email; no real contact detail appears. Enquiry 6 has stray spaces and lower case on purpose."
+    }
+  ],
+  "rules": [
+    "S1. Example values the business sets, not industry facts: the three area names and their suburbs, the team names, the duplicate window (24, 48 or 72 hours, default 48) and the wording of every message. The page must label these as examples.",
+    "S2. Tidy the suburb first. Trim leading and trailing spaces, collapse runs of spaces to one, and compare case-insensitively. After tidying, an empty suburb means state needs_review: the enquiry is held for a person, is not routed, is not sent an out-of-area reply, and is never used as the original in a duplicate check (S3).",
+    "S3. Duplicate check, run on enquiries in time order after S2 and before routing. An enquiry is a duplicate when an earlier enquiry exists with the same contact_ref AND the same job AND that earlier enquiry is not itself a duplicate and not needs_review, AND the gap between the two received times is less than or equal to the window in minutes (window_hours x 60). When several earlier enquiries qualify, link to the most recent one. The suburb is not part of the duplicate key. A duplicate is not routed and gets no customer reply; the office sees one line 'Duplicate of enquiry N' and the original keeps its own route. A duplicate does not extend the window: the next repeat is measured from the original, not from the duplicate.",
+    "S4. Routing: compare the tidied suburb with the suburb lists in table order (West, then North, then South). The suburb must match a listed suburb exactly (case-insensitive, after S2). 'Cronulla Beach' does not match 'Cronulla'. The first row that contains it wins and the enquiry goes to that row's team. State becomes routed.",
+    "S5. Overlap warning: if a tidied suburb appears in more than one row, show one warning per suburb: '<Suburb> is in <Area A> and <Area B>. The first row in the table wins.' Warnings are about the table, not the enquiries.",
+    "S6. Empty row warning: if a row has no suburbs, show '<Area> has no suburbs, so nothing will reach <team>.'",
+    "S7. An enquiry that is not empty, not a duplicate and matches no row becomes out_of_area. The customer gets message out_of_area, no team is told, and the office sees it on the out-of-area list.",
+    "S8. Every routed enquiry produces two messages: message routed_customer to the customer and message routed_team to the named team. Neither is sent; the demo shows what would go.",
+    "S9. Summary line: count of routed per team (in table order), then out_of_area, duplicate and needs_review. The counts must add up to the number of enquiries (7).",
+    "S10. Editing the table or the window recalculates every enquiry at once. An enquiry's result never depends on the order the visitor made the edits.",
+    "S11. The example sends, saves and requests nothing. 'Would be sent' is shown on screen only. No real phone number, email, address or person appears; the names, contact refs and business are made up. Suburb names are used only as examples of a spread-out area.",
+    "S12. The example says: the table decides where an enquiry goes, a person decides everything else. Out-of-area replies and duplicate lines are listed for the office to review."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "A visitor submits the enquiry form on the site.",
+      "customer_sees": "A short confirmation that the enquiry arrived.",
+      "staff_see": "A record with name, contact, suburb, job and the received time.",
+      "failure_path": "Suburb left blank: the enquiry is held on a needs-review list and nobody is told it is routed (S2)."
+    },
+    {
+      "n": 2,
+      "trigger": "The record is created.",
+      "customer_sees": "Nothing.",
+      "staff_see": "The suburb tidied (spaces, capitals) so 'mosman ' and 'Mosman' are the same place.",
+      "failure_path": "Spelling the table does not know (for example 'Cronulla Beach'): treated as not listed, so step 5 applies (S4)."
+    },
+    {
+      "n": 3,
+      "trigger": "Tidy suburb is present.",
+      "customer_sees": "Nothing.",
+      "staff_see": "A duplicate line if the same contact sent the same job inside the window.",
+      "failure_path": "Same contact, same job, outside the window: treated as a new enquiry (S3). Same contact, different job: new enquiry."
+    },
+    {
+      "n": 4,
+      "trigger": "Not a duplicate.",
+      "customer_sees": "Nothing yet.",
+      "staff_see": "The enquiry assigned to the team of the first row that lists the suburb.",
+      "failure_path": "Suburb in two rows: the first row wins and the table shows an overlap warning (S5)."
+    },
+    {
+      "n": 5,
+      "trigger": "No row lists the suburb.",
+      "customer_sees": "A polite reply saying the business does not cover the suburb, with an invitation to try again for a different address.",
+      "staff_see": "The enquiry on the out-of-area list.",
+      "failure_path": "A suburb the business would take on: the office adds it to a row, and the next enquiry from there routes (S10)."
+    },
+    {
+      "n": 6,
+      "trigger": "Routed.",
+      "customer_sees": "A confirmation naming the team that will contact them.",
+      "staff_see": "The team gets the job details in one message.",
+      "failure_path": "A team with an empty suburb list receives nothing and the table says so (S6)."
+    }
+  ],
+  "states": ["routed", "out_of_area", "duplicate", "needs_review"],
+  "state_changes": {
+    "routed": "A row lists the suburb and the enquiry is not a duplicate",
+    "out_of_area": "No row lists the suburb",
+    "duplicate": "Same contact and job as an earlier enquiry inside the window",
+    "needs_review": "Suburb empty after tidying"
+  },
+  "sample_run": {
+    "business": "Example Property Services",
+    "inputs": {
+      "areas": "West: Parramatta, Blacktown, Penrith, Castle Hill. North: Chatswood, Manly, Mosman, Hornsby. South: Cronulla, Sutherland, Miranda, Kogarah.",
+      "window_hours": "48"
+    },
+    "results": {
+      "1": "Mon 08:10, Priya, Parramatta, Gutter clean: routed to West team",
+      "2": "Mon 09:45, Tom, Chatswood, Pressure wash: routed to North team",
+      "3": "Mon 11:30, Mei, Newcastle, Fence repair: out_of_area, reply sent, office list",
+      "4": "Tue 08:00, Priya, Parramatta, Gutter clean: duplicate of enquiry 1 (23 h 50 min after it)",
+      "5": "Tue 10:15, Sam, Cronulla, Gutter clean: routed to South team",
+      "6": "Wed 12:00, Dana, ' mosman ' tidied to Mosman, Fence repair: routed to North team",
+      "7": "Thu 09:00, Tom, Chatswood, Pressure wash: routed to North team (71 h 15 min after enquiry 2, outside the 48 hour window, so not a duplicate)"
+    },
+    "summary": "West team 1, North team 3, South team 1, out of area 1, duplicate 1, needs review 0 (total 7)",
+    "warnings": []
+  },
+  "messages": [
+    {
+      "channel": "Customer confirmation",
+      "when": "Enquiry routed (S8)",
+      "text": "Hi {first_name}, thanks for your enquiry about {job} in {suburb}. Our {team} will be in touch. This is an example message from Example Property Services."
+    },
+    {
+      "channel": "Team notification",
+      "when": "Enquiry routed (S8)",
+      "text": "New enquiry for {team}: {job} in {suburb}. Customer: {first_name}, ref {contact_ref}. Received {when}."
+    },
+    {
+      "channel": "Customer reply, out of area",
+      "when": "No row lists the suburb (S7)",
+      "text": "Hi {first_name}, thanks for getting in touch. We do not cover {suburb} at the moment, so we cannot take this job. If you have another address in one of our areas, please send it through. This is an example message from Example Property Services."
+    },
+    {
+      "channel": "Office note, duplicate",
+      "when": "Same contact and job inside the window (S3)",
+      "text": "Enquiry {n} looks like a repeat of enquiry {original_n} (same contact, same job, {gap} later). Not routed again."
+    },
+    {
+      "channel": "Office note, needs review",
+      "when": "Suburb empty (S2)",
+      "text": "Enquiry {n} from {first_name} has no suburb. Held for a person to check."
+    }
+  ],
+  "terminology": {
+    "use": ["service area", "suburb", "team", "enquiry", "out of area", "routed", "duplicate", "quote request"],
+    "avoid": ["lead (in customer-facing text)", "24/7", "guaranteed"]
+  },
+  "test_vectors": [
+    {
+      "name": "Default table, default window (the sample run)",
+      "areas": "defaults",
+      "window_hours": 48,
+      "enquiries": "the seven in inputs.enquiries",
+      "expected": {
+        "1": "routed:West team",
+        "2": "routed:North team",
+        "3": "out_of_area",
+        "4": "duplicate_of:1",
+        "5": "routed:South team",
+        "6": "routed:North team",
+        "7": "routed:North team",
+        "summary": {"West team": 1, "North team": 3, "South team": 1, "out_of_area": 1, "duplicate": 1, "needs_review": 0},
+        "warnings": []
+      }
+    },
+    {
+      "name": "Move Mosman from North to South",
+      "areas": "defaults, except North loses Mosman and South gains Mosman",
+      "window_hours": 48,
+      "enquiries": "the seven in inputs.enquiries",
+      "expected": {
+        "6": "routed:South team",
+        "summary": {"West team": 1, "North team": 2, "South team": 2, "out_of_area": 1, "duplicate": 1, "needs_review": 0},
+        "other_enquiries": "unchanged from vector 1",
+        "warnings": []
+      }
+    },
+    {
+      "name": "Overlap: Parramatta also listed in North (after West)",
+      "areas": "defaults, except North also lists Parramatta",
+      "window_hours": 48,
+      "enquiries": "the seven in inputs.enquiries",
+      "expected": {
+        "1": "routed:West team",
+        "summary": {"West team": 1, "North team": 3, "South team": 1, "out_of_area": 1, "duplicate": 1, "needs_review": 0},
+        "warnings": ["Parramatta is in West and North. The first row in the table wins."]
+      }
+    },
+    {
+      "name": "Window boundary: exactly 48 hours is a duplicate, one minute more is not",
+      "areas": "defaults",
+      "window_hours": 48,
+      "enquiries": [
+        {"n": 1, "minutes": 540, "contact_ref": "C-200", "suburb": "Manly", "job": "Gutter clean"},
+        {"n": 2, "minutes": 3420, "contact_ref": "C-200", "suburb": "Manly", "job": "Gutter clean"},
+        {"n": 3, "minutes": 3421, "contact_ref": "C-200", "suburb": "Manly", "job": "Gutter clean"}
+      ],
+      "expected": {
+        "1": "routed:North team",
+        "2": "duplicate_of:1 (gap 2880 minutes, equal to the window)",
+        "3": "routed:North team (measured from enquiry 1: gap 2881 minutes; enquiry 2 is a duplicate so it does not restart the window)",
+        "summary": {"West team": 0, "North team": 2, "South team": 0, "out_of_area": 0, "duplicate": 1, "needs_review": 0}
+      }
+    },
+    {
+      "name": "Same contact, different job is not a duplicate",
+      "areas": "defaults",
+      "window_hours": 48,
+      "enquiries": [
+        {"n": 1, "minutes": 540, "contact_ref": "C-201", "suburb": "Cronulla", "job": "Gutter clean"},
+        {"n": 2, "minutes": 570, "contact_ref": "C-201", "suburb": "Cronulla", "job": "Fence repair"}
+      ],
+      "expected": {
+        "1": "routed:South team",
+        "2": "routed:South team",
+        "summary": {"West team": 0, "North team": 0, "South team": 2, "out_of_area": 0, "duplicate": 0, "needs_review": 0}
+      }
+    },
+    {
+      "name": "A repeat of an out-of-area enquiry is a duplicate, and 'Cronulla Beach' does not match 'Cronulla'",
+      "areas": "defaults",
+      "window_hours": 48,
+      "enquiries": [
+        {"n": 1, "minutes": 600, "contact_ref": "C-202", "suburb": "Newcastle", "job": "Pressure wash"},
+        {"n": 2, "minutes": 605, "contact_ref": "C-202", "suburb": "Newcastle", "job": "Pressure wash"},
+        {"n": 3, "minutes": 700, "contact_ref": "C-203", "suburb": "Cronulla Beach", "job": "Gutter clean"}
+      ],
+      "expected": {
+        "1": "out_of_area",
+        "2": "duplicate_of:1",
+        "3": "out_of_area",
+        "summary": {"West team": 0, "North team": 0, "South team": 0, "out_of_area": 2, "duplicate": 1, "needs_review": 0}
+      }
+    },
+    {
+      "name": "Empty suburb is held and never becomes the original",
+      "areas": "defaults",
+      "window_hours": 48,
+      "enquiries": [
+        {"n": 1, "minutes": 540, "contact_ref": "C-204", "suburb": "   ", "job": "Gutter clean"},
+        {"n": 2, "minutes": 550, "contact_ref": "C-204", "suburb": "  MANLY", "job": "Gutter clean"}
+      ],
+      "expected": {
+        "1": "needs_review",
+        "2": "routed:North team (suburb tidied to Manly; enquiry 1 is needs_review so it cannot be the original)",
+        "summary": {"West team": 0, "North team": 1, "South team": 0, "out_of_area": 0, "duplicate": 0, "needs_review": 1}
+      }
+    },
+    {
+      "name": "Empty row and a shorter window",
+      "areas": "defaults, except South has no suburbs",
+      "window_hours": 24,
+      "enquiries": [
+        {"n": 1, "minutes": 2055, "contact_ref": "C-104", "suburb": "Cronulla", "job": "Gutter clean"},
+        {"n": 2, "minutes": 3500, "contact_ref": "C-104", "suburb": "Cronulla", "job": "Gutter clean"}
+      ],
+      "expected": {
+        "1": "out_of_area (South lists nothing)",
+        "2": "out_of_area (gap 1445 minutes is more than the 1440 minute window, so not a duplicate)",
+        "summary": {"West team": 0, "North team": 0, "South team": 0, "out_of_area": 2, "duplicate": 0, "needs_review": 0},
+        "warnings": ["South has no suburbs, so nothing will reach South team."]
+      }
+    }
+  ]
+}

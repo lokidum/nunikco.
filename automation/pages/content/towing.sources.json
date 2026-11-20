@@ -1,0 +1,92 @@
+[
+  {
+    "sentence": "Queensland: the form must include the full destination address and the fees the operator will charge.",
+    "where": "body",
+    "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
+    "supports": "Queensland Government, Crash towing: the towing authority form must include the full destination address and the fees the operator will charge."
+  },
+  {
+    "sentence": "Queensland says it must be signed before the vehicle is towed.",
+    "where": "body",
+    "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
+    "supports": "\"You must sign the towing authority form before your vehicle is towed.\""
+  },
+  {
+    "sentence": "Queensland: do not sign a blank or incomplete towing authority form.",
+    "where": "body",
+    "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
+    "supports": "\"Don't sign a blank or incomplete towing authority form and carefully read the form before you sign.\""
+  },
+  {
+    "sentence": "In Queensland the vehicle owner chooses who tows and where it goes.",
+    "where": "faq",
+    "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
+    "supports": "\"You have the right to decide who will tow your vehicle.\" and \"It's your choice where your vehicle is towed to.\""
+  },
+  {
+    "sentence": "Queensland: the maximum for a standard tow is regulated by Transport and Main Roads and includes 60 minutes at the scene and 72 hours of yard storage.",
+    "where": "body",
+    "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
+    "supports": "The maximum a tow truck operator can charge for a standard tow is regulated by Transport and Main Roads; a standard tow includes 60 minutes of working time at the scene and 72 hours storage in the holding yard."
+  },
+  {
+    "sentence": "Queensland: a police officer or someone acting for the owner can sign the form if the owner is injured.",
+    "where": "workflow",
+    "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
+    "supports": "\"A police officer or someone acting on your behalf can sign the towing authority for you\" if you are injured and cannot sign."
+  },
+  {
+    "sentence": "NSW: the customer has the right to a copy of the towing authorisation form from the driver.",
+    "where": "body",
+    "url": "https://www.nsw.gov.au/legal-and-justice/consumer-rights-and-protection/services/your-rights-when-your-vehicle-towed",
+    "supports": "Service NSW page lists the right to receive a copy of the towing authorisation form from the driver who will be towing the vehicle."
+  },
+  {
+    "sentence": "NSW: customers have the right to a quotation for the cost of the towing work.",
+    "where": "body",
+    "url": "https://www.nsw.gov.au/legal-and-justice/consumer-rights-and-protection/services/your-rights-when-your-vehicle-towed",
+    "supports": "The page lists the right to receive a quotation for the cost of the towing work."
+  },
+  {
+    "sentence": "NSW: a customer can refuse a tow for any reason.",
+    "where": "body",
+    "url": "https://www.nsw.gov.au/legal-and-justice/consumer-rights-and-protection/services/your-rights-when-your-vehicle-towed",
+    "supports": "The page lists the right to refuse to accept a tow for any reason, for example if the tow truck is not suitable."
+  },
+  {
+    "sentence": "Victoria: you are not obliged to have your vehicle towed just because a tow truck arrives.",
+    "where": "body",
+    "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/getting-your-car-towed-after-an-accident",
+    "supports": "Consumer Affairs Victoria: \"You are not obliged to have your vehicle towed just because a tow truck arrives at the scene.\""
+  },
+  {
+    "sentence": "Victoria: you can ask the operator to tow directly to your preferred repairer.",
+    "where": "body",
+    "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/getting-your-car-towed-after-an-accident",
+    "supports": "\"If you have a preferred repairer, you can ask the towing operator to tow your car directly to that repairer.\""
+  },
+  {
+    "sentence": "Victoria warns that some towing contracts may tie you to a specific smash repairer.",
+    "where": "body",
+    "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/getting-your-car-towed-after-an-accident",
+    "supports": "Read any towing contract carefully; some terms may tie you to a specific smash repairer."
+  },
+  {
+    "sentence": "Victoria: ask for delivery to your home before you sign.",
+    "where": "faq",
+    "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/getting-your-car-towed-after-an-accident",
+    "supports": "\"If you want your car to be towed to your home, ask the driver to do this before you sign the contract.\""
+  },
+  {
+    "sentence": "The Victorian accident towing fee review covered Melbourne and the Mornington Peninsula only.",
+    "where": "faq",
+    "url": "https://www.esc.vic.gov.au/transport/accident-towing/accident-towing-and-storage-charges/accident-towing-fees-review-2021",
+    "supports": "Essential Services Commission: \"Our review was for regular vehicles within Melbourne and the Mornington Peninsula only.\""
+  },
+  {
+    "sentence": "Queensland: your insurer may be able to arrange the tow.",
+    "where": "faq",
+    "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
+    "supports": "The page says to consider contacting your insurance company, and that your insurer may be able to arrange for your vehicle to be towed."
+  }
+]

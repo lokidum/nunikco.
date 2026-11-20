@@ -1,0 +1,62 @@
+[
+  {
+    "sentence": "Victoria: for agreements entered into after 29 March 2021, professional cleaning can only be required under the prescribed clause.",
+    "where": "workflow",
+    "url": "https://www.consumer.vic.gov.au/library/publications/housing-and-accommodation/renting/guideline-2--cleanliness.docx",
+    "supports": "Consumer Affairs Victoria, Director's Guidelines, Cleanliness: \"For residential rental agreements entered into after 29 March 2021, professional cleaning can only be required in accordance with the professional cleaning clause prescribed by regulation 12 of the Regulations.\""
+  },
+  {
+    "sentence": "In Victoria, for agreements entered into after 29 March 2021, professional cleaning can only be required under the prescribed clause.",
+    "where": "body",
+    "url": "https://www.consumer.vic.gov.au/library/publications/housing-and-accommodation/renting/guideline-2--cleanliness.docx",
+    "supports": "Same sentence as above."
+  },
+  {
+    "sentence": "Cleanliness is measured by average standards in the community, not spotless or pristine.",
+    "where": "faq",
+    "url": "https://www.consumer.vic.gov.au/library/publications/housing-and-accommodation/renting/guideline-2--cleanliness.docx",
+    "supports": "\"Cleanliness should be measured according to average standards in the community. It does not mean spotless or pristine nor does it mean terribly messy.\""
+  },
+  {
+    "sentence": "A renter's cleaning is judged against the condition report and photos taken at the start of the tenancy.",
+    "where": "faq",
+    "url": "https://www.consumer.vic.gov.au/library/publications/housing-and-accommodation/renting/guideline-2--cleanliness.docx",
+    "supports": "Key factors for reasonably clean: \"The cleanliness of the property when the renter moved in\", assessed by \"the incoming condition report and any photos or videos\"."
+  },
+  {
+    "sentence": "Victoria: cleaning to a professional standard is higher than reasonably clean.",
+    "where": "faq",
+    "url": "https://www.consumer.vic.gov.au/library/publications/housing-and-accommodation/renting/guideline-2--cleanliness.docx",
+    "supports": "\"Cleaning to a professional standard means cleaning to a standard that is higher than 'reasonably clean'.\""
+  },
+  {
+    "sentence": "In Queensland the owner or manager cannot require a specific carpet cleaning service or a set carpet cleaning fee.",
+    "where": "workflow",
+    "url": "https://www.rta.qld.gov.au/ending-a-tenancy/vacating-a-property/carpet-cleaning-and-pest-control",
+    "supports": "Queensland RTA, Carpet cleaning and pest control: the owner or manager cannot require the tenant to use a specific carpet cleaning service or pay a set fee for carpet cleaning."
+  },
+  {
+    "sentence": "In Queensland the owner or manager cannot require a specific carpet cleaning service or a set carpet cleaning fee.",
+    "where": "body",
+    "url": "https://www.rta.qld.gov.au/ending-a-tenancy/vacating-a-property/carpet-cleaning-and-pest-control",
+    "supports": "Same as above."
+  },
+  {
+    "sentence": "Queensland: the tenant must return the property in the same condition as at the start of the tenancy, allowing for fair wear and tear, and the exit report is compared with the entry report.",
+    "where": "faq",
+    "url": "https://www.rta.qld.gov.au/Renting/Ending-a-tenancy/Exit-condition-report",
+    "supports": "Queensland RTA, Exit condition report: the tenant must return the rental property in the same condition it was in at the start of the tenancy (less fair wear and tear); \"The Exit condition report is compared to the Entry condition report.\""
+  },
+  {
+    "sentence": "In NSW the exit condition report should be done by the agent and tenant in each other's presence.",
+    "where": "workflow",
+    "url": "https://www.nsw.gov.au/housing-and-construction/rules/rental-property-condition-reports",
+    "supports": "NSW Government, Rental property condition reports: \"This should be done by the landlord or agent and tenant in each other's presence.\""
+  },
+  {
+    "sentence": "In NSW the exit condition report should be done by the agent and tenant in each other's presence.",
+    "where": "body",
+    "url": "https://www.nsw.gov.au/housing-and-construction/rules/rental-property-condition-reports",
+    "supports": "Same as above."
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "title": "Removalist Website Design and Moving Quotes | Nunik Co.",
+  "description": "For removalists: a move brief that captures rooms, bulky items, stairs, lifts and parking at both ends, plus what customers are told to ask you.",
+  "eyebrow": "Removalist websites",
+  "h1": "Quote moves with access and inventory in hand",
+  "h1_em": null,
+  "intro": "Collect the rooms, the bulky items, the stairs or lift and truck parking at both ends, and how far the date can move, before anyone prices the job. That is what removalist website design should do. Below are the flow, what customers are told to ask you, and what to ask any provider.",
+  "cta_label": "Try a move brief",
+  "service_name": "Removalist websites and move brief automation",
+  "service_type": "Website design and quote-intake automation for removalists and moving businesses",
+  "card_blurb": "A move brief that flags stairs, lifts, parking and bulky items before anyone quotes.",
+  "demo": {
+    "name": "Move brief",
+    "heading": "Count the rooms, flag the access, read the move summary",
+    "lede": "Set the rooms, bulky items, access and parking at each end, and the date. The example builds the summary an estimator would read and the message the customer gets. The business and customer are made up, and it shows no volumes or prices."
+  },
+  "faq_heading": "Questions removalists ask about quoting a move",
+  "faq": [
+    {
+      "q": "Can an online form replace a site visit?",
+      "a": "For some moves it can, and for others it should not. A form can collect rooms, bulky items, access and dates. Where access or a heavy item makes the estimator uneasy, ask for photos or a short video first, and visit only if that still leaves doubt. Decide your own line, write it down, and let the flags apply it the same way each time."
+    },
+    {
+      "q": "What should a written quote include?",
+      "a": "NSW Government guidance tells customers to ask for an itemised written quote, and says a contract should include the household inventory, the pick-up and delivery addresses, dates and times, how payment is made, and any extra storage cost if there is a delay. Queensland adds time or quantity pricing, where the journey cost starts and ends, and card surcharges. Check your own state's agency."
+    },
+    {
+      "q": "Do I have to insure my customers' goods?",
+      "a": "NSW Government guidance says removalists are not required by law to provide insurance for a customer's property during a move, and recommends customers arrange their own. That is one state's guidance and not legal advice. Ask your regulator what applies where you work, then state plainly what your cover includes and what it does not."
+    },
+    {
+      "q": "What if the crew finds stairs that were not on the brief?",
+      "a": "Plan for it, because it will happen. The crew lead calls the office before loading, the customer is told what has changed and agrees to any change before work starts, and the difference is added to the record so the form asks about it next time. Check what your written terms say about changes. Consumer guarantees still apply to the service, including acceptable care and skill."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[Scratch and dent repairers asking for photos good enough to quote from](/industries/automotive/scratch-and-dent/) face the same problem as a removalist asking for stairwell photos: what to ask for, and in what order.",
+    "[Cleaners quoting a clean without a site visit](/industries/trades/cleaning/) work from the same kind of scope questions, often for the same customer after a move.",
+    "[Towing businesses asking a stranded driver where they are first](/industries/automotive/towing/) route an enquiry by one answer, where a move brief routes it by several flags.",
+    "[A studio working with a Perth business on a quote request that must be complete](/locations/perth/) shows the completeness check from step 1 for a different kind of business.",
+    "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers what happens to enquiries before anyone replies.",
+    "The [automotive hub](/industries/automotive/) lists the other vehicle and logistics businesses we have written pages for."
+  ]
+}

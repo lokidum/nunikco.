@@ -1,0 +1,504 @@
+{
+ "slug": "trades",
+ "buyer_decision": "Where between the first search and the invoice am I losing jobs?",
+ "demo_name": "Lead-leak audit",
+ "interaction": "scored yes or no audit that names the weakest stage and the trade page that fixes it",
+ "example_business": "Example Trade Services",
+ "actors": [
+  "owner answering the audit",
+  "customer (referred to in the checks only)"
+ ],
+ "inputs": [
+  {
+   "id": "F1",
+   "label": "On a phone, does the top of your page show your trade, the area you cover and a way to contact you without scrolling?",
+   "stage": "found",
+   "type": "choice",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "default": "Yes"
+  },
+  {
+   "id": "F2",
+   "label": "Does each job type you want more of have its own page or section that says what you do and where you do it?",
+   "stage": "found",
+   "type": "choice",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "default": "No"
+  },
+  {
+   "id": "C1",
+   "label": "Do urgent enquiries and planned jobs go down different paths, such as a different number, form or reply?",
+   "stage": "first_contact",
+   "type": "choice",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "default": "Yes"
+  },
+  {
+   "id": "C2",
+   "label": "Does every enquiry get a reply or an acknowledgement within a time you have set, including while you are on a job?",
+   "stage": "first_contact",
+   "type": "choice",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "default": "No"
+  },
+  {
+   "id": "Q1",
+   "label": "Before you offer a price or a visit, do you ask for the details the job needs, such as size, access and photos?",
+   "stage": "quote",
+   "type": "choice",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "default": "No"
+  },
+  {
+   "id": "Q2",
+   "label": "Do you have a way to decline or defer jobs that do not fit, such as too small, too far or wrong timing, before you drive out?",
+   "stage": "quote",
+   "type": "choice",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "default": "No"
+  },
+  {
+   "id": "U1",
+   "label": "Does a quote that gets no reply get a follow-up on a day you decided in advance?",
+   "stage": "follow_up",
+   "type": "choice",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "default": "Yes"
+  },
+  {
+   "id": "U2",
+   "label": "When a job finishes, does something prompt the next visit or the next service, instead of relying on memory?",
+   "stage": "follow_up",
+   "type": "choice",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "default": "No"
+  }
+ ],
+ "stages": [
+  {
+   "id": "found",
+   "label": "Found",
+   "order": 1,
+   "checks": [
+    "F1",
+    "F2"
+   ]
+  },
+  {
+   "id": "first_contact",
+   "label": "First contact",
+   "order": 2,
+   "checks": [
+    "C1",
+    "C2"
+   ]
+  },
+  {
+   "id": "quote",
+   "label": "Quote",
+   "order": 3,
+   "checks": [
+    "Q1",
+    "Q2"
+   ]
+  },
+  {
+   "id": "follow_up",
+   "label": "Follow-up",
+   "order": 4,
+   "checks": [
+    "U1",
+    "U2"
+   ]
+  }
+ ],
+ "rules": [
+  "R1. Eight yes or no checks, two per stage, in the order F1, F2, C1, C2, Q1, Q2, U1, U2. A Yes means the business already does it. A No means it does not, or does it only when someone remembers.",
+  "R2. Stage score = number of Yes answers in that stage, 0, 1 or 2. Total = sum of the four stage scores, 0 to 8. The total is shown as 'n of 8 checks in place'. It is a count, not a benchmark, and the page must not compare it with other businesses.",
+  "R3. The result is hidden until all eight checks are answered. Before that the demo shows 'k of 8 answered. Answer the remaining checks to see your result.' where k is the number answered.",
+  "R4. Weakest stage = the stage with the lowest stage score. If two or more stages tie, the earliest in the order found, first contact, quote, follow-up wins.",
+  "R5. If the total is 8 there is no weakest stage. The result says 'All eight checks are in place. The audit found no gap, so pick the trade page whose example you want to compare with yours.' and shows all five trade page links without a recommendation.",
+  "R6. Page routing: found goes to /industries/trades/plumbing/. First contact goes to /industries/trades/electrical/. Follow-up goes to /industries/trades/pest-control/. Quote goes to /industries/trades/cleaning/ when Q1 is No, otherwise to /industries/trades/landscaping/ (Q1 Yes and Q2 No, since the stage score is below 2).",
+  "R7. When the weakest stage is quote and both Q1 and Q2 are No, the recommended page is cleaning and landscaping is named as a second page to read next. In every other case no second page is named.",
+  "R8. The result lists every check answered No, grouped by stage, in check order, using the short labels in check_short_labels, so the owner has a to-do list even if they open no page.",
+  "R9. Each stage's recommended page is chosen because its worked example shows that stage handled: plumbing shows what a page leads with (found), electrical shows separating urgent from planned (first contact), cleaning shows collecting quote details and landscaping shows screening a project before a visit (quote), pest control shows reminders and a chase schedule (follow-up). These are examples of a workflow, not results for any client.",
+  "R10. The example sends, stores and requests nothing. Answers live only in the open page and clear on reload. The links in the result are ordinary links to other pages of this site.",
+  "R11. No claim is made about how many jobs any business loses or what a fix is worth. The audit counts practices, nothing more."
+ ],
+ "check_short_labels": {
+  "F1": "Top of mobile page shows trade, area and contact",
+  "F2": "Each job type has its own page or section",
+  "C1": "Urgent and planned enquiries take different paths",
+  "C2": "Every enquiry acknowledged within a set time",
+  "Q1": "Job details collected before a price or visit",
+  "Q2": "Poor-fit jobs declined or deferred before a visit",
+  "U1": "Quiet quotes chased on a set day",
+  "U2": "Finished jobs prompt the next visit"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "trigger": "Owner picks one recent enquiry that did not become a job.",
+   "customer_sees": "Nothing. This is an owner exercise.",
+   "staff_see": "The stage list: found, first contact, quote, follow-up.",
+   "failure_path": "No recent lost enquiry to hand: use the last quote that went quiet."
+  },
+  {
+   "n": 2,
+   "trigger": "Owner answers the two found checks (F1, F2).",
+   "customer_sees": "What the customer saw on a phone: the top of the page and the page for their job type.",
+   "staff_see": "A stage score out of 2 for found.",
+   "failure_path": "Unsure of the answer: open your own page on a phone and look, then answer No if you had to scroll or guess."
+  },
+  {
+   "n": 3,
+   "trigger": "Owner answers the two first-contact checks (C1, C2).",
+   "customer_sees": "Which number, form or reply they got, and how long it took.",
+   "staff_see": "A stage score out of 2 for first contact.",
+   "failure_path": "Enquiries arrive in several places and nobody can say: answer No to C2 until one list shows them all."
+  },
+  {
+   "n": 4,
+   "trigger": "Owner answers the two quote checks (Q1, Q2).",
+   "customer_sees": "What they were asked before a price or visit was offered.",
+   "staff_see": "A stage score out of 2 for quote.",
+   "failure_path": "The answer depends on the job type: answer for the job type you most want more of."
+  },
+  {
+   "n": 5,
+   "trigger": "Owner answers the two follow-up checks (U1, U2).",
+   "customer_sees": "Whether anyone got back to them after a quiet quote or a finished job.",
+   "staff_see": "A stage score out of 2 for follow-up.",
+   "failure_path": "Follow-up happens only when the owner remembers: answer No."
+  },
+  {
+   "n": 6,
+   "trigger": "All eight answered (R3).",
+   "customer_sees": "Nothing.",
+   "staff_see": "Total, four stage scores, weakest stage, the page that fixes it, and the list of checks answered No.",
+   "failure_path": "Total is 8: no recommendation (R5). Tie between stages: earliest stage wins (R4)."
+  }
+ ],
+ "states": [
+  "incomplete",
+  "gap_found",
+  "no_gap"
+ ],
+ "sample_run": {
+  "business": "Example Trade Services",
+  "inputs": {
+   "F1": "Yes",
+   "F2": "No",
+   "C1": "Yes",
+   "C2": "No",
+   "Q1": "No",
+   "Q2": "No",
+   "U1": "Yes",
+   "U2": "No"
+  },
+  "results": {
+   "answered": "8 of 8",
+   "total": "3 of 8 checks in place",
+   "stage_scores": {
+    "Found": "1 of 2",
+    "First contact": "1 of 2",
+    "Quote": "0 of 2",
+    "Follow-up": "1 of 2"
+   },
+   "weakest_stage": "Quote",
+   "recommended_page": "/industries/trades/cleaning/",
+   "recommended_label": "Recurring-clean scope builder",
+   "second_page": "/industries/trades/landscaping/",
+   "second_label": "Project-fit worksheet",
+   "state": "gap_found",
+   "to_do_list": [
+    "Found: Each job type has its own page or section",
+    "First contact: Every enquiry acknowledged within a set time",
+    "Quote: Job details collected before a price or visit",
+    "Quote: Poor-fit jobs declined or deferred before a visit",
+    "Follow-up: Finished jobs prompt the next visit"
+   ]
+  }
+ },
+ "messages": [
+  {
+   "channel": "on-screen",
+   "when": "Fewer than eight answered",
+   "text": "{k} of 8 answered. Answer the remaining checks to see your result."
+  },
+  {
+   "channel": "on-screen",
+   "when": "Result, gap found, no second page",
+   "text": "Your weakest stage is {stage_label}, with {stage_score} of 2 checks in place. Read the {page_label} example next: {page_path}"
+  },
+  {
+   "channel": "on-screen",
+   "when": "Result, weakest stage is quote and Q1 and Q2 are both No",
+   "text": "Your weakest stage is Quote, with 0 of 2 checks in place. Read the Recurring-clean scope builder example first, then the Project-fit worksheet: /industries/trades/cleaning/ and /industries/trades/landscaping/"
+  },
+  {
+   "channel": "on-screen",
+   "when": "Total is 8",
+   "text": "All eight checks are in place. The audit found no gap, so pick the trade page whose example you want to compare with yours."
+  },
+  {
+   "channel": "on-screen",
+   "when": "Always, under the result",
+   "text": "This counts what you already do. It is not a benchmark and says nothing about how many jobs you lose."
+  }
+ ],
+ "page_labels": {
+  "/industries/trades/plumbing/": "Call-first page layout",
+  "/industries/trades/electrical/": "Electrical job intake router",
+  "/industries/trades/cleaning/": "Recurring-clean scope builder",
+  "/industries/trades/landscaping/": "Project-fit worksheet",
+  "/industries/trades/pest-control/": "Treatment reminder and rebooking"
+ },
+ "test_vectors": [
+  {
+   "name": "sample",
+   "inputs": {
+    "F1": "Yes",
+    "F2": "No",
+    "C1": "Yes",
+    "C2": "No",
+    "Q1": "No",
+    "Q2": "No",
+    "U1": "Yes",
+    "U2": "No"
+   },
+   "expected": {
+    "total": 3,
+    "stage_scores": {
+     "found": 1,
+     "first_contact": 1,
+     "quote": 0,
+     "follow_up": 1
+    },
+    "weakest": "quote",
+    "page": "/industries/trades/cleaning/",
+    "also": "/industries/trades/landscaping/"
+   },
+   "note": "default sample: quote stage scores 0, Q1 is No so cleaning, Q2 also No so landscaping is named as also relevant"
+  },
+  {
+   "name": "all_yes",
+   "inputs": {
+    "F1": "Yes",
+    "F2": "Yes",
+    "C1": "Yes",
+    "C2": "Yes",
+    "Q1": "Yes",
+    "Q2": "Yes",
+    "U1": "Yes",
+    "U2": "Yes"
+   },
+   "expected": {
+    "total": 8,
+    "stage_scores": {
+     "found": 2,
+     "first_contact": 2,
+     "quote": 2,
+     "follow_up": 2
+    },
+    "weakest": null,
+    "page": null,
+    "also": null
+   },
+   "note": "no weak stage"
+  },
+  {
+   "name": "all_no",
+   "inputs": {
+    "F1": "No",
+    "F2": "No",
+    "C1": "No",
+    "C2": "No",
+    "Q1": "No",
+    "Q2": "No",
+    "U1": "No",
+    "U2": "No"
+   },
+   "expected": {
+    "total": 0,
+    "stage_scores": {
+     "found": 0,
+     "first_contact": 0,
+     "quote": 0,
+     "follow_up": 0
+    },
+    "weakest": "found",
+    "page": "/industries/trades/plumbing/",
+    "also": null
+   },
+   "note": "four-way tie at 0, earliest stage wins"
+  },
+  {
+   "name": "follow_up_weakest",
+   "inputs": {
+    "F1": "Yes",
+    "F2": "Yes",
+    "C1": "Yes",
+    "C2": "No",
+    "Q1": "No",
+    "Q2": "Yes",
+    "U1": "No",
+    "U2": "No"
+   },
+   "expected": {
+    "total": 4,
+    "stage_scores": {
+     "found": 2,
+     "first_contact": 1,
+     "quote": 1,
+     "follow_up": 0
+    },
+    "weakest": "follow_up",
+    "page": "/industries/trades/pest-control/",
+    "also": null
+   },
+   "note": "follow-up 0 beats found 2, contact 1, quote 1"
+  },
+  {
+   "name": "tie_contact_quote",
+   "inputs": {
+    "F1": "Yes",
+    "F2": "Yes",
+    "C1": "Yes",
+    "C2": "No",
+    "Q1": "Yes",
+    "Q2": "No",
+    "U1": "Yes",
+    "U2": "Yes"
+   },
+   "expected": {
+    "total": 6,
+    "stage_scores": {
+     "found": 2,
+     "first_contact": 1,
+     "quote": 1,
+     "follow_up": 2
+    },
+    "weakest": "first_contact",
+    "page": "/industries/trades/electrical/",
+    "also": null
+   },
+   "note": "contact and quote both score 1, earlier stage (first contact) wins"
+  },
+  {
+   "name": "quote_q2_only",
+   "inputs": {
+    "F1": "Yes",
+    "F2": "Yes",
+    "C1": "Yes",
+    "C2": "Yes",
+    "Q1": "Yes",
+    "Q2": "No",
+    "U1": "Yes",
+    "U2": "Yes"
+   },
+   "expected": {
+    "total": 7,
+    "stage_scores": {
+     "found": 2,
+     "first_contact": 2,
+     "quote": 1,
+     "follow_up": 2
+    },
+    "weakest": "quote",
+    "page": "/industries/trades/landscaping/",
+    "also": null
+   },
+   "note": "quote 1, Q1 is Yes so landscaping, no also"
+  },
+  {
+   "name": "single_found_gap",
+   "inputs": {
+    "F1": "Yes",
+    "F2": "No",
+    "C1": "Yes",
+    "C2": "Yes",
+    "Q1": "Yes",
+    "Q2": "Yes",
+    "U1": "Yes",
+    "U2": "Yes"
+   },
+   "expected": {
+    "total": 7,
+    "stage_scores": {
+     "found": 1,
+     "first_contact": 2,
+     "quote": 2,
+     "follow_up": 2
+    },
+    "weakest": "found",
+    "page": "/industries/trades/plumbing/",
+    "also": null
+   },
+   "note": "found 1, everything else 2"
+  },
+  {
+   "name": "incomplete",
+   "inputs": {
+    "F1": "Yes",
+    "F2": "No",
+    "C1": "Yes",
+    "C2": "No",
+    "Q1": "No",
+    "Q2": "No",
+    "U1": "Yes",
+    "U2": null
+   },
+   "expected": {
+    "result": "none",
+    "message": "7 of 8 answered. Answer the last check to see your result."
+   },
+   "note": "result stays hidden until all eight are answered"
+  }
+ ],
+ "terminology": {
+  "use": [
+   "enquiry",
+   "quote",
+   "job",
+   "site visit",
+   "on the tools",
+   "follow-up",
+   "after hours",
+   "urgent",
+   "planned"
+  ],
+  "avoid": [
+   "pipeline velocity",
+   "conversion funnel",
+   "guaranteed",
+   "leads at scale",
+   "ROI",
+   "best in class"
+  ]
+ }
+}

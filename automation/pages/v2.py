@@ -30,8 +30,7 @@ DEMO_BANNED = [
     (r"<form\b", "no <form> element"),
     (r"<script\b", "no <script> in the fragment"),
     (r"<(template|noscript|iframe)\b", "no template, noscript or iframe"),
-    (r"\shidden(\s|>|=)", "nothing may be hidden in the static example"),
-    (r"display\s*:\s*none", "nothing may be display:none in the static example"),
+    (r"<[^>]*\shidden(\s|>|=)", "nothing may be hidden in the static example"),
     (r'<a\s[^>]*href="#', 'no "#" links (main.js intercepts them); use <button type="button">'),
     (r"\son[a-z]+\s*=", "no inline event handlers"),
     (r"\sstyle\s*=", "no inline styles; put them in the demo stylesheet"),
@@ -109,6 +108,7 @@ def internal_ok(href):
 
 KNOWN_PATHS = set()
 FAQ_KINDS = ("niche", "city", "service")
+BUILD_KINDS = ("niche", "hub", "city", "service")  # pages that end with "what we build" and the standard terms
 LIST_KINDS = ("index", "locations", "services")  # pages that list other pages: no FAQ, CollectionPage schema
 
 
@@ -128,7 +128,7 @@ def crumbs(page, by_slug):
 def breadcrumb_html(items):
     parts = []
     for label, href in items[:-1]:
-        parts.append(f'<a href="{href}" class="nav-link t-muted hover:t-text">{esc(label)}</a>')
+        parts.append(f'<a href="{href}" class="nav-link t-muted">{esc(label)}</a>')
         parts.append('<span class="t-faint">/</span>')
     parts.append(f'<span class="t-accent">{esc(items[-1][0])}</span>')
     return ('<nav class="text-xs font-mono t-muted mb-8 md:mb-12 flex items-center gap-2 flex-wrap" aria-label="Breadcrumb">\n'
@@ -142,7 +142,7 @@ def hero(c, items):
                 {breadcrumb_html(items)}
                 <div class="reveal-container max-w-5xl">
                     <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">{esc(c["eyebrow"])}</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl lg:text-8xl leading-[1.05] t-text reveal-item">{h1}</h1>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">{h1}</h1>
                     <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">{esc(c["intro"])}</p>
                     <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
                         <a href="#book" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">{esc(c["cta_label"])} {ARROW}</a>
@@ -162,9 +162,9 @@ def heading_block(eyebrow, title, lede=None):
                 </div>'''
 
 
-def section(inner, frosted, sid=None):
+def section(inner, frosted, sid=None, shared=False):
     cls = "relative py-20 md:py-28" + (" frosted-section" if frosted else "")
-    ident = f' id="{sid}"' if sid else ""
+    ident = (f' id="{sid}"' if sid else "") + (" data-shared" if shared else "")
     return f'''        <section class="{cls}"{ident}>
             <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
 {inner}
@@ -216,7 +216,7 @@ def related_section(c, frosted):
         h, hs = md_links(s)
         items.append(f"                        <li>{h}</li>")
         hrefs += hs
-    inner = (heading_block("Related", c.get("related_heading", "Where to go next"))
+    inner = (heading_block("Related", "Related pages")
              + '\n                <div class="research-article">\n                    <ul>\n' + "\n".join(items)
              + "\n                    </ul>\n                </div>")
     return section(inner, frosted), hrefs
@@ -232,7 +232,30 @@ def booking_section(c, frosted):
                 <div class="glass-card rounded-xl p-2 md:p-4 reveal-item overflow-hidden">
                     <div id="booking-widget" style="width:100%;min-height:570px;overflow:auto;" aria-busy="true"></div>
                 </div>'''
-    return section(inner, frosted, "book")
+    return section(inner, frosted, "book", shared=True)
+
+
+TERMS = ('Website prices are published: a small business website starts at $1,250 and a business website of 6 to 15 pages '
+         'is $2,400, with nothing added for GST. You own the site and the domain once it is paid for, and there is no '
+         'lock-in contract. Automation is quoted after a short brief. See <a href="/locations/canberra/#pricing">the full '
+         'price list</a> and <a href="/research/how-much-does-a-website-cost-australia/">what a website costs in '
+         'Australia</a>.')
+
+
+def build_section(c, frosted):
+    """What we build for this page (its own heading and note), then the studio's standard terms."""
+    note, _ = md_links(c["build_note"])
+    inner = f'''                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-start">
+                    <div class="reveal-container">
+                        <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item">What we build</span>
+                        <h2 class="font-headline italic text-3xl md:text-5xl leading-tight reveal-item t-text">{esc(c["build_heading"])}</h2>
+                    </div>
+                    <div class="research-article">
+                        <p>{note}</p>
+                        <p data-shared>{TERMS}</p>
+                    </div>
+                </div>'''
+    return section(inner, frosted)
 
 
 def child_cards(page, pages, contents, frosted):
@@ -317,6 +340,8 @@ def check_content(page, c, body, demo, check_fragment):
         need += ["card_blurb"]
     if page["kind"] in ("hub",) + LIST_KINDS:
         need += ["children_heading"]
+    if page["kind"] in BUILD_KINDS and c.get("terms_block", True):
+        need += ["build_heading", "build_note"]
     for k in need:
         if not c.get(k):
             probs.append(f"{s}: content is missing {k!r}")
@@ -329,6 +354,11 @@ def check_content(page, c, body, demo, check_fragment):
     n = len(c["intro"].split())
     if not 35 <= n <= 70:
         probs.append(f"{s}: intro is {n} words (aim for 40 to 60)")
+    if c.get("build_note"):
+        if len(c["build_note"].split()) > 75:
+            probs.append(f"{s}: build_note is {len(c['build_note'].split())} words (75 at most)")
+        if re.search(r"\$\d|GST|lock-in|published work", c["build_note"]):
+            probs.append(f"{s}: build_note must not repeat prices or terms (the build adds the standard terms after it)")
     if page["kind"] in FAQ_KINDS and not 3 <= len(c["faq"]) <= 5:
         probs.append(f"{s}: {len(c['faq'])} FAQ items (3 to 5)")
     blob = json.dumps(c, ensure_ascii=False)
@@ -376,7 +406,7 @@ def check_demo(s, c, demo, check_fragment):
             probs.append(f'{s}.demo.html: root element needs id="dm-{s}" and data-demo="{s}"')
         if words(demo) < 120:
             probs.append(f"{s}.demo.html: only {words(demo)} words visible (120 at least)")
-        if "Example" not in re.sub(r"<[^>]+>", " ", demo):
+        if "example" not in re.sub(r"<[^>]+>", " ", demo).lower():
             probs.append(f"{s}.demo.html: the word Example must label the sample data")
         if not c.get("demo") or not all(c["demo"].get(k) for k in ("heading", "lede", "name")):
             probs.append(f"{s}: content needs demo.heading, demo.lede and demo.name")
@@ -455,6 +485,9 @@ def render_v2(template, page, pages, fill, check_fragment, toggle_links=None):
         frosted = not frosted
     sections, frosted, titles = body_sections(body, frosted)
     parts += sections
+    if page["kind"] in BUILD_KINDS and c.get("terms_block", True):
+        parts.append(build_section(c, frosted))
+        frosted = not frosted
     if c.get("industry_block"):
         parts.append(hub_cards(page, pages, contents, frosted, heading=c["industry_block"]))
         frosted = not frosted

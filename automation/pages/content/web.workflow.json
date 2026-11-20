@@ -1,0 +1,282 @@
+{
+  "slug": "web",
+  "buyer_decision": "Which size of website do I need, and what will the first year cost?",
+  "demo_name": "Scope and first-year cost builder",
+  "interaction": "itemised calculator that totals published prices for a chosen scope",
+  "example_business": "Example Hardware Supplies",
+  "actors": ["business owner", "Nunik Co. (the founder)"],
+  "inputs": [
+    {
+      "id": "size",
+      "label": "Site size",
+      "type": "choice",
+      "options": [
+        "Small business website (from $1,250)",
+        "Business website, 6 to 15 pages ($2,400)"
+      ],
+      "default": "Small business website (from $1,250)",
+      "note": "Exactly one is always selected. Internal values: small = 1250, business = 2400. The small price is a starting price ('from'); the business price is a stated price for 6 to 15 pages."
+    },
+    {
+      "id": "seo",
+      "label": "SEO, AEO and GEO foundation (bundled with the build)",
+      "type": "choice",
+      "options": ["Add it ($600)", "Leave it out"],
+      "default": "Add it ($600)",
+      "note": "One-off. Published as available when bundled with a build, and a size is always chosen, so it is always offered."
+    },
+    {
+      "id": "logo",
+      "label": "Logo design",
+      "type": "choice",
+      "options": ["Add it ($650)", "Leave it out"],
+      "default": "Leave it out",
+      "note": "One-off."
+    },
+    {
+      "id": "hosting_months",
+      "label": "Months of hosting and support in the first year ($45 a month)",
+      "type": "number",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 12,
+      "note": "Whole months only. 0 means none chosen."
+    },
+    {
+      "id": "retainer",
+      "label": "SEO retainer",
+      "type": "choice",
+      "options": [
+        "None",
+        "$300 a month",
+        "$550 a month"
+      ],
+      "default": "None",
+      "note": "Published as $300 or $550 a month with a 3 month minimum. What each rate includes is set at quote, so the example does not describe it."
+    },
+    {
+      "id": "retainer_months",
+      "label": "Months of retainer in the first year (3 to 12)",
+      "type": "number",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 3,
+      "note": "Only read when retainer is not None. Disable or hide it when retainer is None."
+    }
+  ],
+  "prices": {
+    "note": "Every figure here is a published Nunik Co. price (RULES.md section 2). Nothing else is priced in the example.",
+    "small_site_from": 1250,
+    "business_site_6_to_15_pages": 2400,
+    "seo_foundation_with_build": 600,
+    "logo": 650,
+    "hosting_per_month": 45,
+    "retainer_low_per_month": 300,
+    "retainer_high_per_month": 550,
+    "retainer_minimum_months": 3,
+    "gst": "Nunik Co. is not registered for GST, so nothing is added on top."
+  },
+  "rules": [
+    "R1. Once-off items: site (1250 for small, 2400 for business), plus 600 if the SEO foundation is added, plus 650 if the logo is added. Once-off subtotal = their sum.",
+    "R2. Monthly items: hosting = 45 x hosting_months. Retainer = 300 x retainer_months or 550 x retainer_months, or 0 when retainer is None. Monthly subtotal = hosting + retainer.",
+    "R3. First-year total = once-off subtotal + monthly subtotal. GST line is always $0 with the words 'Not registered for GST, so nothing is added on top'. The total is not multiplied or adjusted in any other way.",
+    "R4. Small site is a starting price. When size is small, the total and the once-off subtotal are shown with the prefix 'From' (for example 'From $2,390') and a note: 'The small website price is a starting price. The fixed price is confirmed in writing after a short brief.' When size is business, no prefix and no such note.",
+    "R5. Money format: a dollar sign, whole dollars, a comma as thousands separator (for example $10,790). No cents, no GST, no rounding because every figure is a whole number.",
+    "R6. Line items appear in this order and only when they apply: site, SEO foundation, logo, hosting (shown as '12 months x $45'), retainer (shown as '3 months x $300'). Items not chosen are not listed. A hosting line with 0 months is not listed.",
+    "R7. Validation. hosting_months must be a whole number from 0 to 12. Anything else (blank, a decimal such as 2.5, a negative, 13 or more, letters) shows the error 'Hosting months must be a whole number from 0 to 12.' and no total. retainer_months is only validated when retainer is not None: it must be a whole number from 3 to 12, otherwise the error 'Retainer months must be a whole number from 3 to 12 (3 month minimum).' and no total. When retainer is None, retainer_months is ignored whatever it holds.",
+    "R8. When hosting_months is 0, show the prompt 'No hosting chosen: ask where the site will be hosted and what that costs.' under the total.",
+    "R9. Always show, below the total, the heading 'Not in this total' with these lines: 'A domain name registration or renewal fee, if you need one.', 'Copywriting, photography and video, unless quoted.', 'Subscriptions to other tools, such as a booking or email service.', 'Anything we have not published a price for.' The example must say these are things to ask about, not prices.",
+    "R10. The example states: 'Example only. Prices are Nunik Co. published prices. Your quote is confirmed in writing.' It never claims a discount, a deadline or a bundle price beyond the published SEO foundation figure.",
+    "R11. The demo sends, saves and requests nothing. 'Copy the summary' is simulated: it shows the summary text on screen and does not touch the clipboard. No real business, phone number or address appears. The example business is 'Example Hardware Supplies'."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "You decide to get a website quote.",
+      "customer_sees": "A worksheet with one line per customer action (call, book, ask for a quote, find opening hours, see prices).",
+      "staff_see": "Nothing yet.",
+      "failure_path": "You cannot list the actions: ring five recent customers and ask how they first contacted you, then fill the worksheet from what they say."
+    },
+    {
+      "n": 2,
+      "trigger": "Actions listed.",
+      "customer_sees": "A page list: home, contact, and one page per service or product group that a customer might search for by itself. Count it.",
+      "staff_see": "Nothing yet.",
+      "failure_path": "The count is borderline (for example five or six pages): ask the provider in writing how many pages the smaller site includes and what a sixth page costs."
+    },
+    {
+      "n": 3,
+      "trigger": "Page count known.",
+      "customer_sees": "Size chosen: the small business website or the 6 to 15 page business website.",
+      "staff_see": "Nunik Co. checks the count against the brief before confirming a fixed price.",
+      "failure_path": "More than 15 pages: not covered by the published prices. Ask for a separate written quote."
+    },
+    {
+      "n": 4,
+      "trigger": "Size chosen.",
+      "customer_sees": "Decisions on the SEO foundation, logo, months of hosting and support, and an optional SEO retainer, each with its published price.",
+      "staff_see": "The calculator line items.",
+      "failure_path": "Retainer months under 3, or hosting months outside 0 to 12: the calculator shows an error and no total."
+    },
+    {
+      "n": 5,
+      "trigger": "Choices made.",
+      "customer_sees": "An itemised first-year total split into once-off and monthly costs, with the GST line and the 'Not in this total' list.",
+      "staff_see": "The same summary, if sent in a brief.",
+      "failure_path": "Hosting is 0 months: the total omits it and the example prompts to ask about hosting."
+    },
+    {
+      "n": 6,
+      "trigger": "Summary in hand.",
+      "customer_sees": "A short brief to send (or the same summary taken to any other provider) asking for a fixed price in writing and answers to the questions in the page.",
+      "staff_see": "A brief with size, extras, months and the customer actions that must work on the site.",
+      "failure_path": "A quote that does not match the summary: ask which line differs and why, before paying a deposit."
+    }
+  ],
+  "states": ["scoping", "sized", "itemised", "error"],
+  "state_changes": {
+    "scoping": "Page list and customer actions drafted",
+    "sized": "A size is chosen",
+    "itemised": "All inputs valid and a total is shown",
+    "error": "Hosting months or retainer months invalid, no total shown"
+  },
+  "sample_run": {
+    "business": "Example Hardware Supplies",
+    "inputs": {
+      "size": "Small business website (from $1,250)",
+      "seo": "Add it ($600)",
+      "logo": "Leave it out",
+      "hosting_months": 12,
+      "retainer": "None",
+      "retainer_months": 3
+    },
+    "results": {
+      "line_items": [
+        "Small business website: From $1,250",
+        "SEO, AEO and GEO foundation: $600",
+        "Hosting and support, 12 months x $45: $540"
+      ],
+      "once_off_subtotal": "From $1,850",
+      "monthly_subtotal": "$540",
+      "gst": "$0 (not registered for GST, so nothing is added on top)",
+      "first_year_total": "From $2,390",
+      "note": "The small website price is a starting price. The fixed price is confirmed in writing after a short brief."
+    },
+    "alternates": {
+      "business_site_with_logo_and_retainer": {
+        "inputs": {
+          "size": "Business website, 6 to 15 pages ($2,400)",
+          "seo": "Add it ($600)",
+          "logo": "Add it ($650)",
+          "hosting_months": 12,
+          "retainer": "$300 a month",
+          "retainer_months": 3
+        },
+        "once_off_subtotal": "$3,650",
+        "monthly_subtotal": "$1,440",
+        "first_year_total": "$5,090"
+      },
+      "invalid_hosting": {
+        "inputs": {"hosting_months": 13},
+        "error": "Hosting months must be a whole number from 0 to 12."
+      }
+    }
+  },
+  "messages": [
+    {
+      "id": "summary",
+      "channel": "On screen (nothing is sent)",
+      "when": "All inputs valid",
+      "text": "Example Hardware Supplies, first-year scope. {line_items}. Once-off: {once_off}. Monthly costs: {monthly}. GST: $0. First-year total: {total}. {small_note}"
+    },
+    {
+      "id": "error_hosting",
+      "channel": "On screen",
+      "when": "hosting_months invalid",
+      "text": "Hosting months must be a whole number from 0 to 12."
+    },
+    {
+      "id": "error_retainer",
+      "channel": "On screen",
+      "when": "retainer is not None and retainer_months invalid",
+      "text": "Retainer months must be a whole number from 3 to 12 (3 month minimum)."
+    },
+    {
+      "id": "no_hosting",
+      "channel": "On screen",
+      "when": "hosting_months is 0",
+      "text": "No hosting chosen: ask where the site will be hosted and what that costs."
+    },
+    {
+      "id": "small_note",
+      "channel": "On screen",
+      "when": "size is small",
+      "text": "The small website price is a starting price. The fixed price is confirmed in writing after a short brief."
+    }
+  ],
+  "message_placeholders": {
+    "line_items": "the itemised lines from R6, joined with semicolons",
+    "once_off": "once-off subtotal with 'From ' prefix when size is small",
+    "monthly": "monthly subtotal",
+    "total": "first-year total with 'From ' prefix when size is small",
+    "small_note": "the small_note text when size is small, otherwise empty"
+  },
+  "test_vectors": [
+    {
+      "name": "default sample run",
+      "inputs": {"size": "small", "seo": true, "logo": false, "hosting_months": 12, "retainer": "none", "retainer_months": 3},
+      "expected": {"site": 1250, "seo": 600, "logo": 0, "hosting": 540, "retainer": 0, "once_off": 1850, "monthly": 540, "total": 2390, "from_prefix": true, "total_display": "From $2,390", "error": null}
+    },
+    {
+      "name": "business site, nothing else, no hosting",
+      "inputs": {"size": "business", "seo": false, "logo": false, "hosting_months": 0, "retainer": "none", "retainer_months": 3},
+      "expected": {"once_off": 2400, "monthly": 0, "total": 2400, "from_prefix": false, "total_display": "$2,400", "hosting_line_listed": false, "no_hosting_prompt": true, "error": null}
+    },
+    {
+      "name": "business site with everything, low retainer for the minimum",
+      "inputs": {"size": "business", "seo": true, "logo": true, "hosting_months": 12, "retainer": "300", "retainer_months": 3},
+      "expected": {"once_off": 3650, "hosting": 540, "retainer": 900, "monthly": 1440, "total": 5090, "total_display": "$5,090", "error": null}
+    },
+    {
+      "name": "business site with everything, high retainer for a full year",
+      "inputs": {"size": "business", "seo": true, "logo": true, "hosting_months": 12, "retainer": "550", "retainer_months": 12},
+      "expected": {"once_off": 3650, "hosting": 540, "retainer": 6600, "monthly": 7140, "total": 10790, "total_display": "$10,790", "error": null}
+    },
+    {
+      "name": "small site, extras, six months hosting, high retainer at the minimum",
+      "inputs": {"size": "small", "seo": true, "logo": true, "hosting_months": 6, "retainer": "550", "retainer_months": 3},
+      "expected": {"once_off": 2500, "hosting": 270, "retainer": 1650, "monthly": 1920, "total": 4420, "from_prefix": true, "total_display": "From $4,420", "error": null}
+    },
+    {
+      "name": "small site alone",
+      "inputs": {"size": "small", "seo": false, "logo": false, "hosting_months": 0, "retainer": "none", "retainer_months": 3},
+      "expected": {"once_off": 1250, "monthly": 0, "total": 1250, "from_prefix": true, "total_display": "From $1,250", "no_hosting_prompt": true, "error": null}
+    },
+    {
+      "name": "hosting months above the range",
+      "inputs": {"size": "small", "seo": true, "logo": false, "hosting_months": 13, "retainer": "none", "retainer_months": 3},
+      "expected": {"total": null, "error": "Hosting months must be a whole number from 0 to 12."}
+    },
+    {
+      "name": "hosting months a decimal, blank and negative are all errors",
+      "inputs": {"size": "small", "seo": true, "logo": false, "hosting_months": 2.5, "retainer": "none", "retainer_months": 3},
+      "expected": {"total": null, "error": "Hosting months must be a whole number from 0 to 12.", "also_errors_for": ["", -1, "abc"]}
+    },
+    {
+      "name": "retainer below the 3 month minimum is an error",
+      "inputs": {"size": "business", "seo": false, "logo": false, "hosting_months": 12, "retainer": "300", "retainer_months": 2},
+      "expected": {"total": null, "error": "Retainer months must be a whole number from 3 to 12 (3 month minimum)."}
+    },
+    {
+      "name": "retainer months ignored when there is no retainer",
+      "inputs": {"size": "business", "seo": false, "logo": false, "hosting_months": 12, "retainer": "none", "retainer_months": 2},
+      "expected": {"once_off": 2400, "hosting": 540, "retainer": 0, "monthly": 540, "total": 2940, "total_display": "$2,940", "error": null}
+    }
+  ],
+  "terminology": {
+    "use": ["first-year cost", "scope", "once-off", "monthly", "fixed price in writing", "starting price", "page list", "customer action"],
+    "avoid": ["packages", "tiers", "discount", "deal", "limited offer", "guaranteed", "unlimited", "ROI"]
+  }
+}

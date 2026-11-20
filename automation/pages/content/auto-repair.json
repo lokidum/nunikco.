@@ -1,0 +1,48 @@
+{
+  "title": "Mechanic Website Design and Service Bookings | Nunik Co.",
+  "description": "For mechanics and workshop owners: a request-to-reminder booking loop you can copy, what to collect up front, and questions to put to any booking provider.",
+  "eyebrow": "Mechanic websites",
+  "h1": "Book workshop jobs with the vehicle details up front",
+  "h1_em": null,
+  "intro": "Take every online booking as a request first, then let a person at the workshop confirm it, so only the exceptions need a phone call. Good mechanic website design collects the vehicle and the job up front. Below are the full request-to-reminder loop and the questions to put to any provider.",
+  "cta_label": "Walk through workshop bookings",
+  "service_name": "Mechanic websites and workshop booking automation",
+  "service_type": "Website design and booking automation for mechanics and auto repair workshops",
+  "card_blurb": "A request, confirm and remind booking loop that collects the vehicle details before the phone rings.",
+  "demo": {
+    "name": "Workshop service booking",
+    "heading": "Watch a booking move from request to confirmed to reminded",
+    "lede": "Enter a vehicle, a job and a preferred day. The example shows each state the booking passes through, the texts the customer gets, and what happens when the workshop cannot fit the day. The workshop and customer are made up."
+  },
+  "faq_heading": "Questions workshop owners ask before taking bookings online",
+  "faq": [
+    {
+      "q": "Why not let customers book straight into the diary?",
+      "a": "Because the customer cannot tell a one hour tyre fitting from a fault that needs inspecting first. A request lets someone check the job, the day and whether a wait is realistic before it becomes a commitment. If your jobs really are fixed and predictable, instant booking for those services can work. Keep the request step for anything that needs a look."
+    },
+    {
+      "q": "Does a customer have to service the car with the dealer to protect the warranty?",
+      "a": "The ACCC says consumers can choose an independent repairer, and that voluntary warranties cannot take away automatic consumer rights. Warranty terms differ between manufacturers, and the ACCC page does not say how each one treats independent servicing. Ask for the warranty terms in writing, and do not promise a customer that a service keeps a warranty intact."
+    },
+    {
+      "q": "Do I need to give a fixed price online?",
+      "a": "Not for everything. Western Australian Consumer Protection says a quote should outline the work and the cost, and that customers should authorise any extra work. Fixed jobs can show a price. Fault-finding jobs are better booked as an inspection, with a phone call about the cost before repair starts. Check your own state's fair trading rules."
+    },
+    {
+      "q": "Can I text a day-before reminder?",
+      "a": "The ACMA says a message that offers, advertises or promotes a service must comply with spam laws, including consent and a stop option actioned within five working days. A plain reminder of an existing booking is different from a promotion, but the line can blur if you add an offer. Keep reminders to the booking, record consent at booking, and check the ACMA guidance."
+    },
+    {
+      "q": "What should the form ask that a phone call would?",
+      "a": "The make, model and year, what the vehicle is doing or needs, the preferred day, and whether the customer will drop off or wait. Those are the questions the front counter asks first. Registration number and a contact number are also common. Ask only what you will use, and say what you do with it."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[Choosing between a booking form, a photo quote and a dispatch line](/industries/automotive/) comes first if you are not sure a booking form is the right front door.",
+    "[Scratch and dent repairers getting photos good enough to quote from](/industries/automotive/scratch-and-dent/) solve a quote problem a booking form cannot.",
+    "[Towing operators asking a stranded driver the right first question](/industries/automotive/towing/) work in the opposite direction: urgent, location first, no diary.",
+    "[Pest controllers rebooking repeat treatments](/industries/trades/pest-control/) run the same remind-and-rebook idea, counted from a completed job.",
+    "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers what happens before the form is filled in."
+  ]
+}

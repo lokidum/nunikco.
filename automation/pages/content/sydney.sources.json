@@ -1,0 +1,44 @@
+[
+  {
+    "sentence": "Greater Sydney has 33 local government areas.",
+    "where": "body",
+    "url": "https://www.planning.nsw.gov.au/plans-in-nsw/the-sydney-plan/frequently-asked-questions",
+    "supports": "NSW Department of Planning, The Sydney Plan FAQ: \"The Sydney Region includes the same 33 local government areas previously covered by the former Greater Sydney Region Plan.\""
+  },
+  {
+    "sentence": "Sydney and Canberra keep the same clock all year: both use Australian Eastern Standard Time (UTC+10) and move to Australian Eastern Daylight Time together.",
+    "where": "body",
+    "url": "https://dcj.nsw.gov.au/about-us/daylight-saving/definitions-of-time-and-how-time-is-regulated.html",
+    "supports": "NSW Department of Communities and Justice: NSW (except Broken Hill and Lord Howe Island) is on Australian Eastern Standard Time, UTC + 10 hours, and moves from AEST to AEDT in periods of daylight saving."
+  },
+  {
+    "sentence": "Daylight saving in NSW starts on Sunday 4 October 2026 and ends on Sunday 4 April 2027.",
+    "where": "body",
+    "url": "https://www.nsw.gov.au/about-nsw/daylight-saving",
+    "supports": "NSW Government, Daylight saving in NSW: When it starts and ends in 2026 and 2027."
+  },
+  {
+    "sentence": "The ACT changes its clocks on the same rule: daylight saving begins on the first Sunday in October and ends on the first Sunday in April.",
+    "where": "body",
+    "url": "https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving",
+    "supports": "ACT Government: \"Daylight saving begins at 2am Eastern Standard Time on the first Sunday in October each year.\" and \"Daylight saving ends at 3am Eastern Daylight Saving Time on the first Sunday in April.\" In 2026 it starts on Sunday 4 October 2026."
+  },
+  {
+    "sentence": "The NSW Government tells home owners to use Verify NSW to look up a contractor's name or licence number.",
+    "where": "body",
+    "url": "https://www.nsw.gov.au/housing-and-construction/building-or-renovating-a-home/preparing/step-by-step-guide-to-choosing-right-tradesperson-or-builder",
+    "supports": "NSW Government, step-by-step guide to choosing the right tradesperson or builder: \"Use the Verify NSW website to look up your contractor's name or licence number to make sure their licence is valid.\""
+  },
+  {
+    "sentence": "The NSW Government's home building guide says a written contract is mandatory for work over $5,000.",
+    "where": "body",
+    "url": "https://www.nsw.gov.au/housing-and-construction/building-or-renovating-a-home/preparing/step-by-step-guide-to-choosing-right-tradesperson-or-builder",
+    "supports": "NSW Government guide to choosing a tradesperson or builder: \"A written contract is mandatory for work exceeding $5,000.\""
+  },
+  {
+    "sentence": "The City of Sydney's business page covers approvals for its own local area, and some businesses need approval to operate, including food and drink, markets, stalls and events.",
+    "where": "body",
+    "url": "https://www.cityofsydney.nsw.gov.au/business-permits-approvals-tenders",
+    "supports": "City of Sydney, Business permits, approvals and tenders: \"Some businesses need approval to operate including food and drink, markets, stalls and events.\" The page's service-area map shows the boundaries of the City of Sydney local area."
+  }
+]

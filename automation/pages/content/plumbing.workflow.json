@@ -1,0 +1,497 @@
+{
+ "slug": "plumbing",
+ "buyer_decision": "What should my page show first when someone has a burst pipe versus a bathroom renovation?",
+ "demo_name": "Call-first page layout",
+ "interaction": "phone-frame page layout that reorders its blocks by the urgency chosen",
+ "example_business": "Example Plumbing Co",
+ "actors": [
+  "visitor on a phone",
+  "office",
+  "on-call or day crew"
+ ],
+ "inputs": [
+  {
+   "id": "job",
+   "label": "What is the job",
+   "type": "choice",
+   "options": [
+    "Burst pipe or leak",
+    "Blocked drain",
+    "Hot water",
+    "Planned work (renovation or fit-out)"
+   ],
+   "default": "Burst pipe or leak",
+   "note": "Drives the order of blocks, the form fields and the slot list. Four chips above the phone frame."
+  },
+  {
+   "id": "suburb",
+   "label": "Suburb (made-up)",
+   "type": "choice",
+   "options": [
+    "Exampleton",
+    "Sampleby",
+    "Outerfield"
+   ],
+   "default": "Exampleton",
+   "note": "Exampleton is the core zone, Sampleby the outer zone, Outerfield is outside the area. All made up."
+  },
+  {
+   "id": "time",
+   "label": "When the visitor arrives (example clock)",
+   "type": "choice",
+   "options": [
+    "In hours (Tue 10:30 am)",
+    "After hours (Tue 9:15 pm)"
+   ],
+   "default": "In hours (Tue 10:30 am)",
+   "note": "The example day is a Tuesday. Office hours in the example are 7:00 am to 5:00 pm."
+  },
+  {
+   "id": "crew",
+   "label": "Crew status the business has set",
+   "type": "choice",
+   "options": [
+    "Crew free",
+    "Crew busy until 3:30 pm",
+    "Booked out today"
+   ],
+   "default": "Crew free",
+   "note": "After hours, 'Crew free' means the single on-call crew is free."
+  }
+ ],
+ "rules": [
+  "R1. All hours, times, arrival estimates, slot lists, the 20 minute callback and the 30 minute outer-zone allowance are example values the business sets itself, not industry facts. The page must label them as examples.",
+  "R2. Block ids: banner, call, area, slots, form, licence. Block order by job: Burst pipe or leak = banner, call, area, slots, form, licence. Blocked drain = banner, area, slots, call, form, licence. Hot water = banner, slots, area, call, form, licence. Planned work = form, area, slots, call, licence (no banner).",
+  "R3. Outside area: if suburb is Outerfield, the order is area, licence only. The area block reads 'Outerfield is outside our service area. We cannot attend.' The banner, call button, slots and form are hidden for every job type.",
+  "R4. Area text for in-area suburbs: Exampleton reads 'Exampleton: inside our service area.' Sampleby reads 'Sampleby: inside our service area, outer zone.'",
+  "R5. Arrival estimate eta is 60 minutes for Exampleton and 90 minutes for Sampleby. It is used only in the Burst pipe banner when in hours and crew is free.",
+  "R6. Banner, Burst pipe, in hours: Crew free = 'Crew free now. Estimated arrival about {eta} minutes.' Crew busy = 'Next crew free about 3:30 pm. Call to join the urgent list.' Booked out = 'No crew free today. Call to join the urgent list.'",
+  "R7. Banner, Burst pipe, after hours: Crew free = 'On-call crew free. Call now.' Crew busy or Booked out = 'On-call crew is on another job. Call and leave your details; we call back within 20 minutes.'",
+  "R8. Banner, Blocked drain or Hot water: after hours = 'Office closed. Earliest booking is Wed 8:00 am.' In hours: Crew free = 'Same-day times available.' Crew busy = 'Next same-day time is 3:30 pm.' Booked out = 'No same-day times. Earliest is Wed 8:00 am.'",
+  "R9. Call button label: in hours = 'Call the office'. After hours: Burst pipe = 'Call the on-call line'; any other job = 'Call when the office opens at 7:00 am'. The number shown is '(00) 0000 0000 (example, not a real number)'. It is plain text, never a tel: link.",
+  "R10. Slot lists. Planned work always shows PL = [Wed 9:00 to 10:00 am, Wed 2:00 to 3:00 pm, Thu 9:00 to 10:00 am] under the heading 'Site visit times'. Every other job uses the heading 'Booking times'. In hours: Crew free = FREE [Today 11:30 am to 12:30 pm, Today 1:00 to 2:00 pm, Today 3:30 to 4:30 pm]; Crew busy = BUSY [Today 3:30 to 4:30 pm, Wed 8:00 to 9:00 am, Wed 10:00 to 11:00 am]; Booked out = TOM [Wed 8:00 to 9:00 am, Wed 10:00 to 11:00 am, Wed 12:30 to 1:30 pm]. After hours: TOM, except Burst pipe with Crew free, which shows no slots and the line 'Same-night times are given on the phone.'",
+  "R11. Outer-zone note: when suburb is Sampleby and the slot list is not empty, show 'Outer suburb: allow 30 minutes either side of each window.' under the slots. Never shown for Exampleton or when there are no slots.",
+  "R12. Form button and fields by job. Burst pipe: button 'Cannot call? Send your details'; fields Name, Mobile, Street address, What is happening (one line). Blocked drain: 'Send your details'; Name, Mobile, Street address, Which fixture or drain is blocked. Hot water: 'Send your details'; Name, Mobile, Street address, System type (electric, gas, solar, heat pump or not sure), Is there any hot water now (yes or no). Planned work: 'Send your brief'; Name, Mobile, Street address, What you want done (rooms and fixtures), Photos (simulated, nothing is uploaded), Who is paying (owner, landlord, strata or builder), Preferred start. Fields are disabled placeholders; nothing is typed in, sent or stored.",
+  "R13. Licence block always appears last and reads 'Licence number and category: EX-000000, plumbing (example, not a real licence)'. The page must not state which licence rules apply to the visitor.",
+  "R14. Tapping a slot marks it 'Selected (simulated)' and shows the confirmation message booking_confirmed with that slot. Tapping the call button shows 'Calling is simulated. Nothing is dialled.' Pressing the form button shows 'Sending is simulated. Nothing is sent or saved.' Changing any input clears these messages.",
+  "R15. The example gives no plumbing, gas, water or safety advice anywhere. The only instructions on screen are about which block comes first.",
+  "R16. The example sends, stores and requests nothing. No network calls, forms, storage, analytics or real phone links. Names, suburbs, number and licence are made up."
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "trigger": "A visitor lands on the page from a search or the Google profile and taps the chip that matches the job.",
+   "customer_sees": "Four plain chips: burst pipe or leak, blocked drain, hot water, planned work. The page reorders at once.",
+   "staff_see": "The chip choice is tagged on the enquiry that follows, so the office knows which kind of job it is before reading the message.",
+   "failure_path": "Nothing chosen: the page shows the call button and the area check together at the top and the chips stay visible. The visitor is never made to choose before they can call."
+  },
+  {
+   "n": 2,
+   "trigger": "The visitor enters or picks a suburb.",
+   "customer_sees": "A line that says the suburb is inside the area, inside the outer zone, or outside the area.",
+   "staff_see": "Suburb recorded against the enquiry.",
+   "failure_path": "Outside the area: the call button, times and form are removed and the page says the business cannot attend. The visitor leaves in seconds instead of ringing."
+  },
+  {
+   "n": 3,
+   "trigger": "The page reads the crew status the office last set.",
+   "customer_sees": "A banner such as 'Next crew free about 3:30 pm', and the booking times that are really open.",
+   "staff_see": "One status switch: crew free, busy until a time, or booked out. After hours it means the on-call crew.",
+   "failure_path": "Status not updated for 30 minutes (example): the banner and times are hidden and the page shows only the call button. Do not show times nobody has checked."
+  },
+  {
+   "n": 4,
+   "trigger": "Job type, suburb and status are known.",
+   "customer_sees": "Burst pipe or leak: call button first. Blocked drain: times first, then call. Hot water: times first. Planned work: a short brief form first, with the call button near the bottom.",
+   "staff_see": "Calls come from urgent jobs, forms from planned jobs, bookings from the rest, so each lands in the right queue.",
+   "failure_path": "A visitor ignores the order and scrolls: every block is still on the page, only the order changes."
+  },
+  {
+   "n": 5,
+   "trigger": "The visitor calls, taps a time or sends the form.",
+   "customer_sees": "A booking confirmation text, a call, or a form receipt.",
+   "staff_see": "A booking in the diary, a ringing phone, or a brief in the inbox with photos and the payer named.",
+   "failure_path": "The chosen time is taken meanwhile: the page offers the next open times. A call after hours with the on-call crew busy gets a callback text."
+  },
+  {
+   "n": 6,
+   "trigger": "A form or missed call reaches the office.",
+   "customer_sees": "A text saying the request arrived and when to expect contact.",
+   "staff_see": "Urgent forms and missed calls at the top of the list, planned briefs in a separate list for quoting.",
+   "failure_path": "No one contacts the visitor within the stated time (20 minutes for urgent, 1 business day for planned, both example values): the item is flagged red for the owner."
+  }
+ ],
+ "states": [
+  "viewing",
+  "job chosen",
+  "outside area",
+  "call started",
+  "time selected",
+  "brief sent",
+  "callback due"
+ ],
+ "sample_run": {
+  "job": "Burst pipe or leak",
+  "suburb": "Exampleton",
+  "time": "In hours (Tue 10:30 am)",
+  "crew": "Crew free",
+  "result": {
+   "order": [
+    "banner",
+    "call",
+    "area",
+    "slots",
+    "form",
+    "licence"
+   ],
+   "area": "Exampleton: inside our service area.",
+   "banner": "Crew free now. Estimated arrival about 60 minutes.",
+   "call_label": "Call the office",
+   "slots_heading": "Booking times",
+   "slots": [
+    "Today 11:30 am to 12:30 pm",
+    "Today 1:00 to 2:00 pm",
+    "Today 3:30 to 4:30 pm"
+   ],
+   "slot_note": null,
+   "form": {
+    "button": "Cannot call? Send your details",
+    "fields": [
+     "Name",
+     "Mobile",
+     "Street address",
+     "What is happening (one line)"
+    ]
+   }
+  }
+ },
+ "messages": [
+  {
+   "channel": "SMS",
+   "when": "After a slot is tapped (booking_confirmed)",
+   "text": "Example Plumbing Co: you are booked for {slot} at {suburb}. Reply 2 to change the time. (Example message, nothing is sent.)"
+  },
+  {
+   "channel": "SMS",
+   "when": "After hours, on-call crew busy, visitor left details (callback_after_hours)",
+   "text": "Example Plumbing Co: we have your details and the on-call crew is on another job. We will call you within 20 minutes. (Example message, nothing is sent.)"
+  },
+  {
+   "channel": "SMS",
+   "when": "After a planned work brief is sent (brief_received)",
+   "text": "Example Plumbing Co: we have your brief. We reply within 1 business day with a site visit time. (Example message, nothing is sent.)"
+  },
+  {
+   "channel": "On screen",
+   "when": "Suburb is outside the area (outside_area)",
+   "text": "Outerfield is outside our service area. We cannot attend."
+  }
+ ],
+ "terminology": {
+  "use": [
+   "call-out",
+   "burst pipe",
+   "blocked drain",
+   "hot water system",
+   "site visit",
+   "service area",
+   "on-call",
+   "licence number"
+  ],
+  "avoid": [
+   "emergency 24/7",
+   "guaranteed arrival",
+   "cheapest",
+   "advice on what to do before we arrive"
+  ]
+ },
+ "test_vectors": [
+  {
+   "id": "T1",
+   "input": {
+    "job": "Burst pipe or leak",
+    "suburb": "Exampleton",
+    "time": "In hours (Tue 10:30 am)",
+    "crew": "Crew free"
+   },
+   "expected": {
+    "order": [
+     "banner",
+     "call",
+     "area",
+     "slots",
+     "form",
+     "licence"
+    ],
+    "area": "Exampleton: inside our service area.",
+    "banner": "Crew free now. Estimated arrival about 60 minutes.",
+    "call_label": "Call the office",
+    "slots_heading": "Booking times",
+    "slots": [
+     "Today 11:30 am to 12:30 pm",
+     "Today 1:00 to 2:00 pm",
+     "Today 3:30 to 4:30 pm"
+    ],
+    "slot_note": null,
+    "form": {
+     "button": "Cannot call? Send your details",
+     "fields": [
+      "Name",
+      "Mobile",
+      "Street address",
+      "What is happening (one line)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "T2",
+   "input": {
+    "job": "Burst pipe or leak",
+    "suburb": "Sampleby",
+    "time": "After hours (Tue 9:15 pm)",
+    "crew": "Crew free"
+   },
+   "expected": {
+    "order": [
+     "banner",
+     "call",
+     "area",
+     "slots",
+     "form",
+     "licence"
+    ],
+    "area": "Sampleby: inside our service area, outer zone.",
+    "banner": "On-call crew free. Call now.",
+    "call_label": "Call the on-call line",
+    "slots_heading": "Booking times",
+    "slots": [],
+    "slot_note": "Same-night times are given on the phone.",
+    "form": {
+     "button": "Cannot call? Send your details",
+     "fields": [
+      "Name",
+      "Mobile",
+      "Street address",
+      "What is happening (one line)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "T3",
+   "input": {
+    "job": "Burst pipe or leak",
+    "suburb": "Exampleton",
+    "time": "After hours (Tue 9:15 pm)",
+    "crew": "Crew busy until 3:30 pm"
+   },
+   "expected": {
+    "order": [
+     "banner",
+     "call",
+     "area",
+     "slots",
+     "form",
+     "licence"
+    ],
+    "area": "Exampleton: inside our service area.",
+    "banner": "On-call crew is on another job. Call and leave your details; we call back within 20 minutes.",
+    "call_label": "Call the on-call line",
+    "slots_heading": "Booking times",
+    "slots": [
+     "Wed 8:00 to 9:00 am",
+     "Wed 10:00 to 11:00 am",
+     "Wed 12:30 to 1:30 pm"
+    ],
+    "slot_note": null,
+    "form": {
+     "button": "Cannot call? Send your details",
+     "fields": [
+      "Name",
+      "Mobile",
+      "Street address",
+      "What is happening (one line)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "T4",
+   "input": {
+    "job": "Blocked drain",
+    "suburb": "Sampleby",
+    "time": "In hours (Tue 10:30 am)",
+    "crew": "Crew busy until 3:30 pm"
+   },
+   "expected": {
+    "order": [
+     "banner",
+     "area",
+     "slots",
+     "call",
+     "form",
+     "licence"
+    ],
+    "area": "Sampleby: inside our service area, outer zone.",
+    "banner": "Next same-day time is 3:30 pm.",
+    "call_label": "Call the office",
+    "slots_heading": "Booking times",
+    "slots": [
+     "Today 3:30 to 4:30 pm",
+     "Wed 8:00 to 9:00 am",
+     "Wed 10:00 to 11:00 am"
+    ],
+    "slot_note": "Outer suburb: allow 30 minutes either side of each window.",
+    "form": {
+     "button": "Send your details",
+     "fields": [
+      "Name",
+      "Mobile",
+      "Street address",
+      "Which fixture or drain is blocked"
+     ]
+    }
+   }
+  },
+  {
+   "id": "T5",
+   "input": {
+    "job": "Hot water",
+    "suburb": "Exampleton",
+    "time": "In hours (Tue 10:30 am)",
+    "crew": "Booked out today"
+   },
+   "expected": {
+    "order": [
+     "banner",
+     "slots",
+     "area",
+     "call",
+     "form",
+     "licence"
+    ],
+    "area": "Exampleton: inside our service area.",
+    "banner": "No same-day times. Earliest is Wed 8:00 am.",
+    "call_label": "Call the office",
+    "slots_heading": "Booking times",
+    "slots": [
+     "Wed 8:00 to 9:00 am",
+     "Wed 10:00 to 11:00 am",
+     "Wed 12:30 to 1:30 pm"
+    ],
+    "slot_note": null,
+    "form": {
+     "button": "Send your details",
+     "fields": [
+      "Name",
+      "Mobile",
+      "Street address",
+      "System type (electric, gas, solar, heat pump or not sure)",
+      "Is there any hot water now (yes or no)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "T6",
+   "input": {
+    "job": "Hot water",
+    "suburb": "Exampleton",
+    "time": "After hours (Tue 9:15 pm)",
+    "crew": "Crew free"
+   },
+   "expected": {
+    "order": [
+     "banner",
+     "slots",
+     "area",
+     "call",
+     "form",
+     "licence"
+    ],
+    "area": "Exampleton: inside our service area.",
+    "banner": "Office closed. Earliest booking is Wed 8:00 am.",
+    "call_label": "Call when the office opens at 7:00 am",
+    "slots_heading": "Booking times",
+    "slots": [
+     "Wed 8:00 to 9:00 am",
+     "Wed 10:00 to 11:00 am",
+     "Wed 12:30 to 1:30 pm"
+    ],
+    "slot_note": null,
+    "form": {
+     "button": "Send your details",
+     "fields": [
+      "Name",
+      "Mobile",
+      "Street address",
+      "System type (electric, gas, solar, heat pump or not sure)",
+      "Is there any hot water now (yes or no)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "T7",
+   "input": {
+    "job": "Planned work (renovation or fit-out)",
+    "suburb": "Sampleby",
+    "time": "In hours (Tue 10:30 am)",
+    "crew": "Booked out today"
+   },
+   "expected": {
+    "order": [
+     "form",
+     "area",
+     "slots",
+     "call",
+     "licence"
+    ],
+    "area": "Sampleby: inside our service area, outer zone.",
+    "banner": null,
+    "call_label": "Call the office",
+    "slots_heading": "Site visit times",
+    "slots": [
+     "Wed 9:00 to 10:00 am",
+     "Wed 2:00 to 3:00 pm",
+     "Thu 9:00 to 10:00 am"
+    ],
+    "slot_note": "Outer suburb: allow 30 minutes either side of each window.",
+    "form": {
+     "button": "Send your brief",
+     "fields": [
+      "Name",
+      "Mobile",
+      "Street address",
+      "What you want done (rooms and fixtures)",
+      "Photos (simulated, nothing is uploaded)",
+      "Who is paying (owner, landlord, strata or builder)",
+      "Preferred start"
+     ]
+    }
+   }
+  },
+  {
+   "id": "T8",
+   "input": {
+    "job": "Blocked drain",
+    "suburb": "Outerfield",
+    "time": "In hours (Tue 10:30 am)",
+    "crew": "Crew free"
+   },
+   "expected": {
+    "order": [
+     "area",
+     "licence"
+    ],
+    "area": "Outerfield is outside our service area. We cannot attend.",
+    "banner": null,
+    "call_label": null,
+    "slots": null,
+    "slot_note": null,
+    "form": null
+   }
+  }
+ ]
+}

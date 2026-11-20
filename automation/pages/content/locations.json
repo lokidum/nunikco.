@@ -1,0 +1,25 @@
+{
+  "title": "Web Design Across Australia: Where We Work | Nunik Co.",
+  "description": "Nunik Co. is a Canberra studio that designs and builds for businesses in every state and territory. See how remote work runs and when calls fit your hours.",
+  "eyebrow": "Where we work",
+  "h1": "Working with businesses across Australia",
+  "h1_em": null,
+  "intro": "Yes. Nunik Co. is based in Canberra and delivers web design across Australia remotely, so you can work with it from any state or territory. You deal with the founder, most of the work is written and reviewed online, and a call fits inside your hours. Check your own state below.",
+  "cta_label": "Ask about your project",
+  "card_blurb": "How a Canberra studio works with businesses in every state and territory.",
+  "demo": {
+    "name": "Call-window planner",
+    "heading": "Find the hours when your business and a Canberra call overlap",
+    "lede": "Pick your state or territory, a date and your business hours. The example works out the shared window from real time zone data, so daylight saving is right on any date. The hours are examples and nothing you pick is sent or saved."
+  },
+  "children_eyebrow": "City pages",
+  "children_heading": "Six pages for six cities, each about a different problem",
+  "children_lede": "Each city page looks at one thing a business there is likely to ask, with its own made-up worked example.",
+  "related_heading": "Where to go next",
+  "related": [
+    "[Websites and automation by industry](/industries/) sorts businesses by how customers first reach them, which is the better starting point if your city does not matter and your trade does.",
+    "[The Canberra page](/locations/canberra/) is the local one, with the published price list.",
+    "[Website design](/services/web/) explains what is built and how big it gets, wherever you are.",
+    "[What a website costs in Australia](/research/how-much-does-a-website-cost-australia/) compares price ranges before you speak to anyone."
+  ]
+}

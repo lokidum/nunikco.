@@ -323,6 +323,9 @@ body {
     opacity: 0.22;
 }
 
+/* Utilities the prebuilt Tailwind file does not contain. */
+.leading-\[1\.05\] { line-height: 1.05; }
+
 /* ================================================
    Research article body (/research/*)
    Long-form reading rhythm using the site tokens.

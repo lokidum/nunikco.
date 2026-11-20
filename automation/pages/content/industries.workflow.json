@@ -1,0 +1,545 @@
+{
+  "slug": "industries",
+  "buyer_decision": "Which of these setups matches how my customers reach me: urgent calls, reservations or quote requests?",
+  "demo_name": "How do customers reach you?",
+  "interaction": "branching questions that end on one recommended industry page",
+  "example_business": "Example Business (no business is named; the visitor answers about their own)",
+  "actors": [
+    "business owner (the visitor)"
+  ],
+  "inputs": [
+    {
+      "id": "q1",
+      "label": "When a new customer first gets in touch, what do they want most?",
+      "type": "choice",
+      "options": [
+        {
+          "id": "urgent",
+          "label": "Right away: something has failed and they need someone now"
+        },
+        {
+          "id": "reservation",
+          "label": "They pick a time or a date"
+        },
+        {
+          "id": "quote",
+          "label": "They want a price before they decide"
+        }
+      ],
+      "default": null,
+      "note": "Always shown. No default selection. Choosing a different answer clears q2 and q3."
+    },
+    {
+      "id": "q2",
+      "label": {
+        "urgent": "What has gone wrong for them?",
+        "reservation": "What are they booking?",
+        "quote": "What do they want priced?"
+      },
+      "type": "choice",
+      "options": {
+        "urgent": [
+          {
+            "id": "power",
+            "label": "Power, wiring or the switchboard",
+            "goes_to": "/industries/trades/electrical/"
+          },
+          {
+            "id": "water",
+            "label": "Water: a burst pipe, leak, blocked drain or hot water",
+            "goes_to": "/industries/trades/plumbing/"
+          },
+          {
+            "id": "vehicle",
+            "label": "A broken-down or crashed vehicle",
+            "goes_to": "/industries/automotive/towing/"
+          },
+          {
+            "id": "other",
+            "label": "Something else",
+            "goes_to": "q3"
+          }
+        ],
+        "reservation": [
+          {
+            "id": "table",
+            "label": "A table",
+            "goes_to": "/industries/hospitality/restaurants/"
+          },
+          {
+            "id": "room",
+            "label": "A room for the night",
+            "goes_to": "/industries/hospitality/hotels/"
+          },
+          {
+            "id": "hair",
+            "label": "A hair or beauty appointment",
+            "goes_to": "/industries/hospitality/salons/"
+          },
+          {
+            "id": "massage",
+            "label": "A massage or treatment session",
+            "goes_to": "/industries/hospitality/massage-parlours/"
+          },
+          {
+            "id": "service",
+            "label": "A vehicle service at a workshop",
+            "goes_to": "/industries/automotive/auto-repair/"
+          },
+          {
+            "id": "wash",
+            "label": "A car wash or detail",
+            "goes_to": "/industries/automotive/car-washing/"
+          },
+          {
+            "id": "repeat",
+            "label": "A repeat visit to the same property",
+            "goes_to": "/industries/trades/pest-control/"
+          },
+          {
+            "id": "other",
+            "label": "Something else",
+            "goes_to": "q3"
+          }
+        ],
+        "quote": [
+          {
+            "id": "clean",
+            "label": "A clean of a home or workplace",
+            "goes_to": "/industries/trades/cleaning/"
+          },
+          {
+            "id": "garden",
+            "label": "A garden or outdoor project",
+            "goes_to": "/industries/trades/landscaping/"
+          },
+          {
+            "id": "move",
+            "label": "A move to a new address",
+            "goes_to": "/industries/automotive/removalists/"
+          },
+          {
+            "id": "panel",
+            "label": "Scratch or dent repair on a vehicle",
+            "goes_to": "/industries/automotive/scratch-and-dent/"
+          },
+          {
+            "id": "trip",
+            "label": "A trip with several stops",
+            "goes_to": "/industries/hospitality/travel-agencies/"
+          },
+          {
+            "id": "other",
+            "label": "Something else",
+            "goes_to": "q3"
+          }
+        ]
+      },
+      "default": null,
+      "note": "Shown only after q1 is chosen. The option list depends on q1. 'other' always leads to q3."
+    },
+    {
+      "id": "q3",
+      "label": "Where does most of the work happen?",
+      "type": "choice",
+      "options": [
+        {
+          "id": "property",
+          "label": "At the customer's property",
+          "goes_to": "/industries/trades/"
+        },
+        {
+          "id": "venue",
+          "label": "At my venue, studio or shopfront",
+          "goes_to": "/industries/hospitality/"
+        },
+        {
+          "id": "vehicle",
+          "label": "On or around a vehicle",
+          "goes_to": "/industries/automotive/"
+        }
+      ],
+      "default": null,
+      "note": "Shown only when q2 is 'other'. Never shown otherwise. At most three questions are ever asked."
+    }
+  ],
+  "rules": [
+    "R1. At most three questions. q1 is always asked. q2 is asked once q1 is chosen. q3 is asked only when q2 is 'other'.",
+    "R2. q2 options depend on q1 exactly as listed in inputs. An id from another branch is invalid and ignored.",
+    "R3. q2 other than 'other' ends the run. The recommended page is the goes_to path of that option, and questions_asked is 2.",
+    "R4. q2 = 'other' asks q3. q3 chooses a hub: property goes to /industries/trades/, venue goes to /industries/hospitality/, vehicle goes to /industries/automotive/. questions_asked is 3. q1 does not change the hub, only the first half of the reason text.",
+    "R5. Niche reason text is the fixed text in the 'reasons' table. Hub reason text is composed as: lead(q1) + ' and the work happens ' + place(q3) + '. ' + hub_sentence(hub). The strings are in 'reasons', 'hub_lead' 'hub_place' and 'hub_sentence'.",
+    "R6. Changing an earlier answer clears every later answer and removes the result. A 'Start again' button clears all three.",
+    "R7. No result is shown until the run has ended by R3 or R4. Until then the prompt 'Choose one answer to continue' is the only guidance.",
+    "R8. The result shows: the page label as a link, the reason, and a line 'These routes are our own judgement. Many businesses get more than one kind of customer: run it again for each.' The link is a normal link to the page path.",
+    "R9. The routes are the page author's judgement about which example fits, not an industry fact. Pest control sits under a repeat reservation because its page covers rebooking; a first-time pest enquiry may arrive by urgent call.",
+    "R10. The example sends, stores and requests nothing. Choosing an answer only changes what is on screen."
+  ],
+  "routes": {
+    "q2_to_page": {
+      "urgent": {
+        "power": "/industries/trades/electrical/",
+        "water": "/industries/trades/plumbing/",
+        "vehicle": "/industries/automotive/towing/"
+      },
+      "reservation": {
+        "table": "/industries/hospitality/restaurants/",
+        "room": "/industries/hospitality/hotels/",
+        "hair": "/industries/hospitality/salons/",
+        "massage": "/industries/hospitality/massage-parlours/",
+        "service": "/industries/automotive/auto-repair/",
+        "wash": "/industries/automotive/car-washing/",
+        "repeat": "/industries/trades/pest-control/"
+      },
+      "quote": {
+        "clean": "/industries/trades/cleaning/",
+        "garden": "/industries/trades/landscaping/",
+        "move": "/industries/automotive/removalists/",
+        "panel": "/industries/automotive/scratch-and-dent/",
+        "trip": "/industries/hospitality/travel-agencies/"
+      }
+    },
+    "q3_to_hub": {
+      "property": "/industries/trades/",
+      "venue": "/industries/hospitality/",
+      "vehicle": "/industries/automotive/"
+    }
+  },
+  "reasons": {
+    "/industries/trades/electrical/": {
+      "label": "Electrical",
+      "text": "A fault with the power is a job where the customer is already on the phone. The example sorts urgent faults, switchboard or charger work and planned jobs into different routes, with an after-hours rule."
+    },
+    "/industries/trades/plumbing/": {
+      "label": "Plumbing",
+      "text": "A burst pipe and a bathroom renovation need different first screens. The example reorders a mobile page by the urgency chosen, with the call button first for emergencies."
+    },
+    "/industries/automotive/towing/": {
+      "label": "Towing",
+      "text": "A driver who has broken down needs to be asked where they are before anything else. The example checks location first and ends in a dispatch summary, or a clear handover if the driver is outside your area."
+    },
+    "/industries/hospitality/restaurants/": {
+      "label": "Restaurants",
+      "text": "A diner wants a table, not a tour of your site. The example counts the taps from a map listing to a confirmed table."
+    },
+    "/industries/hospitality/hotels/": {
+      "label": "Hotels",
+      "text": "A guest comparing rooms may also be comparing booking sites. The example sets rooms side by side, hands off to a booking engine and shows the enquiry fallback when the dates are sold out."
+    },
+    "/industries/hospitality/salons/": {
+      "label": "Salons",
+      "text": "A long appointment needs a long gap. The example only offers gaps long enough for the service chosen."
+    },
+    "/industries/hospitality/massage-parlours/": {
+      "label": "Massage Therapy",
+      "text": "A new client often cannot tell which treatment or length to pick. The example narrows a list of treatments by what the client wants and explains why each one stays."
+    },
+    "/industries/automotive/auto-repair/": {
+      "label": "Mechanics",
+      "text": "A request is not a confirmed booking. The example moves a workshop booking from request to confirmed to reminded."
+    },
+    "/industries/automotive/car-washing/": {
+      "label": "Car Detailing",
+      "text": "The right package depends on the size and state of the car. The example re-ranks packages as vehicle size, condition and time change."
+    },
+    "/industries/trades/pest-control/": {
+      "label": "Pest Control",
+      "text": "A repeat visit depends on someone remembering. The example works out the next due date from the last treatment and previews the reminder text."
+    },
+    "/industries/trades/cleaning/": {
+      "label": "Cleaning",
+      "text": "You cannot quote a clean you have not scoped. The example builds a written scope brief you could quote from."
+    },
+    "/industries/trades/landscaping/": {
+      "label": "Landscaping",
+      "text": "A project is either worth a site visit or it is not. The example weighs the project, access, slope, timing and budget band, and lists the reasons."
+    },
+    "/industries/automotive/removalists/": {
+      "label": "Removalists",
+      "text": "A move quote depends on access at both ends. The example counts rooms and flags stairs, lifts and parking distance."
+    },
+    "/industries/automotive/scratch-and-dent/": {
+      "label": "Scratch and Dent Repair",
+      "text": "A quote from photos is only as good as the photos. The example ticks off each angle you need and shows what to ask for when the set is incomplete."
+    },
+    "/industries/hospitality/travel-agencies/": {
+      "label": "Travel Agencies",
+      "text": "A trip quote is worth your time only with the right brief. The example builds a trip stop by stop and tracks the lead's status."
+    }
+  },
+  "hub_lead": {
+    "urgent": "Your customers reach you in a hurry",
+    "reservation": "Your customers reach you ready to pick a time",
+    "quote": "Your customers reach you wanting a price first"
+  },
+  "hub_place": {
+    "property": "at the customer's property",
+    "venue": "at your venue, studio or shopfront",
+    "vehicle": "on or around a vehicle"
+  },
+  "hub_sentence": {
+    "/industries/trades/": {
+      "label": "Trades",
+      "text": "The trades hub scores eight yes or no checks across finding you, first contact, quoting and follow-up, then names the weakest stage."
+    },
+    "/industries/hospitality/": {
+      "label": "Hospitality",
+      "text": "The hospitality hub sets out the shortest booking path for a diner, an overnight guest and an appointment client."
+    },
+    "/industries/automotive/": {
+      "label": "Automotive",
+      "text": "The automotive hub puts a booked service, a photo quote and an urgent dispatch line side by side, field by field."
+    }
+  },
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "Visitor presses Try it yourself.",
+      "customer_sees": "Question 1 with three answers, nothing selected.",
+      "staff_see": "Not applicable: the visitor is the owner.",
+      "failure_path": "No answer chosen: Question 2 stays hidden and no recommendation shows."
+    },
+    {
+      "n": 2,
+      "trigger": "Visitor chooses a q1 answer.",
+      "customer_sees": "Question 2 with the options for that branch (R2).",
+      "staff_see": "Not applicable.",
+      "failure_path": "Visitor changes q1: q2 and q3 clear (R6)."
+    },
+    {
+      "n": 3,
+      "trigger": "Visitor chooses a q2 answer other than 'other'.",
+      "customer_sees": "The recommended niche page, the reason and a link (R3).",
+      "staff_see": "Not applicable.",
+      "failure_path": "The answer does not fit: choose 'Something else' to reach Question 3."
+    },
+    {
+      "n": 4,
+      "trigger": "Visitor chooses 'Something else'.",
+      "customer_sees": "Question 3, where the work happens (R4).",
+      "staff_see": "Not applicable.",
+      "failure_path": "No q3 answer: no recommendation shows and the prompt remains."
+    },
+    {
+      "n": 5,
+      "trigger": "Visitor chooses a q3 answer.",
+      "customer_sees": "The recommended hub, the reason and a link (R4, R5).",
+      "staff_see": "Not applicable.",
+      "failure_path": "The business gets more than one kind of customer: Start again and answer for the other."
+    }
+  ],
+  "states": [
+    "asking_q1",
+    "asking_q2",
+    "asking_q3",
+    "result"
+  ],
+  "sample_run": {
+    "business": "An example plumbing business",
+    "inputs": {
+      "q1": "urgent",
+      "q2": "water",
+      "q3": null
+    },
+    "questions_asked": 2,
+    "result": {
+      "questions_asked": 2,
+      "page": "/industries/trades/plumbing/",
+      "label": "Plumbing",
+      "reason": "A burst pipe and a bathroom renovation need different first screens. The example reorders a mobile page by the urgency chosen, with the call button first for emergencies."
+    },
+    "alternates": {
+      "something_else": {
+        "inputs": {
+          "q1": "quote",
+          "q2": "other",
+          "q3": "venue"
+        },
+        "result": {
+          "questions_asked": 3,
+          "page": "/industries/hospitality/",
+          "label": "Hospitality",
+          "reason": "Your customers reach you wanting a price first and the work happens at your venue, studio or shopfront. The hospitality hub sets out the shortest booking path for a diner, an overnight guest and an appointment client."
+        }
+      },
+      "reservation": {
+        "inputs": {
+          "q1": "reservation",
+          "q2": "repeat",
+          "q3": null
+        },
+        "result": {
+          "questions_asked": 2,
+          "page": "/industries/trades/pest-control/",
+          "label": "Pest Control",
+          "reason": "A repeat visit depends on someone remembering. The example works out the next due date from the last treatment and previews the reminder text."
+        }
+      }
+    }
+  },
+  "messages": [
+    {
+      "channel": "On screen",
+      "when": "No answer yet",
+      "text": "Choose one answer to continue"
+    },
+    {
+      "channel": "On screen",
+      "when": "Result shown",
+      "text": "These routes are our own judgement. Many businesses get more than one kind of customer: run it again for each."
+    }
+  ],
+  "test_vectors": [
+    {
+      "note": "Named niche, two questions. Q3 never shown.",
+      "inputs": {
+        "q1": "urgent",
+        "q2": "water",
+        "q3": null
+      },
+      "expected": {
+        "questions_asked": 2,
+        "page": "/industries/trades/plumbing/",
+        "label": "Plumbing",
+        "reason": "A burst pipe and a bathroom renovation need different first screens. The example reorders a mobile page by the urgency chosen, with the call button first for emergencies."
+      }
+    },
+    {
+      "note": "\"Something else\" opens Q3 and ends on a hub.",
+      "inputs": {
+        "q1": "urgent",
+        "q2": "other",
+        "q3": "property"
+      },
+      "expected": {
+        "questions_asked": 3,
+        "page": "/industries/trades/",
+        "label": "Trades",
+        "reason": "Your customers reach you in a hurry and the work happens at the customer's property. The trades hub scores eight yes or no checks across finding you, first contact, quoting and follow-up, then names the weakest stage."
+      }
+    },
+    {
+      "note": "Pest control sits under reservation as a repeat visit.",
+      "inputs": {
+        "q1": "reservation",
+        "q2": "repeat",
+        "q3": null
+      },
+      "expected": {
+        "questions_asked": 2,
+        "page": "/industries/trades/pest-control/",
+        "label": "Pest Control",
+        "reason": "A repeat visit depends on someone remembering. The example works out the next due date from the last treatment and previews the reminder text."
+      }
+    },
+    {
+      "note": "Hub chosen by where the work happens, not by Q1.",
+      "inputs": {
+        "q1": "reservation",
+        "q2": "other",
+        "q3": "vehicle"
+      },
+      "expected": {
+        "questions_asked": 3,
+        "page": "/industries/automotive/",
+        "label": "Automotive",
+        "reason": "Your customers reach you ready to pick a time and the work happens on or around a vehicle. The automotive hub puts a booked service, a photo quote and an urgent dispatch line side by side, field by field."
+      }
+    },
+    {
+      "note": "Quote branch ending on an automotive niche page.",
+      "inputs": {
+        "q1": "quote",
+        "q2": "panel",
+        "q3": null
+      },
+      "expected": {
+        "questions_asked": 2,
+        "page": "/industries/automotive/scratch-and-dent/",
+        "label": "Scratch and Dent Repair",
+        "reason": "A quote from photos is only as good as the photos. The example ticks off each angle you need and shows what to ask for when the set is incomplete."
+      }
+    },
+    {
+      "note": "Quote with a venue ends on the hospitality hub.",
+      "inputs": {
+        "q1": "quote",
+        "q2": "other",
+        "q3": "venue"
+      },
+      "expected": {
+        "questions_asked": 3,
+        "page": "/industries/hospitality/",
+        "label": "Hospitality",
+        "reason": "Your customers reach you wanting a price first and the work happens at your venue, studio or shopfront. The hospitality hub sets out the shortest booking path for a diner, an overnight guest and an appointment client."
+      }
+    },
+    {
+      "note": "Something else chosen but Q3 not yet answered: no result, prompt shown, no page named.",
+      "inputs": {
+        "q1": "quote",
+        "q2": "other",
+        "q3": null
+      },
+      "expected": {
+        "questions_asked": 2,
+        "result": null,
+        "prompt": "Choose one answer to continue"
+      }
+    },
+    {
+      "note": "Q1 not chosen: Q2 is not shown and no result appears.",
+      "inputs": {
+        "q1": null,
+        "q2": null,
+        "q3": null
+      },
+      "expected": {
+        "questions_asked": 0,
+        "result": null,
+        "prompt": "Choose one answer to continue"
+      }
+    },
+    {
+      "note": "Q2 id from another branch (table under urgent) is invalid: ignored, no result.",
+      "inputs": {
+        "q1": "urgent",
+        "q2": "table",
+        "q3": null
+      },
+      "expected": {
+        "questions_asked": 1,
+        "result": null,
+        "prompt": "Choose one answer to continue"
+      }
+    },
+    {
+      "note": "Changing Q1 clears Q2 and Q3. Start with quote, other, venue, then change Q1 to urgent: Q2 and Q3 are empty and no result shows.",
+      "inputs": {
+        "q1": "urgent",
+        "q2": null,
+        "q3": null
+      },
+      "expected": {
+        "questions_asked": 1,
+        "result": null,
+        "prompt": "Choose one answer to continue"
+      }
+    }
+  ],
+  "terminology": {
+    "use": [
+      "urgent call",
+      "reservation",
+      "quote request",
+      "enquiry",
+      "call-out",
+      "booking"
+    ],
+    "avoid": [
+      "lead funnel",
+      "conversion",
+      "customer journey"
+    ]
+  }
+}

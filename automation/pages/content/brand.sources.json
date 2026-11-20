@@ -1,0 +1,68 @@
+[
+  {
+    "sentence": "Pairs of colours are checked against a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text.",
+    "where": "body",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+    "supports": "Understanding SC 1.4.3 Contrast (Minimum), Level AA: normal text needs a contrast ratio of at least 4.5:1 and large text at least 3:1."
+  },
+  {
+    "sentence": "Large text is defined as 18 point, or 14 point bold.",
+    "where": "body",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+    "supports": "The same page defines large text as 18 point text or 14 point bold text."
+  },
+  {
+    "sentence": "Computed ratios are not rounded, so 4.499 fails 4.5 (rule R5 and the example).",
+    "where": "workflow",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+    "supports": "The same page states that computed contrast ratios are not rounded, so 4.499:1 does not meet 4.5:1."
+  },
+  {
+    "sentence": "Ratio = (L_lighter + 0.05) / (L_darker + 0.05), with relative luminance 0.2126 R + 0.7152 G + 0.0722 B after linearising each sRGB channel.",
+    "where": "workflow",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+    "supports": "The page gives the relative luminance weights and the contrast ratio formula (also defined in WCAG 2.2 under 'contrast ratio' and 'relative luminance')."
+  },
+  {
+    "sentence": "In Australia, paying for a design does not by itself make you the copyright owner.",
+    "where": "body",
+    "url": "https://www.thelawhandbook.org.au/76-copyright/ownership-of-copyright",
+    "supports": "The Law Handbook, Ownership of copyright: the fact that a person has paid for a work to be made does not mean that they own copyright in it. Independent contractors: if an organisation commissions an artist to prepare a drawing, the artist will own copyright in the artwork and the organisation will have an implied licence."
+  },
+  {
+    "sentence": "An assignment has to be in writing and signed by the person assigning it.",
+    "where": "body",
+    "url": "https://www.thelawhandbook.org.au/76-copyright/ownership-of-copyright",
+    "supports": "The Law Handbook, Assignment of copyright: assignment of copyright must be in writing and signed by the person assigning the copyright."
+  },
+  {
+    "sentence": "The Law Handbook says paying for a work does not by itself mean you own its copyright, and an assignment must be in writing and signed.",
+    "where": "faq",
+    "url": "https://www.thelawhandbook.org.au/76-copyright/ownership-of-copyright",
+    "supports": "Same two statements as above."
+  },
+  {
+    "sentence": "A registered business name only stops someone else registering an identical or nearly identical business name.",
+    "where": "body",
+    "url": "https://ipfirstresponse.ipaustralia.gov.au/blogs/ive-got-abn-and-registered-business-name-do-i-need-registered-trade-mark-too",
+    "supports": "IP First Response (IP Australia): registering a business name only prevents someone else from registering an identical business name or one which is nearly identical; it does not prevent another similar name."
+  },
+  {
+    "sentence": "A registered trade mark can protect a logo.",
+    "where": "body",
+    "url": "https://ipfirstresponse.ipaustralia.gov.au/blogs/ive-got-abn-and-registered-business-name-do-i-need-registered-trade-mark-too",
+    "supports": "The same page: a registered trade mark can protect any logo you use with your business name."
+  },
+  {
+    "sentence": "IP Australia's TM Checker is free.",
+    "where": "body",
+    "url": "https://ipfirstresponse.ipaustralia.gov.au/blogs/ive-got-abn-and-registered-business-name-do-i-need-registered-trade-mark-too",
+    "supports": "The same page points to IP Australia's free online search tools, TM Checker and Australian Trade Mark Search, for checking whether someone has registered a name as a trade mark."
+  },
+  {
+    "sentence": "Business Queensland says registering a trade mark is a choice, not an obligation.",
+    "where": "faq",
+    "url": "https://www.business.qld.gov.au/running-business/risk/ip/ip-kit/browse-ip-topics/names/register-business-name-trade-mark",
+    "supports": "Business Queensland: registering a trade mark is a choice you make as part of a branding strategy; registering a business name can be a legal obligation."
+  }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "sentence": "New South Wales: the licensee's name and licence number must be shown in all advertising, with the licence category and a business phone number.",
+  "where": "body",
+  "url": "https://www.nsw.gov.au/business-and-economy/running-a-business/advertising-laws-and-your-business/building-trade-advertisements",
+  "supports": "NSW Fair Trading checklist: \"The licensee's name and licence number must be shown in all advertising.\" Advertisements include licensee's name, licence number with correct category of work, and business telephone number."
+ },
+ {
+  "sentence": "New South Wales: the licensee's name and licence number must be shown in all advertising (FAQ).",
+  "where": "faq",
+  "url": "https://www.nsw.gov.au/business-and-economy/running-a-business/advertising-laws-and-your-business/building-trade-advertisements",
+  "supports": "Same NSW page; the laws apply to print, internet, television, radio and other advertising."
+ },
+ {
+  "sentence": "Queensland: a website counts as advertising, and it needs your name and QBCC licence number.",
+  "where": "body",
+  "url": "https://www.qbcc.qld.gov.au/running-your-business/advertising",
+  "supports": "QBCC: \"Ensure that you include your name and your QBCC licence number\"; an advertisement includes \"websites\" and \"online service directories\"."
+ },
+ {
+  "sentence": "A trading name alone is most likely non-compliant in Queensland.",
+  "where": "faq",
+  "url": "https://www.qbcc.qld.gov.au/running-your-business/advertising",
+  "supports": "QBCC: \"Trading names can be used but must be accompanied by your QBCC licence name.\" An advertisement with only the trading name will most likely be non-compliant."
+ },
+ {
+  "sentence": "Google's guidelines say a service-area business should hide its business address from customers.",
+  "where": "body",
+  "url": "https://support.google.com/business/answer/3038177?hl=en-AU",
+  "supports": "Google Business Profile guidelines: \"If you're a service-area business, you should hide your business address from customers.\" The page gives a plumber working from home as the example."
+ },
+ {
+  "sentence": "Google's service area is set by cities or postcodes, up to 20 areas, not a radius.",
+  "where": "body",
+  "url": "https://support.google.com/business/answer/9157481?hl=en",
+  "supports": "Google Business Profile Help, manage your service areas: service area cannot be set as a radius, is defined by cities, postal codes or similar places, with a cap of 20 areas."
+ },
+ {
+  "sentence": "Victoria: for plumbing work valued at $750 or more, a licensed plumber gives the customer a signed compliance certificate.",
+  "where": "body",
+  "url": "https://www.vba.vic.gov.au/consumers/home-renovation-essentials/plumbing-compliance-certificates",
+  "supports": "Victorian Building Authority consumer page on plumbing compliance certificates: work valued at $750 or more needs a signed certificate issued by a licensed plumber."
+ },
+ {
+  "sentence": "Victoria: for plumbing work valued at $750 or more, a licensed plumber gives the customer a signed compliance certificate (FAQ).",
+  "where": "faq",
+  "url": "https://www.vba.vic.gov.au/consumers/home-renovation-essentials/plumbing-compliance-certificates",
+  "supports": "Same VBA page."
+ },
+ {
+  "sentence": "New South Wales plumbing and drainage work uses a Notice of Work and a Certificate of Compliance.",
+  "where": "body",
+  "url": "https://ablis.business.gov.au/service/nsw/notice-of-work-plumbing-and-drainage-/33677",
+  "supports": "Business.gov.au (ABLIS) service listing for the NSW Notice of Work (Plumbing and Drainage), which describes the Notice of Work and Certificate of Compliance process under the Plumbing and Drainage Act 2011."
+ },
+ {
+  "sentence": "Example hours, arrival times, slots, callback window and outer-zone allowance in the workflow",
+  "where": "workflow",
+  "url": "https://nunik.co/industries/trades/plumbing/",
+  "supports": "Example values the business sets itself, labelled as examples. Not industry facts."
+ }
+]

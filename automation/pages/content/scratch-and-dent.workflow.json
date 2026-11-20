@@ -1,0 +1,799 @@
+{
+  "slug": "scratch-and-dent",
+  "buyer_decision": "How do I get photos good enough to quote from, first time?",
+  "demo_name": "Photo-angle checklist",
+  "interaction": "checklist drawn on an inline SVG car diagram with a completeness meter",
+  "example_business": "Example Dent Repair",
+  "actors": [
+    "customer",
+    "office",
+    "technician"
+  ],
+  "inputs": [
+    {
+      "id": "damage",
+      "label": "Damage",
+      "type": "choice",
+      "options": [
+        "Dent",
+        "Scratch",
+        "Dent and scratch"
+      ],
+      "default": "Dent",
+      "note": "Decides which photo positions are required (see required_by_damage)."
+    },
+    {
+      "id": "panel",
+      "label": "Panel",
+      "type": "choice",
+      "options": [
+        "Driver-side front door",
+        "Passenger-side rear quarter panel",
+        "Bonnet",
+        "Front bumper corner"
+      ],
+      "default": "Driver-side front door",
+      "note": "Highlights the panel on the SVG car and moves the six photo markers (see svg). Also used in message text, lower-cased."
+    },
+    {
+      "id": "done",
+      "label": "Photo positions received and marked usable",
+      "type": "toggle-set",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "default": [
+        1,
+        2,
+        3
+      ],
+      "note": "Six markers on the SVG, each a button. Pressing a marker toggles it. Order of pressing does not matter. This is the interaction: the visitor marks positions on the diagram and watches the meter. Nothing is uploaded; marking a position stands in for a photo arriving."
+    },
+    {
+      "id": "quality",
+      "label": "How the photos came out",
+      "type": "choice",
+      "options": [
+        "Sharp, even light",
+        "Glare or reflections",
+        "Blurry or too dark"
+      ],
+      "default": "Sharp, even light"
+    },
+    {
+      "id": "review",
+      "label": "Staff review once the set is complete",
+      "type": "choice",
+      "options": [
+        "Photos are enough for an estimate",
+        "Needs a look in person"
+      ],
+      "default": "Photos are enough for an estimate",
+      "note": "Only used when status is ready."
+    },
+    {
+      "id": "visit",
+      "label": "Visit type",
+      "type": "choice",
+      "options": [
+        "Mobile visit",
+        "Workshop drop-off"
+      ],
+      "default": "Mobile visit",
+      "note": "Only used when status is ready."
+    },
+    {
+      "id": "slot",
+      "label": "Customer reply to the offered times",
+      "type": "choice",
+      "options": [
+        "1 Tuesday morning",
+        "2 Thursday afternoon",
+        "3 Neither suits"
+      ],
+      "default": "2 Thursday afternoon",
+      "note": "Only used when status is ready. Offered times are example values."
+    },
+    {
+      "id": "payment",
+      "label": "How the customer will pay",
+      "type": "choice",
+      "options": [
+        "Paying myself",
+        "Claiming on insurance"
+      ],
+      "default": "Paying myself",
+      "note": "Only adds one line to the estimate or inspection message."
+    }
+  ],
+  "position_labels": {
+    "1": "The whole car from the corner nearest the damage, about three steps back",
+    "2": "The whole panel, straight on",
+    "3": "Close-up of the damage from about 30 cm",
+    "4": "Low angle along the panel, so the light skims across the dent",
+    "5": "The damage and the nearest panel edge or trim in one shot",
+    "6": "Close-up of the scratch with a coin beside it for scale"
+  },
+  "position_short_labels": {
+    "1": "Whole car",
+    "2": "Whole panel",
+    "3": "Close-up",
+    "4": "Low angle",
+    "5": "Edge",
+    "6": "Scratch scale"
+  },
+  "required_by_damage": {
+    "Dent": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "Scratch": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "Dent and scratch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "svg": {
+    "viewBox": "-40 -40 280 480",
+    "car": "Top-down outline, nose at the top, roughly x 55 to 145 and y 30 to 370. Decorative: the outline carries aria-hidden, the six markers are real buttons.",
+    "panel_anchors": {
+      "Driver-side front door": {
+        "A": [
+          140,
+          170
+        ],
+        "out": [
+          1,
+          0
+        ],
+        "along": [
+          0,
+          1
+        ]
+      },
+      "Passenger-side rear quarter panel": {
+        "A": [
+          60,
+          300
+        ],
+        "out": [
+          -1,
+          0
+        ],
+        "along": [
+          0,
+          1
+        ]
+      },
+      "Bonnet": {
+        "A": [
+          100,
+          90
+        ],
+        "out": [
+          0,
+          -1
+        ],
+        "along": [
+          1,
+          0
+        ]
+      },
+      "Front bumper corner": {
+        "A": [
+          135,
+          48
+        ],
+        "out": [
+          0,
+          -1
+        ],
+        "along": [
+          1,
+          0
+        ]
+      }
+    },
+    "marker_offsets": "Marker position = A + out*a + along*b. P1 (80,-60), P2 (50,0), P3 (25,10), P4 (12,55), P5 (28,-40), P6 (65,35). The highlighted panel is drawn in the accent colour. A marked position is filled and shows a tick; an unmarked one is an outline with its number. Markers 4 and 5 are drawn dashed when the damage is Scratch, and marker 6 dashed when it is Dent, to show they are optional.",
+    "meter": "Horizontal bar under the diagram, text 'N percent' beside it, role=meter with aria-valuenow. A caption names the status."
+  },
+  "rules": [
+    "R1. Example values the business sets, not industry facts: the six positions and their wording, 30 cm, the coin for scale, which positions each damage type requires, the 50 percent line between hold and ask_missing, the one-day reminder, the two offered times and the covered or shaded spot for a mobile visit. The page must label them as examples.",
+    "R2. Required positions: Dent = 1,2,3,4,5. Scratch = 1,2,3,6. Dent and scratch = 1,2,3,4,5,6. A marked position outside the required set is optional: it is shown as received but adds nothing to the meter.",
+    "R3. Marked set: only whole numbers 1 to 6 count. Anything else (0, 7 or above, text, a repeat) is ignored. A position marked twice counts once.",
+    "R4. percent = floor(100 x required positions marked / required positions). Examples: 3 of 5 = 60, 5 of 6 = 83 (not 84), 3 of 6 = 50, 0 of 5 = 0. Never rounded up, so 100 means the set is complete.",
+    "R5. missing = required positions not marked, in ascending order. The ask list is always in ascending order.",
+    "R6. retake = positions that are marked, required and in {3,4,6} (the close-ups and the low-angle shot), in ascending order, but only when quality is not 'Sharp, even light'. A close-up that has not been sent yet is in missing, not retake.",
+    "R7. status, first match wins: percent below 50 is hold. Otherwise any missing position is ask_missing (percent 50 to 99). Otherwise any retake is retake. Otherwise ready.",
+    "R8. hold sends the whole missing list with the light tip. ask_missing sends only the missing list. If retake is not empty in hold or ask_missing, the retake block is added after the missing list. retake (complete set, poor quality) asks for the retake list only. ready sends the estimate or inspection message.",
+    "R9. When status is ready: review 'Photos are enough for an estimate' gives review_path estimate and the estimate message; 'Needs a look in person' gives review_path inspection and the inspection message. In both, no price figure is shown or invented. The estimate message says it is an estimate from photos, not a quote.",
+    "R10. Slot (ready only): '1 Tuesday morning' or '2 Thursday afternoon' gives final_state booked with booked_mobile or booked_workshop by visit type. '3 Neither suits' gives final_state waitlisted, the waitlisted message and the office task 'Phone the customer with the next three open times'.",
+    "R11. final_state equals status unless status is ready, in which case it is booked or waitlisted (R10). review_path is null unless status is ready.",
+    "R12. Payment 'Claiming on insurance' appends the insurance line to the estimate and inspection messages only. The line gives no advice on the claim.",
+    "R13. No position asks for a number plate. The messages tell the customer a plate is not needed (hold message only).",
+    "R14. The example sends, uploads, stores and requests nothing. Marking a position stands in for a photo arriving; 'send' on the message preview is simulated on screen. Names, the link photos.example.invalid and the times are made up.",
+    "R15. Message text is built from the templates in messages. {damage_l} and {panel_l} are the chosen values lower-cased. {list} is each label on its own line starting with '- '. Lists are joined with a newline."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "The customer submits the enquiry form naming the damage (dent, scratch or both) and the panel.",
+      "customer_sees": "A car outline with the photo positions marked on it for their panel, and a short line saying what each shot is for. They are told a plate is not needed.",
+      "staff_see": "A new enquiry with the damage, the panel and an empty checklist at 0 percent.",
+      "failure_path": "No photos within one day (example): one reminder with the full list, and the enquiry stays on the waiting list. It is not quoted."
+    },
+    {
+      "n": 2,
+      "trigger": "A photo arrives, by the upload link or forwarded from a message.",
+      "customer_sees": "A confirmation that the photo was received, nothing about a price.",
+      "staff_see": "The photo against the enquiry. Staff mark the position it fills, or leave it open if it is the wrong panel, too dark or too blurry to read.",
+      "failure_path": "Wrong panel or unreadable: the position stays open and the photo is not counted."
+    },
+    {
+      "n": 3,
+      "trigger": "A position is marked or unmarked.",
+      "customer_sees": "Nothing until staff send the next message: the whole list (below 50 percent), only what is missing (50 to 99), a retake request (complete but poor), or the estimate step.",
+      "staff_see": "The meter and the status. The ask list is built for them in ascending order.",
+      "failure_path": "Customer sends ten photos that fill few positions: the meter stays low, the list names exactly what is still needed."
+    },
+    {
+      "n": 4,
+      "trigger": "Status is ready (every required position marked, close-ups sharp).",
+      "customer_sees": "Either an estimate from photos, labelled as an estimate, or a note that this one needs a look in person.",
+      "staff_see": "The full set side by side with the damage type. A person chooses estimate or in person. No price is set by the system.",
+      "failure_path": "The photos do not settle it: the in-person path, with no price given."
+    },
+    {
+      "n": 5,
+      "trigger": "The customer replies to the offered times.",
+      "customer_sees": "A booking confirmation for a mobile visit (covered or shaded spot asked for) or a workshop drop-off, or a promise of a phone call if neither time suits.",
+      "staff_see": "A booking on the calendar, or the task to phone with the next three open times.",
+      "failure_path": "Neither time suits: waitlisted, never left silent. On the day, if the damage is not what the photos showed, the technician stops and asks before any extra work."
+    }
+  ],
+  "states": [
+    "hold",
+    "ask_missing",
+    "retake",
+    "ready",
+    "booked",
+    "waitlisted"
+  ],
+  "sample_run": {
+    "business": "Example Dent Repair",
+    "customer_first_name": "Jess",
+    "inputs": {
+      "damage": "Dent",
+      "panel": "Driver-side front door",
+      "quality": "Sharp, even light",
+      "review": "Photos are enough for an estimate",
+      "visit": "Mobile visit",
+      "slot": "2 Thursday afternoon",
+      "payment": "Paying myself"
+    },
+    "round_1": {
+      "done": [
+        1,
+        2,
+        3
+      ],
+      "percent": 60,
+      "required": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [
+        4,
+        5
+      ],
+      "retake": [],
+      "status": "ask_missing",
+      "message_key": "ask_missing",
+      "message": "Hi Jess, thanks for the photos of your dent on the driver-side front door. We have 60 percent of what we need. Still to send:\n- Low angle along the panel, so the light skims across the dent\n- The damage and the nearest panel edge or trim in one shot\nUse the same link: photos.example.invalid/jess"
+    },
+    "round_2": {
+      "done": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "percent": 100,
+      "required": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "retake": [],
+      "status": "ready",
+      "review_path": "estimate",
+      "messages": [
+        {
+          "key": "estimate",
+          "text": "Hi Jess, we have what we need. From your photos we can give you an estimate for the dent on the driver-side front door, attached to this message. It is an estimate from photos, not a quote. The technician confirms it in person, and nothing extra is done without your OK.\nChoose a time: 1 Tuesday morning, 2 Thursday afternoon, 3 neither suits."
+        },
+        {
+          "key": "booked_mobile",
+          "text": "Booked: Thursday afternoon, to repair the dent on the driver-side front door once the technician has confirmed your estimate. We will come to you. Please park somewhere covered or shaded with room to walk around the car. If the spot or the weather does not suit, we will move the visit and tell you."
+        }
+      ],
+      "final_state": "booked"
+    },
+    "round_2_note": "Jess replies with the two missing photos. The meter reaches 100 percent. Staff judge the photos enough for an estimate, the estimate goes out, Jess picks time 2, and the mobile visit is booked. The static example shows round 1 then round 2, with the meter and the diagram markers in each."
+  },
+  "messages": [
+    {
+      "key": "hold",
+      "channel": "SMS",
+      "when": "Status hold: below 50 percent.",
+      "text": "Hi Jess, thanks for your enquiry about the {damage_l} on the {panel_l}. We have {percent} percent of the photos we need, which is not enough to look at it yet. Please send:\n{list of missing}{retake_block}\nStand in shade or even light, and wipe the panel first. You do not need to show the number plate. Send them here: photos.example.invalid/jess"
+    },
+    {
+      "key": "ask_missing",
+      "channel": "SMS",
+      "when": "Status ask_missing: 50 to 99 percent.",
+      "text": "Hi Jess, thanks for the photos of your {damage_l} on the {panel_l}. We have {percent} percent of what we need. Still to send:\n{list of missing}{retake_block}\nUse the same link: photos.example.invalid/jess"
+    },
+    {
+      "key": "retake_block",
+      "channel": "part of hold and ask_missing",
+      "when": "Only when retake is not empty.",
+      "text": "\nAlso retake these, as they came out {quality_problem}:\n{list of retake}"
+    },
+    {
+      "key": "retake",
+      "channel": "SMS",
+      "when": "Status retake: complete set, poor quality.",
+      "text": "Hi Jess, we have every photo of your {damage_l} on the {panel_l}, but some came out {quality_problem}. Please retake:\n{list of retake}\nUse the same link: photos.example.invalid/jess"
+    },
+    {
+      "key": "estimate",
+      "channel": "SMS",
+      "when": "Ready, review is an estimate.",
+      "text": "Hi Jess, we have what we need. From your photos we can give you an estimate for the {damage_l} on the {panel_l}, attached to this message. It is an estimate from photos, not a quote. The technician confirms it in person, and nothing extra is done without your OK.{insurance_line}\nChoose a time: 1 Tuesday morning, 2 Thursday afternoon, 3 neither suits."
+    },
+    {
+      "key": "inspection",
+      "channel": "SMS",
+      "when": "Ready, review is in person.",
+      "text": "Hi Jess, the photos are clear, thank you. This one needs a look in person before we can give you a price, because photos do not show enough to estimate it.{insurance_line}\nChoose a time: 1 Tuesday morning, 2 Thursday afternoon, 3 neither suits."
+    },
+    {
+      "key": "insurance_line",
+      "channel": "part of estimate and inspection",
+      "when": "Only when payment is Claiming on insurance.",
+      "text": "\nIf you are claiming on insurance, check your policy excess and whether your insurer needs a particular repairer first. We cannot advise on your claim."
+    },
+    {
+      "key": "booked_mobile",
+      "channel": "SMS",
+      "when": "Slot 1 or 2, visit is Mobile visit.",
+      "text": "Booked: {slot_text}, to {purpose}. We will come to you. Please park somewhere covered or shaded with room to walk around the car. If the spot or the weather does not suit, we will move the visit and tell you."
+    },
+    {
+      "key": "booked_workshop",
+      "channel": "SMS",
+      "when": "Slot 1 or 2, visit is Workshop drop-off.",
+      "text": "Booked: {slot_text}, to {purpose}. Please drop the car at our workshop at that time. The address is on your confirmation."
+    },
+    {
+      "key": "waitlisted",
+      "channel": "SMS",
+      "when": "Slot 3.",
+      "text": "No problem, Jess. We will phone you with the next three open times."
+    }
+  ],
+  "message_variables": {
+    "quality_problem": {
+      "Glare or reflections": "with glare on the paint",
+      "Blurry or too dark": "blurry or too dark"
+    },
+    "slot_text": {
+      "1 Tuesday morning": "Tuesday morning",
+      "2 Thursday afternoon": "Thursday afternoon"
+    },
+    "purpose": {
+      "estimate": "repair the {damage_l} on the {panel_l} once the technician has confirmed your estimate",
+      "inspection": "look at the car and give you a price"
+    },
+    "percent": "integer from R4, written as digits followed by ' percent'"
+  },
+  "terminology": {
+    "use": [
+      "estimate",
+      "quote",
+      "panel",
+      "close-up",
+      "body line",
+      "photos",
+      "dent",
+      "scratch",
+      "mobile visit",
+      "drop-off"
+    ],
+    "avoid": [
+      "guaranteed price",
+      "instant quote",
+      "free quote from a photo",
+      "AI estimate"
+    ]
+  },
+  "test_vectors": [
+    {
+      "name": "T1 three of five dent photos",
+      "note": "Normal middle case: 60 percent, ask only for what is missing",
+      "inputs": {
+        "damage": "Dent",
+        "panel": "Driver-side front door",
+        "done": [
+          1,
+          2,
+          3
+        ],
+        "quality": "Sharp, even light",
+        "review": "Photos are enough for an estimate",
+        "visit": "Mobile visit",
+        "slot": "2 Thursday afternoon",
+        "payment": "Paying myself"
+      },
+      "expect": {
+        "required": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "percent": 60,
+        "missing": [
+          4,
+          5
+        ],
+        "retake": [],
+        "status": "ask_missing",
+        "review_path": null,
+        "final_state": "ask_missing",
+        "messages": [
+          {
+            "key": "ask_missing",
+            "text": "Hi Jess, thanks for the photos of your dent on the driver-side front door. We have 60 percent of what we need. Still to send:\n- Low angle along the panel, so the light skims across the dent\n- The damage and the nearest panel edge or trim in one shot\nUse the same link: photos.example.invalid/jess"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T2 nothing sent, poor quality flag",
+      "note": "0 percent is hold; poor quality but nothing done means nothing to retake",
+      "inputs": {
+        "damage": "Dent",
+        "panel": "Bonnet",
+        "done": [],
+        "quality": "Blurry or too dark",
+        "review": "Photos are enough for an estimate",
+        "visit": "Mobile visit",
+        "slot": "2 Thursday afternoon",
+        "payment": "Paying myself"
+      },
+      "expect": {
+        "required": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "percent": 0,
+        "missing": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "retake": [],
+        "status": "hold",
+        "review_path": null,
+        "final_state": "hold",
+        "messages": [
+          {
+            "key": "hold",
+            "text": "Hi Jess, thanks for your enquiry about the dent on the bonnet. We have 0 percent of the photos we need, which is not enough to look at it yet. Please send:\n- The whole car from the corner nearest the damage, about three steps back\n- The whole panel, straight on\n- Close-up of the damage from about 30 cm\n- Low angle along the panel, so the light skims across the dent\n- The damage and the nearest panel edge or trim in one shot\nStand in shade or even light, and wipe the panel first. You do not need to show the number plate. Send them here: photos.example.invalid/jess"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T3 scratch complete but glare",
+      "note": "Complete set with glare: retake only the required close-up positions 3 and 6",
+      "inputs": {
+        "damage": "Scratch",
+        "panel": "Bonnet",
+        "done": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "quality": "Glare or reflections",
+        "review": "Photos are enough for an estimate",
+        "visit": "Mobile visit",
+        "slot": "2 Thursday afternoon",
+        "payment": "Paying myself"
+      },
+      "expect": {
+        "required": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "percent": 100,
+        "missing": [],
+        "retake": [
+          3,
+          6
+        ],
+        "status": "retake",
+        "review_path": null,
+        "final_state": "retake",
+        "messages": [
+          {
+            "key": "retake",
+            "text": "Hi Jess, we have every photo of your scratch on the bonnet, but some came out with glare on the paint. Please retake:\n- Close-up of the damage from about 30 cm\n- Close-up of the scratch with a coin beside it for scale\nUse the same link: photos.example.invalid/jess"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T4 dent and scratch, five of six",
+      "note": "Floor rounding: 5 of 6 is 83 percent, not 84",
+      "inputs": {
+        "damage": "Dent and scratch",
+        "panel": "Passenger-side rear quarter panel",
+        "done": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "quality": "Sharp, even light",
+        "review": "Photos are enough for an estimate",
+        "visit": "Mobile visit",
+        "slot": "2 Thursday afternoon",
+        "payment": "Paying myself"
+      },
+      "expect": {
+        "required": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "percent": 83,
+        "missing": [
+          6
+        ],
+        "retake": [],
+        "status": "ask_missing",
+        "review_path": null,
+        "final_state": "ask_missing",
+        "messages": [
+          {
+            "key": "ask_missing",
+            "text": "Hi Jess, thanks for the photos of your dent and scratch on the passenger-side rear quarter panel. We have 83 percent of what we need. Still to send:\n- Close-up of the scratch with a coin beside it for scale\nUse the same link: photos.example.invalid/jess"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T5 optional photo, inspection, no slot",
+      "note": "Position 6 is optional for a dent and adds nothing; in-person path; slot 3 waitlists",
+      "inputs": {
+        "damage": "Dent",
+        "panel": "Driver-side front door",
+        "done": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "quality": "Sharp, even light",
+        "review": "Needs a look in person",
+        "visit": "Workshop drop-off",
+        "slot": "3 Neither suits",
+        "payment": "Paying myself"
+      },
+      "expect": {
+        "required": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "percent": 100,
+        "missing": [],
+        "retake": [],
+        "status": "ready",
+        "review_path": "inspection",
+        "final_state": "waitlisted",
+        "messages": [
+          {
+            "key": "inspection",
+            "text": "Hi Jess, the photos are clear, thank you. This one needs a look in person before we can give you a price, because photos do not show enough to estimate it.\nChoose a time: 1 Tuesday morning, 2 Thursday afternoon, 3 neither suits."
+          },
+          {
+            "key": "waitlisted",
+            "text": "No problem, Jess. We will phone you with the next three open times."
+          }
+        ]
+      }
+    },
+    {
+      "name": "T6 exactly half with a retake",
+      "note": "Boundary: 3 of 6 is 50 percent so ask_missing, not hold; position 3 also needs a retake",
+      "inputs": {
+        "damage": "Dent and scratch",
+        "panel": "Front bumper corner",
+        "done": [
+          1,
+          2,
+          3
+        ],
+        "quality": "Blurry or too dark",
+        "review": "Photos are enough for an estimate",
+        "visit": "Mobile visit",
+        "slot": "2 Thursday afternoon",
+        "payment": "Paying myself"
+      },
+      "expect": {
+        "required": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "percent": 50,
+        "missing": [
+          4,
+          5,
+          6
+        ],
+        "retake": [
+          3
+        ],
+        "status": "ask_missing",
+        "review_path": null,
+        "final_state": "ask_missing",
+        "messages": [
+          {
+            "key": "ask_missing",
+            "text": "Hi Jess, thanks for the photos of your dent and scratch on the front bumper corner. We have 50 percent of what we need. Still to send:\n- Low angle along the panel, so the light skims across the dent\n- The damage and the nearest panel edge or trim in one shot\n- Close-up of the scratch with a coin beside it for scale\nAlso retake these, as they came out blurry or too dark:\n- Close-up of the damage from about 30 cm\nUse the same link: photos.example.invalid/jess"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T7 invalid and duplicate input",
+      "note": "9, 0, 3 repeated and the text x are ignored; set is {2,3}, 40 percent, hold",
+      "inputs": {
+        "damage": "Dent",
+        "panel": "Driver-side front door",
+        "done": [
+          3,
+          3,
+          9,
+          0,
+          "x",
+          2
+        ],
+        "quality": "Sharp, even light",
+        "review": "Photos are enough for an estimate",
+        "visit": "Mobile visit",
+        "slot": "2 Thursday afternoon",
+        "payment": "Paying myself"
+      },
+      "expect": {
+        "required": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "percent": 40,
+        "missing": [
+          1,
+          4,
+          5
+        ],
+        "retake": [],
+        "status": "hold",
+        "review_path": null,
+        "final_state": "hold",
+        "messages": [
+          {
+            "key": "hold",
+            "text": "Hi Jess, thanks for your enquiry about the dent on the driver-side front door. We have 40 percent of the photos we need, which is not enough to look at it yet. Please send:\n- The whole car from the corner nearest the damage, about three steps back\n- Low angle along the panel, so the light skims across the dent\n- The damage and the nearest panel edge or trim in one shot\nStand in shade or even light, and wipe the panel first. You do not need to show the number plate. Send them here: photos.example.invalid/jess"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T8 full run, insurance, mobile",
+      "note": "Everything complete: estimate with insurance line, then mobile booking",
+      "inputs": {
+        "damage": "Dent",
+        "panel": "Driver-side front door",
+        "done": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "quality": "Sharp, even light",
+        "review": "Photos are enough for an estimate",
+        "visit": "Mobile visit",
+        "slot": "2 Thursday afternoon",
+        "payment": "Claiming on insurance"
+      },
+      "expect": {
+        "required": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "percent": 100,
+        "missing": [],
+        "retake": [],
+        "status": "ready",
+        "review_path": "estimate",
+        "final_state": "booked",
+        "messages": [
+          {
+            "key": "estimate",
+            "text": "Hi Jess, we have what we need. From your photos we can give you an estimate for the dent on the driver-side front door, attached to this message. It is an estimate from photos, not a quote. The technician confirms it in person, and nothing extra is done without your OK.\nIf you are claiming on insurance, check your policy excess and whether your insurer needs a particular repairer first. We cannot advise on your claim.\nChoose a time: 1 Tuesday morning, 2 Thursday afternoon, 3 neither suits."
+          },
+          {
+            "key": "booked_mobile",
+            "text": "Booked: Thursday afternoon, to repair the dent on the driver-side front door once the technician has confirmed your estimate. We will come to you. Please park somewhere covered or shaded with room to walk around the car. If the spot or the weather does not suit, we will move the visit and tell you."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+ "slug": "hospitality",
+ "buyer_decision": "Which kind of booking path does my business need: tables, rooms or appointments?",
+ "demo_name": "Booking-path matrix",
+ "interaction": "two-axis matrix where picking a cell shows the booking path and the page to read",
+ "example_business": "Example Hospitality Group (a made-up business used only to label the example)",
+ "actors": [
+  "customer",
+  "front-of-house or reception staff",
+  "owner"
+ ],
+ "inputs": [
+  {
+   "id": "customer",
+   "label": "Who is booking",
+   "type": "matrix_row",
+   "options": [
+    "Diner",
+    "Overnight guest",
+    "Appointment client"
+   ],
+   "default": "Diner",
+   "note": "The three rows of the matrix. A diner books a table, an overnight guest books a room, an appointment client books a timed service."
+  },
+  {
+   "id": "arrival",
+   "label": "How they arrive",
+   "type": "matrix_column",
+   "options": [
+    "Map listing",
+    "Social profile",
+    "Repeat customer"
+   ],
+   "default": "Map listing",
+   "note": "The three columns of the matrix. Map listing means a Google Maps or Search listing. Social profile means the link in an Instagram or Facebook profile. Repeat customer means someone who has booked before and opens a link in your last message."
+  },
+  {
+   "id": "appointment_type",
+   "label": "What the appointment client is booking",
+   "type": "choice",
+   "options": [
+    "Timed service, length varies (hair, colour, beauty)",
+    "Treatment chosen by need (massage, bodywork)"
+   ],
+   "default": "Timed service, length varies (hair, colour, beauty)",
+   "note": "Shown only when Who is booking is Appointment client. It decides which niche page is pointed to. Ignored for the other two rows."
+  }
+ ],
+ "rules": [
+  "R1. The matrix is selected by two inputs, customer (row) and arrival (column). Selecting a cell sets both. The cell key is the row id, a vertical bar, then the column id: diner|map, diner|social, diner|repeat, overnight|map, overnight|social, overnight|repeat, appointment|map, appointment|social, appointment|repeat. Row ids: Diner=diner, Overnight guest=overnight, Appointment client=appointment. Column ids: Map listing=map, Social profile=social, Repeat customer=repeat.",
+  "R2. Page to read, by row: diner points to /industries/hospitality/restaurants/ (Menu-to-table walkthrough). Overnight guest points to /industries/hospitality/hotels/ (Room comparison and direct-booking handoff). Appointment client points to /industries/hospitality/salons/ (Duration-aware booking calendar) when appointment_type is the timed service option, and to /industries/hospitality/massage-parlours/ (Treatment matcher) when it is the treatment-chosen-by-need option. The column never changes the page. appointment_type is ignored unless the row is appointment, and defaults to the timed service option.",
+  "R3. Every cell shows, in this order: the entry point, the numbered steps the customer takes, the step count, the comparison with the shortest route in the same row, what staff see, the failure path, what the owner sets up, and the link to the page. The step lists and texts are in the cells object, written out in full.",
+  "R4. step_count is the number of items in the steps list. A step is one thing the customer does: a tap, a choice, or one block of typing counted as one step. These are example paths drawn for this page. They are not measured, not industry averages and not a promise about any real booking system. A real count depends on the provider.",
+  "R5. Comparison with the shortest route in the same row: extra = step_count of the selected cell minus the lowest step_count in its row. If extra is 0 the text is 'This is the shortest route in this row.' Otherwise the text is 'N more step(s) than the shortest route in this row.' with 'step' for N=1 and 'steps' for N>1. Row minimums: diner 4 (repeat), overnight 6 (map and repeat), appointment 3 (repeat).",
+  "R6. Missing input: if customer or arrival is not set, the result area shows exactly 'Pick who is booking and how they arrive.' and no path or link.",
+  "R7. Below every result, whatever the cell, the example shows one fixed line: 'If the customer needs a quote before any booking, a travel brief is the path: read the travel agencies page.' with a link to /industries/hospitality/travel-agencies/ (Multi-stop trip brief). It is not part of the matrix.",
+  "R8. All path facts here are design choices for the example. The only industry facts used by the page are in sources.json: Google Business Profile booking links (up to 10 per category, can send a customer straight to a booking or reservation), Google hotel booking links, and the ACMA rule that a message which promotes a service is commercial. The example states none of them as a step count or a timing.",
+  "R9. Messages in the example are booking confirmations containing only the facts of the booking. They contain no offers, no links to menus or promotions and no review request, because a message that promotes a service is a commercial message (see sources).",
+  "R10. The example sends, stores and requests nothing. Tapping a cell only changes what is shown on screen. The Book again and Rebook links in the paths are described in words, never rendered as working links."
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "trigger": "The owner asks which booking path they need.",
+   "customer_sees": "Nothing yet. This step is the owner choosing a row: diner, overnight guest or appointment client.",
+   "staff_see": "The matrix with the Diner row selected by default.",
+   "failure_path": "Nothing chosen: the result area says to pick who is booking and how they arrive."
+  },
+  {
+   "n": 2,
+   "trigger": "A row is chosen.",
+   "customer_sees": "Nothing yet. The owner now chooses a column: map listing, social profile or repeat customer.",
+   "staff_see": "Three cells in the row, each with a step count.",
+   "failure_path": "A column is not chosen: R6 message."
+  },
+  {
+   "n": 3,
+   "trigger": "The row is Appointment client.",
+   "customer_sees": "Nothing yet. The owner says whether the appointment is a timed service whose length varies, or a treatment chosen by need.",
+   "staff_see": "One extra choice, shown only for this row.",
+   "failure_path": "No choice made: the timed service option is used (R2)."
+  },
+  {
+   "n": 4,
+   "trigger": "A cell is selected.",
+   "customer_sees": "The entry point and the numbered steps a customer would take.",
+   "staff_see": "What a booking from this cell looks like when it arrives, and what the owner sets up.",
+   "failure_path": "The cell does not match the owner's business, such as a venue that takes only quotes: R7 line points to the travel brief."
+  },
+  {
+   "n": 5,
+   "trigger": "The path is shown.",
+   "customer_sees": "Nothing. The link to one niche page is the end of this example.",
+   "staff_see": "The page to read next, and the failure path for the cell.",
+   "failure_path": "The owner's business fits two pages: read both, the example points to the nearest one."
+  }
+ ],
+ "states": [
+  "nothing_selected",
+  "cell_selected",
+  "appointment_type_chosen"
+ ],
+ "sample_run": {
+  "inputs": {
+   "customer": "Diner",
+   "arrival": "Map listing",
+   "appointment_type": "Timed service, length varies (hair, colour, beauty)"
+  },
+  "cell": "diner|map",
+  "entry": "The Book or Reserve button on the Google listing",
+  "steps": [
+   "Tap the Reserve button on the listing",
+   "Choose party size and date",
+   "Choose a time from the times left",
+   "Enter name and mobile number",
+   "Tap Confirm"
+  ],
+  "step_count": 5,
+  "comparison": "1 more step than the shortest route in this row.",
+  "page": {
+   "label": "Menu-to-table walkthrough",
+   "href": "/industries/hospitality/restaurants/"
+  },
+  "fixed_line": "If the customer needs a quote before any booking, a travel brief is the path: read the travel agencies page.",
+  "alternates": {
+   "overnight|map": {
+    "step_count": 6,
+    "comparison": "This is the shortest route in this row.",
+    "page": "/industries/hospitality/hotels/"
+   },
+   "appointment|repeat treatment": {
+    "step_count": 3,
+    "comparison": "This is the shortest route in this row.",
+    "page": "/industries/hospitality/massage-parlours/"
+   }
+  }
+ },
+ "cells": {
+  "diner|map": {
+   "entry": "The Book or Reserve button on the Google listing",
+   "steps": [
+    "Tap the Reserve button on the listing",
+    "Choose party size and date",
+    "Choose a time from the times left",
+    "Enter name and mobile number",
+    "Tap Confirm"
+   ],
+   "step_count": 5,
+   "staff_see": "A new booking with party size, time and a mobile number, marked as arriving from the listing.",
+   "failure_path": "No table at that time: show the nearest times either side and offer to join a waiting list. The listing link opens the home page instead of the booking page: fix the link, not the customer.",
+   "owner_sets_up": "The booking link on the Business Profile points straight at the table booking page, not the home page."
+  },
+  "diner|social": {
+   "entry": "The link in the profile bio",
+   "steps": [
+    "Tap the bio link, which opens the menu page",
+    "Tap Book a table",
+    "Choose party size and date",
+    "Choose a time from the times left",
+    "Enter name and mobile number",
+    "Tap Confirm"
+   ],
+   "step_count": 6,
+   "staff_see": "A new booking marked as arriving from the social profile, so you can see which profile earns tables.",
+   "failure_path": "A bio link that opens a list of other links adds a step and loses people: point it at one page. No table at that time: nearest times and a waiting list.",
+   "owner_sets_up": "One bio link to a menu page that carries a Book a table button at the top and bottom."
+  },
+  "diner|repeat": {
+   "entry": "The Book again link in the last confirmation message",
+   "steps": [
+    "Tap Book again in the last confirmation message",
+    "Choose party size and date",
+    "Choose a time from the times left",
+    "Tap Confirm, with name and mobile already filled in"
+   ],
+   "step_count": 4,
+   "staff_see": "A booking linked to the existing customer record, with the previous visit and any notes shown.",
+   "failure_path": "The saved details are out of date: the customer edits them in the same step. The booking system does not keep details: the step count goes back to five.",
+   "owner_sets_up": "The confirmation message carries a link that opens the booking page with details filled in. Ask your provider whether it can."
+  },
+  "overnight|map": {
+   "entry": "The booking link shown with rates in Google hotel search",
+   "steps": [
+    "Tap your booking link in the Google result, with dates and guests carried over",
+    "Choose a room type",
+    "Choose a rate",
+    "Enter guest details",
+    "Pay or guarantee the stay",
+    "See the confirmation"
+   ],
+   "step_count": 6,
+   "staff_see": "A reservation with dates, room type, rate and guest details, marked as arriving from Google.",
+   "failure_path": "The dates do not carry over: the customer must enter them, one more step. The room is sold out for the dates: show the nearest dates that have that room, and the next room type up.",
+   "owner_sets_up": "Your booking site is connected to Google hotel search through your reservation system provider, with rates that match the booking page."
+  },
+  "overnight|social": {
+   "entry": "The link in the profile bio",
+   "steps": [
+    "Tap the bio link, which opens the rooms page",
+    "Choose dates and guests",
+    "Choose a room type from the comparison",
+    "Choose a rate",
+    "Enter guest details",
+    "Pay or guarantee the stay",
+    "See the confirmation"
+   ],
+   "step_count": 7,
+   "staff_see": "A reservation marked as arriving from the social profile.",
+   "failure_path": "The visitor wants photos and room details before dates: keep them on the rooms page, above the date picker. Sold out: nearest dates and the next room type.",
+   "owner_sets_up": "One bio link to a rooms page that compares room types before it asks for dates."
+  },
+  "overnight|repeat": {
+   "entry": "The Book again link in the last stay email",
+   "steps": [
+    "Tap Book again in the last stay email",
+    "Choose dates and guests",
+    "Choose a room type, with the last room type shown first",
+    "Confirm saved guest details",
+    "Pay or guarantee the stay",
+    "See the confirmation"
+   ],
+   "step_count": 6,
+   "staff_see": "A reservation linked to the guest's earlier stay, with notes such as room preference.",
+   "failure_path": "Saved details are out of date: edit in place. The guest wants a rate you do not offer online: show a Contact us option that goes to a person, not a dead end.",
+   "owner_sets_up": "The stay email carries a link that opens the booking page with guest details filled in."
+  },
+  "appointment|map": {
+   "entry": "The Book button on the Google listing",
+   "steps": [
+    "Tap Book on the listing",
+    "Choose the service",
+    "Choose a time that fits the service",
+    "Enter name and mobile number",
+    "Tap Confirm"
+   ],
+   "step_count": 5,
+   "staff_see": "A new appointment with service, length, time and a mobile number, marked as arriving from the listing.",
+   "failure_path": "No gap long enough for the service: show the next day with a long enough gap, not a shorter slot. The listing link opens the home page: fix the link.",
+   "owner_sets_up": "The booking link on the Business Profile points straight at the appointment page."
+  },
+  "appointment|social": {
+   "entry": "The link in the profile bio",
+   "steps": [
+    "Tap the bio link, which opens the services page",
+    "Choose the service",
+    "Choose a time that fits the service",
+    "Enter name and mobile number",
+    "Tap Confirm"
+   ],
+   "step_count": 5,
+   "staff_see": "A new appointment marked as arriving from the social profile. A first message in the inbox gets a reply that carries the same link.",
+   "failure_path": "The client asks a question by direct message first: the reply carries the booking link and a time, not a price list. No gap long enough: the next day that has one.",
+   "owner_sets_up": "One bio link to the services page, and a saved reply for direct messages that carries the booking link."
+  },
+  "appointment|repeat": {
+   "entry": "The Rebook link in the last appointment message",
+   "steps": [
+    "Tap Rebook in the last appointment message, with the same service already chosen",
+    "Choose a time that fits the service",
+    "Tap Confirm, with name and mobile already filled in"
+   ],
+   "step_count": 3,
+   "staff_see": "A booking linked to the client record, with the last service and any notes shown.",
+   "failure_path": "The client wants a different service or length: they change it in the same step and the times shown update. No gap long enough: the next day that has one.",
+   "owner_sets_up": "The appointment message carries a link that opens the booking page with the service and details filled in."
+  }
+ },
+ "messages": [
+  {
+   "id": "table_confirmation",
+   "channel": "SMS",
+   "when": "Straight after a table booking is confirmed",
+   "text": "Example Hospitality Group: table for {party} on {date} at {time} is confirmed under {first_name}. Reply to this message to change it."
+  },
+  {
+   "id": "room_confirmation",
+   "channel": "Email",
+   "when": "Straight after a room booking is confirmed",
+   "text": "Subject: Booking confirmed, {check_in} to {check_out}. Hi {first_name}, your {room_type} is booked from {check_in} to {check_out} for {guests}. The booking number is {booking_ref}."
+  },
+  {
+   "id": "appointment_confirmation",
+   "channel": "SMS",
+   "when": "Straight after an appointment is confirmed",
+   "text": "Example Hospitality Group: {service} on {date} at {time}, about {length}, is confirmed for {first_name}. Reply to this message to change it."
+  }
+ ],
+ "message_placeholders": {
+  "party": "number of guests at the table",
+  "date": "e.g. Fri 17 Sep",
+  "time": "e.g. 7:00 pm",
+  "first_name": "made-up first name",
+  "check_in": "date",
+  "check_out": "date",
+  "room_type": "made-up room type name",
+  "guests": "e.g. 2 adults",
+  "booking_ref": "made-up reference",
+  "service": "made-up service name",
+  "length": "e.g. 90 minutes"
+ },
+ "test_vectors": [
+  {
+   "name": "Diner from a map listing",
+   "inputs": {
+    "customer": "Diner",
+    "arrival": "Map listing"
+   },
+   "expected": {
+    "cell": "diner|map",
+    "step_count": 5,
+    "comparison": "1 more step than the shortest route in this row.",
+    "page": "/industries/hospitality/restaurants/"
+   }
+  },
+  {
+   "name": "Diner from a social profile",
+   "inputs": {
+    "customer": "Diner",
+    "arrival": "Social profile"
+   },
+   "expected": {
+    "cell": "diner|social",
+    "step_count": 6,
+    "comparison": "2 more steps than the shortest route in this row.",
+    "page": "/industries/hospitality/restaurants/"
+   }
+  },
+  {
+   "name": "Repeat diner is the shortest in its row",
+   "inputs": {
+    "customer": "Diner",
+    "arrival": "Repeat customer"
+   },
+   "expected": {
+    "cell": "diner|repeat",
+    "step_count": 4,
+    "comparison": "This is the shortest route in this row.",
+    "page": "/industries/hospitality/restaurants/"
+   }
+  },
+  {
+   "name": "Overnight guest from a social profile",
+   "inputs": {
+    "customer": "Overnight guest",
+    "arrival": "Social profile"
+   },
+   "expected": {
+    "cell": "overnight|social",
+    "step_count": 7,
+    "comparison": "1 more step than the shortest route in this row.",
+    "page": "/industries/hospitality/hotels/"
+   }
+  },
+  {
+   "name": "Overnight map listing ties for shortest",
+   "inputs": {
+    "customer": "Overnight guest",
+    "arrival": "Map listing"
+   },
+   "expected": {
+    "cell": "overnight|map",
+    "step_count": 6,
+    "comparison": "This is the shortest route in this row.",
+    "page": "/industries/hospitality/hotels/"
+   }
+  },
+  {
+   "name": "Appointment, repeat, timed service",
+   "inputs": {
+    "customer": "Appointment client",
+    "arrival": "Repeat customer",
+    "appointment_type": "Timed service, length varies (hair, colour, beauty)"
+   },
+   "expected": {
+    "cell": "appointment|repeat",
+    "step_count": 3,
+    "comparison": "This is the shortest route in this row.",
+    "page": "/industries/hospitality/salons/"
+   }
+  },
+  {
+   "name": "Appointment, map, treatment chosen by need",
+   "inputs": {
+    "customer": "Appointment client",
+    "arrival": "Map listing",
+    "appointment_type": "Treatment chosen by need (massage, bodywork)"
+   },
+   "expected": {
+    "cell": "appointment|map",
+    "step_count": 5,
+    "comparison": "2 more steps than the shortest route in this row.",
+    "page": "/industries/hospitality/massage-parlours/"
+   }
+  },
+  {
+   "name": "Appointment type is ignored for a diner",
+   "inputs": {
+    "customer": "Diner",
+    "arrival": "Map listing",
+    "appointment_type": "Treatment chosen by need (massage, bodywork)"
+   },
+   "expected": {
+    "cell": "diner|map",
+    "step_count": 5,
+    "comparison": "1 more step than the shortest route in this row.",
+    "page": "/industries/hospitality/restaurants/"
+   }
+  },
+  {
+   "name": "Appointment with no type chosen defaults to timed service",
+   "inputs": {
+    "customer": "Appointment client",
+    "arrival": "Social profile"
+   },
+   "expected": {
+    "cell": "appointment|social",
+    "step_count": 5,
+    "comparison": "2 more steps than the shortest route in this row.",
+    "page": "/industries/hospitality/salons/"
+   }
+  },
+  {
+   "name": "Nothing chosen",
+   "inputs": {
+    "customer": null,
+    "arrival": null
+   },
+   "expected": {
+    "message": "Pick who is booking and how they arrive.",
+    "page": null
+   }
+  }
+ ],
+ "terminology": {
+  "use": [
+   "booking",
+   "table",
+   "reservation",
+   "covers",
+   "guest",
+   "stay",
+   "check-in",
+   "appointment",
+   "service",
+   "treatment",
+   "front of house",
+   "reception",
+   "listing",
+   "link in bio",
+   "walk-in"
+  ],
+  "avoid": [
+   "frictionless",
+   "seamless",
+   "conversion funnel",
+   "guaranteed",
+   "24/7",
+   "number one"
+  ]
+ }
+}

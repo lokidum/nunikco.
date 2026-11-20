@@ -1,0 +1,555 @@
+{
+  "slug": "towing",
+  "buyer_decision": "What should a stranded driver be asked first, and what happens if they are outside my area?",
+  "demo_name": "Location-first dispatch",
+  "interaction": "decision flow that checks coverage first and ends in a dispatch summary",
+  "example_business": "Example Towing",
+  "actors": [
+    "driver in need of a tow (the caller)",
+    "office or dispatcher",
+    "tow truck driver"
+  ],
+  "inputs": [
+    {
+      "id": "suburb",
+      "label": "Where are you?",
+      "type": "choice",
+      "options": [
+        "Exampleton",
+        "Sampleford",
+        "Mockvale",
+        "Demoburg",
+        "Testville",
+        "Faraway Heights",
+        "My suburb is not listed"
+      ],
+      "default": "Mockvale",
+      "note": "Step 1, always asked first. Made-up suburbs only. No geolocation, no address entry. See coverage."
+    },
+    {
+      "id": "safety",
+      "label": "Are you safe?",
+      "type": "choice",
+      "options": [
+        "Safe and off the road",
+        "Safe, but on or beside a live road",
+        "Not safe, or someone is hurt"
+      ],
+      "default": "Safe, but on or beside a live road",
+      "note": "Step 2. Asked after the suburb is chosen, shown whatever the suburb."
+    },
+    {
+      "id": "vehicle",
+      "label": "What needs towing?",
+      "type": "choice",
+      "options": [
+        "Car or small SUV",
+        "Ute or 4WD",
+        "Van or light commercial",
+        "Motorbike",
+        "Caravan or trailer",
+        "Truck or bus"
+      ],
+      "default": "Ute or 4WD",
+      "note": "Step 3. Only asked if the flow has not already ended."
+    },
+    {
+      "id": "destination",
+      "label": "Where should it go?",
+      "type": "choice",
+      "options": [
+        "My home",
+        "A workshop I name",
+        "Example Towing yard",
+        "Not sure yet"
+      ],
+      "default": "A workshop I name",
+      "note": "Step 4. Only asked if the flow has not already ended."
+    }
+  ],
+  "coverage": {
+    "note": "Example service area for the made-up business. A real business lists its own suburbs.",
+    "suburbs": [
+      {
+        "name": "Exampleton",
+        "in_area": true,
+        "ring": "inner"
+      },
+      {
+        "name": "Sampleford",
+        "in_area": true,
+        "ring": "inner"
+      },
+      {
+        "name": "Mockvale",
+        "in_area": true,
+        "ring": "outer"
+      },
+      {
+        "name": "Demoburg",
+        "in_area": true,
+        "ring": "outer"
+      },
+      {
+        "name": "Testville",
+        "in_area": false,
+        "ring": null
+      },
+      {
+        "name": "Faraway Heights",
+        "in_area": false,
+        "ring": null
+      }
+    ],
+    "unlisted": "My suburb is not listed: treated as unconfirmed, never as in area",
+    "eta_bands_example": {
+      "inner": "20 to 40 minutes",
+      "outer": "40 to 70 minutes"
+    }
+  },
+  "vehicle_table": {
+    "Car or small SUV": {
+      "towed": true,
+      "equipment": "Tilt tray"
+    },
+    "Ute or 4WD": {
+      "towed": true,
+      "equipment": "Tilt tray"
+    },
+    "Van or light commercial": {
+      "towed": true,
+      "equipment": "Tilt tray, office confirms weight"
+    },
+    "Motorbike": {
+      "towed": true,
+      "equipment": "Tilt tray with bike straps"
+    },
+    "Caravan or trailer": {
+      "towed": true,
+      "equipment": "Hook-up tow truck, office confirms hitch type"
+    },
+    "Truck or bus": {
+      "towed": false,
+      "equipment": null
+    }
+  },
+  "destination_lines": {
+    "My home": "Home address, to be confirmed with the caller and written on the towing form before loading",
+    "A workshop I name": "Workshop name and full address, to be confirmed with the caller and written on the towing form before loading",
+    "Example Towing yard": "Example Towing yard. Storage charges to be stated on the towing form before loading",
+    "Not sure yet": "Not chosen yet. The office phones the caller to confirm before the driver loads"
+  },
+  "property_record": [
+    "job reference",
+    "suburb picked and whether it is inside the service area",
+    "safety answer and the priority it set",
+    "vehicle type and the equipment it needs",
+    "destination chosen, and the full address once confirmed",
+    "caller's mobile number and name (not collected in the example)",
+    "whether the job was a crash or a breakdown, because crash tows carry state paperwork",
+    "copy of the towing form the driver used, with destination and fees",
+    "which ending the enquiry reached: danger, out of area, location unconfirmed, vehicle not towed, or dispatched"
+  ],
+  "rules": [
+    "R1. Question order is fixed: suburb, then safety, then vehicle, then destination. A question is only asked if no earlier answer has already ended the flow.",
+    "R2. Endings, in order of precedence: danger, then area (listed outside, or not listed), then vehicle not towed, then dispatch summary. The first that applies ends the flow. If the safety answer is 'Not safe, or someone is hurt', the ending is danger whatever the suburb is, so a caller in danger never reads an out-of-area message.",
+    "R3. Danger ending: the screen shows message danger_screen (call 000) and nothing else. No job is created and no vehicle or destination question is asked.",
+    "R4. Coverage is by lookup in coverage.suburbs. Exampleton, Sampleford, Mockvale and Demoburg are in area. Testville and Faraway Heights are outside. These are made-up example values.",
+    "R5. Area ending (listed outside): after the safety answer, if the safety answer is not danger and the suburb is outside, the ending is handover_area. Show message handover_area with the suburb name. No vehicle or destination question is asked. No job is created.",
+    "R6. Area ending (not listed): if the suburb is 'My suburb is not listed' and the safety answer is not danger, the ending is handover_unlisted. Show message handover_unlisted. Create the office task 'Phone the caller to confirm the location'. No vehicle or destination question is asked.",
+    "R7. Vehicle ending: if the suburb is in area, the safety answer is not danger and the vehicle is 'Truck or bus', the ending is handover_vehicle. Show message handover_vehicle. No destination question is asked. No job is created.",
+    "R8. Otherwise the ending is the dispatch summary, which uses all four answers. Job reference in the example is always EX-1042.",
+    "R9. Arrival range (example values, the business sets its own): inner ring suburbs 20 to 40 minutes, outer ring suburbs 40 to 70 minutes. It is always labelled an estimate and is never described as a guarantee or a promise. It is confirmed when a driver is assigned.",
+    "R10. Priority (example rule): safety 'Safe, but on or beside a live road' sets Priority to 'High, vehicle on or beside a live road'. 'Safe and off the road' sets Priority to 'Normal'.",
+    "R11. Equipment comes from vehicle_table. The equipment line is shown in the summary exactly as written there.",
+    "R12. The destination line comes from destination_lines, shown exactly as written. Only 'Not sure yet' creates the office task 'Phone the caller to confirm the destination before loading'.",
+    "R13. The summary always ends with the driver note: show the towing form with the destination and the fees before the vehicle is loaded. This rests on Queensland's rule that the form includes the destination address and fees and is signed before the tow. The example adds: other states differ, check your regulator.",
+    "R14. The example sends, stores and requests nothing. 'Text sent' means 'would be sent' and is shown on screen only. No geolocation, no phone number, no address, no plate. All names and suburbs are made up.",
+    "R15. The page must show the line 'If you are in danger, call 000' on the danger ending. It must add no other safety advice.",
+    "R16. No 24 hour promise and no arrival guarantee anywhere in the example."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "A driver opens the page or calls and says they need a tow.",
+      "customer_sees": "One question first: where are you, from a list of the suburbs you cover, with 'my suburb is not listed' as a choice.",
+      "staff_see": "Nothing yet, or an incomplete enquiry if they stop here.",
+      "failure_path": "Suburb not listed: the office phones to confirm the location instead of guessing. Caller never answers: the enquiry stays flagged as incomplete for the morning review."
+    },
+    {
+      "n": 2,
+      "trigger": "Suburb chosen.",
+      "customer_sees": "Are you safe? Three answers. The last stops the flow and says to call 000.",
+      "staff_see": "The suburb and the safety answer. 'On or beside a live road' raises the priority.",
+      "failure_path": "Not safe or someone hurt: danger message only, no job created. Outside the area: a plain handover message naming the suburb, no further questions."
+    },
+    {
+      "n": 3,
+      "trigger": "In area and not in danger.",
+      "customer_sees": "What needs towing? Six vehicle types.",
+      "staff_see": "Vehicle type and the equipment it needs.",
+      "failure_path": "A vehicle you do not tow: handover message that names the vehicle as the reason. A vehicle that needs a weight or hitch check goes to the office with that note."
+    },
+    {
+      "n": 4,
+      "trigger": "Vehicle accepted.",
+      "customer_sees": "Where should it go? Home, a workshop they name, your yard or not sure yet.",
+      "staff_see": "Destination as chosen, with a note that the full address must be written on the towing form.",
+      "failure_path": "Not sure yet: the office phones before loading. The driver does not load until a destination is agreed."
+    },
+    {
+      "n": 5,
+      "trigger": "All four answers given.",
+      "customer_sees": "Confirmation text with a reference, the vehicle, the suburb, the destination and an arrival range marked as an estimate.",
+      "staff_see": "Dispatch summary: reference, suburb and ring, priority, equipment, destination line, arrival range, office tasks.",
+      "failure_path": "No driver available for the range: the office phones the caller and says so, rather than leaving the text stale."
+    },
+    {
+      "n": 6,
+      "trigger": "Driver arrives.",
+      "customer_sees": "A towing form with the destination and fees to read before signing, where the state requires it.",
+      "staff_see": "Driver note on the job: show the form, destination and fees before loading.",
+      "failure_path": "Caller disagrees with the form or does not want the tow: the driver does not load, and the office records why."
+    },
+    {
+      "n": 7,
+      "trigger": "Vehicle delivered.",
+      "customer_sees": "Receipt or invoice matching the form.",
+      "staff_see": "Job closed with the destination actually used and the copy of the form attached.",
+      "failure_path": "Destination differs from the form: the job is flagged for the owner before invoicing."
+    }
+  ],
+  "states": [
+    "enquiry_started",
+    "danger",
+    "handover_area",
+    "handover_unlisted",
+    "handover_vehicle",
+    "dispatch_ready",
+    "dispatched",
+    "closed"
+  ],
+  "sample_run": {
+    "business": "Example Towing",
+    "inputs": {
+      "suburb": "Mockvale",
+      "safety": "Safe, but on or beside a live road",
+      "vehicle": "Ute or 4WD",
+      "destination": "A workshop I name"
+    },
+    "ending": "dispatch_summary",
+    "questions_asked": [
+      "suburb",
+      "safety",
+      "vehicle",
+      "destination"
+    ],
+    "results": {
+      "job_reference": "EX-1042",
+      "suburb_line": "Mockvale, in area, outer ring",
+      "priority": "High, vehicle on or beside a live road",
+      "equipment": "Tilt tray",
+      "destination_line": "Workshop name and full address, to be confirmed with the caller and written on the towing form before loading",
+      "arrival_range": "40 to 70 minutes (estimate, confirmed when a driver is assigned)",
+      "office_tasks": [],
+      "customer_text_sent": "customer_received",
+      "driver_note": "Show the towing form with the destination and the fees before the vehicle is loaded."
+    },
+    "alternates": {
+      "outside_area": {
+        "inputs": {
+          "suburb": "Testville",
+          "safety": "Safe and off the road"
+        },
+        "ending": "handover_area",
+        "questions_asked": [
+          "suburb",
+          "safety"
+        ]
+      },
+      "danger": {
+        "inputs": {
+          "suburb": "Testville",
+          "safety": "Not safe, or someone is hurt"
+        },
+        "ending": "danger",
+        "questions_asked": [
+          "suburb",
+          "safety"
+        ]
+      },
+      "not_listed": {
+        "inputs": {
+          "suburb": "My suburb is not listed",
+          "safety": "Safe and off the road"
+        },
+        "ending": "handover_unlisted",
+        "office_task": "Phone the caller to confirm the location"
+      },
+      "heavy_vehicle": {
+        "inputs": {
+          "suburb": "Sampleford",
+          "safety": "Safe and off the road",
+          "vehicle": "Truck or bus"
+        },
+        "ending": "handover_vehicle",
+        "questions_asked": [
+          "suburb",
+          "safety",
+          "vehicle"
+        ]
+      }
+    }
+  },
+  "test_vectors": [
+    {
+      "name": "sample run",
+      "inputs": {
+        "suburb": "Mockvale",
+        "safety": "Safe, but on or beside a live road",
+        "vehicle": "Ute or 4WD",
+        "destination": "A workshop I name"
+      },
+      "expected": {
+        "ending": "dispatch_summary",
+        "questions_asked": [
+          "suburb",
+          "safety",
+          "vehicle",
+          "destination"
+        ],
+        "suburb_line": "Mockvale, in area, outer ring",
+        "priority": "High, vehicle on or beside a live road",
+        "equipment": "Tilt tray",
+        "destination_line": "Workshop name and full address, to be confirmed with the caller and written on the towing form before loading",
+        "arrival_range": "40 to 70 minutes",
+        "office_tasks": [],
+        "job_created": true
+      }
+    },
+    {
+      "name": "inner ring, off the road, car, home",
+      "inputs": {
+        "suburb": "Exampleton",
+        "safety": "Safe and off the road",
+        "vehicle": "Car or small SUV",
+        "destination": "My home"
+      },
+      "expected": {
+        "ending": "dispatch_summary",
+        "questions_asked": [
+          "suburb",
+          "safety",
+          "vehicle",
+          "destination"
+        ],
+        "suburb_line": "Exampleton, in area, inner ring",
+        "priority": "Normal",
+        "equipment": "Tilt tray",
+        "destination_line": "Home address, to be confirmed with the caller and written on the towing form before loading",
+        "arrival_range": "20 to 40 minutes",
+        "office_tasks": [],
+        "job_created": true
+      }
+    },
+    {
+      "name": "listed outside the area, safe",
+      "inputs": {
+        "suburb": "Testville",
+        "safety": "Safe and off the road"
+      },
+      "expected": {
+        "ending": "handover_area",
+        "questions_asked": [
+          "suburb",
+          "safety"
+        ],
+        "message": "handover_area",
+        "office_tasks": [],
+        "job_created": false
+      }
+    },
+    {
+      "name": "outside the area and in danger: danger wins",
+      "inputs": {
+        "suburb": "Testville",
+        "safety": "Not safe, or someone is hurt"
+      },
+      "expected": {
+        "ending": "danger",
+        "questions_asked": [
+          "suburb",
+          "safety"
+        ],
+        "message": "danger_screen",
+        "office_tasks": [],
+        "job_created": false
+      }
+    },
+    {
+      "name": "outside the area on a live road: still a handover, not a dispatch",
+      "inputs": {
+        "suburb": "Faraway Heights",
+        "safety": "Safe, but on or beside a live road"
+      },
+      "expected": {
+        "ending": "handover_area",
+        "questions_asked": [
+          "suburb",
+          "safety"
+        ],
+        "message": "handover_area",
+        "office_tasks": [],
+        "job_created": false
+      }
+    },
+    {
+      "name": "suburb not listed, safe",
+      "inputs": {
+        "suburb": "My suburb is not listed",
+        "safety": "Safe and off the road"
+      },
+      "expected": {
+        "ending": "handover_unlisted",
+        "questions_asked": [
+          "suburb",
+          "safety"
+        ],
+        "message": "handover_unlisted",
+        "office_tasks": [
+          "Phone the caller to confirm the location"
+        ],
+        "job_created": false
+      }
+    },
+    {
+      "name": "heavy vehicle in area",
+      "inputs": {
+        "suburb": "Sampleford",
+        "safety": "Safe and off the road",
+        "vehicle": "Truck or bus"
+      },
+      "expected": {
+        "ending": "handover_vehicle",
+        "questions_asked": [
+          "suburb",
+          "safety",
+          "vehicle"
+        ],
+        "message": "handover_vehicle",
+        "office_tasks": [],
+        "job_created": false
+      }
+    },
+    {
+      "name": "outer ring, live road, caravan, destination not sure",
+      "inputs": {
+        "suburb": "Demoburg",
+        "safety": "Safe, but on or beside a live road",
+        "vehicle": "Caravan or trailer",
+        "destination": "Not sure yet"
+      },
+      "expected": {
+        "ending": "dispatch_summary",
+        "questions_asked": [
+          "suburb",
+          "safety",
+          "vehicle",
+          "destination"
+        ],
+        "suburb_line": "Demoburg, in area, outer ring",
+        "priority": "High, vehicle on or beside a live road",
+        "equipment": "Hook-up tow truck, office confirms hitch type",
+        "destination_line": "Not chosen yet. The office phones the caller to confirm before the driver loads",
+        "arrival_range": "40 to 70 minutes",
+        "office_tasks": [
+          "Phone the caller to confirm the destination before loading"
+        ],
+        "job_created": true
+      }
+    }
+  ],
+  "messages": [
+    {
+      "id": "danger_screen",
+      "channel": "On screen",
+      "when": "Safety answer is 'Not safe, or someone is hurt'",
+      "text": "If you are in danger or someone is hurt, call 000 now."
+    },
+    {
+      "id": "handover_area",
+      "channel": "On screen and SMS",
+      "when": "Suburb is outside the area and the caller is not in danger",
+      "text": "Thanks for telling us where you are. {suburb} is outside the area Example Towing covers, so we cannot send a truck there. Try your insurer, your roadside assistance provider or a towing operator that serves {suburb}. If you are in danger, call 000."
+    },
+    {
+      "id": "handover_unlisted",
+      "channel": "On screen",
+      "when": "Suburb is 'My suburb is not listed' and the caller is not in danger",
+      "text": "We could not match your suburb to the area Example Towing covers. The office will phone to confirm where you are. If you are in danger, call 000."
+    },
+    {
+      "id": "handover_vehicle",
+      "channel": "On screen",
+      "when": "Vehicle is 'Truck or bus'",
+      "text": "Example Towing does not tow trucks or buses, so we cannot send a truck for this vehicle. Your insurer, your roadside assistance provider or a heavy vehicle towing operator can help. If you are in danger, call 000."
+    },
+    {
+      "id": "customer_received",
+      "channel": "SMS",
+      "when": "Dispatch summary is created",
+      "text": "Example Towing: we have your request, ref EX-1042. {vehicle} at {suburb}, going to: {destination_short}. Estimated arrival {arrival_range}, confirmed when a driver is assigned. The driver will show you a towing form to read before anything is loaded."
+    },
+    {
+      "id": "office_summary",
+      "channel": "Office screen",
+      "when": "Dispatch summary is created",
+      "text": "EX-1042 | {suburb_line} | Priority: {priority} | {equipment} | {destination_line} | Arrival range {arrival_range} | Tasks: {office_tasks_or_none}"
+    },
+    {
+      "id": "driver_note",
+      "channel": "Driver screen",
+      "when": "Driver is assigned",
+      "text": "Show the towing form with the destination and the fees before the vehicle is loaded. Do not load until the destination is agreed."
+    }
+  ],
+  "message_placeholders": {
+    "suburb": "the suburb chosen",
+    "vehicle": "the vehicle type chosen, lower case",
+    "destination_short": "My home becomes 'home', A workshop I name becomes 'a workshop (address to confirm)', Example Towing yard becomes 'the Example Towing yard', Not sure yet becomes 'to be confirmed'",
+    "arrival_range": "from the ring: inner 20 to 40 minutes, outer 40 to 70 minutes",
+    "suburb_line": "see rule R8 and results.suburb_line",
+    "priority": "see R10",
+    "equipment": "see vehicle_table",
+    "destination_line": "see destination_lines",
+    "office_tasks_or_none": "the task text, or the word none"
+  },
+  "office_tasks": [
+    "Phone the caller to confirm the location (R6)",
+    "Phone the caller to confirm the destination before loading (R12)"
+  ],
+  "terminology": {
+    "use": [
+      "tow",
+      "tilt tray",
+      "dispatch",
+      "job",
+      "driver",
+      "destination",
+      "towing authority form",
+      "holding yard",
+      "breakdown",
+      "crash",
+      "service area",
+      "arrival range"
+    ],
+    "avoid": [
+      "24/7",
+      "guaranteed arrival",
+      "rescue",
+      "emergency response",
+      "road safety tips",
+      "instant"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Scratch and Dent Repair Website Design | Nunik Co.",
+  "description": "For scratch and dent repairers: a photo checklist that makes enquiries quotable, what to ask any form or quoting tool, and where Nunik Co. prices sit.",
+  "eyebrow": "Scratch and dent repair websites",
+  "h1": "Get photos that make repair enquiries quotable",
+  "h1_em": null,
+  "intro": "Show the customer exactly where to stand, then hold the enquiry until the required photos arrive. This scratch and dent repair website workflow draws six photo positions on a car, tells the customer what is missing, and keeps estimate and booking as separate steps. A photo gives an estimate, never a final price.",
+  "cta_label": "Test your photo intake",
+  "service_name": "Scratch and dent repair websites and photo intake automation",
+  "service_type": "Website design and enquiry automation for scratch and dent repair businesses",
+  "card_blurb": "A photo checklist on a car diagram, so enquiries arrive with what you need to estimate.",
+  "demo": {
+    "name": "Photo-angle checklist",
+    "heading": "Mark the photos that have arrived and watch the completeness meter",
+    "lede": "Pick the damage and the panel, then mark each photo position on the car diagram. The example shows what the customer is asked for, when the set is complete, and what happens next. The business, customer and times are made up, and nothing is uploaded."
+  },
+  "faq_heading": "Questions repairers ask about quoting from photos",
+  "faq": [
+    {
+      "q": "How many photos do I need to quote a dent?",
+      "a": "There is no industry number to copy. The example on this page asks for five photos for a dent, four for a scratch and six for both, but that is a design choice. Start with the shots your technician needs to decide whether they can estimate. Add a position when you keep asking customers for the same extra photo."
+    },
+    {
+      "q": "Can I give a price from photos?",
+      "a": "Call it an estimate and say so. NSW government guidance says a price agreed before the job starts forms part of the contract, so be clear whether you are giving an estimate or a quote. Rules vary by state and territory. Say that the technician confirms it in person, and agree any extra work first."
+    },
+    {
+      "q": "What if the customer is claiming on insurance?",
+      "a": "Ask them to check their policy before booking. Moneysmart defines the excess as the amount you pay when you make a claim, and says to check whether the insurer always charges one, even when the accident was not your fault. Whether your insurer needs a particular repairer is a question for the customer and the insurer."
+    },
+    {
+      "q": "What counts as a usable photo?",
+      "a": "In the example, a position counts only when a person marks a photo as usable for it. A photo of the wrong panel, or one too blurry to read, leaves that position open. The request then names only what is missing or needs retaking. Decide your own rules with your technician and write them down."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[Workshops taking bookings online](/industries/automotive/auto-repair/) also need details before a slot is worth holding, but theirs are about the service, not the damage.",
+    "[Towing and roadside dispatch](/industries/automotive/towing/) asks for one thing first, the location, because it decides whether the job can be taken at all.",
+    "[Car washing packages](/industries/automotive/car-washing/) matches the booking to the state of the car, a close cousin of matching the repair to the damage.",
+    "[Removalists](/industries/automotive/removalists/) need a move brief before a quote is worth giving, the same gap this page closes with photos.",
+    "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers what happens before an enquiry like this arrives.",
+    "The [automotive hub](/industries/automotive/) lists the other automotive pages."
+  ]
+}

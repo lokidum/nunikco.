@@ -1,0 +1,599 @@
+{
+ "slug": "automotive",
+ "buyer_decision": "Does my business need a booking form, a photo quote or a dispatch line?",
+ "demo_name": "Three-lane intake comparison",
+ "interaction": "three parallel lanes compared field by field",
+ "example_business": "Example Motor Services",
+ "actors": [
+  "customer",
+  "office or front desk",
+  "dispatcher (urgent lane only)",
+  "estimator (photo lane only)"
+ ],
+ "inputs": [
+  {
+   "id": "job",
+   "label": "What the customer wants",
+   "type": "choice",
+   "options": [
+    "Service, repair or warning light",
+    "Wash, polish or detailing",
+    "Dent, scratch or paint damage",
+    "Home or office move",
+    "Broken down, flat battery or crashed"
+   ],
+   "default": "Dent, scratch or paint damage",
+   "note": "Decides the lane and the page linked at the end. An empty or unknown value highlights nothing (R7)."
+  },
+  {
+   "id": "location",
+   "label": "Where the customer is right now",
+   "type": "choice",
+   "options": [
+    "Safe at home or at the workshop",
+    "Stuck on the road or in a car park"
+   ],
+   "default": "Safe at home or at the workshop",
+   "note": "Only matters for the first three jobs; see R4."
+  }
+ ],
+ "lanes": {
+  "booked": {
+   "name": "Booked service",
+   "for": "Jobs a customer can pick from a list and drop the vehicle off for.",
+   "first_response": "Booking confirmation with the chosen slot (acknowledge_booked)."
+  },
+  "photo": {
+   "name": "Photo quote",
+   "for": "Jobs that cannot be priced from a list. The customer sends photos or a brief and the business replies with a written quote.",
+   "first_response": "Request for the photos or brief, then a written quote (acknowledge_photo, or acknowledge_move for a move)."
+  },
+  "dispatch": {
+   "name": "Urgent dispatch",
+   "for": "Customers who need a vehicle or person sent now.",
+   "first_response": "Acknowledgement that the location was received and a dispatcher will phone (acknowledge_dispatch)."
+  }
+ },
+ "fields": [
+  {
+   "id": "name_mobile",
+   "label": "Name and mobile number",
+   "booked": "required",
+   "photo": "required",
+   "dispatch": "required"
+  },
+  {
+   "id": "vehicle",
+   "label": "Make, model and year",
+   "booked": "required",
+   "photo": "required",
+   "dispatch": "required",
+   "move_label": "not asked for a move"
+  },
+  {
+   "id": "rego",
+   "label": "Registration",
+   "booked": "required",
+   "photo": "optional",
+   "dispatch": "not asked",
+   "note": "Dispatch asks at the yard, not on the form."
+  },
+  {
+   "id": "job_detail",
+   "label": "What the job is",
+   "booked": "required (pick from the service list)",
+   "photo": "required (which panel and what kind of damage)",
+   "dispatch": "required (breakdown, flat battery or crash)",
+   "move_label": "Size of the move (bedrooms or office size) and the list of big items"
+  },
+  {
+   "id": "preferred_day",
+   "label": "Preferred day and drop-off time",
+   "booked": "required",
+   "photo": "not asked",
+   "dispatch": "not asked",
+   "move_label": "Moving date and whether it is flexible"
+  },
+  {
+   "id": "photos",
+   "label": "Photos from set angles",
+   "booked": "not asked",
+   "photo": "required",
+   "dispatch": "not asked",
+   "move_label": "Photos of bulky or fragile items and of the access at both ends"
+  },
+  {
+   "id": "location",
+   "label": "Where the vehicle is now",
+   "booked": "not asked",
+   "photo": "not asked",
+   "dispatch": "required",
+   "move_label": "Pick-up address, floor, lift or stairs"
+  },
+  {
+   "id": "safe_to_wait",
+   "label": "Is the customer somewhere safe to wait? (yes or no)",
+   "booked": "not asked",
+   "photo": "not asked",
+   "dispatch": "required",
+   "move_label": "not asked for a move"
+  },
+  {
+   "id": "destination",
+   "label": "Where the vehicle should go",
+   "booked": "not asked",
+   "photo": "not asked",
+   "dispatch": "required",
+   "move_label": "Delivery address, floor, lift or stairs"
+  }
+ ],
+ "job_map": {
+  "Service, repair or warning light": {
+   "lane": "booked",
+   "niche_page": "/industries/automotive/auto-repair/",
+   "job_label": "service or repair"
+  },
+  "Wash, polish or detailing": {
+   "lane": "booked",
+   "niche_page": "/industries/automotive/car-washing/",
+   "job_label": "wash or detail"
+  },
+  "Dent, scratch or paint damage": {
+   "lane": "photo",
+   "niche_page": "/industries/automotive/scratch-and-dent/",
+   "job_label": "dent or paint repair"
+  },
+  "Home or office move": {
+   "lane": "photo (move variant)",
+   "niche_page": "/industries/automotive/removalists/",
+   "job_label": "move"
+  },
+  "Broken down, flat battery or crashed": {
+   "lane": "dispatch",
+   "niche_page": "/industries/automotive/towing/",
+   "job_label": "breakdown"
+  }
+ },
+ "rules": [
+  "R1. Everything here is an example. The lane, the fields and the response targets are what a business sets for itself. Nothing is a legal or industry requirement.",
+  "R2. Lane by job: Service, repair or warning light and Wash, polish or detailing use Booked service. Dent, scratch or paint damage and Home or office move use Photo quote. Broken down, flat battery or crashed uses Urgent dispatch.",
+  "R3. Page by job: Service, repair or warning light links /industries/automotive/auto-repair/. Wash, polish or detailing links /industries/automotive/car-washing/. Dent, scratch or paint damage links /industries/automotive/scratch-and-dent/. Home or office move links /industries/automotive/removalists/. Broken down, flat battery or crashed links /industries/automotive/towing/.",
+  "R4. Override. If location is 'Stuck on the road or in a car park' and the job is Service, repair or warning light, Wash, polish or detailing, or Dent, scratch or paint damage, the lane becomes Urgent dispatch, the page becomes towing, and override is true. For Home or office move the location is ignored (a move is not a vehicle). For Broken down, flat battery or crashed the lane is already dispatch and override is false.",
+  "R5. Field table, vehicle jobs. Booked service: required name_mobile, vehicle, rego, job_detail, preferred_day (5); optional none (0); not asked photos, location, safe_to_wait, destination (4). Photo quote: required name_mobile, vehicle, job_detail, photos (4); optional rego (1); not asked preferred_day, location, safe_to_wait, destination (4). Urgent dispatch: required name_mobile, vehicle, job_detail, location, safe_to_wait, destination (6); optional none (0); not asked rego, preferred_day, photos (3).",
+  "R6. Field table, move variant (Home or office move, Photo quote lane): required name_mobile, job_detail, preferred_day, photos, location, destination (6); optional none (0); not asked vehicle, rego, safe_to_wait (3). Labels change: job_detail becomes Size of the move and big items, preferred_day becomes Moving date and flexibility, photos becomes Photos of bulky items and access, location becomes Pick-up address, floor, lift or stairs, destination becomes Delivery address, floor, lift or stairs. The page must label this branch plainly as a moving and logistics branch, not a vehicle job.",
+  "R7. If job is empty or not one of the five options, no lane is highlighted, no fields are listed, all three lanes show their full field tables un-highlighted, counts are 0, and the prompt reads 'Choose a job type to see which lane it needs.'",
+  "R8. The three lanes are always shown side by side as columns. The chosen lane is highlighted and the fields it requires are marked required in that column; fields it does not ask are shown 'not asked'. Highlighting uses a text label as well as colour. On a 360 px screen the lanes stack in the order Booked service, Photo quote, Urgent dispatch with the chosen one marked.",
+  "R9. First response per lane: Booked service sends acknowledge_booked, Photo quote sends acknowledge_photo (acknowledge_move for a move), Urgent dispatch sends acknowledge_dispatch. 'Sent' means 'would be sent' and is shown on screen only.",
+  "R10. Example response targets, set by the business and not industry figures: booking confirmation at once, written quote by the next business day, dispatcher phone call within 10 minutes. The page labels all three as examples.",
+  "R11. The example sends, stores and requests nothing. No photo upload, no location lookup, no phone link. Anything described as sent, uploaded or called is simulated with on-screen text.",
+  "R12. Names are made up: business Example Motor Services, customer first name Jordan. No registration plates, brands or addresses appear."
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "trigger": "Customer opens the site and picks what they want (the router question).",
+   "customer_sees": "Five plain job choices, not a menu of the business's internal departments.",
+   "staff_see": "Nothing yet.",
+   "failure_path": "Customer picks nothing or the wrong job: the form that opens is short and has a 'something else' route to the office (R7)."
+  },
+  {
+   "n": 2,
+   "trigger": "Job chosen, plus where the customer is now if they are a vehicle job.",
+   "customer_sees": "The form for their lane only (R5, R6).",
+   "staff_see": "The lane name on the enquiry.",
+   "failure_path": "Stuck on the road but picked a service job: moved to dispatch by R4."
+  },
+  {
+   "n": 3,
+   "trigger": "Form submitted.",
+   "customer_sees": "The first response for the lane (R9).",
+   "staff_see": "One enquiry with the fields for that lane filled in and the others absent.",
+   "failure_path": "Required field missing: the form says which one, before sending."
+  },
+  {
+   "n": 4,
+   "trigger": "Dispatch lane only: location received.",
+   "customer_sees": "acknowledge_dispatch.",
+   "staff_see": "Dispatcher sees location, vehicle, destination and the safe-to-wait answer first.",
+   "failure_path": "Safe to wait is no: the dispatcher phones at once. Location outside the area the business covers: dispatch_out_of_area is sent so the customer can call someone closer."
+  },
+  {
+   "n": 5,
+   "trigger": "Photo lane only: photos or brief received.",
+   "customer_sees": "A written quote from the estimator, then a way to accept.",
+   "staff_see": "Photos in the order requested, with the car or move details above them.",
+   "failure_path": "Photos too poor to quote from: the estimator asks for the missing angle or offers an inspection booking."
+  },
+  {
+   "n": 6,
+   "trigger": "Booked lane only: slot picked.",
+   "customer_sees": "acknowledge_booked and the slot.",
+   "staff_see": "Booking in the diary with the service and vehicle.",
+   "failure_path": "Slot taken since the page loaded: the customer is shown the next available slots."
+  }
+ ],
+ "states": [
+  "unrouted",
+  "booked_lane",
+  "photo_lane",
+  "dispatch_lane"
+ ],
+ "sample_run": {
+  "business": "Example Motor Services",
+  "customer_first_name": "Jordan",
+  "vehicle": "Example Hatch, 2018",
+  "inputs": {
+   "job": "Dent, scratch or paint damage",
+   "location": "Safe at home or at the workshop"
+  },
+  "results": {
+   "lane": "Photo quote",
+   "niche_page": "/industries/automotive/scratch-and-dent/",
+   "override": false,
+   "required": [
+    "name_mobile",
+    "vehicle",
+    "job_detail",
+    "photos"
+   ],
+   "optional": [
+    "rego"
+   ],
+   "not_asked": [
+    "preferred_day",
+    "location",
+    "safe_to_wait",
+    "destination"
+   ],
+   "counts": {
+    "required": 4,
+    "optional": 1,
+    "not_asked": 4
+   },
+   "message_id": "acknowledge_photo"
+  },
+  "message_shown": "acknowledge_photo",
+  "reading": "Dent, scratch or paint damage is a photo quote. Four fields are required (name and mobile, make model and year, what the job is, photos), registration is optional, and the other four fields are not asked. Next step: scratch and dent page.",
+  "alternates": {
+   "stuck_on_road": {
+    "inputs": {
+     "job": "Service, repair or warning light",
+     "location": "Stuck on the road or in a car park"
+    },
+    "lane": "Urgent dispatch",
+    "override": true,
+    "niche_page": "/industries/automotive/towing/"
+   },
+   "move": {
+    "inputs": {
+     "job": "Home or office move",
+     "location": "Safe at home or at the workshop"
+    },
+    "lane": "Photo quote (move variant)",
+    "niche_page": "/industries/automotive/removalists/",
+    "counts": {
+     "required": 6,
+     "optional": 0,
+     "not_asked": 3
+    }
+   },
+   "no_job": {
+    "inputs": {
+     "job": "",
+     "location": "Safe at home or at the workshop"
+    },
+    "lane": null
+   }
+  }
+ },
+ "messages": [
+  {
+   "id": "acknowledge_booked",
+   "channel": "SMS",
+   "when": "Booked service form submitted.",
+   "text": "Hi {first_name}, thanks for booking a {job_label} with Example Motor Services. We have you down for Thursday, 8:30 am drop-off. Reply 1 to confirm or 2 to see other times. (Example)"
+  },
+  {
+   "id": "acknowledge_photo",
+   "channel": "SMS",
+   "when": "Photo quote form submitted for a dent, scratch or paint job.",
+   "text": "Hi {first_name}, thanks for your {job_label} enquiry. To give you a written quote we need 4 photos: the whole car from the front left, the whole car from the rear right, the damaged panel straight on, and a close-up of the worst spot. Reply here with them. (Example)"
+  },
+  {
+   "id": "acknowledge_move",
+   "channel": "SMS",
+   "when": "Photo quote form submitted for a move.",
+   "text": "Hi {first_name}, thanks for your move enquiry. To quote it we need photos of the bulky or fragile items and of the access at both ends, plus the pick-up and delivery addresses. Reply here with them. (Example)"
+  },
+  {
+   "id": "acknowledge_dispatch",
+   "channel": "SMS",
+   "when": "Urgent dispatch form submitted.",
+   "text": "Hi {first_name}, we have your location. A dispatcher will phone you within 10 minutes (example target, the business sets its own). If you cannot take calls, reply with a better number. (Example)"
+  },
+  {
+   "id": "dispatch_out_of_area",
+   "channel": "SMS",
+   "when": "Dispatch location is outside the area the business covers.",
+   "text": "Hi {first_name}, that location is outside the area Example Motor Services covers, so we cannot send a truck. Please contact a tow operator closer to you. (Example)"
+  },
+  {
+   "id": "override_note",
+   "channel": "on-screen note",
+   "when": "R4 changes the lane.",
+   "text": "You said the customer is stuck, so this goes to Urgent dispatch instead of {original_lane}."
+  }
+ ],
+ "override_original_lane": {
+  "Service, repair or warning light": "Booked service",
+  "Wash, polish or detailing": "Booked service",
+  "Dent, scratch or paint damage": "Photo quote"
+ },
+ "test_vectors": [
+  {
+   "name": "Service job, customer safe",
+   "inputs": {
+    "job": "Service, repair or warning light",
+    "location": "Safe at home or at the workshop"
+   },
+   "expected": {
+    "lane": "Booked service",
+    "niche_page": "/industries/automotive/auto-repair/",
+    "override": false,
+    "required": [
+     "name_mobile",
+     "vehicle",
+     "rego",
+     "job_detail",
+     "preferred_day"
+    ],
+    "optional": [],
+    "not_asked": [
+     "photos",
+     "location",
+     "safe_to_wait",
+     "destination"
+    ],
+    "counts": {
+     "required": 5,
+     "optional": 0,
+     "not_asked": 4
+    },
+    "message_id": "acknowledge_booked"
+   }
+  },
+  {
+   "name": "Wash job, customer safe",
+   "inputs": {
+    "job": "Wash, polish or detailing",
+    "location": "Safe at home or at the workshop"
+   },
+   "expected": {
+    "lane": "Booked service",
+    "niche_page": "/industries/automotive/car-washing/",
+    "override": false,
+    "required": [
+     "name_mobile",
+     "vehicle",
+     "rego",
+     "job_detail",
+     "preferred_day"
+    ],
+    "optional": [],
+    "not_asked": [
+     "photos",
+     "location",
+     "safe_to_wait",
+     "destination"
+    ],
+    "counts": {
+     "required": 5,
+     "optional": 0,
+     "not_asked": 4
+    },
+    "message_id": "acknowledge_booked"
+   }
+  },
+  {
+   "name": "Dent job, customer safe (the sample run)",
+   "inputs": {
+    "job": "Dent, scratch or paint damage",
+    "location": "Safe at home or at the workshop"
+   },
+   "expected": {
+    "lane": "Photo quote",
+    "niche_page": "/industries/automotive/scratch-and-dent/",
+    "override": false,
+    "required": [
+     "name_mobile",
+     "vehicle",
+     "job_detail",
+     "photos"
+    ],
+    "optional": [
+     "rego"
+    ],
+    "not_asked": [
+     "preferred_day",
+     "location",
+     "safe_to_wait",
+     "destination"
+    ],
+    "counts": {
+     "required": 4,
+     "optional": 1,
+     "not_asked": 4
+    },
+    "message_id": "acknowledge_photo"
+   }
+  },
+  {
+   "name": "Move, customer safe (move variant)",
+   "inputs": {
+    "job": "Home or office move",
+    "location": "Safe at home or at the workshop"
+   },
+   "expected": {
+    "lane": "Photo quote (move variant)",
+    "niche_page": "/industries/automotive/removalists/",
+    "override": false,
+    "required": [
+     "name_mobile",
+     "job_detail",
+     "preferred_day",
+     "photos",
+     "location",
+     "destination"
+    ],
+    "optional": [],
+    "not_asked": [
+     "vehicle",
+     "rego",
+     "safe_to_wait"
+    ],
+    "counts": {
+     "required": 6,
+     "optional": 0,
+     "not_asked": 3
+    },
+    "message_id": "acknowledge_move"
+   }
+  },
+  {
+   "name": "Breakdown, customer safe (already dispatch, no override)",
+   "inputs": {
+    "job": "Broken down, flat battery or crashed",
+    "location": "Safe at home or at the workshop"
+   },
+   "expected": {
+    "lane": "Urgent dispatch",
+    "niche_page": "/industries/automotive/towing/",
+    "override": false,
+    "required": [
+     "name_mobile",
+     "vehicle",
+     "job_detail",
+     "location",
+     "safe_to_wait",
+     "destination"
+    ],
+    "optional": [],
+    "not_asked": [
+     "rego",
+     "preferred_day",
+     "photos"
+    ],
+    "counts": {
+     "required": 6,
+     "optional": 0,
+     "not_asked": 3
+    },
+    "message_id": "acknowledge_dispatch"
+   }
+  },
+  {
+   "name": "Service job but customer stuck (override to dispatch)",
+   "inputs": {
+    "job": "Service, repair or warning light",
+    "location": "Stuck on the road or in a car park"
+   },
+   "expected": {
+    "lane": "Urgent dispatch",
+    "niche_page": "/industries/automotive/towing/",
+    "override": true,
+    "required": [
+     "name_mobile",
+     "vehicle",
+     "job_detail",
+     "location",
+     "safe_to_wait",
+     "destination"
+    ],
+    "optional": [],
+    "not_asked": [
+     "rego",
+     "preferred_day",
+     "photos"
+    ],
+    "counts": {
+     "required": 6,
+     "optional": 0,
+     "not_asked": 3
+    },
+    "message_id": "acknowledge_dispatch"
+   }
+  },
+  {
+   "name": "Move with location stuck (location ignored, no override)",
+   "inputs": {
+    "job": "Home or office move",
+    "location": "Stuck on the road or in a car park"
+   },
+   "expected": {
+    "lane": "Photo quote (move variant)",
+    "niche_page": "/industries/automotive/removalists/",
+    "override": false,
+    "required": [
+     "name_mobile",
+     "job_detail",
+     "preferred_day",
+     "photos",
+     "location",
+     "destination"
+    ],
+    "optional": [],
+    "not_asked": [
+     "vehicle",
+     "rego",
+     "safe_to_wait"
+    ],
+    "counts": {
+     "required": 6,
+     "optional": 0,
+     "not_asked": 3
+    },
+    "message_id": "acknowledge_move"
+   }
+  },
+  {
+   "name": "Empty job (nothing highlighted)",
+   "inputs": {
+    "job": "",
+    "location": "Safe at home or at the workshop"
+   },
+   "expected": {
+    "lane": null,
+    "niche_page": null,
+    "override": false,
+    "required": [],
+    "optional": [],
+    "not_asked": [],
+    "counts": {
+     "required": 0,
+     "optional": 0,
+     "not_asked": 0
+    },
+    "message_id": null,
+    "prompt": "Choose a job type to see which lane it needs."
+   }
+  }
+ ],
+ "terminology": {
+  "use": [
+   "workshop",
+   "drop-off",
+   "quote",
+   "estimate",
+   "dispatch",
+   "tow",
+   "pick-up",
+   "job sheet"
+  ],
+  "avoid": [
+   "24/7",
+   "guaranteed",
+   "instant quote",
+   "AI-powered"
+  ]
+ }
+}

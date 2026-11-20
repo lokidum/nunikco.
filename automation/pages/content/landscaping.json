@@ -1,0 +1,49 @@
+{
+  "title": "Landscaping Website Design and Project Briefs | Nunik Co.",
+  "description": "For landscapers: a five-factor worksheet that sorts enquiries into site visit, photo quote or not yet, plus questions to ask any provider.",
+  "eyebrow": "Landscaping websites",
+  "h1": "Bring in landscaping briefs you can estimate",
+  "h1_em": null,
+  "intro": "Score each enquiry on five answers before you drive out: project type, access, slope, timing and budget band. Good landscaping website design asks for all five up front and shows the reason behind the result. Below are the full worksheet, what to have ready and questions to put to any provider.",
+  "cta_label": "Review your project brief",
+  "service_name": "Landscaping websites and project brief automation",
+  "service_type": "Website design and enquiry automation for landscaping businesses",
+  "card_blurb": "A copyable worksheet that sorts landscaping enquiries into site visit, photo quote or not yet.",
+  "demo": {
+    "name": "Project-fit worksheet",
+    "heading": "Score an enquiry and see every reason behind the answer",
+    "lede": "Choose a project type, site access, slope, timing and budget band. The example adds up the points, lists the reason for each, says site visit, photo quote or not yet, and shows the questions to send back. The business, customer and bands are made up."
+  },
+  "faq_heading": "Questions landscapers ask about screening enquiries",
+  "faq": [
+    {
+      "q": "How do I tell a serious landscaping enquiry from someone just browsing?",
+      "a": "Look at budget and timing first, because someone with no date and a budget far below the job is rarely ready. Then check the project itself. Treat \"not sure\" as a gap to fill, not a no. A short list of questions sent back tells you quickly whether they are ready, and costs you a message, not a drive."
+    },
+    {
+      "q": "Should I quote a landscaping job from photos?",
+      "a": "For simple work on flat, open ground, a first range from photos is reasonable if you say it is a range and what it assumes. Walls, decks, steep ground and tight access are different, because the photos hide what costs money. Many owners look at those on site and use photos only to confirm budget and timing before the drive."
+    },
+    {
+      "q": "Do I need a licence for retaining walls or structural landscaping?",
+      "a": "It varies by state and sometimes by council. Queensland, for example, has a structural landscaping trade licence whose retaining wall scope stops at the height needing engineering certification under a local law. Check your state regulator and your council before you quote. The national ABLIS tool is a good place to start."
+    },
+    {
+      "q": "What deposit can I ask for on a landscaping job?",
+      "a": "It depends on your state and on whether your job type falls under its home building rules. NSW home building law caps a deposit at 10 percent, for instance, but other states set their own limits. Ask your state regulator whether your kind of work is covered, and state the deposit in the written quote."
+    },
+    {
+      "q": "Do I have to check for underground pipes and cables before digging?",
+      "a": "Before You Dig Australia is a free service that sends you plans from the registered owners of underground assets. The plans are indicative only and are not approval to dig, and each has an expiry date. Ask your state regulator what else applies to your work, and make the request part of your job checklist."
+    }
+  ],
+  "related_heading": "Related pages for trades",
+  "related": [
+    "[The trades lead-leak audit](/industries/trades/) shows where jobs drop out between the first search and the invoice, which is the wider version of this screening step.",
+    "[Cleaners scoping a quote without a visit](/industries/trades/cleaning/) face the same question for recurring work, so compare which details each of you asks for.",
+    "[Scratch and dent repairers asking for photo angles](/industries/automotive/scratch-and-dent/) have a checklist you can borrow for the photo-quote path.",
+    "[Electricians separating urgent faults from planned jobs](/industries/trades/electrical/) route different job types differently, much like your site-visit and photo-quote lanes.",
+    "Read [why trades lose clients before the first call](/research/trades-lose-clients-before-first-call/) for the reply-speed side of the same problem.",
+    "Our [website design service](/services/web/) and [automation service](/services/automation/) cover the form and the reply."
+  ]
+}

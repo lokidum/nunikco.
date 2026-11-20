@@ -1,0 +1,32 @@
+[
+  {
+    "sentence": "NSW government guidance says to ask for a cost estimate or quote in writing, including the cost of parts and labour.",
+    "where": "body",
+    "url": "https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance",
+    "supports": "NSW Government, Vehicle repairs and maintenance: \"Always ask for a cost estimate or quote to fix the problem and get it in writing so there are no surprises at the end.\" and \"Make sure it includes the cost of parts and labour.\""
+  },
+  {
+    "sentence": "In NSW, a price agreed before the job starts forms part of the contract.",
+    "where": "body",
+    "url": "https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance",
+    "supports": "NSW Government, Vehicle repairs and maintenance: \"If the owner and repairer agree on a price before the job starts, it forms part of the contract.\""
+  },
+  {
+    "sentence": "In NSW, the repairer must only carry out work the owner has authorised.",
+    "where": "body",
+    "url": "https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/vehicle-repairs-and-maintenance",
+    "supports": "NSW Government, Vehicle repairs and maintenance: \"The repairer must only conduct work you have authorised.\""
+  },
+  {
+    "sentence": "The excess is the amount you pay when you make an insurance claim.",
+    "where": "body",
+    "url": "https://moneysmart.gov.au/car-insurance/choosing-car-insurance",
+    "supports": "Moneysmart, Choosing car insurance: excess is \"the amount that you pay when you make a claim\"."
+  },
+  {
+    "sentence": "Some insurers charge an excess even when the accident was not your fault.",
+    "where": "faq",
+    "url": "https://moneysmart.gov.au/car-insurance/choosing-car-insurance",
+    "supports": "Moneysmart checklist: \"Check if the insurer always charges an excess\", including when an accident is not your fault."
+  }
+]

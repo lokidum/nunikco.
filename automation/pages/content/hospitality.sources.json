@@ -1,0 +1,44 @@
+[
+ {
+  "sentence": "Google Business Profile lets you add booking links, up to 10 per category, so customers can book or reserve from Maps or Search.",
+  "where": "body",
+  "url": "https://support.google.com/business/answer/6218037?hl=en",
+  "supports": "Google Business Profile Help: \"You can add up to 10 links per category\"; links \"can help customers\" book an appointment or make a reservation, from the profile on Google Maps or Search."
+ },
+ {
+  "sentence": "Some booking providers can add their own links to your profile automatically. You cannot delete booking providers from profile settings: you contact the provider, who is required to process opt-out requests within five business days.",
+  "where": "body",
+  "url": "https://support.google.com/business/answer/6218037?hl=en",
+  "supports": "Google Business Profile Help: partner links \"can automatically appear on your Business Profile through third-party partners\"; you cannot delete booking or reservation providers from your profile settings; \"Third-party providers are required to process opt-out requests within 5 business days.\""
+ },
+ {
+  "sentence": "Google says a hotel's booking site can appear across Google when people search for hotels, and a reservation system provider may already connect a hotel to Google.",
+  "where": "body",
+  "url": "https://support.google.com/hotelprices/answer/10472393?hl=en",
+  "supports": "Google Hotel Center Help: \"With free booking links, your booking site can appear across Google when users search for hotels\"; hotel owners using a reservation system may already be connected to Google through their provider."
+ },
+ {
+  "sentence": "A message that promotes a service counts as a commercial message, so keep booking confirmations to the facts of the booking.",
+  "where": "body",
+  "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+  "supports": "ACMA fact sheet: \"If your message offers, advertises or promotes a product or service, it must comply with spam laws. Sometimes, this might be just one part of the message, but it is still commercial.\""
+ },
+ {
+  "sentence": "Keep a record of when each customer agreed to receive texts, because you must be able to show it if asked.",
+  "where": "body",
+  "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+  "supports": "ACMA fact sheet: \"You must be able to produce the evidence of consent if asked by the ACMA.\""
+ },
+ {
+  "sentence": "R8/R9: a message that promotes a service is a commercial message, so the example confirmations carry only booking facts.",
+  "where": "workflow",
+  "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+  "supports": "ACMA fact sheet: \"If your message offers, advertises or promotes a product or service, it must comply with spam laws.\""
+ },
+ {
+  "sentence": "R8: Google Business Profile booking links (up to 10 per category) and Google hotel booking links.",
+  "where": "workflow",
+  "url": "https://support.google.com/business/answer/6218037?hl=en",
+  "supports": "Google Business Profile Help on booking links; Google Hotel Center Help on free booking links (url above for hotels: https://support.google.com/hotelprices/answer/10472393?hl=en)."
+ }
+]

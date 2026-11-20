@@ -1,0 +1,633 @@
+{
+ "slug": "automation",
+ "buyer_decision": "Which of my repeated handoffs is worth automating first, and what does a safe automation look like?",
+ "demo_name": "Enquiry-to-CRM pipeline",
+ "interaction": "pipeline simulation where three sample enquiries take different routes through the same stages",
+ "example_business": "Example Home Services",
+ "actors": [
+  "customer",
+  "office",
+  "owner (approves merges and exceptions)",
+  "the automation (n8n and the CRM)"
+ ],
+ "interaction_design": "Three enquiry cards (ENQ-1, ENQ-2, ENQ-3) sit at the left. Six stage columns run across: Capture, Clean, Match, Exception check, Approval, Handover. The visitor presses 'Run the pipeline' (or 'Step' to advance one stage at a time) and each card travels along its own route, ending in a different place. A per-enquiry event log lists what happened and why. A small CRM panel shows counts before and after. The static HTML shows the finished default run with all three routes and logs visible.",
+ "stages": [
+  "Capture",
+  "Clean",
+  "Match",
+  "Exception check",
+  "Approval",
+  "Handover"
+ ],
+ "crm_start": {
+  "contacts": [
+   {
+    "id": "C1",
+    "name": "Sam Example",
+    "email": "sam@example.com",
+    "phone": "0491570156",
+    "open_deal": "D1 Gutter clean quote"
+   },
+   {
+    "id": "C2",
+    "name": "Jo Example",
+    "email": "jo@example.com",
+    "phone": "0491570157",
+    "open_deal": null
+   }
+  ],
+  "counts": {
+   "contacts": 2,
+   "open_deals": 1,
+   "tasks": 0,
+   "notes": 0,
+   "texts_queued": 0
+  },
+  "note": "All names, emails and phone numbers are made up. The 0491 570 numbers are in the range the ACMA reserves for fiction. Never replace them with real numbers."
+ },
+ "enquiries": [
+  {
+   "id": "ENQ-1",
+   "name": "Priya Example",
+   "email_raw": "priya@example.com",
+   "phone_raw": "0491 570 006",
+   "request": "Replace two bathroom taps",
+   "text_consent": "set by input e1_consent",
+   "kind": "new"
+  },
+  {
+   "id": "ENQ-2",
+   "name": "S. Example",
+   "email_raw": "sam.work@example.com",
+   "phone_raw": "+61 491 570 156",
+   "request": "Second quote: fix a leaking outdoor tap",
+   "text_consent": "Yes",
+   "kind": "duplicate by phone only (different email, name written differently)"
+  },
+  {
+   "id": "ENQ-3",
+   "name": "Alex Example",
+   "email_raw": "",
+   "phone_raw": "0491 570 15",
+   "request": "",
+   "text_consent": "No",
+   "kind": "incomplete"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "match_rule",
+   "label": "How the automation looks for an existing customer (example setting, the business chooses)",
+   "type": "choice",
+   "options": [
+    "Email, then phone",
+    "Email only"
+   ],
+   "default": "Email, then phone",
+   "note": "Email only is the weaker setting. It lets ENQ-2 through as a second record for the same person."
+  },
+  {
+   "id": "approval_policy",
+   "label": "Which enquiries wait for a person (example setting)",
+   "type": "choice",
+   "options": [
+    "Merges and exceptions only",
+    "Every enquiry"
+   ],
+   "default": "Merges and exceptions only"
+  },
+  {
+   "id": "decision",
+   "label": "What the person at the approval step does",
+   "type": "choice",
+   "options": [
+    "Approve",
+    "Send back"
+   ],
+   "default": "Approve",
+   "note": "One choice applies to every enquiry that is waiting at the Approval stage. Enquiries not waiting are unaffected."
+  },
+  {
+   "id": "e1_consent",
+   "label": "ENQ-1 ticked 'OK to text me about this enquiry'",
+   "type": "choice",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "default": "Yes",
+   "note": "ENQ-2 always ticked yes. ENQ-3 always did not."
+  }
+ ],
+ "rules": [
+  "R1. Example values the business sets, not industry or legal facts: the two input settings, the six stages, the rule that a record needs a name, a request and at least one valid way to reply. The page must label them as examples.",
+  "R2. Capture: every enquiry is saved as received (raw form) before anything else happens, and gets an id ENQ-1, ENQ-2, ENQ-3 in order. Nothing is rejected at this stage.",
+  "R3. Clean email: trim spaces at both ends and lower-case it. Valid when it matches one or more non-space, non-@ characters, then @, then one or more non-space non-@ characters, then a dot, then one or more non-space non-@ characters (regex ^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$). Empty after trimming is 'missing'; anything else that fails is 'invalid'.",
+  "R4. Clean phone: remove spaces, hyphens and round brackets. If it starts with +61, replace those three characters with 0. Valid when it is then exactly 10 digits and starts with 0 (regex ^0\\d{9}$). A mobile is a valid number starting 04. Empty is 'missing'; anything else that fails is 'invalid (N digits)' where N is the length of the cleaned string.",
+  "R5. Names and requests are only checked for being empty after trimming. Names are never used for matching.",
+  "R6. Match: runs only when the cleaned record has a valid email or a valid phone, otherwise 'skipped'. Rule 'Email only': compare a valid email with each CRM contact's email. Rule 'Email, then phone': do that first, and only if no email matches and the phone is valid, compare the phone with each CRM contact's phone. Contacts are checked in order C1, C2 and the first match wins. The first match records which key matched.",
+  "R7. Exception check: a record is an exception if its name is empty, or its request is empty, or it has neither a valid email nor a valid phone. Reasons are listed in that order and joined with ', '. An exception is never matched into the CRM, even if a match existed.",
+  "R8. Route: exception (R7) first, then 'merge' if R6 found a match, otherwise 'new'.",
+  "R9. Approval: exception and merge always wait for a person. 'new' waits only when approval_policy is 'Every enquiry'. A waiting enquiry shows its proposed action (see log_templates). The decision input then applies to every waiting enquiry: 'Approve' lets the proposal go ahead, 'Send back' changes nothing in the CRM and the enquiry stays on the review list.",
+  "R10. Handover for an approved or non-waiting 'new': create the next contact id (C3, then C4) and the next deal id (D2, then D3) named 'New enquiry'. Queue an acknowledgement text only if the enquiry ticked text consent AND the cleaned phone is a mobile (R4). If consent is not ticked the log says 'no text (no consent ticked)'. If consent is ticked but there is no mobile it says 'no text (no mobile number)'. Consent is checked first.",
+  "R11. Handover for an approved 'merge': add one note to the matched contact and one note to that contact's open deal (notes count rises by 2), create one task for the office (tasks +1), create no contact, no deal and queue no text. A person replies.",
+  "R12. Handover for an approved 'exception': create one task with the raw form attached (tasks +1). No contact, no deal, no text, because there may be no way to reply.",
+  "R13. CRM counts start at contacts 2, open deals 1, tasks 0, notes 0, texts queued 0 and change only through R10 to R12.",
+  "R14. Result check (shown after a run, from the example's own knowledge, not something the automation can see): if a 'new' handover created a contact whose phone equals C1's phone (0491570156), show 'Duplicate created: ENQ-2 is the same person as C1 Sam Example, and the CRM now holds two records for them.' Otherwise show 'No duplicate created.'",
+  "R15. The example sends, saves and requests nothing. 'Queued' and 'created' mean 'would be', shown on screen only. No network call, no form, no storage, no real link.",
+  "R16. The page states no rule about how long to keep records or when consent is needed beyond what is in sources.json. The example shows the line 'Whether your texts need consent depends on what they say. Check the ACMA guidance.'"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "trigger": "A web form, call-capture or booking page submits an enquiry.",
+   "customer_sees": "A thank-you screen.",
+   "staff_see": "The raw enquiry saved in a log with an id.",
+   "failure_path": "The CRM or the automation is down: the raw form still lands in the log or an email inbox, and an error alert goes to a named person (n8n error workflow)."
+  },
+  {
+   "n": 2,
+   "trigger": "Enquiry saved.",
+   "customer_sees": "Nothing.",
+   "staff_see": "Cleaned email and phone, and a list of problems.",
+   "failure_path": "A field cannot be cleaned: it is marked missing or invalid, not guessed."
+  },
+  {
+   "n": 3,
+   "trigger": "Cleaned record has at least one valid key.",
+   "customer_sees": "Nothing.",
+   "staff_see": "Whether the person is already in the CRM, and which key matched.",
+   "failure_path": "No valid key: match check skipped and the record goes to the exception check."
+  },
+  {
+   "n": 4,
+   "trigger": "Match check finished or skipped.",
+   "customer_sees": "Nothing.",
+   "staff_see": "Route: new, possible duplicate, or exception with reasons.",
+   "failure_path": "Reasons are unclear: treat as an exception, never as new."
+  },
+  {
+   "n": 5,
+   "trigger": "Route is merge or exception (or any route, if the business chose that).",
+   "customer_sees": "Nothing yet.",
+   "staff_see": "A proposed action to approve or send back.",
+   "failure_path": "Nobody approves: the item stays on the review list and shows as waiting, it is not processed by default."
+  },
+  {
+   "n": 6,
+   "trigger": "Approved, or no approval needed.",
+   "customer_sees": "An acknowledgement text only for a new enquiry that ticked consent and gave a mobile. Otherwise a person replies.",
+   "staff_see": "A new contact and deal, or a note on the existing contact and open deal, or a task.",
+   "failure_path": "The CRM refuses the write: error alert to the named person and the enquiry stays on the review list."
+  }
+ ],
+ "states": [
+  "captured",
+  "cleaned",
+  "matched",
+  "needs_approval",
+  "handed_over",
+  "held_for_review"
+ ],
+ "log_templates": [
+  "Capture: 'ENQ-{n} captured: web form, {name}.' with the name as submitted.",
+  "Clean: 'Cleaned. Email: {email or missing or invalid}. Phone: {phone or missing or invalid (N digits)}. Request: {present or missing}.'",
+  "Match, skipped: 'Match check skipped: no valid email or phone to match on.'",
+  "Match, hit by email: 'Match check: email matches {id} {name}.'",
+  "Match, hit by phone: 'Match check: phone matches {id} {name} (no email match).'",
+  "Match, miss: 'Match check ({rule lower-cased}): no match.' where rule is 'email only' or 'email, then phone'.",
+  "Route: 'Route: new enquiry.' or 'Route: possible duplicate of {id}.' or 'Route: exception, {reasons}.'",
+  "Approval, not waiting: 'Approval: not required under this setting.'",
+  "Approval, waiting: 'Approval needed: {proposal}.' then 'Decision: approved by the office.' or 'Decision: sent back. Nothing changed in the CRM.' Proposals: new = 'create contact and deal'; merge = 'add this enquiry to {name} as a note and task, no new contact'; exception = 'create a task with the raw form, no contact, no deal'.",
+  "Handover, new: \"Handover: contact {id} {name} created, deal {id} 'New enquiry' opened{, acknowledgement text queued | , no text (no consent ticked) | , no text (no mobile number)}.\"",
+  "Handover, merge: 'Handover: note added to {name} and to open deal D1, task created for the office. No new contact, no text.'",
+  "Handover, exception: 'Handover: task created, raw form attached. No contact, no deal, no text.'",
+  "Held: 'Held: enquiry stays in the review list. Nothing created.'",
+  "Final labels: 'Handed over: new contact and deal' | 'Handed over: merged into {name}' | 'Handed over: task for the office' | 'Held for review'."
+ ],
+ "sample_run": {
+  "business": "Example Home Services",
+  "inputs": {
+   "match_rule": "Email, then phone",
+   "approval_policy": "Merges and exceptions only",
+   "decision": "Approve",
+   "e1_consent": "Yes"
+  },
+  "results": {
+   "ENQ-1": {
+    "route": "new",
+    "approval_needed": false,
+    "final": "Handed over: new contact and deal",
+    "log": [
+     "ENQ-1 captured: web form, Priya Example.",
+     "Cleaned. Email: priya@example.com. Phone: 0491570006. Request: present.",
+     "Match check (email, then phone): no match.",
+     "Route: new enquiry.",
+     "Approval: not required under this setting.",
+     "Handover: contact C3 Priya Example created, deal D2 'New enquiry' opened, acknowledgement text queued."
+    ]
+   },
+   "ENQ-2": {
+    "route": "merge",
+    "approval_needed": true,
+    "final": "Handed over: merged into Sam Example",
+    "log": [
+     "ENQ-2 captured: web form, S. Example.",
+     "Cleaned. Email: sam.work@example.com. Phone: 0491570156. Request: present.",
+     "Match check: phone matches C1 Sam Example (no email match).",
+     "Route: possible duplicate of C1.",
+     "Approval needed: add this enquiry to Sam Example as a note and task, no new contact.",
+     "Decision: approved by the office.",
+     "Handover: note added to Sam Example and to open deal D1, task created for the office. No new contact, no text."
+    ]
+   },
+   "ENQ-3": {
+    "route": "exception",
+    "approval_needed": true,
+    "final": "Handed over: task for the office",
+    "log": [
+     "ENQ-3 captured: web form, Alex Example.",
+     "Cleaned. Email: missing. Phone: invalid (9 digits). Request: missing.",
+     "Match check skipped: no valid email or phone to match on.",
+     "Route: exception, no valid email or phone, request empty.",
+     "Approval needed: create a task with the raw form, no contact, no deal.",
+     "Decision: approved by the office.",
+     "Handover: task created, raw form attached. No contact, no deal, no text."
+    ]
+   }
+  },
+  "crm_after": {
+   "contacts": 3,
+   "open_deals": 2,
+   "tasks": 2,
+   "notes": 2,
+   "texts_queued": 1
+  },
+  "duplicate_created": false,
+  "alternates": {
+   "email_only": "ENQ-2 shows 'Match check (email only): no match.', routes as new, and creates C4 S. Example and deal D3 with a queued text. CRM after: 4 contacts, 3 open deals, 1 task, 0 notes, 2 texts. The result check reports a duplicate.",
+   "send_back": "ENQ-2 and ENQ-3 are held for review. ENQ-1 still hands over because it did not wait. CRM after: 3 contacts, 2 open deals, 0 tasks, 0 notes, 1 text.",
+   "every_enquiry_send_back": "All three are held. CRM unchanged: 2 contacts, 1 open deal, 0 tasks, 0 notes, 0 texts."
+  }
+ },
+ "messages": [
+  {
+   "id": "acknowledgement",
+   "channel": "SMS",
+   "when": "Handover of a new enquiry that ticked text consent and gave a mobile",
+   "text": "Hi {first_name}, Example Home Services here. We have your enquiry: {request}. A person will reply with next steps. Reply STOP to opt out.",
+   "note": "Example wording. The first name is the first word of the name submitted (Priya). The demo shows this message only for ENQ-1 (and for ENQ-2 when it is routed as new)."
+  },
+  {
+   "id": "office_task_merge",
+   "channel": "task",
+   "when": "Merge approved",
+   "text": "Reply to {name}: new enquiry on an existing customer. {request}. Open deal D1 already exists."
+  },
+  {
+   "id": "office_task_exception",
+   "channel": "task",
+   "when": "Exception approved",
+   "text": "Incomplete enquiry, no way to reply. Raw form attached. Decide whether to close it."
+  }
+ ],
+ "message_placeholders": {
+  "first_name": "first word of the submitted name",
+  "request": "the submitted request text, as written",
+  "name": "contact name"
+ },
+ "terminology": {
+  "use": [
+   "enquiry",
+   "contact",
+   "deal",
+   "pipeline",
+   "handover",
+   "approval",
+   "exception",
+   "duplicate",
+   "review list",
+   "task"
+  ],
+  "avoid": [
+   "AI-powered",
+   "seamless",
+   "set and forget",
+   "fully autonomous",
+   "lead scoring engine",
+   "guaranteed"
+  ]
+ },
+ "clean_vectors": {
+  "email": [
+   {
+    "in": "  SAM@Example.com ",
+    "out": "sam@example.com",
+    "status": "valid"
+   },
+   {
+    "in": "sam@example",
+    "out": "sam@example",
+    "status": "invalid"
+   },
+   {
+    "in": "a b@example.com",
+    "out": "a b@example.com",
+    "status": "invalid"
+   },
+   {
+    "in": "   ",
+    "out": "",
+    "status": "missing"
+   }
+  ],
+  "phone": [
+   {
+    "in": "+61 491 570 156",
+    "out": "0491570156",
+    "status": "valid",
+    "mobile": true
+   },
+   {
+    "in": "0491-570-006",
+    "out": "0491570006",
+    "status": "valid",
+    "mobile": true
+   },
+   {
+    "in": "(02) 5550 0100",
+    "out": "0255500100",
+    "status": "valid",
+    "mobile": false
+   },
+   {
+    "in": "+61 2 5550 0100",
+    "out": "0255500100",
+    "status": "valid",
+    "mobile": false
+   },
+   {
+    "in": "0491 570 15",
+    "out": "049157015",
+    "status": "invalid (9 digits)",
+    "mobile": false
+   },
+   {
+    "in": "",
+    "out": "",
+    "status": "missing",
+    "mobile": false
+   }
+  ]
+ },
+ "test_vectors": [
+  {
+   "inputs": {
+    "match_rule": "Email, then phone",
+    "approval_policy": "Merges and exceptions only",
+    "decision": "Approve",
+    "e1_consent": "Yes"
+   },
+   "routes": [
+    "new",
+    "merge",
+    "exception"
+   ],
+   "approval_needed": [
+    false,
+    true,
+    true
+   ],
+   "final": [
+    "Handed over: new contact and deal",
+    "Handed over: merged into Sam Example",
+    "Handed over: task for the office"
+   ],
+   "crm_after": {
+    "contacts": 3,
+    "open_deals": 2,
+    "tasks": 2,
+    "notes": 2,
+    "texts_queued": 1
+   },
+   "duplicate_created": false
+  },
+  {
+   "inputs": {
+    "match_rule": "Email only",
+    "approval_policy": "Merges and exceptions only",
+    "decision": "Approve",
+    "e1_consent": "Yes"
+   },
+   "routes": [
+    "new",
+    "new",
+    "exception"
+   ],
+   "approval_needed": [
+    false,
+    false,
+    true
+   ],
+   "final": [
+    "Handed over: new contact and deal",
+    "Handed over: new contact and deal",
+    "Handed over: task for the office"
+   ],
+   "crm_after": {
+    "contacts": 4,
+    "open_deals": 3,
+    "tasks": 1,
+    "notes": 0,
+    "texts_queued": 2
+   },
+   "duplicate_created": true
+  },
+  {
+   "inputs": {
+    "match_rule": "Email, then phone",
+    "approval_policy": "Every enquiry",
+    "decision": "Approve",
+    "e1_consent": "Yes"
+   },
+   "routes": [
+    "new",
+    "merge",
+    "exception"
+   ],
+   "approval_needed": [
+    true,
+    true,
+    true
+   ],
+   "final": [
+    "Handed over: new contact and deal",
+    "Handed over: merged into Sam Example",
+    "Handed over: task for the office"
+   ],
+   "crm_after": {
+    "contacts": 3,
+    "open_deals": 2,
+    "tasks": 2,
+    "notes": 2,
+    "texts_queued": 1
+   },
+   "duplicate_created": false
+  },
+  {
+   "inputs": {
+    "match_rule": "Email, then phone",
+    "approval_policy": "Merges and exceptions only",
+    "decision": "Send back",
+    "e1_consent": "Yes"
+   },
+   "routes": [
+    "new",
+    "merge",
+    "exception"
+   ],
+   "approval_needed": [
+    false,
+    true,
+    true
+   ],
+   "final": [
+    "Handed over: new contact and deal",
+    "Held for review",
+    "Held for review"
+   ],
+   "crm_after": {
+    "contacts": 3,
+    "open_deals": 2,
+    "tasks": 0,
+    "notes": 0,
+    "texts_queued": 1
+   },
+   "duplicate_created": false
+  },
+  {
+   "inputs": {
+    "match_rule": "Email, then phone",
+    "approval_policy": "Every enquiry",
+    "decision": "Send back",
+    "e1_consent": "Yes"
+   },
+   "routes": [
+    "new",
+    "merge",
+    "exception"
+   ],
+   "approval_needed": [
+    true,
+    true,
+    true
+   ],
+   "final": [
+    "Held for review",
+    "Held for review",
+    "Held for review"
+   ],
+   "crm_after": {
+    "contacts": 2,
+    "open_deals": 1,
+    "tasks": 0,
+    "notes": 0,
+    "texts_queued": 0
+   },
+   "duplicate_created": false
+  },
+  {
+   "inputs": {
+    "match_rule": "Email, then phone",
+    "approval_policy": "Merges and exceptions only",
+    "decision": "Approve",
+    "e1_consent": "No"
+   },
+   "routes": [
+    "new",
+    "merge",
+    "exception"
+   ],
+   "approval_needed": [
+    false,
+    true,
+    true
+   ],
+   "final": [
+    "Handed over: new contact and deal",
+    "Handed over: merged into Sam Example",
+    "Handed over: task for the office"
+   ],
+   "crm_after": {
+    "contacts": 3,
+    "open_deals": 2,
+    "tasks": 2,
+    "notes": 2,
+    "texts_queued": 0
+   },
+   "duplicate_created": false
+  },
+  {
+   "inputs": {
+    "match_rule": "Email only",
+    "approval_policy": "Every enquiry",
+    "decision": "Approve",
+    "e1_consent": "Yes"
+   },
+   "routes": [
+    "new",
+    "new",
+    "exception"
+   ],
+   "approval_needed": [
+    true,
+    true,
+    true
+   ],
+   "final": [
+    "Handed over: new contact and deal",
+    "Handed over: new contact and deal",
+    "Handed over: task for the office"
+   ],
+   "crm_after": {
+    "contacts": 4,
+    "open_deals": 3,
+    "tasks": 1,
+    "notes": 0,
+    "texts_queued": 2
+   },
+   "duplicate_created": true
+  },
+  {
+   "inputs": {
+    "match_rule": "Email only",
+    "approval_policy": "Merges and exceptions only",
+    "decision": "Send back",
+    "e1_consent": "Yes"
+   },
+   "routes": [
+    "new",
+    "new",
+    "exception"
+   ],
+   "approval_needed": [
+    false,
+    false,
+    true
+   ],
+   "final": [
+    "Handed over: new contact and deal",
+    "Handed over: new contact and deal",
+    "Held for review"
+   ],
+   "crm_after": {
+    "contacts": 4,
+    "open_deals": 3,
+    "tasks": 0,
+    "notes": 0,
+    "texts_queued": 2
+   },
+   "duplicate_created": true
+  }
+ ]
+}

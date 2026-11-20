@@ -1,0 +1,152 @@
+[
+  {
+    "sentence": "Website, Google Business Profile setup and management.",
+    "where": "demo",
+    "url": "repo: automation/pages/RULES.md section 2",
+    "supports": "Fixed wording for Rams Driving Academy."
+  },
+  {
+    "sentence": "More than 100 Google reviews.",
+    "where": "demo",
+    "url": "repo: automation/pages/RULES.md section 2",
+    "supports": "Fixed wording for Rams Driving Academy."
+  },
+  {
+    "sentence": "The owner reports about 5 new paying students a month from the website.",
+    "where": "demo",
+    "url": "repo: automation/pages/RULES.md section 2",
+    "supports": "Fixed wording for Rams Driving Academy; students only as the owner's report."
+  },
+  {
+    "sentence": "Visit the live site (Rams Driving Academy)",
+    "where": "demo",
+    "url": "https://ramsdrivingacademy.com/",
+    "supports": "Live site named in RULES.md section 2."
+  },
+  {
+    "sentence": "What we did: a rebrand, a domain move with 301 redirects, and a WhatsApp booking site.",
+    "where": "demo",
+    "url": "repo: automation/pages/RULES.md section 2",
+    "supports": "Fixed wording for Adelaide Confident Driving Academy: rebrand, domain move with 301 redirects, WhatsApp booking site."
+  },
+  {
+    "sentence": "More than 150 clicks and 7,400 impressions from Google Search in the 28 days to 19 November 2026 (Search Console).",
+    "where": "demo",
+    "url": "repo: automation/pages/RULES.md section 2",
+    "supports": "Fixed wording for Adelaide Confident Driving Academy; never as a monthly rate."
+  },
+  {
+    "sentence": "A new name, a new domain and a thirteen page site built around a four-step WhatsApp booking.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "Proof card for Adelaide Confident Driving Academy: 'A new name, a new domain and a thirteen page site built around a four-step WhatsApp booking.'"
+  },
+  {
+    "sentence": "Visit the live site (Adelaide Confident Driving Academy)",
+    "where": "demo",
+    "url": "https://www.adelaideconfidentdriving.com/",
+    "supports": "Live site named in RULES.md section 2."
+  },
+  {
+    "sentence": "A 15 minute call to work out the right first move for your business.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "'How a project runs' list, first item: 'A 15-minute call to work out the right first move for your business.'"
+  },
+  {
+    "sentence": "A fixed price in writing, so there are no surprises.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "'How a project runs' list, second item."
+  },
+  {
+    "sentence": "The build, with weekly walk-throughs so you see it take shape.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "'How a project runs' list, fourth item."
+  },
+  {
+    "sentence": "Launch, with Search Console set up. After launch, hosting and support is $45 a month, or a clean handover if you would rather run it yourself.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "'How a project runs' list, last two items: 'Launch, with Search Console set up and any old pages redirected.' and 'Care after launch: hosting and support for $45 a month, or a clean handover if you would rather run it yourself.'"
+  },
+  {
+    "sentence": "Launch, with Search Console set up and any old pages redirected.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "'How a project runs' list, fifth item."
+  },
+  {
+    "sentence": "SEO, AEO and GEO foundation, bundled with a build (includes redirects from an old site)",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/",
+    "supports": "Section 01: 'Add the SEO, AEO and GEO foundation and we also set up ... redirects from an old site'; price table row 'SEO, AEO and GEO foundation (bundled with a build)  $600'."
+  },
+  {
+    "sentence": "Small business website From $1,250; Business website, 6 to 15 pages $2,400; Logo design $650; Hosting and support $45 a month",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#pricing",
+    "supports": "Price table in section 04, and RULES.md section 2."
+  },
+  {
+    "sentence": "Not registered for GST, so nothing is added on top. You own the site and the domain once it is paid for. No lock-in contract.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#pricing",
+    "supports": "Section 04: 'You own the website and the domain once it is paid for, and there is no lock-in contract.' and FAQ 'Nunik Co. is not registered for GST, so there is no GST added to the prices on this page.'"
+  },
+  {
+    "sentence": "We build this with n8n workflows and GoHighLevel.",
+    "where": "demo",
+    "url": "repo: automation/pages/RULES.md section 2",
+    "supports": "'Automation is built with n8n workflows and GoHighLevel.'"
+  },
+  {
+    "sentence": "Within one working day you have a scoped plan and a fixed price. Take it or leave it.",
+    "where": "demo",
+    "url": "https://nunik.co/book/",
+    "supports": "'On the call' item 03, 'You decide.'"
+  },
+  {
+    "sentence": "The form has six screens: what you need, who you are, your number, the business, the one thing you want fixed, and budget.",
+    "where": "demo",
+    "url": "https://nunik.co/contact/",
+    "supports": "Contact page: 'Six short screens, about a minute.' and the six fieldset legends: 'What do you need a hand with?', 'Who are we talking to?', 'Best number for a quick call?', 'Tell us about the business.', 'What is the one thing you want fixed?', 'Roughly what budget do you have in mind?'"
+  },
+  {
+    "sentence": "Answers are kept on the visitor's own device for 30 days, so coming back on the same device picks up where they stopped.",
+    "where": "demo",
+    "url": "repo: main.js",
+    "supports": "LEAD_STORE_DAYS = 30; restore() reads the saved answers from localStorage and drops them after 30 days. automation/lead-recovery/README.md: 'The resume link only restores answers on the device they used.'"
+  },
+  {
+    "sentence": "Once a valid email address has been entered, leaving the page part-way sends one notice to hello@nunik.co, saying which question the visitor left at. It is sent once per browser session. The visitor is not emailed.",
+    "where": "demo",
+    "url": "repo: main.js",
+    "supports": "pagehide handler returns unless hasEmail() and no LEAD_WEBHOOK_URL; notifyUnfinished() posts to Web3Forms (which delivers to hello@nunik.co per the file comment) with the subject 'Unfinished enquiry from ...' and the status 'left at question N of 6'; a sessionStorage flag limits it to once per session. Nothing in the code emails the visitor."
+  },
+  {
+    "sentence": "We have also built n8n workflows that keep one row per visitor and email people who stop part-way: the first about two and a half minutes after they stop typing, the second a day later, the third three days after that, and never more than three. A completed enquiry stops them.",
+    "where": "demo",
+    "url": "repo: automation/lead-recovery/README.md",
+    "supports": "Workflow B: first email two minutes after last activity (the form reports typing 20 seconds after the last keystroke, so about two and a half minutes), second one day after the first, third three days after the second, fewer than three sent; 'A completed event sets status to complete, which stops every follow-up.'"
+  },
+  {
+    "sentence": "They are not running on this site today: the form's webhook address is empty in the site code.",
+    "where": "demo",
+    "url": "repo: main.js and main.min.js",
+    "supports": "const LEAD_WEBHOOK_URL = \"\"; sendLeadEvent() returns when it is empty. The comment: 'Left empty, an unfinished enquiry is emailed to hello@nunik.co instead.'"
+  },
+  {
+    "sentence": "There is no published automation price.",
+    "where": "demo",
+    "url": "https://nunik.co/locations/canberra/#pricing",
+    "supports": "The price table lists websites, SEO, logo design, hosting and support and an SEO retainer. It has no automation line."
+  },
+  {
+    "sentence": "Tell us what is going on and we will work out the fit.",
+    "where": "demo",
+    "url": "https://nunik.co/contact/",
+    "supports": "Description under the first-screen option 'Not sure yet'."
+  }
+]

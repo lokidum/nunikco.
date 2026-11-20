@@ -1,0 +1,337 @@
+{
+  "slug": "brand",
+  "buyer_decision": "What do I actually get from a brand identity job, and how do I use it afterwards?",
+  "demo_name": "Brand handover kit viewer",
+  "interaction": "inspector that switches between the parts of a real brand kit and shows the usage rule for each",
+  "example_business": "Nunik Co. (the sample kit is the studio's own brand; every usage rule shown is an example rule written for this demo, not a published Nunik Co. guideline)",
+  "actors": [
+    "owner",
+    "team member who needs a flyer, post or card",
+    "designer who built the kit"
+  ],
+  "brand_tokens": {
+    "note": "Real values from the brand tokens in style.css (:root, --brand-*). The demo should read them as CSS variables so the swatches match the site. Fonts are Newsreader (400 and 400 italic) and Inter (400 to 700), already loaded by the site. The wordmark is the inline SVG in the site header (viewBox 180 465 700 145), drawn with currentColor plus two paths filled with the accent colour.",
+    "colours": [
+      {"id": "Teal", "css": "--brand-teal", "hex": "#2D4D4D", "rgb": "45, 77, 77", "role": "Brand ground for headers and sections", "luminance": 0.06401},
+      {"id": "Tan", "css": "--brand-tan", "hex": "#C3875A", "rgb": "195, 135, 90", "role": "Accent: lines, highlights, and large display text on Ink", "luminance": 0.29668},
+      {"id": "Ink", "css": "--brand-ink", "hex": "#141619", "rgb": "20, 22, 25", "role": "Text, and the dark ground", "luminance": 0.00793},
+      {"id": "Bone", "css": "--brand-bone", "hex": "#E1E3E9", "rgb": "225, 227, 233", "role": "Light ground, and text on dark grounds", "luminance": 0.76829},
+      {"id": "Rust", "css": "--brand-rust", "hex": "#B45E45", "rgb": "180, 94, 69", "role": "Accent: the two accent marks in the wordmark, buttons, and large text", "luminance": 0.18138}
+    ]
+  },
+  "inputs": [
+    {
+      "id": "part",
+      "label": "Part of the kit",
+      "type": "choice",
+      "options": ["Logo", "Colour", "Type", "Templates", "Sign-off"],
+      "default": "Colour",
+      "note": "Selects which panel the inspector shows. Rendered as five tabs (a keyboard-operable tab list). The other inputs belong to one panel each and are only shown with it."
+    },
+    {
+      "id": "logo_ground",
+      "label": "Logo placed on",
+      "type": "choice",
+      "options": ["Bone", "Ink", "Teal", "Tan", "Rust"],
+      "default": "Teal",
+      "panel": "Logo",
+      "note": "The colour behind the logo."
+    },
+    {
+      "id": "logo_width_px",
+      "label": "Logo width in pixels (screen)",
+      "type": "number",
+      "default": 240,
+      "min": 1,
+      "max": 2000,
+      "step": 1,
+      "panel": "Logo",
+      "note": "Whole numbers only. Anything that is empty, not a whole number, below 1 or above 2000 is invalid (see R3)."
+    },
+    {
+      "id": "text_colour",
+      "label": "Text colour",
+      "type": "choice",
+      "options": ["Teal", "Tan", "Ink", "Bone", "Rust"],
+      "default": "Rust",
+      "panel": "Colour"
+    },
+    {
+      "id": "background_colour",
+      "label": "Background colour",
+      "type": "choice",
+      "options": ["Teal", "Tan", "Ink", "Bone", "Rust"],
+      "default": "Bone",
+      "panel": "Colour"
+    },
+    {
+      "id": "text_size",
+      "label": "Text size",
+      "type": "choice",
+      "options": ["Body text", "Large text (18 pt, or 14 pt bold, and up)"],
+      "default": "Body text",
+      "panel": "Colour",
+      "note": "Chooses the threshold in R5."
+    },
+    {
+      "id": "type_role",
+      "label": "Where the text is used",
+      "type": "choice",
+      "options": ["Headline", "Headline emphasis", "Subheading", "Body", "Label"],
+      "default": "Body",
+      "panel": "Type"
+    },
+    {
+      "id": "type_px",
+      "label": "Size in pixels (screen)",
+      "type": "number",
+      "default": 16,
+      "min": 1,
+      "max": 200,
+      "step": 1,
+      "panel": "Type",
+      "note": "Whole numbers only. Empty, not a whole number, below 1 or above 200 is invalid (see R9)."
+    },
+    {
+      "id": "template",
+      "label": "Template",
+      "type": "choice",
+      "options": ["Flyer", "Business card", "Social post"],
+      "default": "Flyer",
+      "panel": "Templates"
+    },
+    {
+      "id": "edit",
+      "label": "What a team member wants to change",
+      "type": "choice",
+      "options": ["Change the wording", "Swap the photo", "Change the background colour", "Change the font", "Move or resize the logo"],
+      "default": "Change the font",
+      "panel": "Templates"
+    },
+    {
+      "id": "received",
+      "label": "Items received at handover",
+      "type": "multi",
+      "options": [
+        {"id": "logo_files", "label": "Logo files: primary and secondary marks", "short": "Logo files"},
+        {"id": "colour_palette", "label": "Colour palette with hex, RGB, CMYK and Pantone values", "short": "Colour palette"},
+        {"id": "type_system", "label": "Typography system with weights and pairing rules", "short": "Typography system"},
+        {"id": "icons_graphics", "label": "Icon library and graphic templates", "short": "Icons and graphic templates"},
+        {"id": "templates", "label": "Editable marketing templates", "short": "Editable marketing templates"},
+        {"id": "social", "label": "Social templates and grid", "short": "Social templates and grid"},
+        {"id": "guidelines", "label": "Brand usage guidelines as a single PDF", "short": "Usage guidelines"},
+        {"id": "ownership", "label": "Written confirmation of who owns the final artwork", "short": "Ownership in writing"}
+      ],
+      "default": ["logo_files", "colour_palette", "type_system", "icons_graphics", "templates", "social", "guidelines"],
+      "panel": "Sign-off",
+      "note": "Rendered as eight checkboxes in the order shown. The default has everything ticked except ownership."
+    }
+  ],
+  "rules": [
+    "R1. Everything in this example is a rule written for the demo. The colours, typefaces and wordmark are Nunik Co.'s real ones. The usage rules (versions, minimum sizes, clear space, size limits, what is locked) are example values a business would set for itself. The page must label them as examples.",
+    "R2. LOGO versions by ground. Bone: 'Primary', wordmark Ink, accent marks Rust. Ink: 'Reversed', wordmark Bone, accent marks Rust. Teal: 'Reversed on teal', wordmark Bone, accent marks Tan (Rust on Teal is below 3:1, Tan on Teal is above it). Tan: 'Single colour Ink', wordmark and accent marks both Ink. Rust: 'Single colour Ink', wordmark and accent marks both Ink (Ink on Rust is 3.99:1, Bone on Rust is 3.53:1, so Ink is the higher of the two). Shown as 'Wordmark contrast' (wordmark colour against ground) and, where the accent colour differs from the wordmark colour, 'Accent contrast' (accent colour against ground). Both are worked out by R4 and displayed by R6.",
+    "R3. LOGO size. Valid width: a whole number from 1 to 2000. Invalid input shows only the message 'Enter a whole number from 1 to 2000' and no other logo result. Minimum width (example): 96 px. Width below 96 shows 'Too small: below 96 px wide. Do not use the logo at this size; write Nunik Co. in Inter 600 instead.' and no clear space. Width 96 or more is allowed. Clear space (example): 15% of the logo width on every side, rounded up to a whole pixel, worked out with integers as ceil(width x 15 / 100). Shown only when the width is valid and at least 96.",
+    "R4. CONTRAST RATIO (the WCAG 2.2 definition). For each colour take its relative luminance L as given in brand_tokens (already worked out from the hex values: each 8-bit channel divided by 255, then linearised with c / 12.92 if c is 0.04045 or less, otherwise ((c + 0.055) / 1.055) ^ 2.4, then 0.2126 R + 0.7152 G + 0.0722 B). Ratio = (L_lighter + 0.05) / (L_darker + 0.05). The ratio is symmetric: text on background and background on text are the same number. Two identical colours give exactly 1.",
+    "R5. COLOUR check. Compare the unrounded ratio with the threshold: 4.5 for 'Body text', 3 for 'Large text (18 pt, or 14 pt bold, and up)'. At or above the threshold: 'Allowed'. Below it: 'Not allowed'. WCAG says computed ratios are not rounded, so 4.499 fails 4.5. Pairing of a colour with itself is always 'Not allowed' and the message says 'Same colour: no contrast'.",
+    "R6. DISPLAY of a ratio: truncate (never round) to two decimals, written like 3.53:1. Example: Teal and Ink is 1.9682 and shows 1.96:1. Use the unrounded value for every pass or fail decision.",
+    "R7. COLOUR roles (example). Show the role from brand_tokens for the text colour and for the background colour. Also show hex and RGB for both. A real kit also lists CMYK and Pantone; the example shows only hex and RGB and says so.",
+    "R8. TYPE roles (example values). Headline: Newsreader 400, sentence case, line height 1.1, minimum 28 px. Headline emphasis: Newsreader italic 400, one phrase per headline, line height 1.1, minimum 28 px. Subheading: Inter 600, line height 1.3, minimum 20 px. Body: Inter 400, line height 1.6, minimum 16 px. Label: Inter 600, uppercase, letter spacing 0.08 em, line height 1.4, minimum 12 px.",
+    "R9. TYPE size check. Valid size: a whole number from 1 to 200. Invalid input shows only 'Enter a whole number from 1 to 200'. Size at or above the role's minimum: 'OK for screen'. Below it: 'Below the minimum of N px for this role'. Line height in whole pixels, shown only when the size is valid: floor((size x line_height_hundredths + 50) / 100), with line_height_hundredths 110 for Headline, 110 for Headline emphasis, 130 for Subheading, 160 for Body and 140 for Label. The line height is shown even when the size is below the minimum.",
+    "R10. TEMPLATES (example rules). Wording limit for the main line: Flyer 60 characters, Business card 30 characters (name line), Social post 50 characters. Verdicts by edit: 'Change the wording' is 'Allowed within limits' (keep the main line to the limit for that template or fewer). 'Swap the photo' is 'Allowed within limits' (one photo, cropped to the frame the template gives you), except on Business card, which has no photo area: 'Not in this template'. 'Change the background colour' is 'Allowed within limits' (one of the five palette colours, then run the colour check for the text on top). 'Change the font' is 'Locked' (templates use Newsreader and Inter only; ask for a change in a brief). 'Move or resize the logo' is 'Locked' (the template fixes the logo version, size and clear space; ask for a change in a brief).",
+    "R11. SIGN-OFF. Count the received items against the eight in the input. All eight ticked: 'Ready to sign off: all 8 items received.' Otherwise: 'Not ready to sign off: N missing: ' followed by the short names of the missing items in list order, separated by semicolons and a space, ending with a full stop. N is the number missing. The order of ticking does not matter.",
+    "R12. The example sends, saves and requests nothing. No file is generated or downloaded; 'ask for a change in a brief' is plain text and not a link. Nothing here is a claim about what Nunik Co. will or will not agree to in a contract.",
+    "R13. Facts stated on the page and in the example and sourced in sources.json: WCAG 2.2 thresholds (4.5:1 normal text, 3:1 large text, large text means 18 point or 14 point bold, ratios not rounded), the contrast formula, and the rule that a commissioned designer owns copyright unless it is assigned in writing and signed. All other numbers in R2, R3, R8, R10 are example values."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "A team member needs something new: a flyer, a post, a card.",
+      "customer_sees": "Nothing yet.",
+      "staff_see": "They open the template folder from the kit rather than a blank page.",
+      "failure_path": "No template fits: go to step 6 before anyone improvises."
+    },
+    {
+      "n": 2,
+      "trigger": "Template chosen.",
+      "customer_sees": "Nothing yet.",
+      "staff_see": "The guidelines say which parts of that template are editable, which are limited and which are locked.",
+      "failure_path": "The change wanted is locked (font, logo position): do not work around it, go to step 6."
+    },
+    {
+      "n": 3,
+      "trigger": "Wording written.",
+      "customer_sees": "Nothing yet.",
+      "staff_see": "Main line checked against the character limit for that template.",
+      "failure_path": "Over the limit: shorten the line instead of shrinking the type below its minimum."
+    },
+    {
+      "n": 4,
+      "trigger": "Colours chosen for text and background.",
+      "customer_sees": "Nothing yet.",
+      "staff_see": "Each text and background pair run through a contrast check, with body text and large text checked separately.",
+      "failure_path": "Pair fails for the size used: change the text colour, the background or the size, not the check."
+    },
+    {
+      "n": 5,
+      "trigger": "Draft finished.",
+      "customer_sees": "The finished piece after one named person has approved it.",
+      "staff_see": "Exported files saved in the shared folder under the naming pattern the guidelines set; the approver checks logo version, clear space and sizes.",
+      "failure_path": "Approver is away: the piece waits. It does not go out unchecked."
+    },
+    {
+      "n": 6,
+      "trigger": "The kit does not cover the request.",
+      "customer_sees": "Nothing until it is solved.",
+      "staff_see": "A short written request to the designer: what is needed, where it will be used, what was tried.",
+      "failure_path": "No answer: the request is chased once, then the owner decides. When answered, the new rule is added to the guidelines so the next person does not ask."
+    }
+  ],
+  "states": ["requested", "drafted", "checked", "approved", "published", "needs_brief"],
+  "state_changes": {
+    "requested": "A team member has a need and has opened a template",
+    "drafted": "Wording, photo and colours are in",
+    "checked": "Limits and contrast pairs pass",
+    "approved": "The named approver has signed it off",
+    "published": "Exported, saved and sent out",
+    "needs_brief": "The kit does not cover the request"
+  },
+  "sample_run": {
+    "business": "Nunik Co. sample kit",
+    "note": "The static example shows all five panels with these values. Everything shown is worked out from the rules above.",
+    "default_part": "Colour",
+    "by_part": {
+      "Logo": {
+        "inputs": {"logo_ground": "Teal", "logo_width_px": 240},
+        "results": {
+          "version": "Reversed on teal",
+          "wordmark_colour": "Bone",
+          "wordmark_contrast": "7.17:1",
+          "accent_colour": "Tan",
+          "accent_contrast": "3.04:1",
+          "width_status": "Allowed",
+          "clear_space_px": 36
+        },
+        "alternates": {
+          "width_95_on_rust": "Single colour Ink, wordmark contrast 3.99:1, 'Too small: below 96 px wide. Do not use the logo at this size; write Nunik Co. in Inter 600 instead.'",
+          "width_blank": "Enter a whole number from 1 to 2000"
+        }
+      },
+      "Colour": {
+        "inputs": {"text_colour": "Rust", "background_colour": "Bone", "text_size": "Body text"},
+        "results": {
+          "ratio": "3.53:1",
+          "threshold": "4.5:1",
+          "verdict": "Not allowed",
+          "role_text": "Accent: the two accent marks in the wordmark, buttons, and large text",
+          "role_background": "Light ground, and text on dark grounds"
+        },
+        "alternates": {
+          "same_pair_large_text": "3.53:1 against 3:1, Allowed",
+          "ink_on_bone_body": "14.12:1 against 4.5:1, Allowed"
+        }
+      },
+      "Type": {
+        "inputs": {"type_role": "Body", "type_px": 16},
+        "results": {
+          "font": "Inter 400",
+          "case": "Sentence case",
+          "line_height": "1.6, 26 px at 16 px",
+          "minimum_px": 16,
+          "status": "OK for screen"
+        },
+        "alternates": {
+          "body_15": "Below the minimum of 16 px for this role, line height 24 px"
+        }
+      },
+      "Templates": {
+        "inputs": {"template": "Flyer", "edit": "Change the font"},
+        "results": {
+          "verdict": "Locked",
+          "rule": "Templates use Newsreader and Inter only. Ask for a change in a brief."
+        },
+        "alternates": {
+          "flyer_wording": "Allowed within limits: keep the main line to 60 characters or fewer",
+          "card_photo": "Not in this template"
+        }
+      },
+      "Sign-off": {
+        "inputs": {"received": "all except ownership"},
+        "results": {
+          "count_missing": 1,
+          "message": "Not ready to sign off: 1 missing: Ownership in writing."
+        },
+        "alternates": {
+          "all_ticked": "Ready to sign off: all 8 items received."
+        }
+      }
+    }
+  },
+  "test_vectors": [
+    {"name": "logo on bone", "part": "Logo", "inputs": {"logo_ground": "Bone", "logo_width_px": 240}, "expect": {"version": "Primary", "wordmark_colour": "Ink", "wordmark_contrast": "14.12:1", "accent_colour": "Rust", "accent_contrast": "3.53:1", "width_ok": true, "clear_space_px": 36}},
+    {"name": "logo on teal at the minimum width", "part": "Logo", "inputs": {"logo_ground": "Teal", "logo_width_px": 96}, "expect": {"version": "Reversed on teal", "wordmark_colour": "Bone", "wordmark_contrast": "7.17:1", "accent_colour": "Tan", "accent_contrast": "3.04:1", "width_ok": true, "clear_space_px": 15}},
+    {"name": "logo on rust, one pixel under the minimum", "part": "Logo", "inputs": {"logo_ground": "Rust", "logo_width_px": 95}, "expect": {"version": "Single colour Ink", "wordmark_colour": "Ink", "wordmark_contrast": "3.99:1", "accent_colour": "Ink", "accent_contrast": null, "width_ok": false, "clear_space_px": null, "message": "Too small: below 96 px wide. Do not use the logo at this size; write Nunik Co. in Inter 600 instead."}},
+    {"name": "logo on ink, width that rounds clear space up", "part": "Logo", "inputs": {"logo_ground": "Ink", "logo_width_px": 241}, "expect": {"version": "Reversed", "wordmark_colour": "Bone", "wordmark_contrast": "14.12:1", "accent_colour": "Rust", "accent_contrast": "3.99:1", "width_ok": true, "clear_space_px": 37}},
+    {"name": "logo on tan", "part": "Logo", "inputs": {"logo_ground": "Tan", "logo_width_px": 200}, "expect": {"version": "Single colour Ink", "wordmark_colour": "Ink", "wordmark_contrast": "5.98:1", "accent_colour": "Ink", "accent_contrast": null, "width_ok": true, "clear_space_px": 30}},
+    {"name": "logo width invalid (blank, 0, 2001, 240.5, text)", "part": "Logo", "inputs": {"logo_ground": "Bone", "logo_width_px": ["", 0, 2001, 240.5, "abc"]}, "expect": {"message": "Enter a whole number from 1 to 2000", "other_results": "none"}},
+    {"name": "rust text on bone, body text", "part": "Colour", "inputs": {"text_colour": "Rust", "background_colour": "Bone", "text_size": "Body text"}, "expect": {"ratio": "3.53:1", "verdict": "Not allowed"}},
+    {"name": "rust text on bone, large text", "part": "Colour", "inputs": {"text_colour": "Rust", "background_colour": "Bone", "text_size": "Large text (18 pt, or 14 pt bold, and up)"}, "expect": {"ratio": "3.53:1", "verdict": "Allowed"}},
+    {"name": "tan on teal, large text (just above 3)", "part": "Colour", "inputs": {"text_colour": "Tan", "background_colour": "Teal", "text_size": "Large text (18 pt, or 14 pt bold, and up)"}, "expect": {"ratio": "3.04:1", "verdict": "Allowed"}},
+    {"name": "tan on teal, body text", "part": "Colour", "inputs": {"text_colour": "Tan", "background_colour": "Teal", "text_size": "Body text"}, "expect": {"ratio": "3.04:1", "verdict": "Not allowed"}},
+    {"name": "teal on ink, shown truncated not rounded", "part": "Colour", "inputs": {"text_colour": "Teal", "background_colour": "Ink", "text_size": "Large text (18 pt, or 14 pt bold, and up)"}, "expect": {"ratio": "1.96:1", "verdict": "Not allowed"}},
+    {"name": "bone text on rust, swapped order gives the same ratio", "part": "Colour", "inputs": {"text_colour": "Bone", "background_colour": "Rust", "text_size": "Large text (18 pt, or 14 pt bold, and up)"}, "expect": {"ratio": "3.53:1", "verdict": "Allowed"}},
+    {"name": "tan on ink, body text", "part": "Colour", "inputs": {"text_colour": "Tan", "background_colour": "Ink", "text_size": "Body text"}, "expect": {"ratio": "5.98:1", "verdict": "Allowed"}},
+    {"name": "same colour", "part": "Colour", "inputs": {"text_colour": "Ink", "background_colour": "Ink", "text_size": "Body text"}, "expect": {"ratio": "1.00:1", "verdict": "Not allowed", "message": "Same colour: no contrast"}},
+    {"name": "body at the minimum", "part": "Type", "inputs": {"type_role": "Body", "type_px": 16}, "expect": {"font": "Inter 400", "status": "OK for screen", "line_height_px": 26}},
+    {"name": "body one under the minimum", "part": "Type", "inputs": {"type_role": "Body", "type_px": 15}, "expect": {"status": "Below the minimum of 16 px for this role", "line_height_px": 24}},
+    {"name": "headline 40", "part": "Type", "inputs": {"type_role": "Headline", "type_px": 40}, "expect": {"font": "Newsreader 400", "status": "OK for screen", "line_height_px": 44}},
+    {"name": "headline emphasis at the minimum", "part": "Type", "inputs": {"type_role": "Headline emphasis", "type_px": 28}, "expect": {"font": "Newsreader italic 400", "status": "OK for screen", "line_height_px": 31}},
+    {"name": "label at and below the minimum", "part": "Type", "inputs": {"type_role": "Label", "type_px": [12, 11]}, "expect": [{"status": "OK for screen", "line_height_px": 17}, {"status": "Below the minimum of 12 px for this role", "line_height_px": 15}]},
+    {"name": "type size invalid (blank, 0, 201, 16.5)", "part": "Type", "inputs": {"type_role": "Body", "type_px": ["", 0, 201, 16.5]}, "expect": {"message": "Enter a whole number from 1 to 200", "other_results": "none"}},
+    {"name": "flyer wording", "part": "Templates", "inputs": {"template": "Flyer", "edit": "Change the wording"}, "expect": {"verdict": "Allowed within limits", "limit_characters": 60}},
+    {"name": "business card photo", "part": "Templates", "inputs": {"template": "Business card", "edit": "Swap the photo"}, "expect": {"verdict": "Not in this template"}},
+    {"name": "social post font", "part": "Templates", "inputs": {"template": "Social post", "edit": "Change the font"}, "expect": {"verdict": "Locked"}},
+    {"name": "business card wording limit", "part": "Templates", "inputs": {"template": "Business card", "edit": "Change the wording"}, "expect": {"verdict": "Allowed within limits", "limit_characters": 30}},
+    {"name": "social post logo", "part": "Templates", "inputs": {"template": "Social post", "edit": "Move or resize the logo"}, "expect": {"verdict": "Locked"}},
+    {"name": "social post background", "part": "Templates", "inputs": {"template": "Social post", "edit": "Change the background colour"}, "expect": {"verdict": "Allowed within limits"}},
+    {"name": "sign-off all eight", "part": "Sign-off", "inputs": {"received": "all eight"}, "expect": {"message": "Ready to sign off: all 8 items received."}},
+    {"name": "sign-off ownership missing", "part": "Sign-off", "inputs": {"received": "all except ownership"}, "expect": {"message": "Not ready to sign off: 1 missing: Ownership in writing."}},
+    {"name": "sign-off two missing, order fixed by list", "part": "Sign-off", "inputs": {"received": "all except type_system and templates, ticked in any order"}, "expect": {"message": "Not ready to sign off: 2 missing: Typography system; Editable marketing templates."}},
+    {"name": "sign-off nothing ticked", "part": "Sign-off", "inputs": {"received": "none"}, "expect": {"message": "Not ready to sign off: 8 missing: Logo files; Colour palette; Typography system; Icons and graphic templates; Editable marketing templates; Social templates and grid; Usage guidelines; Ownership in writing."}}
+  ],
+  "messages": [
+    {"id": "logo_use", "channel": "On screen", "when": "Logo panel, width valid", "text": "Use the {version} logo on {ground}. Wordmark {wordmark_colour}, {wordmark_contrast}. Accent marks {accent_colour}, {accent_contrast}."},
+    {"id": "logo_use_single", "channel": "On screen", "when": "Logo panel, ground is Tan or Rust (single colour)", "text": "Use the {version} logo on {ground}. Wordmark and accent marks both {wordmark_colour}, {wordmark_contrast}."},
+    {"id": "logo_clear", "channel": "On screen", "when": "Logo panel, width 96 or more", "text": "Clear space: {clear_space_px} px on every side (15% of the width, rounded up). Example rule."},
+    {"id": "logo_small", "channel": "On screen", "when": "Logo panel, width 1 to 95", "text": "Too small: below 96 px wide. Do not use the logo at this size; write Nunik Co. in Inter 600 instead."},
+    {"id": "logo_invalid", "channel": "On screen", "when": "Logo panel, width invalid", "text": "Enter a whole number from 1 to 2000"},
+    {"id": "colour_result", "channel": "On screen", "when": "Colour panel, different colours", "text": "{text_colour} on {background_colour}: {ratio}. {size_label} needs {threshold}. {verdict}."},
+    {"id": "colour_same", "channel": "On screen", "when": "Colour panel, same colour chosen twice", "text": "Same colour: no contrast. 1.00:1. Not allowed."},
+    {"id": "type_result", "channel": "On screen", "when": "Type panel, size valid", "text": "{role}: {font}. Line height {line_height_px} px at {type_px} px. {status}."},
+    {"id": "type_invalid", "channel": "On screen", "when": "Type panel, size invalid", "text": "Enter a whole number from 1 to 200"},
+    {"id": "template_result", "channel": "On screen", "when": "Templates panel", "text": "{edit} on a {template}: {verdict}. {rule}"},
+    {"id": "signoff_ready", "channel": "On screen", "when": "Sign-off panel, all eight ticked", "text": "Ready to sign off: all 8 items received."},
+    {"id": "signoff_missing", "channel": "On screen", "when": "Sign-off panel, any missing", "text": "Not ready to sign off: {n} missing: {names}."}
+  ],
+  "terminology": {
+    "use": [
+      "brand kit",
+      "Tech Pack",
+      "handover",
+      "wordmark",
+      "palette",
+      "contrast ratio",
+      "template",
+      "usage guidelines",
+      "clear space",
+      "sign-off"
+    ],
+    "avoid": [
+      "brand synergy",
+      "visual storytelling",
+      "elevate your brand",
+      "pixel-perfect",
+      "guaranteed",
+      "award-winning"
+    ]
+  }
+}

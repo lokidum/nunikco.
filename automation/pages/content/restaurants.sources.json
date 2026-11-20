@@ -1,0 +1,26 @@
+[
+  {
+    "sentence": "Google Business Profile takes a single menu link, and booking links such as reservations.",
+    "where": "body",
+    "url": "https://support.google.com/business/answer/6218037?hl=en",
+    "supports": "Google Business Profile Help, Manage your local business links: you can add a single link that helps customers check a menu; links to make a reservation go in a category that takes up to 10 links."
+  },
+  {
+    "sentence": "If you have more than one reservation link, you can mark one as preferred.",
+    "where": "body",
+    "url": "https://support.google.com/business/answer/6218037?hl=en",
+    "supports": "The same help page describes setting a preferred link at the top of a category's links as Business preferred."
+  },
+  {
+    "sentence": "Food that is not in packaging or does not need a label: the allergen information must be displayed with the food or can be requested from the supplier.",
+    "where": "body",
+    "url": "https://www.foodstandards.gov.au/consumer/foodallergies/allergen-labelling",
+    "supports": "FSANZ allergen labelling page: if the food is not in packaging or does not need to have a label, the information must be displayed with the food or can be requested from the supplier, for example by asking about allergens in food prepared and sold from a takeaway shop."
+  },
+  {
+    "sentence": "How that applies to your venue is a matter for your state or territory food authority.",
+    "where": "body",
+    "url": "https://www.health.wa.gov.au/Articles/F_I/Food-allergen-declarations",
+    "supports": "WA Health explains allergen declaration rules for unpackaged food under the Food Standards Code as an example of a state authority applying the national code; the page does not address restaurant sales to diners directly, so the page sends owners to their own authority."
+  }
+]

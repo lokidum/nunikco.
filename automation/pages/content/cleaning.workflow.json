@@ -1,0 +1,743 @@
+{
+  "slug": "cleaning",
+  "buyer_decision": "What do I need to ask so I can quote a clean without a site visit?",
+  "demo_name": "Recurring-clean scope builder",
+  "interaction": "multi-part scope builder that outputs a copyable quote-ready brief",
+  "example_business": "Example Cleaning Co.",
+  "actors": [
+    "customer",
+    "office",
+    "cleaner",
+    "agent, building manager or property manager (end of lease and commercial only)"
+  ],
+  "inputs": [
+    {
+      "id": "service",
+      "label": "Type of clean",
+      "type": "choice",
+      "options": [
+        "Regular home clean",
+        "End of lease clean",
+        "Commercial clean"
+      ],
+      "default": "Regular home clean",
+      "note": "Decides which other inputs apply and which choices they offer. Changing it resets frequency to that service's default and drops add-ons the new service does not offer."
+    },
+    {
+      "id": "bedrooms",
+      "label": "Bedrooms",
+      "type": "choice",
+      "options": [
+        "Studio",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5 or more"
+      ],
+      "default": "3",
+      "applies_to": [
+        "Regular home clean",
+        "End of lease clean"
+      ],
+      "note": "'5 or more' is the top option."
+    },
+    {
+      "id": "bathrooms",
+      "label": "Bathrooms",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4 or more"
+      ],
+      "default": "2",
+      "applies_to": [
+        "Regular home clean",
+        "End of lease clean"
+      ],
+      "note": "'4 or more' is the top option."
+    },
+    {
+      "id": "storeys",
+      "label": "Storeys",
+      "type": "choice",
+      "options": [
+        "One storey",
+        "Two storeys",
+        "Three or more storeys"
+      ],
+      "default": "Two storeys",
+      "applies_to": [
+        "Regular home clean",
+        "End of lease clean"
+      ]
+    },
+    {
+      "id": "area",
+      "label": "Floor area",
+      "type": "choice",
+      "options": [
+        "Under 100 square metres",
+        "100 to 300 square metres",
+        "300 to 1000 square metres",
+        "Over 1000 square metres"
+      ],
+      "default": "100 to 300 square metres",
+      "applies_to": [
+        "Commercial clean"
+      ]
+    },
+    {
+      "id": "toilets",
+      "label": "Toilets",
+      "type": "choice",
+      "options": [
+        "1 to 2",
+        "3 to 5",
+        "6 or more"
+      ],
+      "default": "3 to 5",
+      "applies_to": [
+        "Commercial clean"
+      ]
+    },
+    {
+      "id": "frequency",
+      "label": "How often",
+      "type": "choice",
+      "options_by_service": {
+        "Regular home clean": [
+          "Weekly",
+          "Fortnightly",
+          "Every 4 weeks"
+        ],
+        "End of lease clean": [
+          "One-off"
+        ],
+        "Commercial clean": [
+          "Five nights a week",
+          "Three nights a week",
+          "Weekly"
+        ]
+      },
+      "default_by_service": {
+        "Regular home clean": "Fortnightly",
+        "End of lease clean": "One-off",
+        "Commercial clean": "Three nights a week"
+      }
+    },
+    {
+      "id": "key",
+      "label": "How the team gets in",
+      "type": "choice",
+      "options": [
+        "Someone on site",
+        "Lockbox or hidden key",
+        "Key with agent or building manager",
+        "Key supplied to us"
+      ],
+      "default": "Lockbox or hidden key"
+    },
+    {
+      "id": "alarm",
+      "label": "Alarm",
+      "type": "choice",
+      "options": [
+        "No alarm",
+        "Alarm, customer disarms",
+        "Alarm, code supplied to us"
+      ],
+      "default": "Alarm, code supplied to us"
+    },
+    {
+      "id": "pets",
+      "label": "Pets",
+      "type": "choice",
+      "options": [
+        "No pets",
+        "Dog",
+        "Cat",
+        "Other animal"
+      ],
+      "default": "Dog",
+      "applies_to": [
+        "Regular home clean",
+        "End of lease clean"
+      ],
+      "note": "Not shown for Commercial clean, where it is always 'No pets' and omitted from the brief."
+    },
+    {
+      "id": "parking",
+      "label": "Parking",
+      "type": "choice",
+      "options": [
+        "Driveway or on-site",
+        "Street, unrestricted",
+        "Street, time-limited or permit",
+        "Paid or building visitor parking"
+      ],
+      "default": "Street, time-limited or permit"
+    },
+    {
+      "id": "addons",
+      "label": "Add-ons",
+      "type": "multi-choice",
+      "options_by_service": {
+        "Regular home clean": [
+          "Inside oven",
+          "Inside fridge",
+          "Interior windows",
+          "Inside cupboards"
+        ],
+        "End of lease clean": [
+          "Inside oven",
+          "Interior windows",
+          "Carpet steam clean",
+          "Blinds",
+          "Garage or shed"
+        ],
+        "Commercial clean": [
+          "Kitchenette deep clean",
+          "Interior windows",
+          "Carpet steam clean",
+          "Waste and recycling bins"
+        ]
+      },
+      "default": [
+        "Inside oven",
+        "Inside fridge"
+      ],
+      "note": "Any number, including none. Shown and listed in the order of the service's option list, not the order they were ticked."
+    },
+    {
+      "id": "state",
+      "label": "State of the rental",
+      "type": "choice",
+      "options": [
+        "Queensland",
+        "Victoria",
+        "NSW",
+        "Another state or territory"
+      ],
+      "default": "Victoria",
+      "applies_to": [
+        "End of lease clean"
+      ],
+      "note": "Only for End of lease clean. Chooses which sourced state line appears in the questions."
+    }
+  ],
+  "rules": [
+    "R1. Interaction: a multi-part scope builder. The visitor works through five parts in this order: Job (type of clean, size), Frequency, Access (key, alarm, pets, parking), Add-ons, and for End of lease clean also State. Every change re-draws one written brief with a Copy button. The brief is the output; nothing else is produced.",
+    "R2. Choices depend on the type of clean. Frequency: Regular home clean offers Weekly, Fortnightly, Every 4 weeks (default Fortnightly). End of lease clean offers One-off only (default One-off). Commercial clean offers Five nights a week, Three nights a week, Weekly (default Three nights a week). These are example choices, the business sets its own.",
+    "R3. Size inputs: Regular home and End of lease use bedrooms, bathrooms and storeys. Commercial uses floor area and toilets. Inputs that do not apply to the chosen type are hidden and ignored. Pets is hidden for Commercial and treated as 'No pets'. State is hidden unless the type is End of lease. An input value not in its option list is replaced by the default (state defaults to 'Another state or territory', bedrooms to '2', bathrooms to '1', storeys to 'One storey', area to 'Under 100 square metres', toilets to '1 to 2', key to 'Someone on site', alarm to 'No alarm', pets to 'No pets', parking to 'Driveway or on-site').",
+    "R4. Add-ons by type: Regular home: Inside oven, Inside fridge, Interior windows, Inside cupboards. End of lease: Inside oven, Interior windows, Carpet steam clean, Blinds, Garage or shed. Commercial: Kitchenette deep clean, Interior windows, Carpet steam clean, Waste and recycling bins. A chosen add-on the type does not offer is dropped. Add-ons print in the type's list order, separated by ', ', or 'None'.",
+    "R5. Size line. Regular home and End of lease: '<bedrooms>, <bathrooms>, <storeys in lower case>'. Bedrooms print as 'Studio', '1 bedroom', '2 bedrooms', '3 bedrooms', '4 bedrooms' or '5 or more bedrooms'. Bathrooms print '1 bathroom', '2 bathrooms', '3 bathrooms' or '4 or more bathrooms'. Commercial: '<floor area>, <toilets> toilets'.",
+    "R6. Status (three values, example limits the business sets). 'Photos or visit first' when bedrooms is '5 or more', or bathrooms is '4 or more', or floor area is 'Over 1000 square metres'. Otherwise 'Quote after answers' when at least one question is listed. Otherwise 'Ready to quote'. Status never contains a price or a time estimate.",
+    "R7. Questions are listed in this fixed order, each only when its condition holds, numbered from 1 with no gaps. (a) Key: one question for Lockbox or hidden key, Key with agent or building manager, or Key supplied to us; none for Someone on site. (b) Alarm: if alarm is 'Alarm, customer disarms' and key is not 'Someone on site', the disarm question; if alarm is 'Alarm, code supplied to us', the code question; 'No alarm' and 'customer disarms' with someone on site give none. (c) Pets: one question each for Dog, Cat, Other animal. (d) Parking: one question for 'Street, time-limited or permit' and for 'Paid or building visitor parking'; none for the other two. (e) Size: if the status trigger in R6 is met, the photos question (home types) or floor plan and site visit question (Commercial); then, for homes with 'Three or more storeys', the height question. (f) Add-ons: if any add-on is chosen and the type is not End of lease, the every-visit-or-once question; if the type is Commercial and Carpet steam clean is chosen, the carpet area question. (g) End of lease only: the entry condition report question, the move-out and key return question, then the state question for the chosen state. (h) Commercial only: the empty premises and building requirements question. The exact wording of each question is in 'questions' below.",
+    "R8. Notes for the quote, in this order: Regular home clean gets the first-visit note, then the day and arrival window note. Commercial clean gets the nights and after-hours window note. End of lease clean gets the missed-items note. Notes are agreements to make, not facts and not estimates.",
+    "R9. Brief layout, one item per line: title line 'Quote brief (example, nothing sent)'; Service; Size; Frequency; Key; Alarm; Pets (omitted for Commercial); Parking; Add-ons; State (End of lease only); Status; 'Ask before quoting:' followed by the numbered questions, or 'Nothing outstanding.' when there are none; 'Notes for the quote:' followed by each note with '- ' in front. Labels are written 'Label: value'. The Copy button copies exactly this text to the clipboard and shows 'Copied' for the session. If the clipboard is blocked it selects the text so the visitor can copy it by hand. The brief contains no dollar amount, no hours or minutes of work and no promise of a quote date.",
+    "R10. State lines in the End of lease questions are the only statements about tenancy rules. Victoria's line is about the professional cleaning clause for agreements entered into after 29 March 2021 (Consumer Affairs Victoria, Director's Guidelines, Cleanliness). Queensland's line is about specific carpet cleaning services and set fees (RTA Queensland). NSW's line is about the exit condition report done in each other's presence (NSW Government). The page must show 'Rules differ by state and territory. Check the tenancy authority for the property's state.' beside the State part. All three are sourced in sources.json.",
+    "R11. The 'Photos or visit first' size limits (5 or more bedrooms, 4 or more bathrooms, over 1000 square metres), the frequency choices, the add-on lists and every note are example values, not industry facts. The page labels them as examples.",
+    "R12. The example is for Example Cleaning Co. The builder sends, stores, uploads and requests nothing. 'Send', 'photos' and 'floor plan' are descriptions of what the owner would ask for; no file picker exists. No real phone number, address, name or brand appears."
+  ],
+  "question_wording": {
+    "key": {
+      "Lockbox or hidden key": "Ask for the lockbox code or key location, and who else has access to it.",
+      "Key with agent or building manager": "Ask for the name and number of the person with the key and the hours they can hand it over.",
+      "Key supplied to us": "Ask how and when the key will be handed over and returned."
+    },
+    "alarm_disarm": "Ask who will disarm the alarm when nobody is on site, or how the code can be passed on safely.",
+    "alarm_code": "Ask how the code will be passed on and what to do if the alarm trips.",
+    "pets": {
+      "Dog": "Ask where the dog will be during the visit and whether it is safe around strangers.",
+      "Cat": "Ask where the cat will be and whether doors can stay closed.",
+      "Other animal": "Ask what the animal is and whether its enclosure stays untouched."
+    },
+    "parking": {
+      "Street, time-limited or permit": "Ask about the time limit or permit rules on the street and who arranges a permit.",
+      "Paid or building visitor parking": "Ask who pays for parking or how to book the visitor bay or dock."
+    },
+    "size_home": "Ask for photos or a floor plan, because this size is above the example limit for quoting from the brief.",
+    "size_commercial": "Ask for a floor plan and arrange a site visit.",
+    "height": "Ask what is at height (high windows, light fittings) and whether the customer wants it included.",
+    "addons_recurring": "Ask whether each add-on is wanted every visit or once only.",
+    "commercial_carpet": "Ask how much of the floor is carpet.",
+    "eol_report": "Ask for the entry condition report and any cleaning checklist from the agent or landlord.",
+    "eol_dates": "Ask for the move-out date and the date the keys go back.",
+    "eol_state": {
+      "Victoria": "Ask whether the lease has a professional cleaning clause. In Victoria, for agreements entered into after 29 March 2021, professional cleaning can only be required under the prescribed clause.",
+      "Queensland": "Ask what the agent has asked for. In Queensland the owner or manager cannot require a specific carpet cleaning service or a set carpet cleaning fee.",
+      "NSW": "Ask when the exit condition report will be completed. In NSW it should be done by the agent and tenant in each other's presence.",
+      "Another state or territory": "Ask the state or territory tenancy authority what cleaning the tenant must do."
+    },
+    "commercial_site": "Ask when the premises are empty and whether the building has induction, security or insurance requirements for cleaners."
+  },
+  "note_wording": {
+    "first_visit": "Ask whether the first visit needs extra attention before the regular rhythm starts.",
+    "home_schedule": "Agree the preferred day and arrival window.",
+    "commercial_schedule": "Agree which nights and what after-hours window the team can attend.",
+    "eol": "Agree what happens if the final inspection finds missed items."
+  },
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "A customer finds the site and starts an enquiry.",
+      "customer_sees": "The first choice is the type of clean: regular home, end of lease or commercial. Nothing asks for a budget before the job is described.",
+      "staff_see": "Nothing until the customer finishes.",
+      "failure_path": "The customer abandons part-way: only the type of clean and any contact details already given are kept, and the office decides whether to follow up."
+    },
+    {
+      "n": 2,
+      "trigger": "The customer picks a type of clean.",
+      "customer_sees": "Only the size fields that apply: bedrooms, bathrooms and storeys for a home; floor area and toilets for a commercial site.",
+      "staff_see": "The type and the size entered.",
+      "failure_path": "The customer is unsure of the size: they pick the nearest option and the office asks for photos or a floor plan."
+    },
+    {
+      "n": 3,
+      "trigger": "The customer answers frequency and access.",
+      "customer_sees": "Frequency choices that suit the type, then key, alarm, pets and parking, each as a short choice.",
+      "staff_see": "Access details in fixed fields, not buried in a free-text box.",
+      "failure_path": "An access combination that cannot work (alarm to be disarmed by the customer but nobody on site): the builder adds a question for the office to ask."
+    },
+    {
+      "n": 4,
+      "trigger": "The customer chooses add-ons and, for an end of lease clean, the state.",
+      "customer_sees": "Add-ons that suit the type. For an end of lease clean, a state choice.",
+      "staff_see": "Add-ons listed against the job and the state of the rental.",
+      "failure_path": "An add-on that the type does not offer is dropped, so the brief never lists something the business does not do."
+    },
+    {
+      "n": 5,
+      "trigger": "The customer finishes the form.",
+      "customer_sees": "A message that the business will confirm a few details before quoting, and what those details are.",
+      "staff_see": "One written brief with a status of Ready to quote, Quote after answers, or Photos or visit first, and a numbered list of questions to ask.",
+      "failure_path": "Status is Photos or visit first: the office asks for photos or a floor plan, or books a site visit, before any quote."
+    },
+    {
+      "n": 6,
+      "trigger": "The office sends the questions and the customer replies.",
+      "customer_sees": "A short list of the exact things still needed, with no repeat of what they already gave.",
+      "staff_see": "The brief updated with the answers, then a quote written from it.",
+      "failure_path": "No reply after the follow-up the business sets: the job is parked as unquoted and the customer is told what is missing."
+    }
+  ],
+  "states": [
+    "draft",
+    "ready_to_quote",
+    "quote_after_answers",
+    "photos_or_visit_first",
+    "quoted"
+  ],
+  "state_changes": {
+    "draft": "Customer is still filling in the form",
+    "ready_to_quote": "No open questions",
+    "quote_after_answers": "One or more questions to ask first",
+    "photos_or_visit_first": "Size is above the example limit, so photos, a floor plan or a visit come first",
+    "quoted": "Office has written the quote from the brief (outside the example)"
+  },
+  "sample_run": {
+    "business": "Example Cleaning Co.",
+    "customer_first_name": "Sam",
+    "inputs": {
+      "service": "Regular home clean",
+      "bedrooms": "3",
+      "bathrooms": "2",
+      "storeys": "Two storeys",
+      "frequency": "Fortnightly",
+      "key": "Lockbox or hidden key",
+      "alarm": "Alarm, code supplied to us",
+      "pets": "Dog",
+      "parking": "Street, time-limited or permit",
+      "addons": [
+        "Inside oven",
+        "Inside fridge"
+      ]
+    },
+    "results": {
+      "size": "3 bedrooms, 2 bathrooms, two storeys",
+      "frequency": "Fortnightly",
+      "addons": [
+        "Inside oven",
+        "Inside fridge"
+      ],
+      "status": "Quote after answers",
+      "questions": [
+        "Ask for the lockbox code or key location, and who else has access to it.",
+        "Ask how the code will be passed on and what to do if the alarm trips.",
+        "Ask where the dog will be during the visit and whether it is safe around strangers.",
+        "Ask about the time limit or permit rules on the street and who arranges a permit.",
+        "Ask whether each add-on is wanted every visit or once only."
+      ],
+      "notes": [
+        "Ask whether the first visit needs extra attention before the regular rhythm starts.",
+        "Agree the preferred day and arrival window."
+      ]
+    },
+    "brief": "Quote brief (example, nothing sent)\nService: Regular home clean\nSize: 3 bedrooms, 2 bathrooms, two storeys\nFrequency: Fortnightly\nKey: Lockbox or hidden key\nAlarm: Alarm, code supplied to us\nPets: Dog\nParking: Street, time-limited or permit\nAdd-ons: Inside oven, Inside fridge\nStatus: Quote after answers\nAsk before quoting:\n1. Ask for the lockbox code or key location, and who else has access to it.\n2. Ask how the code will be passed on and what to do if the alarm trips.\n3. Ask where the dog will be during the visit and whether it is safe around strangers.\n4. Ask about the time limit or permit rules on the street and who arranges a permit.\n5. Ask whether each add-on is wanted every visit or once only.\nNotes for the quote:\n- Ask whether the first visit needs extra attention before the regular rhythm starts.\n- Agree the preferred day and arrival window.",
+    "alternates": {
+      "studio_all_clear": {
+        "inputs": {
+          "service": "Regular home clean",
+          "bedrooms": "Studio",
+          "bathrooms": "1",
+          "storeys": "One storey",
+          "frequency": "Weekly",
+          "key": "Someone on site",
+          "alarm": "Alarm, customer disarms",
+          "pets": "No pets",
+          "parking": "Driveway or on-site",
+          "addons": []
+        },
+        "status": "Ready to quote"
+      },
+      "large_home": {
+        "inputs": {
+          "service": "Regular home clean",
+          "bedrooms": "5 or more",
+          "bathrooms": "3",
+          "storeys": "Three or more storeys",
+          "frequency": "Every 4 weeks",
+          "key": "Someone on site",
+          "alarm": "No alarm",
+          "pets": "Cat",
+          "parking": "Street, unrestricted",
+          "addons": []
+        },
+        "status": "Photos or visit first"
+      },
+      "end_of_lease_victoria": {
+        "inputs": {
+          "service": "End of lease clean",
+          "state": "Victoria",
+          "bedrooms": "2",
+          "bathrooms": "1",
+          "storeys": "One storey",
+          "key": "Key with agent or building manager",
+          "alarm": "No alarm",
+          "pets": "No pets",
+          "parking": "Driveway or on-site",
+          "addons": [
+            "Carpet steam clean",
+            "Interior windows"
+          ]
+        },
+        "status": "Quote after answers"
+      }
+    }
+  },
+  "messages": [
+    {
+      "id": "enquiry_received",
+      "channel": "Email",
+      "when": "Immediately after the form is finished",
+      "text": "Hi {first_name}, thanks for the details. Example Cleaning Co. will confirm {n} things before quoting. We will not guess at the rest."
+    },
+    {
+      "id": "questions_follow_up",
+      "channel": "Email",
+      "when": "When status is Quote after answers",
+      "text": "Hi {first_name}, to quote your {service} we need to confirm: {questions}. Reply to this message with the answers."
+    },
+    {
+      "id": "photos_request",
+      "channel": "SMS",
+      "when": "When status is Photos or visit first",
+      "text": "Hi {first_name}, Example Cleaning Co. here. To quote a place this size we need photos or a floor plan, or a short visit. Reply with photos or tell us a day that suits."
+    }
+  ],
+  "message_placeholders": {
+    "first_name": "Sam in the example",
+    "n": "count of listed questions",
+    "service": "the type of clean, lower case",
+    "questions": "the questions joined in order"
+  },
+  "test_vectors": [
+    {
+      "inputs": {
+        "service": "Regular home clean",
+        "bedrooms": "3",
+        "bathrooms": "2",
+        "storeys": "Two storeys",
+        "frequency": "Fortnightly",
+        "key": "Lockbox or hidden key",
+        "alarm": "Alarm, code supplied to us",
+        "pets": "Dog",
+        "parking": "Street, time-limited or permit",
+        "addons": [
+          "Inside oven",
+          "Inside fridge"
+        ]
+      },
+      "expected": {
+        "size": "3 bedrooms, 2 bathrooms, two storeys",
+        "frequency": "Fortnightly",
+        "addons": [
+          "Inside oven",
+          "Inside fridge"
+        ],
+        "status": "Quote after answers",
+        "questions": [
+          "Ask for the lockbox code or key location, and who else has access to it.",
+          "Ask how the code will be passed on and what to do if the alarm trips.",
+          "Ask where the dog will be during the visit and whether it is safe around strangers.",
+          "Ask about the time limit or permit rules on the street and who arranges a permit.",
+          "Ask whether each add-on is wanted every visit or once only."
+        ],
+        "notes": [
+          "Ask whether the first visit needs extra attention before the regular rhythm starts.",
+          "Agree the preferred day and arrival window."
+        ],
+        "brief": "Quote brief (example, nothing sent)\nService: Regular home clean\nSize: 3 bedrooms, 2 bathrooms, two storeys\nFrequency: Fortnightly\nKey: Lockbox or hidden key\nAlarm: Alarm, code supplied to us\nPets: Dog\nParking: Street, time-limited or permit\nAdd-ons: Inside oven, Inside fridge\nStatus: Quote after answers\nAsk before quoting:\n1. Ask for the lockbox code or key location, and who else has access to it.\n2. Ask how the code will be passed on and what to do if the alarm trips.\n3. Ask where the dog will be during the visit and whether it is safe around strangers.\n4. Ask about the time limit or permit rules on the street and who arranges a permit.\n5. Ask whether each add-on is wanted every visit or once only.\nNotes for the quote:\n- Ask whether the first visit needs extra attention before the regular rhythm starts.\n- Agree the preferred day and arrival window."
+      }
+    },
+    {
+      "inputs": {
+        "service": "End of lease clean",
+        "state": "Victoria",
+        "bedrooms": "2",
+        "bathrooms": "1",
+        "storeys": "One storey",
+        "key": "Key with agent or building manager",
+        "alarm": "No alarm",
+        "pets": "No pets",
+        "parking": "Driveway or on-site",
+        "addons": [
+          "Carpet steam clean",
+          "Interior windows"
+        ]
+      },
+      "expected": {
+        "size": "2 bedrooms, 1 bathroom, one storey",
+        "frequency": "One-off",
+        "addons": [
+          "Interior windows",
+          "Carpet steam clean"
+        ],
+        "status": "Quote after answers",
+        "questions": [
+          "Ask for the name and number of the person with the key and the hours they can hand it over.",
+          "Ask for the entry condition report and any cleaning checklist from the agent or landlord.",
+          "Ask for the move-out date and the date the keys go back.",
+          "Ask whether the lease has a professional cleaning clause. In Victoria, for agreements entered into after 29 March 2021, professional cleaning can only be required under the prescribed clause."
+        ],
+        "notes": [
+          "Agree what happens if the final inspection finds missed items."
+        ],
+        "brief": "Quote brief (example, nothing sent)\nService: End of lease clean\nSize: 2 bedrooms, 1 bathroom, one storey\nFrequency: One-off\nKey: Key with agent or building manager\nAlarm: No alarm\nPets: No pets\nParking: Driveway or on-site\nAdd-ons: Interior windows, Carpet steam clean\nState: Victoria\nStatus: Quote after answers\nAsk before quoting:\n1. Ask for the name and number of the person with the key and the hours they can hand it over.\n2. Ask for the entry condition report and any cleaning checklist from the agent or landlord.\n3. Ask for the move-out date and the date the keys go back.\n4. Ask whether the lease has a professional cleaning clause. In Victoria, for agreements entered into after 29 March 2021, professional cleaning can only be required under the prescribed clause.\nNotes for the quote:\n- Agree what happens if the final inspection finds missed items."
+      }
+    },
+    {
+      "inputs": {
+        "service": "Regular home clean",
+        "bedrooms": "Studio",
+        "bathrooms": "1",
+        "storeys": "One storey",
+        "frequency": "Weekly",
+        "key": "Someone on site",
+        "alarm": "Alarm, customer disarms",
+        "pets": "No pets",
+        "parking": "Driveway or on-site",
+        "addons": []
+      },
+      "expected": {
+        "size": "Studio, 1 bathroom, one storey",
+        "frequency": "Weekly",
+        "addons": [],
+        "status": "Ready to quote",
+        "questions": [],
+        "notes": [
+          "Ask whether the first visit needs extra attention before the regular rhythm starts.",
+          "Agree the preferred day and arrival window."
+        ],
+        "brief": "Quote brief (example, nothing sent)\nService: Regular home clean\nSize: Studio, 1 bathroom, one storey\nFrequency: Weekly\nKey: Someone on site\nAlarm: Alarm, customer disarms\nPets: No pets\nParking: Driveway or on-site\nAdd-ons: None\nStatus: Ready to quote\nAsk before quoting:\nNothing outstanding.\nNotes for the quote:\n- Ask whether the first visit needs extra attention before the regular rhythm starts.\n- Agree the preferred day and arrival window."
+      }
+    },
+    {
+      "inputs": {
+        "service": "Regular home clean",
+        "bedrooms": "5 or more",
+        "bathrooms": "3",
+        "storeys": "Three or more storeys",
+        "frequency": "Every 4 weeks",
+        "key": "Someone on site",
+        "alarm": "No alarm",
+        "pets": "Cat",
+        "parking": "Street, unrestricted",
+        "addons": []
+      },
+      "expected": {
+        "size": "5 or more bedrooms, 3 bathrooms, three or more storeys",
+        "frequency": "Every 4 weeks",
+        "addons": [],
+        "status": "Photos or visit first",
+        "questions": [
+          "Ask where the cat will be and whether doors can stay closed.",
+          "Ask for photos or a floor plan, because this size is above the example limit for quoting from the brief.",
+          "Ask what is at height (high windows, light fittings) and whether the customer wants it included."
+        ],
+        "notes": [
+          "Ask whether the first visit needs extra attention before the regular rhythm starts.",
+          "Agree the preferred day and arrival window."
+        ],
+        "brief": "Quote brief (example, nothing sent)\nService: Regular home clean\nSize: 5 or more bedrooms, 3 bathrooms, three or more storeys\nFrequency: Every 4 weeks\nKey: Someone on site\nAlarm: No alarm\nPets: Cat\nParking: Street, unrestricted\nAdd-ons: None\nStatus: Photos or visit first\nAsk before quoting:\n1. Ask where the cat will be and whether doors can stay closed.\n2. Ask for photos or a floor plan, because this size is above the example limit for quoting from the brief.\n3. Ask what is at height (high windows, light fittings) and whether the customer wants it included.\nNotes for the quote:\n- Ask whether the first visit needs extra attention before the regular rhythm starts.\n- Agree the preferred day and arrival window."
+      }
+    },
+    {
+      "inputs": {
+        "service": "Commercial clean",
+        "area": "Over 1000 square metres",
+        "toilets": "6 or more",
+        "frequency": "Five nights a week",
+        "key": "Key with agent or building manager",
+        "alarm": "Alarm, customer disarms",
+        "pets": "No pets",
+        "parking": "Paid or building visitor parking",
+        "addons": [
+          "Carpet steam clean",
+          "Waste and recycling bins"
+        ]
+      },
+      "expected": {
+        "size": "Over 1000 square metres, 6 or more toilets",
+        "frequency": "Five nights a week",
+        "addons": [
+          "Carpet steam clean",
+          "Waste and recycling bins"
+        ],
+        "status": "Photos or visit first",
+        "questions": [
+          "Ask for the name and number of the person with the key and the hours they can hand it over.",
+          "Ask who will disarm the alarm when nobody is on site, or how the code can be passed on safely.",
+          "Ask who pays for parking or how to book the visitor bay or dock.",
+          "Ask for a floor plan and arrange a site visit.",
+          "Ask whether each add-on is wanted every visit or once only.",
+          "Ask how much of the floor is carpet.",
+          "Ask when the premises are empty and whether the building has induction, security or insurance requirements for cleaners."
+        ],
+        "notes": [
+          "Agree which nights and what after-hours window the team can attend."
+        ],
+        "brief": "Quote brief (example, nothing sent)\nService: Commercial clean\nSize: Over 1000 square metres, 6 or more toilets\nFrequency: Five nights a week\nKey: Key with agent or building manager\nAlarm: Alarm, customer disarms\nParking: Paid or building visitor parking\nAdd-ons: Carpet steam clean, Waste and recycling bins\nStatus: Photos or visit first\nAsk before quoting:\n1. Ask for the name and number of the person with the key and the hours they can hand it over.\n2. Ask who will disarm the alarm when nobody is on site, or how the code can be passed on safely.\n3. Ask who pays for parking or how to book the visitor bay or dock.\n4. Ask for a floor plan and arrange a site visit.\n5. Ask whether each add-on is wanted every visit or once only.\n6. Ask how much of the floor is carpet.\n7. Ask when the premises are empty and whether the building has induction, security or insurance requirements for cleaners.\nNotes for the quote:\n- Agree which nights and what after-hours window the team can attend."
+      }
+    },
+    {
+      "inputs": {
+        "service": "End of lease clean",
+        "state": "Queensland",
+        "bedrooms": "4",
+        "bathrooms": "2",
+        "storeys": "Two storeys",
+        "key": "Key supplied to us",
+        "alarm": "Alarm, code supplied to us",
+        "pets": "Dog",
+        "parking": "Paid or building visitor parking",
+        "addons": []
+      },
+      "expected": {
+        "size": "4 bedrooms, 2 bathrooms, two storeys",
+        "frequency": "One-off",
+        "addons": [],
+        "status": "Quote after answers",
+        "questions": [
+          "Ask how and when the key will be handed over and returned.",
+          "Ask how the code will be passed on and what to do if the alarm trips.",
+          "Ask where the dog will be during the visit and whether it is safe around strangers.",
+          "Ask who pays for parking or how to book the visitor bay or dock.",
+          "Ask for the entry condition report and any cleaning checklist from the agent or landlord.",
+          "Ask for the move-out date and the date the keys go back.",
+          "Ask what the agent has asked for. In Queensland the owner or manager cannot require a specific carpet cleaning service or a set carpet cleaning fee."
+        ],
+        "notes": [
+          "Agree what happens if the final inspection finds missed items."
+        ],
+        "brief": "Quote brief (example, nothing sent)\nService: End of lease clean\nSize: 4 bedrooms, 2 bathrooms, two storeys\nFrequency: One-off\nKey: Key supplied to us\nAlarm: Alarm, code supplied to us\nPets: Dog\nParking: Paid or building visitor parking\nAdd-ons: None\nState: Queensland\nStatus: Quote after answers\nAsk before quoting:\n1. Ask how and when the key will be handed over and returned.\n2. Ask how the code will be passed on and what to do if the alarm trips.\n3. Ask where the dog will be during the visit and whether it is safe around strangers.\n4. Ask who pays for parking or how to book the visitor bay or dock.\n5. Ask for the entry condition report and any cleaning checklist from the agent or landlord.\n6. Ask for the move-out date and the date the keys go back.\n7. Ask what the agent has asked for. In Queensland the owner or manager cannot require a specific carpet cleaning service or a set carpet cleaning fee.\nNotes for the quote:\n- Agree what happens if the final inspection finds missed items."
+      }
+    },
+    {
+      "inputs": {
+        "service": "Regular home clean",
+        "bedrooms": "1",
+        "bathrooms": "1",
+        "storeys": "One storey",
+        "frequency": "One-off",
+        "key": "Someone on site",
+        "alarm": "No alarm",
+        "pets": "No pets",
+        "parking": "Street, unrestricted",
+        "addons": [
+          "Carpet steam clean",
+          "Inside oven"
+        ]
+      },
+      "expected": {
+        "size": "1 bedroom, 1 bathroom, one storey",
+        "frequency": "Fortnightly",
+        "addons": [
+          "Inside oven"
+        ],
+        "status": "Quote after answers",
+        "questions": [
+          "Ask whether each add-on is wanted every visit or once only."
+        ],
+        "notes": [
+          "Ask whether the first visit needs extra attention before the regular rhythm starts.",
+          "Agree the preferred day and arrival window."
+        ],
+        "brief": "Quote brief (example, nothing sent)\nService: Regular home clean\nSize: 1 bedroom, 1 bathroom, one storey\nFrequency: Fortnightly\nKey: Someone on site\nAlarm: No alarm\nPets: No pets\nParking: Street, unrestricted\nAdd-ons: Inside oven\nStatus: Quote after answers\nAsk before quoting:\n1. Ask whether each add-on is wanted every visit or once only.\nNotes for the quote:\n- Ask whether the first visit needs extra attention before the regular rhythm starts.\n- Agree the preferred day and arrival window."
+      }
+    },
+    {
+      "inputs": {
+        "service": "Commercial clean",
+        "area": "Under 100 square metres",
+        "toilets": "1 to 2",
+        "frequency": "Weekly",
+        "key": "Someone on site",
+        "alarm": "Alarm, code supplied to us",
+        "pets": "Dog",
+        "parking": "Driveway or on-site",
+        "addons": []
+      },
+      "expected": {
+        "size": "Under 100 square metres, 1 to 2 toilets",
+        "frequency": "Weekly",
+        "addons": [],
+        "status": "Quote after answers",
+        "questions": [
+          "Ask how the code will be passed on and what to do if the alarm trips.",
+          "Ask when the premises are empty and whether the building has induction, security or insurance requirements for cleaners."
+        ],
+        "notes": [
+          "Agree which nights and what after-hours window the team can attend."
+        ],
+        "brief": "Quote brief (example, nothing sent)\nService: Commercial clean\nSize: Under 100 square metres, 1 to 2 toilets\nFrequency: Weekly\nKey: Someone on site\nAlarm: Alarm, code supplied to us\nParking: Driveway or on-site\nAdd-ons: None\nStatus: Quote after answers\nAsk before quoting:\n1. Ask how the code will be passed on and what to do if the alarm trips.\n2. Ask when the premises are empty and whether the building has induction, security or insurance requirements for cleaners.\nNotes for the quote:\n- Agree which nights and what after-hours window the team can attend."
+      }
+    }
+  ],
+  "terminology": {
+    "use": [
+      "scope",
+      "quote",
+      "brief",
+      "end of lease clean",
+      "bond clean (customers say it, the business may use end of lease)",
+      "regular clean",
+      "commercial clean",
+      "add-on",
+      "access",
+      "key",
+      "alarm",
+      "entry condition report"
+    ],
+    "avoid": [
+      "guaranteed",
+      "spotless result",
+      "instant quote",
+      "hours of work",
+      "price per room"
+    ]
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "slug": "hotels",
+  "buyer_decision": "What does a guest need to see to book with us instead of on a booking site?",
+  "demo_name": "Room comparison and direct-booking handoff",
+  "interaction": "side-by-side comparison table with a handoff state and a sold-out fallback",
+  "example_business": "Example Hotel",
+  "actors": [
+    "guest",
+    "front desk",
+    "booking engine (a separate system run by your provider)"
+  ],
+  "inputs": [
+    {
+      "id": "check_in",
+      "label": "Check-in date (example calendar, 1 Mar to 30 Apr 2027)",
+      "type": "date",
+      "default": "2027-03-05",
+      "min": "2027-03-01",
+      "max": "2027-04-30",
+      "note": "Format YYYY-MM-DD. Shown as e.g. Fri 5 Mar 2027. Sample data only."
+    },
+    {
+      "id": "nights",
+      "label": "Nights",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "default": "2",
+      "note": "Whole number 1 to 7."
+    },
+    {
+      "id": "guests",
+      "label": "Guests (all counted as adults)",
+      "type": "choice",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "default": "2"
+    },
+    {
+      "id": "step_free",
+      "label": "Step-free access",
+      "type": "choice",
+      "options": [
+        "Not needed",
+        "Needed"
+      ],
+      "default": "Not needed",
+      "note": "When Needed, only rooms with step-free entry and a step-free shower can be booked."
+    },
+    {
+      "id": "room_pick",
+      "label": "Room the guest chooses to book",
+      "type": "choice",
+      "options": [
+        "None yet",
+        "Queen Room",
+        "Twin Room",
+        "Accessible King Room"
+      ],
+      "default": "Queen Room"
+    }
+  ],
+  "rooms": [
+    {
+      "name": "Queen Room",
+      "code": "queen",
+      "beds": "1 queen bed",
+      "sleeps": 2,
+      "access": "Lift to the room. Shower over bath, so not step-free.",
+      "step_free": false,
+      "rate_per_night": "$189",
+      "policy": "Free cancellation until 3 days before check-in. Pay at the hotel.",
+      "sold_out_nights": [
+        "2027-03-12",
+        "2027-03-13"
+      ]
+    },
+    {
+      "name": "Twin Room",
+      "code": "twin",
+      "beds": "2 single beds",
+      "sleeps": 2,
+      "access": "Lift to the room. Shower over bath, so not step-free.",
+      "step_free": false,
+      "rate_per_night": "$169",
+      "policy": "Non-refundable. Pay when booking.",
+      "sold_out_nights": [
+        "2027-03-13",
+        "2027-03-14"
+      ]
+    },
+    {
+      "name": "Accessible King Room",
+      "code": "king-access",
+      "beds": "1 king bed plus a sofa bed",
+      "sleeps": 3,
+      "access": "Ground floor, step-free entry, step-free shower with a fold-down seat.",
+      "step_free": true,
+      "rate_per_night": "$219",
+      "policy": "Free cancellation until 3 days before check-in. Pay at the hotel.",
+      "sold_out_nights": [
+        "2027-03-11",
+        "2027-03-12",
+        "2027-03-13",
+        "2027-03-14",
+        "2027-03-15"
+      ]
+    }
+  ],
+  "common_terms": {
+    "check_in_from": "2 pm",
+    "check_out_by": "10 am",
+    "compulsory_fee": "$15 per stay (example), included in every total",
+    "note": "Every number here is an example value the hotel sets itself."
+  },
+  "rules": [
+    "R1. Example values, not industry facts: the three rooms and their beds, sleeps, access features, rates and policies; the $15 per stay compulsory fee; check-in from 2 pm and check-out by 10 am; the Saturday minimum stay of 2 nights; the sold-out nights; the 14 day next-available search; the enquiry reply target of 5 pm the next business day. The page must label these as examples.",
+    "R2. A stay's nights are the dates check_in, check_in + 1, and so on for n nights. Checkout date = check_in + n days. The checkout date is not a night slept, so a sold-out night on the checkout date does not affect the stay.",
+    "R3. Minimum stay (example): a stay that starts on a Saturday needs at least 2 nights. If check_in is a Saturday and nights is 1, state = min_stay, no room can be handed off, and the message tells the guest to choose 2 or more nights. R3 is checked before any room status.",
+    "R4. Room status, checked in this order, first match wins: too_small if guests is greater than the room's sleeps; not_step_free if step_free is Needed and the room is not step-free; sold_out if any night of the stay is in the room's sold_out_nights; otherwise available.",
+    "R5. Total = nights x nightly rate + $15 compulsory fee (example). The total is one figure, shown at least as prominently as the nightly rate, and says what it includes. No optional extra is pre-selected. Example: 2 nights in the Queen Room = 2 x 189 + 15 = $393.",
+    "R6. State, first match wins: invalid (R11); min_stay (R3); enquiry if no room is available; choose if at least one room is available and room_pick is None yet; handoff if the picked room is available; pick_unavailable if the picked room is not available (the reason is its R4 status and the still-available rooms are listed).",
+    "R7. Handoff (simulated): state handoff shows the room, dates, guests and total, and the link the booking engine would receive: https://book.example.invalid/example-hotel?checkin=YYYY-MM-DD&checkout=YYYY-MM-DD&adults=N&room=CODE where N is guests and CODE is the room code. The link is shown as plain text, not clickable, and nothing is sent. Whether a real booking engine accepts such parameters depends on the product and must be tested.",
+    "R8. Next-available search (enquiry state only): for each day from check_in + 1 to check_in + 14, skip it if it is a Saturday and nights is 1 (R3), otherwise apply R4 with the same nights, guests and step_free. The first day on which any room is available is the answer, with the first available room in the order Queen, Twin, Accessible King. If none in 14 days, next_available is none.",
+    "R9. Sold-out nights are fixed per room as listed in rooms. Any night not listed is available. The example has no upper limit on the calendar for this rule.",
+    "R10. Enquiry (simulated): in state enquiry the page shows the guest's dates, guests and step-free need, the next-available line (or a line saying none was found), and a button 'Send enquiry' that only changes the screen to a confirmation. Nothing is sent or saved. The staff view shows the same details and a reply-by time of 5 pm on the next business day (example).",
+    "R11. Invalid input: check_in missing, not a real date (for example 2027-02-30), or outside 2027-03-01 to 2027-04-30; nights outside 1 to 7; guests outside 1 to 4. State = invalid, show 'Check the dates and numbers' and no results.",
+    "R12. The example makes no claim about commission rates, booking-site price parity or what any real engine charges. It must not mention them.",
+    "R13. Pricing display fact: a business must show a single total price that includes taxes, duties and unavoidable or pre-selected extra fees, and a part price must not be more prominent than the total (ACCC price displays guidance, in sources). Minimum stay by rate plan is a feature of real booking engines (Cloudbeds help centre, in sources)."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "A guest reaches the rooms page from search, a map listing or a link.",
+      "customer_sees": "All rooms side by side: bed setup, sleeps, access features, check-in and check-out times, cancellation terms, and a from price that already includes compulsory fees.",
+      "staff_see": "Nothing yet. The rooms page is updated by whoever owns the room descriptions.",
+      "failure_path": "A feature the guest needs is not listed (step-free shower, bed type): they leave to a booking site that lists it, or phone. Fix: every room row answers the same questions in the same order."
+    },
+    {
+      "n": 2,
+      "trigger": "The guest enters dates and guests.",
+      "customer_sees": "Each room marked available, sold out, too small for the party, or not step-free, with one total for the whole stay.",
+      "staff_see": "Nothing, unless the booking engine reports searches.",
+      "failure_path": "Stay breaks a minimum-stay rule: no room can be booked and the guest is told what would work (for example 2 nights) instead of an empty result."
+    },
+    {
+      "n": 3,
+      "trigger": "The guest presses the book button on one room.",
+      "customer_sees": "A handoff notice that the booking engine opens with the room, dates and guests already filled in.",
+      "staff_see": "The booking engine records a new booking only once the guest completes it.",
+      "failure_path": "The engine does not accept pre-filled details: the guest retypes them. Test the link before you publish it, and ask your provider whether it accepts dates and guests in the link."
+    },
+    {
+      "n": 4,
+      "trigger": "The guest completes the booking in the engine.",
+      "customer_sees": "The engine's confirmation with dates, room, total and cancellation terms.",
+      "staff_see": "A booking in the property management system or engine, with the guest's access note if the engine collects one.",
+      "failure_path": "The guest abandons the engine page: the front desk sees nothing unless your engine sends abandoned-booking alerts. Ask whether it does."
+    },
+    {
+      "n": 5,
+      "trigger": "The chosen room, or every room, is sold out for the dates.",
+      "customer_sees": "A plain 'sold out for these dates' message, the next date with a room that fits their party and access need, and an enquiry button.",
+      "staff_see": "An enquiry with dates, party size, step-free need and a reply-by time.",
+      "failure_path": "No date within two weeks fits: the enquiry says so and asks for flexible dates, and a person replies by the stated time."
+    },
+    {
+      "n": 6,
+      "trigger": "Three days before check-in (example).",
+      "customer_sees": "A message with check-in from 2 pm, how to reach the room and a request for arrival time and access needs.",
+      "staff_see": "Arrival time and access needs on the booking.",
+      "failure_path": "No reply: the front desk reads the access need from the booking at check-in and phones if the room's features do not match it."
+    }
+  ],
+  "states": [
+    "comparing",
+    "min_stay",
+    "choose",
+    "handoff",
+    "pick_unavailable",
+    "enquiry",
+    "invalid"
+  ],
+  "sample_run": {
+    "business": "Example Hotel",
+    "guest_first_name": "Jordan",
+    "inputs": {
+      "check_in": "2027-03-05",
+      "nights": 2,
+      "guests": 2,
+      "step_free": "Not needed",
+      "room_pick": "Queen Room"
+    },
+    "check_in_display": "Fri 5 Mar 2027",
+    "results": {
+      "checkout": "Sun 7 Mar 2027",
+      "room_status": {
+        "Queen Room": "available",
+        "Twin Room": "available",
+        "Accessible King Room": "available"
+      },
+      "state": "handoff",
+      "total": "$393",
+      "total_breakdown": "2 nights x $189 = $378, plus $15 compulsory fee",
+      "handoff_url": "https://book.example.invalid/example-hotel?checkin=2027-03-05&checkout=2027-03-07&adults=2&room=queen"
+    },
+    "alternates": {
+      "saturday_one_night": {
+        "check_in": "Sat 6 Mar 2027",
+        "nights": 1,
+        "state": "min_stay",
+        "message": "Saturday arrivals need 2 nights or more. Choose 2 nights to see rooms."
+      },
+      "all_sold_out": {
+        "check_in": "Sat 13 Mar 2027",
+        "nights": 2,
+        "state": "enquiry",
+        "next_available": "Sun 14 Mar 2027, Queen Room"
+      },
+      "step_free_sold_out": {
+        "check_in": "Sat 13 Mar 2027",
+        "nights": 2,
+        "step_free": "Needed",
+        "state": "enquiry",
+        "next_available": "Tue 16 Mar 2027, Accessible King Room"
+      },
+      "party_too_big": {
+        "guests": 4,
+        "state": "enquiry",
+        "next_available": "none in 14 days"
+      }
+    }
+  },
+  "test_vectors": [
+    {
+      "inputs": {
+        "check_in": "2027-03-06",
+        "nights": 1,
+        "guests": 2,
+        "step_free": "Not needed",
+        "room_pick": "Queen Room"
+      },
+      "state": "min_stay",
+      "minimum_nights_needed": 2,
+      "rooms_handed_off": "none",
+      "why": "Saturday arrival for one night is blocked by the example minimum stay (R3), even though every room is free."
+    },
+    {
+      "inputs": {
+        "check_in": "2027-03-13",
+        "nights": 2,
+        "guests": 2,
+        "step_free": "Not needed",
+        "room_pick": "None yet"
+      },
+      "checkout": "Mon 15 Mar 2027",
+      "room_status": {
+        "Queen Room": "sold_out",
+        "Twin Room": "sold_out",
+        "Accessible King Room": "sold_out"
+      },
+      "state": "enquiry",
+      "next_available": {
+        "check_in": "Sun 14 Mar 2027",
+        "room": "Queen Room"
+      },
+      "why": "Every room sold out on both nights (R9). The next-available search starts the day after check-in (R8) and finds Sun 14 Mar, where the Queen Room is free for both nights."
+    },
+    {
+      "inputs": {
+        "check_in": "2027-03-13",
+        "nights": 2,
+        "guests": 2,
+        "step_free": "Needed",
+        "room_pick": "None yet"
+      },
+      "checkout": "Mon 15 Mar 2027",
+      "room_status": {
+        "Queen Room": "not_step_free",
+        "Twin Room": "not_step_free",
+        "Accessible King Room": "sold_out"
+      },
+      "state": "enquiry",
+      "next_available": {
+        "check_in": "Tue 16 Mar 2027",
+        "room": "Accessible King Room"
+      },
+      "why": "Step-free is needed so only the Accessible King Room qualifies (R4), and it is sold out for 11 to 15 Mar. The search skips 14 and 15 Mar and 16 Mar is the first date free for both nights."
+    },
+    {
+      "inputs": {
+        "check_in": "2027-03-05",
+        "nights": 2,
+        "guests": 4,
+        "step_free": "Not needed",
+        "room_pick": "None yet"
+      },
+      "checkout": "Sun 7 Mar 2027",
+      "room_status": {
+        "Queen Room": "too_small",
+        "Twin Room": "too_small",
+        "Accessible King Room": "too_small"
+      },
+      "state": "enquiry",
+      "next_available": null,
+      "why": "Four guests: no example room sleeps four (R4), so all three are too_small. The search finds nothing in 14 days because the guest count never changes."
+    },
+    {
+      "inputs": {
+        "check_in": "2027-03-05",
+        "nights": 2,
+        "guests": 3,
+        "step_free": "Needed",
+        "room_pick": "Accessible King Room"
+      },
+      "checkout": "Sun 7 Mar 2027",
+      "room_status": {
+        "Queen Room": "too_small",
+        "Twin Room": "too_small",
+        "Accessible King Room": "available"
+      },
+      "state": "handoff",
+      "total": "$453",
+      "handoff_url": "https://book.example.invalid/example-hotel?checkin=2027-03-05&checkout=2027-03-07&adults=3&room=king-access",
+      "why": "Three guests with step-free needed: only the Accessible King Room fits. 2 x 219 + 15 = 453 (R5)."
+    },
+    {
+      "inputs": {
+        "check_in": "2027-02-30",
+        "nights": 2,
+        "guests": 2,
+        "step_free": "Not needed",
+        "room_pick": "Queen Room"
+      },
+      "state": "invalid",
+      "why": "30 Feb does not exist: invalid input, no results (R11)."
+    },
+    {
+      "inputs": {
+        "check_in": "2027-03-11",
+        "nights": 2,
+        "guests": 2,
+        "step_free": "Not needed",
+        "room_pick": "Queen Room"
+      },
+      "checkout": "Sat 13 Mar 2027",
+      "room_status": {
+        "Queen Room": "sold_out",
+        "Twin Room": "available",
+        "Accessible King Room": "sold_out"
+      },
+      "state": "pick_unavailable",
+      "picked_room_reason": "sold_out",
+      "rooms_still_available": [
+        "Twin Room"
+      ],
+      "why": "Queen Room is sold out for the night of 12 Mar, the second night of the stay (R9), so the guest's pick is not available and the Twin Room is offered instead."
+    },
+    {
+      "inputs": {
+        "check_in": "2027-03-11",
+        "nights": 1,
+        "guests": 2,
+        "step_free": "Not needed",
+        "room_pick": "Queen Room"
+      },
+      "checkout": "Fri 12 Mar 2027",
+      "room_status": {
+        "Queen Room": "available",
+        "Twin Room": "available",
+        "Accessible King Room": "sold_out"
+      },
+      "state": "handoff",
+      "total": "$204",
+      "handoff_url": "https://book.example.invalid/example-hotel?checkin=2027-03-11&checkout=2027-03-12&adults=2&room=queen",
+      "why": "One night from Thu 11 Mar: the checkout day 12 Mar is not a night slept, so the Queen Room (sold out on 12 Mar) is still available. 189 + 15 = 204 (R2, R5)."
+    }
+  ],
+  "messages": [
+    {
+      "id": "handoff_notice",
+      "channel": "On screen",
+      "when": "State handoff, after the guest presses 'Book this room' (simulated).",
+      "text": "You are going to the booking engine to finish. We have passed on: {room}, {checkin} to {checkout}, {guests} guests. Total {total}, including the $15 fee. Nothing has been booked yet."
+    },
+    {
+      "id": "engine_confirmation",
+      "channel": "Email from the booking engine",
+      "when": "After the guest completes the booking in the engine.",
+      "text": "Hi {first_name}, your stay at Example Hotel is confirmed. {room}, {checkin} to {checkout}, total {total}. {policy}"
+    },
+    {
+      "id": "enquiry_confirmation",
+      "channel": "On screen and email",
+      "when": "State enquiry, after the guest presses 'Send enquiry' (simulated).",
+      "text": "Thanks {first_name}. We are full for {checkin} to {checkout} for {guests} guests{step_free_note}. {next_line} A person at Example Hotel will reply by 5 pm on the next business day."
+    },
+    {
+      "id": "staff_enquiry",
+      "channel": "Front desk task",
+      "when": "At the same moment as enquiry_confirmation.",
+      "text": "Enquiry: {first_name}, {checkin} to {checkout}, {guests} guests, step-free {step_free}. Next available found: {next_available}. Reply by 5 pm next business day."
+    },
+    {
+      "id": "pre_arrival",
+      "channel": "Email",
+      "when": "3 days before check-in (example).",
+      "text": "Hi {first_name}, check-in at Example Hotel is from 2 pm on {checkin}. Your room: {room_access}. Reply with your arrival time and anything we should know about access."
+    }
+  ],
+  "message_placeholders": {
+    "first_name": "Jordan",
+    "room": "room name",
+    "checkin": "e.g. Fri 5 Mar 2027",
+    "checkout": "e.g. Sun 7 Mar 2027",
+    "guests": "number",
+    "total": "e.g. $393",
+    "policy": "the room's policy text",
+    "step_free_note": "' (step-free needed)' when step_free is Needed, otherwise empty",
+    "next_line": "'The next date we have a room for you is {date}, the {room}.' or 'We found no date in the next 14 days that fits.'",
+    "next_available": "date and room, or none",
+    "step_free": "Needed or Not needed",
+    "room_access": "the room's access text"
+  },
+  "office_tasks": [
+    "Reply to enquiry by 5 pm next business day (example).",
+    "Check arrival time and access needs three days out (example)."
+  ],
+  "terminology": {
+    "use": [
+      "room",
+      "guest",
+      "check-in",
+      "check-out",
+      "night",
+      "sleeps",
+      "step-free",
+      "booking engine",
+      "total price",
+      "cancellation",
+      "sold out",
+      "enquiry",
+      "front desk"
+    ],
+    "avoid": [
+      "guaranteed best rate",
+      "OTA commission",
+      "rate parity",
+      "conversion",
+      "staycation",
+      "seamless"
+    ]
+  }
+}

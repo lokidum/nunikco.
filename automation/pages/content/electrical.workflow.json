@@ -1,0 +1,238 @@
+{
+  "slug": "electrical",
+  "buyer_decision": "How do I stop urgent faults and planned jobs arriving through the same form?",
+  "demo_name": "Electrical job intake router",
+  "interaction": "three-branch router with a time-of-day rule that changes the outcome",
+  "example_business": "Example Electrical",
+  "actors": ["customer", "office", "on-call electrician (only if the business runs one)"],
+  "inputs": [
+    {
+      "id": "branch",
+      "label": "What do you need?",
+      "type": "choice",
+      "options": ["No power or a safety fault", "Switchboard or EV charger work", "Planned work"],
+      "default": "No power or a safety fault",
+      "note": "Chooses the branch. Only the follow-up questions for the chosen branch are shown and used. Answers to the other branches' questions are ignored."
+    },
+    {
+      "id": "a_danger",
+      "label": "Is anyone in danger, or is there fire or smoke?",
+      "type": "choice",
+      "options": ["Yes", "No"],
+      "default": "No",
+      "note": "Branch A only."
+    },
+    {
+      "id": "a_extent",
+      "label": "Who else has no power?",
+      "type": "choice",
+      "options": ["Neighbours or the street also out", "Only this property", "Not sure"],
+      "default": "Only this property",
+      "note": "Branch A only. Asked only when a_danger is No."
+    },
+    {
+      "id": "b_job",
+      "label": "Which job is it?",
+      "type": "choice",
+      "options": ["Switchboard upgrade or repair", "EV charger install"],
+      "default": "EV charger install",
+      "note": "Branch B only. Changes the extra questions asked in the confirmation text (rule R9). Never changes the route."
+    },
+    {
+      "id": "b_photo",
+      "label": "Do you have a photo of the switchboard ready to send?",
+      "type": "choice",
+      "options": ["Yes", "No"],
+      "default": "No",
+      "note": "Branch B only."
+    },
+    {
+      "id": "c_type",
+      "label": "What kind of planned work?",
+      "type": "choice",
+      "options": ["Renovation or rewire", "Extra lights or power points", "Other planned work"],
+      "default": "Extra lights or power points",
+      "note": "Branch C only. Only changes the wording of the work in messages. Never changes the route."
+    },
+    {
+      "id": "c_when",
+      "label": "When do you need it done?",
+      "type": "choice",
+      "options": ["This week", "Within 2 weeks", "Flexible"],
+      "default": "Flexible",
+      "note": "Branch C only. This week routes to callback, the others to quote_visit (R6)."
+    },
+    {
+      "id": "day",
+      "label": "Day the request arrives (demo control)",
+      "type": "choice",
+      "options": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "default": "Thu",
+      "note": "Stands in for the clock. In real life the system reads the time the form is submitted."
+    },
+    {
+      "id": "time",
+      "label": "Time the request arrives (demo control)",
+      "type": "choice",
+      "options": ["6:30 am", "7:00 am", "7:59 am", "8:00 am", "10:00 am", "11:59 am", "12:00 pm", "4:59 pm", "5:00 pm", "7:30 pm", "11:30 pm"],
+      "default": "7:30 pm",
+      "note": "Minutes since midnight: 6:30 am = 390, 7:00 am = 420, 7:59 am = 479, 8:00 am = 480, 10:00 am = 600, 11:59 am = 719, 12:00 pm = 720, 4:59 pm = 1019, 5:00 pm = 1020, 7:30 pm = 1170, 11:30 pm = 1410."
+    },
+    {
+      "id": "oncall",
+      "label": "Example setting: an on-call electrician is available after hours",
+      "type": "choice",
+      "options": ["Yes", "No"],
+      "default": "No",
+      "note": "A business setting, not an industry fact. Only changes the result for Branch A after hours."
+    }
+  ],
+  "rules": [
+    "R1. Example values the business sets, not industry facts: service hours Monday to Friday 7:00 am up to but not including 5:00 pm, Saturday 8:00 am up to but not including 12:00 pm, Sunday closed; the on-call setting; the 30 minute on-call callback; every message wording. The page and the demo label all of these as examples.",
+    "R2. In service hours = (day is Mon to Fri and time is at least 7:00 am and before 5:00 pm) or (day is Sat and time is at least 8:00 am and before 12:00 pm). Everything else is after hours. Boundaries: Fri 5:00 pm is after hours, Fri 4:59 pm is in hours, Sat 12:00 pm is after hours, Sat 8:00 am is in hours, Sat 7:59 am is after hours.",
+    "R3. Next opening, used only when a request arrives after hours: Mon to Fri before 7:00 am gives the same day 7:00 am; Mon to Thu at or after 5:00 pm gives the next day 7:00 am; Fri at or after 5:00 pm gives Sat 8:00 am; Sat before 8:00 am gives Sat 8:00 am; Sat at or after 12:00 pm gives Mon 7:00 am; Sun at any time gives Mon 7:00 am. Shown as day and time, e.g. 'Fri 7:00 am'. The demo uses weekdays only, not dates.",
+    "R4. Safety gate (Branch A only). If a_danger is Yes, the route is safety_stop at any time of day or week. No job is created and nothing is queued. The screen shows message safety_stop. It does not give electrical safety advice beyond that message. The rest of Branch A (a_extent) is not asked.",
+    "R5. Distributor redirect (Branch A only). If a_danger is No and a_extent is 'Neighbours or the street also out', the route is distributor_redirect at any time. No job is created. The screen shows message distributor_redirect. Restoring a street or area outage is the distributor's job, not the electrician's.",
+    "R6. Routes after the gates. Branch A with a_extent 'Only this property' or 'Not sure': in service hours the route is call_now; after hours the route is callback. Branch B: the route is quote_visit. Branch C: c_when 'This week' gives callback; 'Within 2 weeks' and 'Flexible' give quote_visit. A route is never changed by anything except these rules and the hours rule R7.",
+    "R7. What the hours rule changes. call_now (Branch A, in hours): the screen shows the office phone number placeholder and the office phone rings now. Branch A after hours: route callback; if oncall is Yes the contact line is 'on-call electrician rings within 30 minutes', if oncall is No it is 'office rings at {next_opening}'. Branch C callback or any quote_visit: in hours the contact line is 'office confirms today' (callback: 'office rings today'); after hours it is 'office confirms at {next_opening}' (callback: 'office rings at {next_opening}'). Branch A after hours never becomes call_now and no phone rings at the office.",
+    "R8. Contact lines, exactly: call_now = 'Now'. callback, in hours (Branch C only) = 'Office rings today'. callback, after hours, oncall Yes (Branch A only) = 'On-call electrician rings within 30 minutes'. callback, after hours, otherwise = 'Office rings at {next_opening}'. quote_visit, in hours = 'Office confirms a visit time today'. quote_visit, after hours = 'Office confirms a visit time at {next_opening}'. oncall is ignored for Branches B and C.",
+    "R9. Branch B extra questions in the confirmation text: if b_photo is No the text asks for a photo of the switchboard (message photo_request). If b_job is 'EV charger install' the text also asks for the charger make and model and where it will be mounted (message ev_questions). If b_photo is Yes the job card says 'Photo attached'. Switchboard upgrade or repair never gets ev_questions.",
+    "R10. Job card (what staff see) is created for call_now, callback and quote_visit only. Fields: branch, the answers given, route, received day and time, contact line, photo status (Branch B), and for Branch A the line 'Customer was told to call the distributor if neighbours also have no power'. No card is created for safety_stop or distributor_redirect.",
+    "R11. Incomplete input: the Branch A gate needs a_danger; if a_danger is No it also needs a_extent; Branch B needs b_job and b_photo; Branch C needs c_type and c_when; day and time are always needed. If anything required is missing, show 'Answer every question to see the route' and no route. Because every input has a default this only happens if the visitor clears one.",
+    "R12. Failure paths: a callback or on-call call with no answer after two tries leaves the job on the office's 'waiting' list with the customer's text message sent (message missed_call). A request in an unreadable or incomplete form is sent to the office as a message and no route is shown.",
+    "R13. Every screen of the form carries the static line 'If anyone is in danger, call 000.' This is the only safety wording in the demo apart from message safety_stop.",
+    "R14. Certificate names and deadlines differ by state and territory. The demo shows the line 'Which certificate you give after the job depends on your state: see the paperwork table above' and never presents one state's certificate as national. The page states the NSW, Victorian, Queensland, South Australian and ACT facts, each named by state and sourced.",
+    "R15. The demo sends, saves and requests nothing. 'Text sent' means 'would be sent' and appears on screen only. No real phone number, address or name appears. The office number is a placeholder such as '[example number]'."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "A visitor lands on the page and picks one of three doors: no power or a safety fault, switchboard or EV charger work, planned work.",
+      "customer_sees": "Three plain buttons and the line 'If anyone is in danger, call 000.'",
+      "staff_see": "Nothing yet.",
+      "failure_path": "Visitor does not pick: the page shows the office phone number and nothing is created."
+    },
+    {
+      "n": 2,
+      "trigger": "No power or safety fault: the first question is whether anyone is in danger.",
+      "customer_sees": "Yes sends them to a safety message (000, and the distributor for fallen lines). No goes on to who else has no power.",
+      "staff_see": "Nothing for Yes. No job is created.",
+      "failure_path": "Neighbours also out: the customer is pointed to the distributor and no job is created, so the office is not buried in outages it cannot fix."
+    },
+    {
+      "n": 3,
+      "trigger": "Switchboard or EV charger work, or planned work: two questions each (job and photo, or kind and when).",
+      "customer_sees": "Short multiple-choice questions, no typing needed.",
+      "staff_see": "The answers building up on a draft job card.",
+      "failure_path": "Visitor abandons halfway: nothing is sent. Whether a partly filled form is kept is a setting to decide, and it needs the customer's agreement."
+    },
+    {
+      "n": 4,
+      "trigger": "The last answer is given. The system reads the time the request arrived.",
+      "customer_sees": "One of three routes: call now, callback with a stated time, or quote visit with a stated time to confirm.",
+      "staff_see": "A job card with the route, contact line and answers.",
+      "failure_path": "After hours a fault never rings the office: it becomes a callback with a named time, or an on-call call if the business runs one."
+    },
+    {
+      "n": 5,
+      "trigger": "Callback or quote visit due.",
+      "customer_sees": "A text with the next step and, for switchboard work, a request for a photo and the charger details.",
+      "staff_see": "Job card on the day's list, sorted callback first, then quote visits.",
+      "failure_path": "No answer after two tries: the job stays on a 'waiting' list and the customer gets a missed-call text."
+    },
+    {
+      "n": 6,
+      "trigger": "Work done on a switchboard, EV charger or planned job.",
+      "customer_sees": "The certificate for their state, if the work needs one.",
+      "staff_see": "Job closed only when the certificate step is done.",
+      "failure_path": "The certificate cannot be issued: the job stays open and the office tells the customer why."
+    }
+  ],
+  "states": ["new", "safety_stop", "distributor_redirect", "call_now", "callback", "quote_visit", "waiting", "closed"],
+  "sample_run": {
+    "business": "Example Electrical",
+    "inputs": {
+      "branch": "No power or a safety fault",
+      "a_danger": "No",
+      "a_extent": "Only this property",
+      "day": "Thu",
+      "time": "7:30 pm",
+      "oncall": "No"
+    },
+    "results": {
+      "in_service_hours": "No (Thursday after 5:00 pm)",
+      "route": "callback",
+      "next_opening": "Fri 7:00 am",
+      "contact_line": "Office rings at Fri 7:00 am",
+      "job_card": "Created. Branch: No power or a safety fault. Only this property. Received Thu 7:30 pm."
+    },
+    "alternates": {
+      "same_fault_in_hours": {"day": "Thu", "time": "10:00 am", "route": "call_now", "contact_line": "Now"},
+      "same_fault_after_hours_with_on_call": {"day": "Thu", "time": "7:30 pm", "oncall": "Yes", "route": "callback", "contact_line": "On-call electrician rings within 30 minutes"},
+      "danger": {"a_danger": "Yes", "route": "safety_stop"},
+      "neighbours_out": {"a_extent": "Neighbours or the street also out", "route": "distributor_redirect"},
+      "ev_charger": {"branch": "Switchboard or EV charger work", "b_job": "EV charger install", "b_photo": "No", "day": "Thu", "time": "10:00 am", "route": "quote_visit", "contact_line": "Office confirms a visit time today", "texts": ["photo_request", "ev_questions"]}
+    }
+  },
+  "test_vectors": [
+    {
+      "inputs": {"branch": "No power or a safety fault", "a_danger": "No", "a_extent": "Only this property", "day": "Thu", "time": "7:30 pm", "oncall": "Yes"},
+      "expected": {"in_service_hours": false, "route": "callback", "contact_line": "On-call electrician rings within 30 minutes", "job_card": true}
+    },
+    {
+      "inputs": {"branch": "No power or a safety fault", "a_danger": "No", "a_extent": "Only this property", "day": "Fri", "time": "4:59 pm", "oncall": "No"},
+      "expected": {"in_service_hours": true, "route": "call_now", "contact_line": "Now", "job_card": true}
+    },
+    {
+      "inputs": {"branch": "No power or a safety fault", "a_danger": "No", "a_extent": "Not sure", "day": "Fri", "time": "5:00 pm", "oncall": "No"},
+      "expected": {"in_service_hours": false, "route": "callback", "next_opening": "Sat 8:00 am", "contact_line": "Office rings at Sat 8:00 am", "job_card": true}
+    },
+    {
+      "inputs": {"branch": "No power or a safety fault", "a_danger": "Yes", "a_extent": "Only this property", "day": "Sun", "time": "11:30 pm", "oncall": "Yes"},
+      "expected": {"route": "safety_stop", "message": "safety_stop", "job_card": false}
+    },
+    {
+      "inputs": {"branch": "No power or a safety fault", "a_danger": "No", "a_extent": "Neighbours or the street also out", "day": "Tue", "time": "10:00 am", "oncall": "No"},
+      "expected": {"route": "distributor_redirect", "message": "distributor_redirect", "job_card": false}
+    },
+    {
+      "inputs": {"branch": "Switchboard or EV charger work", "b_job": "EV charger install", "b_photo": "No", "day": "Sat", "time": "12:00 pm", "oncall": "Yes"},
+      "expected": {"in_service_hours": false, "route": "quote_visit", "next_opening": "Mon 7:00 am", "contact_line": "Office confirms a visit time at Mon 7:00 am", "texts": ["photo_request", "ev_questions", "quote_visit_after"], "job_card": true}
+    },
+    {
+      "inputs": {"branch": "Switchboard or EV charger work", "b_job": "Switchboard upgrade or repair", "b_photo": "Yes", "day": "Wed", "time": "6:30 am", "oncall": "No"},
+      "expected": {"in_service_hours": false, "route": "quote_visit", "next_opening": "Wed 7:00 am", "contact_line": "Office confirms a visit time at Wed 7:00 am", "texts": ["quote_visit_after"], "photo_line": "Photo attached", "job_card": true}
+    },
+    {
+      "inputs": {"branch": "Planned work", "c_type": "Renovation or rewire", "c_when": "This week", "day": "Sat", "time": "7:59 am", "oncall": "Yes"},
+      "expected": {"in_service_hours": false, "route": "callback", "next_opening": "Sat 8:00 am", "contact_line": "Office rings at Sat 8:00 am", "job_card": true}
+    }
+  ],
+  "messages": [
+    {"id": "safety_stop", "channel": "On screen", "when": "Branch A, a_danger is Yes, any time", "text": "If lives are in danger, call 000. For fallen powerlines, call your electricity distributor and the police. We have not created a job."},
+    {"id": "distributor_redirect", "channel": "On screen", "when": "Branch A, neighbours or the street also out, any time", "text": "A street or area outage is fixed by your electricity distributor, not by an electrician. Call your distributor to report it. We have not created a job. If only your own property loses power later, come back and tell us."},
+    {"id": "call_now", "channel": "On screen", "when": "Branch A, only this property or not sure, in service hours", "text": "Call the office now on [example number]. Your answers are on the job card. If neighbours also have no power, call your electricity distributor instead."},
+    {"id": "callback_oncall", "channel": "SMS", "when": "Branch A after hours, oncall Yes", "text": "Example Electrical: we have your fault request. The on-call electrician will ring you within 30 minutes. If anyone is in danger, call 000."},
+    {"id": "callback_open", "channel": "SMS", "when": "Branch A after hours, oncall No; and Branch C callback after hours", "text": "Example Electrical: we have your request. We are closed now. The office will ring you at {next_opening}. If anyone is in danger, call 000."},
+    {"id": "callback_today", "channel": "SMS", "when": "Branch C 'This week', in hours", "text": "Example Electrical: thanks for your {work} request. The office will ring you today to see when we can fit it in."},
+    {"id": "quote_visit_today", "channel": "SMS", "when": "Branch B or C quote_visit, in hours", "text": "Example Electrical: thanks for your {work} request. The office will confirm a time for a quote visit today."},
+    {"id": "quote_visit_after", "channel": "SMS", "when": "Branch B or C quote_visit, after hours", "text": "Example Electrical: thanks for your {work} request. We are closed now. The office will confirm a time for a quote visit at {next_opening}."},
+    {"id": "photo_request", "channel": "SMS", "when": "Branch B with b_photo No, sent with the confirmation text", "text": "Please reply with a photo of your switchboard so we can plan the visit."},
+    {"id": "ev_questions", "channel": "SMS", "when": "Branch B with b_job EV charger install, sent with the confirmation text", "text": "Please reply with the make and model of the charger, if you have one, and where you want it mounted."},
+    {"id": "missed_call", "channel": "SMS", "when": "Callback or on-call call not answered after two tries", "text": "Example Electrical: we tried to ring you about your request and missed you. Reply with a good time, or ring [example number]."}
+  ],
+  "message_placeholders": {
+    "next_opening": "The R3 result, e.g. Fri 7:00 am",
+    "work": "Branch B: 'switchboard upgrade or repair' or 'EV charger install'. Branch C: 'renovation or rewire', 'extra lights or power points' or 'planned electrical work' (for Other planned work)."
+  },
+  "office_tasks": [
+    "Ring the customer (call_now handled by phone, callback by the contact line)",
+    "Confirm a quote visit time",
+    "Work the 'waiting' list for missed calls",
+    "Close a job only after the certificate step"
+  ],
+  "terminology": {
+    "use": ["electrician", "switchboard", "EV charger", "fault", "callback", "quote visit", "distributor", "certificate", "on-call", "after hours", "job card"],
+    "avoid": ["sparky as the only term", "24/7", "emergency electrician guaranteed", "instant", "lead funnel", "safety advice"]
+  }
+}

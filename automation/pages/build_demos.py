@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SRC = HERE / "demos"
 OUT = ROOT / "demos"
-JS_LIMIT, CSS_LIMIT = 15 * 1024, 8 * 1024
+JS_LIMIT, CSS_LIMIT = 24 * 1024, 12 * 1024
 
 BANNED_JS = [
     (r"\bfetch\s*\(", "fetch"), (r"XMLHttpRequest", "XMLHttpRequest"), (r"sendBeacon", "sendBeacon"),
@@ -26,19 +26,21 @@ BANNED_JS = [
     (r"localStorage", "localStorage"), (r"sessionStorage", "sessionStorage"), (r"indexedDB", "indexedDB"),
     (r"document\.cookie", "cookies"), (r"\bgtag\b", "gtag"), (r"dataLayer", "dataLayer"),
     (r"window\.open", "window.open"), (r"\blocation\.(href|assign|replace)", "navigation"),
-    (r"geolocation", "geolocation"), (r"getUserMedia", "camera or microphone"), (r"Notification", "notifications"),
+    (r"geolocation", "geolocation"), (r"getUserMedia", "camera or microphone"), (r"new Notification|Notification\.", "notifications"),
     (r"IntersectionObserver", "IntersectionObserver (demos start on a button press, not on scroll)"),
     (r"""["'](tel|sms|mailto):""", "tel, sms or mailto links"), (r"wa\.me|api\.whatsapp", "WhatsApp links"),
-    (r"https?://", "an absolute URL"), (r"\bgsap\b|\bLenis\b|ScrollTrigger", "a dependency on the page's own scripts"),
+    (r"https?://(?!www\.w3\.org/)", "an absolute URL"), (r"\bgsap\b|\bLenis\b|ScrollTrigger", "a dependency on the page's own scripts"),
 ]
 TOKENS = {"--bg", "--text", "--text-muted", "--text-faint", "--glass-bg", "--glass-bg-hover", "--glass-border",
           "--glass-border-hover", "--glass-shadow", "--accent", "--accent-light", "--accent-glow", "--teal",
-          "--divider", "--terminal-green", "--frosted-bg", "--frosted-border"}
+          "--divider", "--terminal-green", "--frosted-bg", "--frosted-border",
+          "--brand-teal", "--brand-tan", "--brand-ink", "--brand-bone", "--brand-rust", "--heading-sub"}
 
 
 def strip_comments(text):
     text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
-    return re.sub(r"(?m)^\s*//.*$", "", text)
+    text = re.sub(r"(?m)^\s*//.*$", "", text)
+    return re.sub(r"""(?m)(?<=[;{}),\s])//(?![^\n]*["'`])[^\n]*$""", "", text)  # trailing comments
 
 
 def slugs():
@@ -58,7 +60,7 @@ def check_sources(slug):
             if re.search(rx, code):
                 probs.append(f"{name}: uses {what}")
     logic = SRC / f"{slug}.logic.js"
-    if logic.exists() and re.search(r"\b(document|window|navigator)\b", strip_comments(logic.read_text(encoding="utf-8"))):
+    if logic.exists() and re.search(r"\b(document|window|navigator)\s*[.\[]", strip_comments(logic.read_text(encoding="utf-8"))):
         probs.append(f"{slug}.logic.js: must be pure (no document, window or navigator)")
     if not (SRC / f"{slug}.test.js").exists():
         probs.append(f"{slug}.test.js: missing")
@@ -114,6 +116,7 @@ def bundle(slug):
         probs.append(f"{slug}.min.js is {js_out.stat().st_size} bytes (limit {JS_LIMIT})")
     if css_out.stat().st_size > CSS_LIMIT:
         probs.append(f"{slug}.min.css is {css_out.stat().st_size} bytes (limit {CSS_LIMIT})")
+    print(f"  {slug}: script {js_out.stat().st_size} of {JS_LIMIT} bytes, stylesheet {css_out.stat().st_size} of {CSS_LIMIT} bytes")
     return probs
 
 

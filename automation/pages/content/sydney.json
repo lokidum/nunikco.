@@ -1,0 +1,49 @@
+{
+  "title": "Small Business Website Design Sydney | Nunik Co.",
+  "description": "For Sydney small business owners: how a Canberra studio works with you remotely, how enquiries get routed by suburb, NSW checks and published prices.",
+  "eyebrow": "Small business website design Sydney",
+  "h1": "Small business website design for Sydney",
+  "h1_em": "That sends each enquiry to the right place.",
+  "intro": "Yes, small business website design for Sydney can be done from Canberra. Nunik Co. has no Sydney office and works with you remotely, on the same clock all year. For a service area this spread out, the site should sort each enquiry by suburb, reply to out-of-area ones and catch the same job sent twice.",
+  "cta_label": "Test three service areas",
+  "service_name": "Small business website design and enquiry routing for Sydney businesses",
+  "service_type": "Website design and enquiry routing automation for Sydney small businesses",
+  "card_blurb": "A Canberra studio working remotely, with a routing table that sorts enquiries by suburb.",
+  "demo": {
+    "name": "Multi-area enquiry routing",
+    "heading": "Edit three service areas and watch seven enquiries find their team",
+    "lede": "Change which suburbs belong to the West, North and South teams, then see where each sample enquiry goes, which get an out-of-area reply and which are caught as repeats. The business, people and contact references are made up."
+  },
+  "faq_heading": "What Sydney owners ask before hiring a studio in Canberra",
+  "faq": [
+    {
+      "q": "Can a studio in Canberra really build a website for a Sydney business?",
+      "a": "Yes. Nunik Co. is based in Canberra and has no office in Sydney. You deal with the founder directly, by short brief at the contact page, a 15 minute call, email and shared documents. Nothing in building a website needs a site visit. What we need from you is your service areas, your job types and how you want enquiries handled."
+    },
+    {
+      "q": "Is there a time difference between Sydney and Canberra?",
+      "a": "No. Both run on Australian Eastern Standard Time, UTC+10, and both move to daylight saving on the first Sunday in October and back on the first Sunday in April. In 2026 that was 4 October, and in 2027 it ends on 4 April. A call booked for 10 am is 10 am for both of us, every month of the year."
+    },
+    {
+      "q": "How do I stop enquiries from suburbs I do not cover?",
+      "a": "Keep a table of the suburbs each team covers and check every enquiry against it. A suburb in the table goes to that team. A suburb that is not listed gets a polite reply and lands on a list you review, so you can add a suburb if you decide to take it on. The table above lets you try this with made-up data."
+    },
+    {
+      "q": "How can a website tell that two enquiries are the same job?",
+      "a": "Compare the contact, the job and the time. If the same contact sends the same job twice inside a window you choose, the second one is shown to the office as a repeat and is not sent to a team again. A different job from the same contact, or the same job after the window, is treated as new."
+    },
+    {
+      "q": "Does my trade need a licence number on the site?",
+      "a": "That depends on your trade and the work, and NSW sets the rules. The NSW Government tells customers to use Verify NSW to look up a contractor's name or licence number. Ask NSW Fair Trading or Service NSW what applies to you. If you hold a licence, showing the number where customers look makes that check easier."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[Melbourne businesses that are booked out](/locations/melbourne/) have the opposite problem: too many enquiries rather than too wide an area, so the example there is a fallback queue.",
+    "[Adelaide](/locations/adelaide/) is the other city page with a worked example for a particular local problem, a lesson package and a prefilled message.",
+    "[The Canberra page](/locations/canberra/) has the published price list this page points to.",
+    "[A towing dispatch that checks coverage first](/industries/automotive/towing/) applies the same suburb-or-out-of-area test to a stranded driver.",
+    "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) explains what happens before the enquiry even reaches a form.",
+    "[How fast to reply to a new enquiry](/research/how-fast-should-you-reply-to-a-lead/) covers the time between an enquiry arriving and a person answering it."
+  ]
+}
