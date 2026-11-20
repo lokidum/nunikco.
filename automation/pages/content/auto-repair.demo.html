@@ -1,0 +1,92 @@
+<div class="dm-root" id="dm-auto-repair" data-demo="auto-repair">
+  <p class="dm-tag">Example</p>
+  <div class="dm-stage">
+    <div class="dm-cols">
+      <div class="dm-ar-col">
+        <h3>Jordan's routine service request</h3>
+        <p class="dm-ar-lede">On Mon 8 Mar 2027 Jordan fills in the booking form on the Example Auto Workshop website. The workshop, Jordan and the vehicle are made up.</p>
+        <dl class="dm-dl">
+          <div class="dm-row"><dt>Make</dt><dd>Example Make</dd></div>
+          <div class="dm-row"><dt>Model</dt><dd>Example Model</dd></div>
+          <div class="dm-row"><dt>Year</dt><dd>2016</dd></div>
+          <div class="dm-row"><dt>What the vehicle needs</dt><dd>Routine service</dd></div>
+          <div class="dm-row"><dt>Preferred day</dt><dd>Wed 17 Mar 2027</dd></div>
+          <div class="dm-row"><dt>Drop off or wait</dt><dd>Wait at the workshop</dd></div>
+          <div class="dm-row"><dt>Workshop diary on that day (example)</dt><dd>Room</dd></div>
+          <div class="dm-row"><dt>Reply to the day-before text</dt><dd>Replies C</dd></div>
+        </dl>
+        <div class="dm-card dm-ar-result">
+          <p class="dm-label">Where the booking ends up</p>
+          <p class="dm-ar-big">Wed 17 Mar 2027</p>
+          <p class="dm-ar-pills">State: <span class="dm-pill dm-pill-ok">customer_confirmed</span></p>
+          <dl class="dm-dl">
+            <div class="dm-row"><dt>Vehicle</dt><dd>2016 Example Make Example Model</dd></div>
+            <div class="dm-row"><dt>Booked as</dt><dd>Routine service, about 2 hours</dd></div>
+            <div class="dm-row"><dt>Handover</dt><dd>Drop off (a wait was asked for, but the job is over an hour)</dd></div>
+            <div class="dm-row"><dt>Day-before text</dt><dd>Tue 16 Mar 2027</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="dm-ar-col">
+        <h4>The booking's state track</h4>
+        <ol class="dm-ar-track">
+          <li class="dm-ar-stop dm-ar-on">
+            <p class="dm-ar-state">requested</p>
+            <p class="dm-step-when">Mon 8 Mar</p>
+            <p class="dm-step-title">Request received. Nothing is in the diary yet.</p>
+            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS to Jordan, Mon 8 Mar</p><p class="dm-msg-text">Hi Jordan, Example Auto Workshop here. We have your request for a routine service on Wed 17 Mar for your 2016 Example Make Example Model. This is a request, not a booking yet. We will reply by 4 pm the next working day. Reply STOP to opt out.</p></div>
+            <p class="dm-ar-staff"><strong>Workshop sees:</strong> a request card with the vehicle, the job and the preferred day, due an answer by 4 pm Tue 9 Mar 2027.</p>
+          </li>
+          <li class="dm-ar-stop dm-ar-spur">
+            <p class="dm-ar-state">offered_alternative</p>
+            <p class="dm-step-title">Not on this path: the diary had room on a weekday.</p>
+            <p class="dm-step-text">Taken when the preferred day is a Saturday or Sunday or the diary is full. Nothing is held.</p>
+          </li>
+          <li class="dm-ar-stop dm-ar-on">
+            <p class="dm-ar-state">confirmed</p>
+            <p class="dm-step-when">Mon 8 Mar</p>
+            <p class="dm-step-title">Confirmed for Wed 17 Mar 2027, drop-off 7:30 am to 8:30 am.</p>
+            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS to Jordan, Mon 8 Mar</p><p class="dm-msg-text">Hi Jordan, you are booked in. Routine service for your 2016 Example Make Example Model on Wed 17 Mar. A routine service takes about 2 hours, so it is a drop-off, not a wait. Drop it off between 7:30 am and 8:30 am. We will phone you before doing anything that is not on this booking. Reply STOP to opt out.</p></div>
+            <p class="dm-ar-staff"><strong>Workshop sees:</strong> the job in the diary as a routine service, about 2 hours, booked as a drop-off.</p>
+          </li>
+          <li class="dm-ar-stop dm-ar-on">
+            <p class="dm-ar-state">reminded</p>
+            <p class="dm-step-when">Tue 16 Mar, 9 am</p>
+            <p class="dm-step-title">Day-before text sent.</p>
+            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS to Jordan, Tue 16 Mar, 9:00 am</p><p class="dm-msg-text">Hi Jordan, reminder: your 2016 Example Make Example Model is booked for the routine service on Wed 17 Mar. A routine service takes about 2 hours, so it is a drop-off, not a wait. Drop it off between 7:30 am and 8:30 am. Reply C to confirm or R if you need a new time. Reply STOP to opt out.</p></div>
+          </li>
+          <li class="dm-ar-stop dm-ar-on dm-ar-now">
+            <p class="dm-ar-state">customer_confirmed</p>
+            <p class="dm-step-when">Tue 16 Mar</p>
+            <p class="dm-step-title">Jordan replies C.</p>
+            <div class="dm-msg dm-msg-out"><p class="dm-msg-meta">Jordan replies</p><p class="dm-msg-text">C</p></div>
+            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS to Jordan, straight after the reply</p><p class="dm-msg-text">Thanks, Jordan. See you on Wed 17 Mar.</p></div>
+            <p class="dm-ar-staff"><strong>Workshop sees:</strong> the booking confirmed by the customer. Nothing for the office to do.</p>
+          </li>
+          <li class="dm-ar-stop dm-ar-spur">
+            <p class="dm-ar-state">rebook_requested</p>
+            <p class="dm-step-title">Not on this path: Jordan replied C, not R.</p>
+            <p class="dm-step-text">Reached when the customer replies R. The time stays held until the office has spoken to them.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="dm-card">
+      <h4 class="dm-card-title">If something else happens</h4>
+      <ul class="dm-ar-alt">
+        <li><strong>The diary is full on Wed 17 Mar.</strong> The state becomes <span class="dm-pill dm-pill-wait">offered_alternative</span> and Jordan is offered Thu 18 Mar 2027: "Hi Jordan, Example Auto Workshop here. We cannot fit the routine service on Wed 17 Mar. We can take your 2016 Example Make Example Model on Thu 18 Mar. Reply Y to take it or N to pick another day. Nothing is booked until you reply Y. Reply STOP to opt out." Day-before text and reminder state start once the customer accepts. If no one answers, the office phones the next working day and the day is not held.</li>
+        <li><strong>Jordan asks for Sat 20 Mar.</strong> The workshop is closed, so the diary is not checked and Mon 22 Mar 2027 is offered: "Hi Jordan, Example Auto Workshop here. We are not open on Sat 20 Mar. We can take your 2016 Example Make Example Model for the routine service on Mon 22 Mar. Reply Y to take it or N to pick another day. Nothing is booked until you reply Y. Reply STOP to opt out."</li>
+        <li><strong>Jordan replies R.</strong> The state becomes <span class="dm-pill dm-pill-wait">rebook_requested</span> and Jordan gets: "No problem, Jordan. The office will phone you to find a new time. Your Wed 17 Mar time stays held until we speak." The office gets the task: Phone the customer to find a new time.</li>
+        <li><strong>Jordan does not reply.</strong> The state stays <span class="dm-pill dm-pill-fail">reminded</span>, the technician's sheet shows Unconfirmed, and the office gets the task: Phone the customer to confirm, Tue 16 Mar 2027, 3 pm.</li>
+        <li><strong>Jordan leaves the model blank.</strong> The form says "Enter the model." Nothing is submitted and no timeline starts.</li>
+        <li><strong>Nobody answers the request by 4 pm Tue 9 Mar.</strong> It shows red on the morning list. A reply to a text that the system cannot read goes to the front counter as a message.</li>
+        <li><strong>A brake, warning light or noise job.</strong> It is booked as an inspection of about 1 hour, and the confirmation says the workshop will phone with the cost before any repair starts. A 1 hour job can be waited for.</li>
+      </ul>
+    </div>
+    <p class="dm-note">Example values the workshop sets, not industry rules: open Monday to Friday; requests answered by 4 pm the next working day; drop-off between 7:30 am and 8:30 am; waiting customers arrive at 8:00 am; only jobs of 1 hour or less can be waited for; a routine service booked as about 2 hours and every other job as about 1 hour; the day-before text at 9 am, on the weekday before the booking; the office phones unconfirmed customers at 3 pm that day. Phoning before extra work is the workshop's own practice. Western Australian Consumer Protection says a quote should outline the work and the cost, and that the customer authorises any extra work.</p>
+  </div>
+  <div class="dm-actions">
+    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
+    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
+  </div>
+</div>
