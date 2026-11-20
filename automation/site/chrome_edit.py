@@ -2,7 +2,7 @@
 """Make one counted, asserted edit to the header, mobile nav or footer of every hand-maintained page.
 
 The site has no includes: nav and footer are pasted into every page. Generated pages take their
-chrome from services/index.html, so they are skipped here and rebuilt afterwards:
+chrome from automation/pages/chrome.html (edited here too), so they are skipped and rebuilt afterwards:
 
   python3 automation/site/chrome_edit.py [--dry]
   python3 automation/pages/build.py
@@ -63,6 +63,7 @@ def main(argv):
         if parts[0] in SKIP_DIRS or "/".join(parts[:-1]) in skip:
             continue
         pages.append(f)
+    pages.append(ROOT / "automation/pages/chrome.html")  # the generated pages' template
     problems, writes = [], []
     for f in pages:
         text = orig = f.read_text(encoding="utf-8")

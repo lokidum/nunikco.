@@ -109,6 +109,7 @@ def internal_ok(href):
 
 KNOWN_PATHS = set()
 FAQ_KINDS = ("niche", "city", "service")
+LIST_KINDS = ("index", "locations", "services")  # pages that list other pages: no FAQ, CollectionPage schema
 
 
 # ── pieces ──────────────────────────────────────────────────────────────
@@ -285,7 +286,7 @@ def hub_cards(page, pages, contents, frosted, heading=None):
 def jsonld(page, c, items, url):
     area = ({"@type": "City", "name": page["label"]} if page["kind"] == "city"
             else {"@type": "Country", "name": "Australia"})
-    if page["kind"] in ("index", "locations"):
+    if page["kind"] in LIST_KINDS:
         first = {"@type": "CollectionPage", "@id": f"{url}#page", "name": c["h1"], "description": c["description"],
                  "url": url, "inLanguage": "en-AU", "publisher": ORG}
     else:
@@ -308,13 +309,13 @@ def jsonld(page, c, items, url):
 def check_content(page, c, body, demo, check_fragment):
     s, probs = page["slug"], []
     need = ["title", "description", "h1", "eyebrow", "intro", "cta_label", "related"]
-    if page["kind"] not in ("index", "locations"):
+    if page["kind"] not in LIST_KINDS:
         need += ["service_name", "service_type"]
     if page["kind"] in FAQ_KINDS:
         need += ["faq", "faq_heading"]
-    if page["kind"] in ("niche", "city", "hub"):
+    if page["kind"] in ("niche", "city", "hub", "service"):
         need += ["card_blurb"]
-    if page["kind"] in ("hub", "index", "locations"):
+    if page["kind"] in ("hub",) + LIST_KINDS:
         need += ["children_heading"]
     for k in need:
         if not c.get(k):
@@ -405,7 +406,7 @@ def render_v2(template, page, pages, fill, check_fragment, toggle_links=None):
     if demo is not None:
         parts.append(demo_section(c, demo, frosted))
         frosted = not frosted
-    if page["kind"] in ("hub", "locations"):
+    if page["kind"] in ("hub", "locations", "services"):
         parts.append(child_cards(page, pages, contents, frosted))
         frosted = not frosted
     if page["kind"] == "index":

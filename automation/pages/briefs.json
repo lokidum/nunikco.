@@ -428,7 +428,7 @@
     {
       "slug": "services",
       "path": "services",
-      "kind": "core",
+      "kind": "services",
       "parent": null,
       "label": "Services",
       "primary_query": "web design branding and automation services",

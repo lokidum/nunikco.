@@ -376,14 +376,14 @@ def main(argv):
         return hashlib.md5(block.encode()).hexdigest()[:8]
     rx = {"header": r'<header id="site-header".*?</header>', "mobile nav": r'<div id="mobile-nav".*?</nav>\s*</div>',
           "footer": r"<footer.*?</footer>"}
-    ref = pages.get("services")
+    ref_raw = (ROOT / "automation/pages/chrome.html").read_text(encoding="utf-8")
     census = {k: defaultdict(int) for k in rx}
     for pa, p in pages.items():
         for k, r in rx.items():
             v = h(r, p.raw)
             census[k][v] += 1
-            if pa in v2_paths and ref is not None and v != h(r, ref.raw):
-                err(pa, f"{k} differs from the chrome source (services/index.html)")
+            if pa in v2_paths and v != h(r, ref_raw):
+                err(pa, f"{k} differs from the chrome source (automation/pages/chrome.html)")
 
     # ── report ──
     def label(pa):

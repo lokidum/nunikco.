@@ -243,11 +243,12 @@
     {
       "slug": "services",
       "path": "services",
-      "kind": "core",
+      "kind": "services",
       "parent": null,
       "label": "Services",
-      "mode": "hand",
-      "lastmod": null
+      "mode": "planned",
+      "lastmod": null,
+      "primary_query": "web design branding and automation services"
     },
     {
       "slug": "web",

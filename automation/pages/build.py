@@ -2,8 +2,10 @@
 """Build the industry and city pages.
 
 Every page listed in pages.json is rendered from the site chrome (head, header, nav,
-footer and scripts, taken from services/index.html so it always matches the live site)
-plus that page's own content.
+footer and scripts, held in chrome.html) plus that page's own content. chrome.html is
+a full page whose title, description, canonical, social tags, JSON-LD and <main> are
+replaced; automation/site/chrome_edit.py keeps its header, nav and footer in step with
+the hand-maintained pages, and the test harness fails if they drift apart.
 
 Two modes per page:
   legacy  the page's current <main> and head tags, stored verbatim in legacy/. Rendering
@@ -27,7 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-CHROME_SRC = ROOT / "services/index.html"
+CHROME_SRC = HERE / "chrome.html"
 SITE = "https://nunik.co"
 LEGACY = HERE / "legacy"
 CONTENT = HERE / "content"
