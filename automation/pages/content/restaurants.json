@@ -4,7 +4,7 @@
   "eyebrow": "Restaurant websites",
   "h1": "Let diners see the menu and book in seconds",
   "h1_em": null,
-  "intro": "Restaurant website design comes down to a tap count: a diner on a phone should reach a confirmed table in as few taps as your booking system allows. Below are the route from map listing to menu to time to confirmation, where hours and allergen information sit, and questions for any provider.",
+  "intro": "A diner on a phone should reach a confirmed table in as few taps as your booking system allows, and restaurant website design is mostly the work of counting them. Below are the route from map listing to menu to time to confirmation, where hours and allergen information sit, and questions for any provider.",
   "cta_label": "Review your mobile menu",
   "service_name": "Restaurant websites and reservation paths",
   "service_type": "Website design and booking path for restaurants",
@@ -37,12 +37,13 @@
       "a": "Keep one list of hours, including closed days and public holidays, and update the listing, the site and the booking times from it. Then check all three on a set day each month. A listing that says open when the booking screen has no times is a lost diner."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[Salons fitting a two-hour colour into the right gap](/industries/hospitality/salons/) also have a booking screen where the time offered must match what the business can do.",
     "[Hotels deciding what a guest needs to see to book direct](/industries/hospitality/hotels/) face the same listing-to-booking handoff, with rooms in place of tables.",
     "[A workshop taking service bookings online](/industries/automotive/auto-repair/) shows a request-to-confirmed path for a business that also gets phone calls.",
     "[Page speed and restaurant booking rates](/research/page-speed-restaurant-booking-rates/) covers the load time of the screens before the first tap.",
     "The [hospitality hub](/industries/hospitality/) compares booking paths for tables, rooms and appointments."
-  ]
+  ],
+  "build_heading": "Restaurant website design: what we build around the menu and the booking",
+  "build_note": "We build a site where the menu is a page with a Book a table button on it, so a diner on a phone reaches the time screen in the fewest taps your booking system allows. Where that system allows it, we connect the page to your booking system or reservation book. See [website design](/services/web/) and [automation](/services/automation/)."
 }

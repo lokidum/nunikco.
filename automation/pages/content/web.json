@@ -14,27 +14,27 @@
     "heading": "Choose a scope and see an itemised first-year total",
     "lede": "Pick a site size, then add the SEO foundation, a logo, months of hosting and an optional retainer. The example totals Nunik Co. published prices only. The business is made up and nothing is sent or saved."
   },
-  "faq_heading": "Questions owners ask before scoping a website",
+  "faq_heading": "Questions owners ask before they scope a website",
   "faq": [
     {
       "q": "Do I need the small website or the 6 to 15 page one?",
-      "a": "List what visitors must do, then the pages that support those actions: home, contact, and one page for each service people search for on its own. If the count fits the smaller site, start there. Ask how many pages it includes, because the small site is priced from $1,250. Over 15 pages needs a separate written quote."
+      "a": "List what visitors must do, then the pages that support those actions: home, contact, and one page for each service people search for on its own. If the count fits the smaller site, start there. Ask how many pages it includes before you assume. Past 15 pages needs a separate written quote."
     },
     {
-      "q": "What is left out of the first-year total?",
-      "a": "Only Nunik Co. published prices are added up. Domain registration or renewal, copywriting, photography, and subscriptions to other tools are not priced in the example, so ask for each in writing from any provider. Small site prices are starting prices, and the fixed price is confirmed in writing after a short brief."
+      "q": "Who should register my domain name?",
+      "a": "Ask that the domain be registered in your name, with your email as the contact, so you can renew it or move it later. Ask any provider who holds the login. If the answer is \"we do\", ask what happens to the domain if you part ways, and get it in writing."
     },
     {
-      "q": "Do I own the website and the domain?",
-      "a": "Yes. Once it is paid for, the site and the domain are yours, and there is no lock-in contract. Ask any other provider the same question before you pay a deposit, including what happens to the domain and hosting if you leave."
+      "q": "Who writes the words and supplies the photos?",
+      "a": "Ask this before you compare quotes, because it is the cost people forget. A site with no real text or photos cannot launch. Ask whether copy and photography are in the fixed price, and who chases you when content is late. Your own phone photos of real jobs often beat stock."
     },
     {
-      "q": "Is GST added to the prices?",
-      "a": "No. Nunik Co. is not registered for GST, so nothing is added on top of the published prices. If you compare quotes from other providers, check whether each figure is before or after GST so you are comparing like with like."
+      "q": "What should work on launch day besides the pages themselves?",
+      "a": "Check the actions from your list: the call button dials your phone, the quote form lands in an inbox you read, bookings reach your calendar, and your service area is stated. Test each on a phone before you pay the final invoice. A site that looks right but loses enquiries is the costly kind of fault."
     },
     {
-      "q": "Do I need the SEO retainer as well as the SEO foundation?",
-      "a": "They are separate. The foundation is a once-off $600 when it is bundled with a build. The retainer is monthly, at $300 or $550, with a 3 month minimum. Ask for what each includes in writing. Nobody can honestly promise a ranking, so treat any guarantee as a warning sign."
+      "q": "Where do I see what each part costs?",
+      "a": "The published price list sits on the [Canberra page](/locations/canberra/#pricing), and the calculator above totals it for the size and extras you pick. Compare it with any other quote line by line, not by the headline figure."
     }
   ],
   "industry_block": {
@@ -42,7 +42,6 @@
     "heading": "See the workflow that matches how your customers reach you",
     "lede": "Each page walks through one real workflow, a worked example you can try and questions to ask any provider. The examples are made up, and we have not published work for these industries."
   },
-  "related_heading": "Related pages",
   "related": [
     "[Automation](/services/automation/) is the next question once the site is scoped, and covers which repeated handoff to automate first.",
     "[Brand identity](/services/brand/) covers what a logo job delivers, if you are weighing the $650 logo option.",
@@ -50,5 +49,6 @@
     "[What a website costs in Australia](/research/how-much-does-a-website-cost-australia/) explains what drives the price of each size.",
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) shows the customer actions worth listing first.",
     "The [services overview](/services/) helps you choose which of the three services to start with."
-  ]
+  ],
+  "terms_block": false
 }

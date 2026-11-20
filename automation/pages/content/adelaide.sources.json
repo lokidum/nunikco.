@@ -52,23 +52,5 @@
     "where": "body",
     "url": "https://faq.whatsapp.com/5913398998672934",
     "supports": "WhatsApp Help Centre, About click to chat: the link form is https://wa.me/<number>?text=<urlencodedtext>, the number is a full phone number in international format without zeroes, brackets or dashes, and the pre-filled message appears in the text field of the chat."
-  },
-  {
-    "sentence": "More than 150 clicks and 7,400 impressions from Google Search in the 28 days to 19 November 2026 (Search Console).",
-    "where": "body",
-    "url": "https://www.adelaideconfidentdriving.com/",
-    "supports": "Studio-supplied Search Console figure for the client site, wording fixed in the project rules (RULES.md section 2). The URL is the client's live site, not a source for the figure. Re-check in Search Console before the page goes live."
-  },
-  {
-    "sentence": "More than 100 Google reviews.",
-    "where": "body",
-    "url": "https://ramsdrivingacademy.com/",
-    "supports": "Studio-supplied figure for the client's Google Business Profile, wording fixed in the project rules (RULES.md section 2). The URL is the client's live site. Re-check the review count before the page goes live."
-  },
-  {
-    "sentence": "The owner reports about 5 new paying students a month from the website.",
-    "where": "body",
-    "url": "https://ramsdrivingacademy.com/",
-    "supports": "Owner-reported figure, wording fixed in the project rules (RULES.md section 2). Not independently measured. Confirm the owner still agrees before the page goes live."
   }
 ]

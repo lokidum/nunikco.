@@ -37,7 +37,6 @@
       "a": "Yes. The hours, the on-call option and the callback wording in the example are values you choose. A common choice is to let a fault ring through to an on-call phone while switchboard and planned work wait for the next opening with a stated time. Write down who is on call, for how long and what happens when they miss a call."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[Plumbers deciding what a page shows first for a burst pipe or a bathroom renovation](/industries/trades/plumbing/) face the same urgent against planned split, solved by reordering the page rather than routing a form.",
     "[Pest control owners rebooking repeat treatments](/industries/trades/pest-control/) start from a completed job, where electricians start from an incoming request.",
@@ -45,5 +44,7 @@
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers the stage before this form.",
     "[How fast to reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) helps you decide the callback times you promise.",
     "The [trades hub](/industries/trades/) lists the other trades we have written pages for."
-  ]
+  ],
+  "build_heading": "Electrician website design: what we build for the three doors and the clock",
+  "build_note": "We would build the three doors, the danger stop and the hours rule on the website, then an [automation](/services/automation/) that turns each answer into a job card and the right text for the customer. Whether it connects to your job software depends on what that software allows, so we check first."
 }

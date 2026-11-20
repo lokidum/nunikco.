@@ -15,12 +15,11 @@
   "children_eyebrow": "Pick your fit",
   "children_heading": "Choose a hub, then the page for your business",
   "children_lede": "Each hub groups businesses of a similar kind. Every page ends with a made-up worked example you can try.",
-  "related_heading": "Where to go next",
   "related": [
     "[Trades and tradie websites](/industries/trades/) is the place for call-outs and quote requests at a customer's property, with a yes or no audit of where jobs leak.",
     "[Hospitality](/industries/hospitality/) compares the booking path for a diner, an overnight guest and an appointment client.",
     "[Automotive](/industries/automotive/) sets a booked service, a photo quote and an urgent dispatch line side by side.",
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) explains what happens before any of these routes begins.",
-    "If you already know the job you want done, [automation](/services/automation/) covers the handoffs behind each route."
+    "If you already know the job you want done, [automation](/services/automation/) covers the handoffs behind each route, and [website design](/services/web/) covers the page each route starts from."
   ]
 }

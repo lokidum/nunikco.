@@ -34,15 +34,16 @@
     },
     {
       "q": "Do I need a new website, or just booking software?",
-      "a": "Booking software holds the diary and the rules. The website decides what a client sees first and whether they can tell a cut from a colour before they choose. Website prices are published. Automation, such as linking your booking tool to reminders, is quoted after a short brief."
+      "a": "Booking software holds the diary and the rules. The website decides what a client sees first, and whether they can tell a cut from a colour before they choose. If your software already offers only gaps that fit, a clearer service list on the site may be all you need. If it does not, change the software first."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[Massage clinics helping a client choose the right treatment and length](/industries/hospitality/massage-parlours/) face the same duration question, with the choice made before the diary is shown.",
     "[Workshops taking service bookings online](/industries/automotive/auto-repair/) also have to fit jobs of different lengths into one team's day.",
     "[Pest control owners getting repeat visits rebooked](/industries/trades/pest-control/) rely on the same one-tap rebooking idea, started by a completed job instead of a haircut.",
     "[Restaurants counting the taps from search to a confirmed table](/industries/hospitality/restaurants/) look at the same front end, for tables instead of chairs.",
     "The [hospitality hub](/industries/hospitality/) compares tables, rooms and appointments."
-  ]
+  ],
+  "build_heading": "Salon website design: what we build around the booking calendar",
+  "build_note": "We build a salon website where the service list shows chair time and a client new to colour is steered to the right first booking, with your booking tool embedded properly. Then an [automation](/services/automation/) for confirmations and one-tap rebooking, if your booking software allows it."
 }

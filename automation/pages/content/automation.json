@@ -4,7 +4,7 @@
   "eyebrow": "Workflow automation",
   "h1": "Automate the handoffs that cost you time",
   "h1_em": null,
-  "intro": "Automate the handoff that repeats every week, follows a rule you can write in one sentence, and can be undone if it goes wrong. For most small businesses that is the enquiry between the web form and the CRM. Below are the stages, what stays with a person, and questions for any builder.",
+  "intro": "Workflow automation for small business should start with the handoff that repeats every week, follows a rule you can write in one sentence, and can be undone if it goes wrong. For most that is the enquiry between the web form and the CRM. Below are the stages, what stays with a person, and questions for any builder.",
   "cta_label": "Map a workflow",
   "service_name": "Workflow automation with n8n and GoHighLevel",
   "service_type": "Workflow automation for small businesses",
@@ -37,7 +37,6 @@
       "a": "No. They are what we build with. Before you commit to any tool, ask whose name the accounts are in and whether you can export your contacts, deals and workflows. Whether it can connect to the software you already use depends on what that software allows."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "The [services overview](/services/) sets automation beside website and brand work, so you can choose which comes first.",
     "[Pest control rebooking](/industries/trades/pest-control/) shows what runs after a job closes, where this page covers what runs when an enquiry arrives.",
@@ -45,5 +44,7 @@
     "[A website designed to capture clean enquiries](/services/web/) is where a pipeline gets its data, so the form decides how much cleaning is needed.",
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers what happens before an enquiry is ever captured.",
     "[Small business automations to set up first](/research/small-business-automations-to-set-up-first/) is a longer list of candidates beyond enquiries."
-  ]
+  ],
+  "build_heading": "Workflow automation for small business: what we build around the enquiry",
+  "build_note": "We would build the enquiry pipeline above in n8n and GoHighLevel, starting with the web form to CRM handoff and adding the next handoff once that one is quiet. Whether it connects to your existing software depends on what that software allows. We check before we build. See the [web design service](/services/web/) for the form that feeds it."
 }

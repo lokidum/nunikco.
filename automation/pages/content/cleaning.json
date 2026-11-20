@@ -33,12 +33,13 @@
       "a": "Keep access in fixed fields on the job record, not in a free-text note: who holds the key, who disarms the alarm, and what to do if it trips. Ask who else has a code. Limit who in your team can see codes, and ask your software provider how codes are stored and how you remove them when a customer leaves."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[Pest controllers rebooking a repeat treatment](/industries/trades/pest-control/) run a similar loop for returning customers, but they start from a completed treatment record, while a cleaner starts from a scope.",
     "[Landscapers deciding whether a project is worth a site visit](/industries/trades/landscaping/) screen enquiries the same way, so the questions on that page are worth comparing with yours.",
     "[Removalists collecting a move brief](/industries/automotive/removalists/) also need to quote correctly the first time from what the customer tells them.",
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers what happens before an enquiry like this one arrives.",
     "The [trades hub](/industries/trades/) lists the other trades pages and where in the job each one helps."
-  ]
+  ],
+  "build_heading": "Cleaning business website design: what we build around the scope brief",
+  "build_note": "We build a website whose enquiry form asks the questions above for each type of clean, then an [automation](/services/automation/) that turns the answers into a written brief and sends it to you. Whether it connects to your job software depends on what that software allows. We check before we quote."
 }

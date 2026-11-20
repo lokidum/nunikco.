@@ -37,12 +37,13 @@
       "a": "Say so plainly, then offer the nearest dates that fit their party and access need, and an enquiry that reaches a person with the dates, party size and needs attached. State when you will reply. A blank results page sends the guest to another site."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[Restaurants measuring taps from search to a confirmed table](/industries/hospitality/restaurants/) face the same drop-off between choosing and confirming, with a table in place of a room.",
     "[Salons stopping a long service from being booked into a short gap](/industries/hospitality/salons/) check duration against availability much as a hotel checks a minimum stay.",
     "[Travel agencies collecting a multi-stop trip brief](/industries/hospitality/travel-agencies/) handle the enquiries a hotel gets when its dates are sold out.",
     "[How fast to reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) bears on the sold-out enquiry, where the reply time is the product.",
     "The [hospitality hub](/industries/hospitality/) compares tables, rooms and appointments, and the [web design service](/services/web/) covers what we build."
-  ]
+  ],
+  "build_heading": "Hotel website design: what we build between room choice and booking",
+  "build_note": "We build the rooms page, the side-by-side comparison and the handoff link to your booking engine, plus a sold-out enquiry that reaches your front desk with dates, party size and access need. We check whether your engine accepts a pre-filled link before we quote. Replies and pre-arrival messages can be set up as an [automation](/services/automation/)."
 }

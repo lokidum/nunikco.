@@ -37,12 +37,13 @@
       "a": "The make, model and year, what the vehicle is doing or needs, the preferred day, and whether the customer will drop off or wait. Those are the questions the front counter asks first. Registration number and a contact number are also common. Ask only what you will use, and say what you do with it."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[Choosing between a booking form, a photo quote and a dispatch line](/industries/automotive/) comes first if you are not sure a booking form is the right front door.",
     "[Scratch and dent repairers getting photos good enough to quote from](/industries/automotive/scratch-and-dent/) solve a quote problem a booking form cannot.",
     "[Towing operators asking a stranded driver the right first question](/industries/automotive/towing/) work in the opposite direction: urgent, location first, no diary.",
     "[Pest controllers rebooking repeat treatments](/industries/trades/pest-control/) run the same remind-and-rebook idea, counted from a completed job.",
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers what happens before the form is filled in."
-  ]
+  ],
+  "build_heading": "Mechanic website design: what we build around the booking request",
+  "build_note": "We build a website whose booking form collects the vehicle and job details, then an [automation](/services/automation/) that runs the confirmation, the offer of another day and the day-before text. Whether it connects to your workshop software depends on what that software allows. We check before we quote."
 }

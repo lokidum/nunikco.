@@ -4,7 +4,7 @@
   "eyebrow": "Scratch and dent repair websites",
   "h1": "Get photos that make repair enquiries quotable",
   "h1_em": null,
-  "intro": "Show the customer exactly where to stand, then hold the enquiry until the required photos arrive. This scratch and dent repair website workflow draws six photo positions on a car, tells the customer what is missing, and keeps estimate and booking as separate steps. A photo gives an estimate, never a final price.",
+  "intro": "Get good photos first time by showing the customer exactly where to stand, then holding the enquiry until the required shots arrive. This scratch and dent repair website workflow draws six photo positions on a car, says what is missing, and keeps estimate and booking as separate steps. A photo gives an estimate, never a final price.",
   "cta_label": "Test your photo intake",
   "service_name": "Scratch and dent repair websites and photo intake automation",
   "service_type": "Website design and enquiry automation for scratch and dent repair businesses",
@@ -33,7 +33,6 @@
       "a": "In the example, a position counts only when a person marks a photo as usable for it. A photo of the wrong panel, or one too blurry to read, leaves that position open. The request then names only what is missing or needs retaking. Decide your own rules with your technician and write them down."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[Workshops taking bookings online](/industries/automotive/auto-repair/) also need details before a slot is worth holding, but theirs are about the service, not the damage.",
     "[Towing and roadside dispatch](/industries/automotive/towing/) asks for one thing first, the location, because it decides whether the job can be taken at all.",
@@ -41,5 +40,7 @@
     "[Removalists](/industries/automotive/removalists/) need a move brief before a quote is worth giving, the same gap this page closes with photos.",
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers what happens before an enquiry like this arrives.",
     "The [automotive hub](/industries/automotive/) lists the other automotive pages."
-  ]
+  ],
+  "build_heading": "Scratch and dent repair website design: what we build around the photo set",
+  "build_note": "We build the enquiry form that asks for the damage and the panel, the car diagram that shows each photo position, and the [automation](/services/automation/) that reads which positions are marked and sends the right message from step 3. Whether it connects to your quoting or job software depends on what that software allows."
 }

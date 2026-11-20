@@ -29,7 +29,7 @@
       "a": "They do different jobs. IP Australia says a registered business name only stops someone registering an identical or nearly identical business name, while a registered trade mark can protect a logo. Business Queensland adds that registering a trade mark is a choice, not an obligation. Search IP Australia's free TM Checker first, and ask an intellectual property professional about your own case."
     },
     {
-      "q": "How long does a brand build take?",
+      "q": "How long does a brand build take, and what slows it down?",
       "a": "Four to eight weeks from kickoff to delivery. Discovery and direction take weeks one and two, design rounds weeks three to five, and final files and templates fill the closing weeks. Ask any designer for their own timeline in writing, and ask what happens to it if feedback arrives late."
     },
     {
@@ -37,12 +37,13 @@
       "a": "Yes to both. A rebrand starts with an audit of what is working and what is not, so we keep what is right and rebuild what is dragging the business backwards. Every Tech Pack ships with usage guidelines and a short Loom, and a brand training session is a separate engagement."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[The services overview](/services/) puts brand work next to web and automation, so you can see what each one covers.",
     "[Choosing the size of a website](/services/web/) is the next decision, because the site is where the logo, palette and type rules get used every day.",
     "[Choosing which repeated handoff to automate first](/services/automation/) applies the same idea to follow-ups: one written rule replaces a habit.",
     "[The Adelaide Confident Driving Academy case study](/research/case-study-adelaide-confident-driving-academy/) covers the rebrand, domain move and WhatsApp booking site we have published.",
-    "[What a website costs in Australia](/research/how-much-does-a-website-cost-australia/) gives the published prices that sit beside the logo price on this page."
-  ]
+    "[What a website costs in Australia](/research/how-much-does-a-website-cost-australia/) gives the published website prices, useful when you are budgeting a brand and a site together."
+  ],
+  "build_heading": "Brand identity design for small business: what we build as a Tech Pack",
+  "build_note": "We hand over a kit shaped like the example: logo marks, a palette, a type system, icons, graphic templates for menus, flyers, business cards and social posts, and the rules in one PDF. We call it a Tech Pack. Pair it with [a website](/services/web/) where the kit gets used every day."
 }

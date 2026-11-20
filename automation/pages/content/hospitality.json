@@ -4,11 +4,13 @@
  "eyebrow": "Hospitality websites and booking flows",
  "h1": "Make the next booking easy on mobile",
  "h1_em": null,
- "intro": "Give each customer the shortest path to a confirmed booking: a time for a diner, dates and a rate for an overnight guest, a slot long enough for the service for an appointment client. This hospitality website design guide shows each path on a phone, and which page to read for your kind of business.",
+ "intro": "Which booking path you need depends on what the customer must settle first: a time for a diner, dates and a rate for an overnight guest, a slot long enough for the service for an appointment client. This hospitality website design guide shows each path on a phone, and which page to read.",
  "cta_label": "Audit your booking path",
  "service_name": "Hospitality websites and booking flows",
  "service_type": "Website design and booking automation for hospitality businesses",
  "card_blurb": "Tables, rooms or appointments: pick the booking path that fits how your customers arrive.",
+ "build_heading": "Hospitality website design: what we build for each booking path",
+ "build_note": "One booking button on the first screen of a phone, a separate path for each row of the matrix, and an [automation](/services/automation/) that records which route each booking came from and sends confirmations with only the booking facts. What connects to your booking system depends on what that system allows.",
  "demo": {
   "name": "Booking-path matrix",
   "heading": "Pick who is booking and how they find you, then read the shortest path to a confirmed booking",
@@ -17,7 +19,6 @@
  "children_heading": "Five niche pages, one for each way a hospitality booking works",
  "children_eyebrow": "Niche pages",
  "children_lede": "Start with the row that matches who books with you.",
- "related_heading": "Where to go next",
  "related": [
   "[Restaurants counting the steps from a map listing to a confirmed table](/industries/hospitality/restaurants/) is the page for diners.",
   "[Hotels deciding what a guest needs to see before booking direct](/industries/hospitality/hotels/) covers the overnight guest row.",

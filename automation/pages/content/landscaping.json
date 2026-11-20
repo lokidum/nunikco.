@@ -4,11 +4,13 @@
   "eyebrow": "Landscaping websites",
   "h1": "Bring in landscaping briefs you can estimate",
   "h1_em": null,
-  "intro": "Score each enquiry on five answers before you drive out: project type, access, slope, timing and budget band. Good landscaping website design asks for all five up front and shows the reason behind the result. Below are the full worksheet, what to have ready and questions to put to any provider.",
+  "intro": "Tell a real project from a tyre-kicker by scoring five answers before you drive out: project type, access, slope, timing and budget band. Good landscaping website design asks for all five up front and shows the reason behind the result. Below are the worksheet, what to have ready and questions to put to any provider.",
   "cta_label": "Review your project brief",
   "service_name": "Landscaping websites and project brief automation",
   "service_type": "Website design and enquiry automation for landscaping businesses",
   "card_blurb": "A copyable worksheet that sorts landscaping enquiries into site visit, photo quote or not yet.",
+  "build_heading": "Landscaping website design: what we build around the first enquiry",
+  "build_note": "We build an enquiry form that asks the five questions and shows the reasons, plus an [automation](/services/automation/) that sorts the result and sends the reply. You set the weights, bands and wording. Whether it links to your job software depends on what that software allows, and we check before we quote.",
   "demo": {
     "name": "Project-fit worksheet",
     "heading": "Score an enquiry and see every reason behind the answer",
@@ -37,7 +39,6 @@
       "a": "Before You Dig Australia is a free service that sends you plans from the registered owners of underground assets. The plans are indicative only and are not approval to dig, and each has an expiry date. Ask your state regulator what else applies to your work, and make the request part of your job checklist."
     }
   ],
-  "related_heading": "Related pages for trades",
   "related": [
     "[The trades lead-leak audit](/industries/trades/) shows where jobs drop out between the first search and the invoice, which is the wider version of this screening step.",
     "[Cleaners scoping a quote without a visit](/industries/trades/cleaning/) face the same question for recurring work, so compare which details each of you asks for.",

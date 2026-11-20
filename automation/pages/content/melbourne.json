@@ -4,7 +4,7 @@
   "eyebrow": "Small business website design Melbourne",
   "h1": "Small business website design for Melbourne",
   "h1_em": "That keeps taking bookings when you are full.",
-  "intro": "Yes. Nunik Co. is based in Canberra, has no office in Melbourne and builds sites for Melbourne businesses remotely, on the same clock all year. When you are booked out, a good site offers the next free time, a waitlist position, walk-in guidance and access details. Below: the steps, Victorian points to check, and prices.",
+  "intro": "Yes. Nunik Co. is based in Canberra, has no office in Melbourne and builds small business websites for Melbourne venues and appointment businesses remotely, on the same clock all year. When you are booked out, the site should offer the next free time, a waitlist position, walk-in guidance and access details.",
   "cta_label": "Test a booking on your phone",
   "service_name": "Website design and booking automation for Melbourne businesses",
   "service_type": "Website design and booking automation for venues and appointment businesses in Melbourne",
@@ -18,7 +18,7 @@
   "faq": [
     {
       "q": "Do you have an office in Melbourne, and can we meet in person?",
-      "a": "No. Nunik Co. is based in Canberra and has no office in Melbourne. We work with Melbourne businesses remotely, and you deal with the founder. Canberra and Victoria keep the same clocks all year, so there is no time difference. Start with a short written brief or book a 15 minute call."
+      "a": "No. Nunik Co. is based in Canberra and has no office in Melbourne, so there are no in-person meetings. Canberra and Victoria keep the same clocks all year, so a 10 am call is 10 am for both of us. Start with a short written brief or book a 15 minute call."
     },
     {
       "q": "What should my website do when I am fully booked?",
@@ -33,11 +33,10 @@
       "a": "Show the entrance, seating and toilet details on the booking page before anyone asks, and say plainly how many tables have wheelchair space. Let the customer join a waitlist for one when none is free. The Australian Human Rights Commission's 2025 guidelines point to WCAG 2.2 Level AA for the page itself."
     },
     {
-      "q": "What does it cost?",
-      "a": "Prices are published. A small business website starts from $1,250, a 6 to 15 page business website is $2,400, and hosting and support is $45 a month. We are not registered for GST, so nothing is added. You own the site and the domain once paid, with no lock-in contract. Automation is quoted after a short brief."
+      "q": "Can my waitlist or door list promise more people than my licence allows?",
+      "a": "No. Liquor Control Victoria can set a maximum patron capacity as a condition of a liquor licence, and it is enforceable. Check the figure on your licence, then set the waitlist cap and the door list so a released table never takes you over it, including on Melbourne Cup Tuesday and other peak days."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[A restaurant counting taps from search to a confirmed table](/industries/hospitality/restaurants/) covers the booking path before a night fills up, which this page picks up once it has.",
     "[Salons fitting a two-hour colour into a short gap](/industries/hospitality/salons/) also run out of time, but their limit is appointment length, not seats.",
@@ -45,5 +44,7 @@
     "[Our Sydney page](/locations/sydney/) covers a service area spread across a city, where this page deals with a fixed room and a peak hour.",
     "[How fast to reply to a new lead](/research/how-fast-should-you-reply-to-a-lead/) applies to anyone who lands on your waitlist.",
     "The [locations page](/locations/) lists the other capital cities we work with remotely."
-  ]
+  ],
+  "build_heading": "Small business website design Melbourne: what we build for a full night",
+  "build_note": "We build a booking path that shows each branch above, then an [automation](/services/automation/) that runs the waitlist and the texts. Whether it connects to your booking software depends on what that software allows, so we check before anything is promised."
 }

@@ -33,7 +33,6 @@
       "a": "Plan for it, because it will happen. The crew lead calls the office before loading, the customer is told what has changed and agrees to any change before work starts, and the difference is added to the record so the form asks about it next time. Check what your written terms say about changes. Consumer guarantees still apply to the service, including acceptable care and skill."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[Scratch and dent repairers asking for photos good enough to quote from](/industries/automotive/scratch-and-dent/) face the same problem as a removalist asking for stairwell photos: what to ask for, and in what order.",
     "[Cleaners quoting a clean without a site visit](/industries/trades/cleaning/) work from the same kind of scope questions, often for the same customer after a move.",
@@ -41,5 +40,7 @@
     "[A studio working with a Perth business on a quote request that must be complete](/locations/perth/) shows the completeness check from step 1 for a different kind of business.",
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers what happens to enquiries before anyone replies.",
     "The [automotive hub](/industries/automotive/) lists the other vehicle and logistics businesses we have written pages for."
-  ]
+  ],
+  "build_heading": "Removalist website design: what we build around the move brief",
+  "build_note": "We build a website whose brief form collects what the example above collects, then an [automation](/services/automation/) that builds the summary, counts the checks and sends the right message. Whether it connects to your quoting or job software depends on what that software allows."
 }

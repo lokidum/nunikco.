@@ -17,12 +17,13 @@
  "children_eyebrow": "Pick your fit",
  "children_heading": "Open the trade page that matches your weakest stage",
  "children_lede": "Each page below is built around one stage of the enquiry, with its own worked example. Start with the one the audit names.",
- "related_heading": "Where to go next",
  "related": [
   "The [industries guide](/industries/) sorts businesses by how customers reach them, which helps if your work is not a trade.",
   "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) looks at the first impression, the stage before this audit starts.",
   "[Plumbers deciding what a mobile page shows first](/industries/trades/plumbing/) is the place to start if your weakest stage is being found.",
   "[Electricians splitting urgent faults from planned jobs](/industries/trades/electrical/) shows the first-contact fix, and the same split suits any trade with emergencies.",
   "[Restaurants, salons and hotels](/industries/hospitality/) and [workshops, towing and removalists](/industries/automotive/) have their own hubs if your customers book rather than request quotes."
- ]
+ ],
+ "build_heading": "Tradie websites: what we build for the four enquiry stages",
+ "build_note": "A [website](/services/web/) that leads with the job and the area and sends urgent and planned enquiries different ways, plus automation that acknowledges each enquiry, asks for quote details and schedules the chase, built with n8n workflows and GoHighLevel."
 }

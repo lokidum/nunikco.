@@ -3,7 +3,7 @@
   "description": "For travel agency owners: a trip brief workflow you can copy, what to collect before you quote, and questions to ask any website or automation provider.",
   "eyebrow": "Travel agency websites",
   "h1": "Collect trip details before you start quoting",
-  "intro": "A quote is worth your time once you hold the stops, nights, travellers, dates and a budget band. Collect them one stop at a time on your website, so each enquiry arrives as a structured brief, not a paragraph. Below: the workflow, questions for any provider, and our travel agency website design.",
+  "intro": "You need the stops in order, the nights at each, the travellers, a date window and a budget band before a quote is worth your time. Collect them one stop at a time on your travel agency website design, so each enquiry arrives as a structured brief, not a paragraph.",
   "cta_label": "Try the trip brief",
   "service_name": "Travel agency websites and trip brief automation",
   "service_type": "Website design and enquiry automation for travel agencies",
@@ -36,12 +36,13 @@
       "a": "The lead goes back to Researching and the brief is edited, so the stops, nights and dates in your file always match the latest version. Keep the earlier options in the record. If the traveller does not reply, set a chase task for a number of working days that suits you."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "The [hospitality hub](/industries/hospitality/) compares tables, rooms and appointments, and shows where a trip brief fits.",
     "[Hotels persuading guests to book direct](/industries/hospitality/hotels/) deal with the next step, a guest comparing rooms, once a traveller has chosen a destination.",
     "[Removalists collecting a move brief](/industries/automotive/removalists/) also need an ordered list of locations before they can quote.",
     "[Perth businesses collecting what they need to quote](/locations/perth/) use a completeness check like the gaps list in this brief.",
     "[How fast to reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) covers the gap between a brief arriving and options going out."
-  ]
+  ],
+  "build_heading": "Travel agency website design: what we build around the trip brief",
+  "build_note": "We build an enquiry page that is the trip brief above, then an [automation](/services/automation/) that delivers it to your inbox or CRM, flags the gaps and records the status. Whether it connects to your booking system depends on what that system allows, and we check before we quote."
 }

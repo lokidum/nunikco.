@@ -17,8 +17,8 @@
   "faq_heading": "What Sydney owners ask before hiring a studio in Canberra",
   "faq": [
     {
-      "q": "Can a studio in Canberra really build a website for a Sydney business?",
-      "a": "Yes. Nunik Co. is based in Canberra and has no office in Sydney. You deal with the founder directly, by short brief at the contact page, a 15 minute call, email and shared documents. Nothing in building a website needs a site visit. What we need from you is your service areas, your job types and how you want enquiries handled."
+      "q": "Can a Canberra studio build a website for a Sydney business without visiting?",
+      "a": "Yes. Nothing in building a website needs a site visit: it runs by a short brief on the contact page, a 15 minute call, email and shared documents. What we need from you is your service areas, your suburb borders, your job types and how you want enquiries handled."
     },
     {
       "q": "Is there a time difference between Sydney and Canberra?",
@@ -37,7 +37,6 @@
       "a": "That depends on your trade and the work, and NSW sets the rules. The NSW Government tells customers to use Verify NSW to look up a contractor's name or licence number. Ask NSW Fair Trading or Service NSW what applies to you. If you hold a licence, showing the number where customers look makes that check easier."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[Melbourne businesses that are booked out](/locations/melbourne/) have the opposite problem: too many enquiries rather than too wide an area, so the example there is a fallback queue.",
     "[Adelaide](/locations/adelaide/) is the other city page with a worked example for a particular local problem, a lesson package and a prefilled message.",
@@ -45,5 +44,10 @@
     "[A towing dispatch that checks coverage first](/industries/automotive/towing/) applies the same suburb-or-out-of-area test to a stranded driver.",
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) explains what happens before the enquiry even reaches a form.",
     "[How fast to reply to a new enquiry](/research/how-fast-should-you-reply-to-a-lead/) covers the time between an enquiry arriving and a person answering it."
+  ],
+  "build_heading": "Small business website design for Sydney: what we build around the suburb table",
+  "build_note": "We would build the site with the suburb table behind the form, then wire steps 2 to 6 above as [automation](/services/automation/) with n8n workflows and GoHighLevel where they fit. Whether it connects to your existing system depends on what that system allows, and we check that before we agree the work.",
+  "allowed_amounts": [
+    "$5,000"
   ]
 }

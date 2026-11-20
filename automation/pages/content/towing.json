@@ -4,7 +4,7 @@
   "eyebrow": "Towing websites",
   "h1": "Get the location before the dispatch call",
   "h1_em": null,
-  "intro": "Ask where the driver is first, then whether they are safe, the vehicle and the destination. Anyone outside your area gets a clear handover message, not silence. That order is the core of towing website design. Below are the full flow, what three states say about towing forms, and questions for any provider.",
+  "intro": "Ask for the suburb first, then safety, vehicle and destination, and give anyone outside your area a clear handover message instead of silence. That order is the core of towing website design. Below are the full flow, what three states say about towing forms, and questions for any provider.",
   "cta_label": "Check your dispatch flow",
   "service_name": "Towing websites and dispatch enquiry automation",
   "service_type": "Website design and enquiry automation for towing businesses",
@@ -37,7 +37,6 @@
       "a": "No. Show a range, label it an estimate, and confirm it when a driver is assigned. A promise you cannot keep on a wet night costs more than a range you can meet. Set the ranges from your own past jobs, per suburb ring."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[A workshop moving a booking from request to confirmed to reminded](/industries/automotive/auto-repair/) is where many towed vehicles go next, with the same vehicle details in the record.",
     "[Scratch and dent repairers getting photos good enough to quote from](/industries/automotive/scratch-and-dent/) also need the right details before a job starts, though theirs arrive as photos.",
@@ -45,5 +44,7 @@
     "[Plumbers deciding what to show first for a burst pipe](/industries/trades/plumbing/) design for a caller who needs help now.",
     "[How fast you should reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) covers the speed side of urgent enquiries.",
     "The [automotive hub](/industries/automotive/) lists the other vehicle businesses we have written pages for."
-  ]
+  ],
+  "build_heading": "Towing website design: what we build around the suburb-first call",
+  "build_note": "The enquiry path asks for the suburb first and handles three outcomes: in area, out of area and in danger. Your office gets a clear dispatch summary, and an [automation](/services/automation/) can text the caller and create the office tasks. Whether it connects to your dispatch software depends on what that software allows."
 }

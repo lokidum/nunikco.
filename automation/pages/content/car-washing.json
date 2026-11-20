@@ -4,7 +4,7 @@
   "eyebrow": "Car detailing websites",
   "h1": "Help drivers choose the right detailing package",
   "h1_em": null,
-  "intro": "Ask four things before you show any package: vehicle size, condition, time available, and whether the car comes to you. Then rank your packages and say why. This car detailing website design guide gives the full flow, the checks for mobile jobs, and the questions to put to any provider.",
+  "intro": "Stop wrong-package bookings by asking four things before any package is shown: vehicle size, condition, time available, and whether the car comes to you. Then rank your packages and say why. This car detailing website design guide gives the flow, the mobile-job checks and the questions to put to any provider.",
   "cta_label": "Review your packages",
   "service_name": "Car detailing websites and package booking",
   "service_type": "Website design and booking automation for car detailing businesses",
@@ -34,10 +34,9 @@
     },
     {
       "q": "Do I need a website, or is a booking app enough?",
-      "a": "A booking app takes the slot. The website's job comes before that: asking the four questions, explaining the packages in plain words and checking whether you cover the customer's suburb. Website prices are published. Automation, such as a reminder when a mobile job's tap and power access is unconfirmed, is quoted after a short brief."
+      "a": "A booking app takes the slot. The website's job comes before that: asking the four questions, explaining the packages in plain words and checking whether you cover the customer's suburb. If your app already does all three, you need less from a website. A reminder when a mobile job's tap and power access is unconfirmed is a separate automation."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[Salons fitting a two-hour colour into the right gap](/industries/hospitality/salons/) solve the same duration problem, with a stylist's calendar in place of a detailing bay or van.",
     "[Scratch and dent repairers collecting photos to quote from](/industries/automotive/scratch-and-dent/) show what to do when the condition is hard to describe in words.",
@@ -45,5 +44,7 @@
     "[Cleaners scoping a recurring clean](/industries/trades/cleaning/) ask a similar set of questions to price a job without a visit.",
     "[What a website costs in Australia](/research/how-much-does-a-website-cost-australia/) sets out the published prices before you brief anyone.",
     "The [automotive hub](/industries/automotive/) lists the other vehicle businesses we have written pages for."
-  ]
+  ],
+  "build_heading": "Car detailing website design: what we build around package choice",
+  "build_note": "We build the booking path: the four questions, package cards that re-rank, a coverage check for mobile work and a confirmation that states what the package leaves out. Whether it connects to your calendar or job software depends on what that software allows. See [our website design](/services/web/)."
 }

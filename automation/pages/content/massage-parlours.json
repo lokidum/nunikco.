@@ -4,7 +4,7 @@
   "eyebrow": "Massage therapy websites",
   "h1": "Help clients choose and book a massage",
   "h1_em": null,
-  "intro": "Let clients narrow your treatment list by the pressure they want, how long they have and what access they need, then pass the chosen treatment and length to your booking page. Good massage therapy website design shows why each treatment stays on the list. Below are the flow, what to prepare and questions for any provider.",
+  "intro": "Help a new client pick a treatment and length without phoning you: ask for the pressure they want, the time they have and any access needs, then pass the choice to your booking page. Good massage therapy website design shows why each treatment stays on the list. Below are the flow, the facts to prepare and questions for any booking tool.",
   "cta_label": "Review your treatment booking flow",
   "service_name": "Massage therapy websites and treatment booking",
   "service_type": "Website design and booking setup for massage therapy businesses",
@@ -37,12 +37,13 @@
       "a": "Yes, usually. The website explains the treatments and helps the client choose. A booking tool holds your diary, lengths and rooms. The site then passes the choice across. Whether your tool can open on a chosen treatment varies, so check before you plan the page around it."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[Salons stopping a two-hour colour landing in a 45 minute gap](/industries/hospitality/salons/) share your problem of lengths that must fit the diary, but start from duration rather than from what the client wants.",
     "[Restaurants counting the taps from search to a confirmed table](/industries/hospitality/restaurants/) show the same hand-off from a choice to a booking, with a table in place of a treatment.",
     "[Cleaners working out what to ask before a quote](/industries/trades/cleaning/) ask a similar set of plain-words questions to avoid a site visit.",
     "[Choosing a booking path for tables, rooms or appointments](/industries/hospitality/) compares the three kinds of booking in hospitality.",
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers the stage before a booking, which applies here too."
-  ]
+  ],
+  "build_heading": "Massage therapy website design: what we build around your treatment menu",
+  "build_note": "We build your treatment menu as a matcher like the example, then connect the chosen treatment and length to your booking tool where the tool allows it. We check what it supports first. Reminders and follow-up are [automation](/services/automation/) work."
 }

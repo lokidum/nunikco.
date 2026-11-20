@@ -18,7 +18,7 @@
   "faq": [
     {
       "q": "Do you have an office in Perth?",
-      "a": "No. Nunik Co. is based in Canberra and works with businesses across Australia remotely. You deal with the founder, not an account manager. Work runs on a short written brief at /contact/ and calls booked ahead at /book/. Nothing in the process needs anyone to be in the same room."
+      "a": "No. Nunik Co. is based in Canberra and works with businesses across Australia remotely. Work runs on a short written brief at /contact/ and calls booked ahead at /book/, with the time zone shown before you confirm. Nothing in the process needs anyone to be in the same room."
     },
     {
       "q": "How big is the time difference between Perth and Canberra?",
@@ -29,15 +29,14 @@
       "a": "Yes, that is what the example on this page shows. The form can hold a request until the details you need to price a job are in, tell the buyer exactly what is missing, and keep what they typed. Which details are required is your decision. We check what your quoting software accepts before we quote."
     },
     {
-      "q": "What does a website cost for a Perth business?",
-      "a": "Prices are the same wherever you are. A small business website starts from $1,250, a 6 to 15 page site is $2,400, and hosting and support is $45 a month. We are not registered for GST, so nothing is added. You own the site and the domain once paid for, with no lock-in contract. See the price list."
+      "q": "Is a Canberra studio priced differently for a Perth business?",
+      "a": "No. Website prices are published and do not change with your postcode, so you can read the price list before you send a quote request or book a call. What does vary is the automation, which depends on how your quoting software accepts requests. That part is quoted after a short brief."
     },
     {
       "q": "Where can I get free advice as a Western Australian small business?",
       "a": "The Small Business Development Corporation offers a free business advisory service to small businesses in Western Australia, including start-ups, by phone or Microsoft Teams. Its Business Licence Finder lists the licences, permits and registrations a business may need. Both are state government services, separate from us."
     }
   ],
-  "related_heading": "Other pages that connect to this one",
   "related": [
     "See the [locations page](/locations/) for how working together runs from each city.",
     "[Adelaide businesses taking bookings through a lesson package and WhatsApp handoff](/locations/adelaide/) need the same remote setup, with a different problem to solve.",
@@ -45,5 +44,7 @@
     "[Cleaners working out what to ask so they can quote without a site visit](/industries/trades/cleaning/) use the same idea of required details before a price.",
     "[Removalists collecting a move brief before quoting](/industries/automotive/removalists/) show a longer list of details for a different job.",
     "[How fast you should reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) covers what happens after the request passes the gate."
-  ]
+  ],
+  "build_heading": "Small business website design for Perth: what we build around the quote request",
+  "build_note": "We build a website with a quote form that works as the gate above, then an [automation](/services/automation/) that sends held requests their reminder and tells the buyer the pickup time. Whether it connects to your job or quoting software depends on what that software allows, so we check first."
 }

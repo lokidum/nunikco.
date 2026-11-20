@@ -37,7 +37,6 @@
    "a": "Some will. In Victoria, for plumbing work valued at $750 or more, a licensed plumber gives the customer a signed compliance certificate. New South Wales uses a Notice of Work and Certificate of Compliance. Ask your regulator which jobs need one, and capture who is paying and who owns the property on the planned-work form."
   }
  ],
- "related_heading": "Related pages",
  "related": [
   "[Electricians separating urgent faults from planned jobs](/industries/trades/electrical/) face the same split, but their problem is one form carrying both kinds of work.",
   "[A towing business asking location first](/industries/automotive/towing/) shows what happens when the first question decides whether you can attend at all.",
@@ -45,5 +44,10 @@
   "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers what happens before the visitor reaches this layout.",
   "[How an AI receptionist for tradies handles missed calls](/research/ai-receptionist-for-tradies/) looks at the after-hours call this page tries to avoid losing.",
   "The [trades hub](/industries/trades/) lists the other trades we have written pages for."
+ ],
+ "build_heading": "Plumber website design: what we build around the call-out",
+ "build_note": "We build a mobile-first site with a job chooser, a suburb check read from your service area list, and the call, times and brief blocks in the orders above. An [automation](/services/automation/) then sorts each enquiry into the right queue and sends the callback text. Whether the crew switch connects to your job software depends on what that software allows.",
+ "allowed_amounts": [
+  "$750"
  ]
 }

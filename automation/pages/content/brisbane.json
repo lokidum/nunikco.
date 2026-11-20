@@ -4,7 +4,7 @@
   "eyebrow": "Small business website design Brisbane",
   "h1": "Small business website design for Brisbane",
   "h1_em": "That keeps customers informed when plans change.",
-  "intro": "Yes. Nunik Co. is based in Canberra, has no Brisbane office and builds small business websites for Queensland owners remotely. For field businesses, the part worth copying is a plan for the day weather stops work: which jobs move, who has room, and what each customer is told. Try it below.",
+  "intro": "Yes. Nunik Co. is a Canberra studio with no Brisbane office, and it designs small business websites for Brisbane owners remotely. For field businesses, the part worth copying is a plan for the day weather stops work: which jobs move, who has room, and what each customer is told. Try it below.",
   "cta_label": "Test one disrupted day",
   "service_name": "Small business website design and customer messaging for Brisbane businesses",
   "service_type": "Website design and job rescheduling automation for Brisbane small businesses, delivered remotely from Canberra",
@@ -17,11 +17,11 @@
   "faq_heading": "Questions Brisbane owners ask before hiring a Canberra studio",
   "faq": [
     {
-      "q": "Can a Canberra studio really build a site for a Brisbane business?",
-      "a": "Yes, because the work is a website and a booking and messaging setup, none of which needs an office visit. Nunik Co. has no Brisbane office and works with Queensland businesses remotely. You deal with the founder directly, by a short written brief at the contact page or a 15 minute call. Prices are published and you own the site once it is paid for."
+      "q": "Can I brief a Canberra studio for a Brisbane job over the phone?",
+      "a": "Yes, because the work is a website plus a booking and messaging setup, and none of it needs an office visit. There is no Brisbane office. Send a short written brief on the contact page or book a 15 minute call, and say which job types weather stops, how many technicians you roster and which job software you already use."
     },
     {
-      "q": "What is the time difference between Brisbane and Canberra?",
+      "q": "What is the Brisbane to Canberra time difference when I book a call?",
       "a": "Queensland does not use daylight saving, but the ACT does. In 2026 to 2027, Canberra is one hour ahead of Brisbane from 4 October 2026 until 4 April 2027, and on the same time for the rest of the year. A 10 am call in Brisbane in January is 11 am in Canberra. Check the time zone shown when you book."
     },
     {
@@ -37,7 +37,6 @@
       "a": "Weekends and public holidays. Queensland's list includes the Royal Queensland Show day, which applies to the Brisbane area only: Wednesday 12 August 2026 and Wednesday 11 August 2027. Other holidays apply statewide. Check the Queensland Government public holidays page each year and load the dates your technicians actually work around into the schedule."
     }
   ],
-  "related_heading": "Related pages",
   "related": [
     "[Melbourne's fully-booked fallback](/locations/melbourne/) covers the same moment from the other side, what a customer sees when there is no room at all.",
     "[Landscapers deciding which projects are worth a site visit](/industries/trades/landscaping/) also run outdoor work that weather can stop.",
@@ -45,5 +44,7 @@
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers the stage before a job is on the board.",
     "[How fast to reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) goes with the same question for new enquiries.",
     "The [locations hub](/locations/) lists every city we have written for."
-  ]
+  ],
+  "build_heading": "Brisbane small business website design: what we build for bad weather",
+  "build_note": "We build a website with a booking path that records the job type and text consent, then an [automation](/services/automation/) that runs the disrupted-day plan above against your job software, if that software allows it. We check what it allows before we quote."
 }
