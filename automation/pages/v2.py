@@ -52,7 +52,10 @@ def md_links(sentence):
     for m in re.finditer(r"\[([^\]]+)\]\(([^)\s]+)\)", sentence):
         out.append(esc(sentence[pos:m.start()]))
         hrefs.append(m.group(2))
-        out.append(f'<a href="{esc(m.group(2))}">{esc(m.group(1))}</a>')
+        art = re.fullmatch(r"/research/([a-z0-9-]+)/", m.group(2))
+        # research links carry data-article so the publisher can show a queued one as plain text
+        attr = f' data-article="{art.group(1)}"' if art else ""
+        out.append(f'<a href="{esc(m.group(2))}"{attr}>{esc(m.group(1))}</a>')
         pos = m.end()
     out.append(esc(sentence[pos:]))
     return "".join(out), hrefs
@@ -382,6 +385,8 @@ def render_v2(template, page, pages, fill, check_fragment, toggle_links=None):
     s = page["slug"]
     by_slug = {p["slug"]: p for p in pages}
     KNOWN_PATHS.update(p["path"] for p in pages)
+    schedule = json.loads((ROOT / "automation/research-queue/schedule.json").read_text(encoding="utf-8"))["articles"]
+    KNOWN_PATHS.update("research/" + a["slug"] for a in schedule)  # queued articles are valid link targets
     contents = {p["slug"]: load_content(p["slug"]) for p in pages}
     c = contents[s]
     if not c:

@@ -1,0 +1,48 @@
+{
+  "title": "Pest Control Website Design and Rebooking | Nunik Co.",
+  "description": "For pest control owners: a rebooking workflow you can copy, what Queensland, NSW and Victoria expect on a treatment record, and questions for providers.",
+  "eyebrow": "Pest control websites",
+  "h1": "Get the next pest treatment booked on time",
+  "h1_em": null,
+  "intro": "Let the completed job set the next due date, then text the customer three real times to choose from. You chase by hand only the customers who stay quiet, on a schedule you set in advance. Below are the full loop, the records each state expects, and questions to ask any provider.",
+  "cta_label": "Map your rebooking flow",
+  "service_name": "Pest control websites and rebooking automation",
+  "service_type": "Website design and booking automation for pest control businesses",
+  "card_blurb": "A copyable reminder and rebooking workflow, plus the records states expect on a treatment.",
+  "demo": {
+    "name": "Treatment reminder and rebooking",
+    "heading": "Work out the next due date and see the text your customer gets",
+    "lede": "Pick a pest, a property type and the date of the last treatment. The example works out the due date, the reminder, the text, and what happens if the customer picks another time or never replies. The business and customer are made up."
+  },
+  "faq_heading": "Questions pest control owners ask about repeat bookings",
+  "faq": [
+    {
+      "q": "How often should I rebook a pest treatment?",
+      "a": "There is no single interval to copy. The right gap depends on the pest, the property and the product, so set it per service with your technicians and the product label. For termite work, ask which inspection schedule your certificate and warranty call for. Then store it as one setting per service type so the due date calculates itself."
+    },
+    {
+      "q": "Can I text a reminder without asking first?",
+      "a": "The Australian Communications and Media Authority says marketing messages need the consent of each person, a stop option that is actioned within five working days, and that you stay liable when another provider sends them for you. A reminder that invites a booking may count as promoting a service. This is general information, not legal advice, so check the ACMA guidance."
+    },
+    {
+      "q": "What does a treatment record have to include?",
+      "a": "It depends on the state. Queensland lists the date, location, customer contact, technician licence number and active constituent. Victoria also lists the pest treated, trade name and batch number. NSW sets a 48 hour deadline and three year retention. Check your regulator's current list before you build a form around it."
+    },
+    {
+      "q": "What if the tenant is not the person who pays?",
+      "a": "Keep both contacts on the property record. Send the reminder to whoever books and pays, usually the owner or property manager, and make access with the tenant a separate task. Entry rules for rentals are set by each state, so ask the property manager what notice they need."
+    },
+    {
+      "q": "Do I need a website, or just job software?",
+      "a": "Job software runs the reminders. The website does the first job: capturing the property type, who pays and consent to text on the very first booking, so the loop has something to work from. Website prices are published, and automation is quoted after a short brief."
+    }
+  ],
+  "related_heading": "Related pages",
+  "related": [
+    "[Cleaners scoping a recurring clean](/industries/trades/cleaning/) also depend on repeat visits, but their loop starts with a scope, not a treatment record.",
+    "[A workshop moving a booking from request to confirmed to reminded](/industries/automotive/auto-repair/) shows the same stages with a vehicle in place of a property.",
+    "[Electricians separating urgent faults from planned jobs](/industries/trades/electrical/) face the same split as an urgent call-out against a planned treatment.",
+    "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers the stage before this loop starts.",
+    "The [trades hub](/industries/trades/) lists the other trades we have written pages for."
+  ]
+}

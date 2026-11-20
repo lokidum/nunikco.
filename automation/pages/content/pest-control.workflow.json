@@ -1,0 +1,516 @@
+{
+  "slug": "pest-control",
+  "buyer_decision": "How do I get repeat treatments rebooked without chasing every customer by hand?",
+  "demo_name": "Treatment reminder and rebooking",
+  "interaction": "date calculation from last treatment to next due date with a reminder message preview and reschedule choices",
+  "example_business": "Example Pest Control",
+  "actors": [
+    "customer",
+    "office",
+    "technician",
+    "property manager or building manager (rentals and strata only)"
+  ],
+  "inputs": [
+    {
+      "id": "pest",
+      "label": "Pest treated",
+      "type": "choice",
+      "options": [
+        "Ants",
+        "Cockroaches",
+        "Spiders",
+        "Rodents",
+        "Termites"
+      ],
+      "default": "Ants",
+      "note": "Changes the service name used in messages (see service_labels) and, for Termites only, adds a certificate line to the property record (see rules)."
+    },
+    {
+      "id": "property",
+      "label": "Property type",
+      "type": "choice",
+      "options": [
+        "House, owner lives there",
+        "Rental, tenant lives there",
+        "Unit in a strata complex",
+        "Shop or office"
+      ],
+      "default": "House, owner lives there",
+      "note": "Decides who receives the reminder and which message template is used (see recipient_by_property)."
+    },
+    {
+      "id": "last_treatment",
+      "label": "Date of last treatment",
+      "type": "date",
+      "default": "2027-03-16",
+      "min": "2020-01-01",
+      "max": "2035-12-31",
+      "note": "Format YYYY-MM-DD in the input. Shown to the customer as e.g. Thu 16 Sep 2027. Sample data only."
+    },
+    {
+      "id": "interval",
+      "label": "Service interval (example values, the business sets its own)",
+      "type": "choice",
+      "options": [
+        "6 weeks",
+        "3 months",
+        "6 months",
+        "12 months"
+      ],
+      "default": "6 months",
+      "note": "Not an industry fact and not a claim about how long any treatment lasts. Independent of pest."
+    },
+    {
+      "id": "consent",
+      "label": "Customer agreed to text reminders when booking",
+      "type": "choice",
+      "options": [
+        "Agreed",
+        "No consent recorded"
+      ],
+      "default": "Agreed"
+    },
+    {
+      "id": "reply",
+      "label": "What the customer does",
+      "type": "choice",
+      "options": [
+        "Replies 1 (first time offered)",
+        "Replies 2 (second time offered)",
+        "Replies 3 (third time offered)",
+        "Replies 4 (another week)",
+        "Does not reply",
+        "Replies STOP"
+      ],
+      "default": "Replies 2 (second time offered)"
+    }
+  ],
+  "service_labels": {
+    "Ants": "ant treatment",
+    "Cockroaches": "cockroach treatment",
+    "Spiders": "spider treatment",
+    "Rodents": "rodent check",
+    "Termites": "termite inspection"
+  },
+  "recipient_by_property": {
+    "House, owner lives there": {
+      "recipient": "the customer who booked",
+      "template": "reminder_house",
+      "first_name_example": "Priya"
+    },
+    "Rental, tenant lives there": {
+      "recipient": "the person who booked and pays (owner or property manager), not the tenant",
+      "template": "reminder_rental",
+      "first_name_example": "Marcus",
+      "extra_office_task": "Confirm access with the tenant before the visit."
+    },
+    "Unit in a strata complex": {
+      "recipient": "the building manager on the property record",
+      "template": "reminder_strata",
+      "first_name_example": "Dana",
+      "extra_office_task": "Confirm with the building manager how occupants are told."
+    },
+    "Shop or office": {
+      "recipient": "the site contact on the property record",
+      "template": "reminder_commercial",
+      "first_name_example": "Sam"
+    }
+  },
+  "property_record": [
+    "address and a description of where on the property the treatment was done",
+    "pest treated",
+    "product name and active constituent, with strength and rate where the state asks for it",
+    "date of treatment (and start and finish times where the state asks for them)",
+    "technician name and licence number",
+    "who booked, who pays and who lives or works there, each with contact details",
+    "consent to text: yes or no, and the date it was given",
+    "access notes: gate, dog, tenant or building manager contact",
+    "for Termites: reference to the certificate issued for the treatment",
+    "next due date, interval used, and current state of the loop"
+  ],
+  "rules": [
+    "R1. Example values the business sets, not industry facts: interval options (6 weeks, 3 months, 6 months, 12 months), first reminder 14 days before the due date, second reminder 7 days before the due date, call task on the due date, lapsed flag 14 days after the due date, offered times being Monday to Friday only, morning window 8 am to 12 pm and afternoon window 12 pm to 4 pm. The page must label all of these as examples.",
+    "R2. Next due date = last_treatment + interval. A weeks interval adds 7 x n days. A months interval adds n calendar months and keeps the day of the month; if that day does not exist in the target month, use the last day of the target month (31 Aug 2027 + 6 months = 29 Feb 2028).",
+    "R3. The due date itself is never moved. A due date can fall on a weekend.",
+    "R4. Weekend shift: any reminder date, call task date or lapsed date that falls on a Saturday or Sunday moves forward to the next Monday. Reminder 1 = due date minus 14 days; reminder 2 = due date minus 7 days; call task = due date; lapsed flag = due date plus 14 days; each then weekend-shifted.",
+    "R5. Offered times. Option 1 = the first weekday on or after the due date, morning. Option 2 = the next weekday after option 1, afternoon. Option 3 = the next weekday after option 2, morning. Displayed as e.g. 'Thu 16 Sep, morning'.",
+    "R6. Reply 4 (another week): offer three new times by R5, but starting from the first weekday on or after (option 1 date + 7 days). State becomes rescheduled until a number is chosen. A further reply 4 repeats this with another 7 days added.",
+    "R7. Reply 1, 2 or 3 books the matching time and moves state to booked. A confirmation message is sent at once. Pending reminder 2, the call task and the lapsed flag are cancelled.",
+    "R8. Day-before text goes out on the weekday before the visit; for a Monday visit it goes the previous Friday (the one exception to the weekend shift in R4, which moves forward).",
+    "R9. No reply: state reminded after reminder 1. If still not booked on reminder 2 date, send reminder 2 (message reminder_2). On the call task date, create an office task 'Phone the customer'. If still not booked on the lapsed date, state becomes lapsed: no more automatic texts, and the property appears on the lapsed list for the owner to review.",
+    "R10. Consent: if consent is 'No consent recorded', no text is ever sent. On the reminder 1 date the office gets the task 'Phone the customer to rebook', and the message preview shows 'No text sent' instead of a message. The reply input is ignored (disable it) because there is nothing to reply to.",
+    "R11. Reply STOP: state becomes opted_out. Send message stop_confirmation once. Cancel every pending text for this property. Mark the property 'do not text' on the record. The call task is still created on the due date for the office to decide on contact by other means.",
+    "R12. Property type controls the recipient and template (see recipient_by_property). For rental and strata, the extra office task in recipient_by_property is created on the booking date. For house and shop or office there is no extra task.",
+    "R13. Pest controls the service name in messages (service_labels). When pest is Termites, the property record preview adds the line 'Certificate for this treatment: reference recorded. Check your state for what counts as the record.' For other pests that line is absent.",
+    "R14. After a visit, the next due date is calculated by R2 from the date the treatment actually happened (the booked date in the demo), not from the earlier due date. Example: booked Fri 17 Sep 2027 with a 6 month interval gives next due Fri 17 Mar 2028.",
+    "R15. If the chosen time has been taken since the reminder went out, send message slot_taken with the next three open times by R5 starting after the taken date. The demo does not need an input for this.",
+    "R16. Licensing and record rules (retention, deadlines, required fields) differ by state and territory. The demo must show the line 'Check your state regulator for record rules' and must not imply one state's rule is national. Queensland's 24 hour and five year rule, NSW's 48 hour and three year rule and Victoria's three year rule are stated on the page, each named by state, and are sourced.",
+    "R17. The demo sends, saves and requests nothing. 'Sent' means 'would be sent' and is shown on screen only. No real phone number, name or address appears; names and the suburb are made up."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "trigger": "Technician marks the treatment complete in the job software.",
+      "customer_sees": "Nothing yet, or the post-treatment notice (step 7).",
+      "staff_see": "Property record updated with pest, treated areas, product and active constituent, licence number, date.",
+      "failure_path": "Job still open after its scheduled day: it appears on the office's morning 'open jobs' list."
+    },
+    {
+      "n": 2,
+      "trigger": "Job closed.",
+      "customer_sees": "Nothing.",
+      "staff_see": "Next due date and interval on the property record (R2).",
+      "failure_path": "No interval set for that service: job flagged 'needs interval', no date guessed."
+    },
+    {
+      "n": 3,
+      "trigger": "Reminder 1 date reached (R4).",
+      "customer_sees": "Text offering three times (messages reminder_*).",
+      "staff_see": "State changes from due to reminded.",
+      "failure_path": "No consent or no mobile number: no text, office task 'Phone the customer to rebook' (R10)."
+    },
+    {
+      "n": 4,
+      "trigger": "Customer replies.",
+      "customer_sees": "A confirmation, or three new times, or a stop confirmation.",
+      "staff_see": "State booked, rescheduled or opted_out; visit appears in the schedule.",
+      "failure_path": "Reply the system cannot read: forwarded to the office as a message and the loop pauses for that property."
+    },
+    {
+      "n": 5,
+      "trigger": "No reply by reminder 2 date, then by the due date, then by the lapsed date (R9).",
+      "customer_sees": "Second text (reminder_2) and possibly a phone call from the office.",
+      "staff_see": "Call task on the due date; lapsed list after the lapsed date.",
+      "failure_path": "Still no reply: state lapsed, automatic texts stop, the owner reviews the lapsed list."
+    },
+    {
+      "n": 6,
+      "trigger": "Day before the booked visit (R8).",
+      "customer_sees": "Day-before text (day_before).",
+      "staff_see": "Technician's job card shows last treatment, areas treated, product, access notes, tenant or building manager contact.",
+      "failure_path": "Time taken since the reminder (R15): message slot_taken. Nobody home or no access: no treatment recorded, office rebooks, state returns to reminded."
+    },
+    {
+      "n": 7,
+      "trigger": "Treatment done.",
+      "customer_sees": "Post-treatment notice (post_treatment) with business contact details, technician licence number, product name and active constituent, where used, when and for how long, signed and dated.",
+      "staff_see": "Record completed; next due date set from the actual treatment date (R14); loop returns to step 2.",
+      "failure_path": "Required record fields empty: the job cannot be closed. The fields the notice lists follow a Queensland guide, so the page tells the owner to check their own state's list."
+    }
+  ],
+  "states": [
+    "due",
+    "reminded",
+    "rescheduled",
+    "booked",
+    "lapsed",
+    "opted_out"
+  ],
+  "state_changes": {
+    "due": "Next due date set, no text sent yet",
+    "reminded": "Reminder 1 sent (or no consent, call task created)",
+    "rescheduled": "Customer replied 4 and has not yet picked a time",
+    "booked": "Customer picked a time",
+    "lapsed": "Lapsed date passed with no booking",
+    "opted_out": "Customer replied STOP"
+  },
+  "sample_run": {
+    "business": "Example Pest Control",
+    "customer_first_name": "Priya",
+    "suburb": "Exampleton",
+    "inputs": {
+      "pest": "Ants",
+      "property": "House, owner lives there",
+      "last_treatment": "2027-03-16",
+      "interval": "6 months",
+      "consent": "Agreed",
+      "reply": "Replies 2 (second time offered)"
+    },
+    "last_treatment_display": "Tue 16 Mar 2027",
+    "results": {
+      "due_date": "Thu 16 Sep 2027",
+      "reminder_1_sent": "Thu 2 Sep 2027",
+      "reminder_2": "Thu 9 Sep 2027 (cancelled because she booked)",
+      "options_offered": [
+        "Thu 16 Sep, morning",
+        "Fri 17 Sep, afternoon",
+        "Mon 20 Sep, morning"
+      ],
+      "booked": "Fri 17 Sep, afternoon (option 2)",
+      "day_before_text": "Thu 16 Sep",
+      "state": "booked",
+      "next_due_if_treated_on_booked_date": "Fri 17 Mar 2028"
+    },
+    "alternates": {
+      "does_not_reply": {
+        "reminder_1": "Thu 2 Sep 2027",
+        "reminder_2": "Thu 9 Sep 2027",
+        "call_task": "Thu 16 Sep 2027",
+        "lapsed_flag": "Thu 30 Sep 2027",
+        "final_state": "lapsed"
+      },
+      "replies_4": {
+        "options_offered": [
+          "Thu 23 Sep, morning",
+          "Fri 24 Sep, afternoon",
+          "Mon 27 Sep, morning"
+        ],
+        "state": "rescheduled"
+      },
+      "replies_stop": {
+        "state": "opted_out",
+        "texts_sent": "reminder 1, then stop_confirmation",
+        "call_task": "Thu 16 Sep 2027"
+      },
+      "no_consent": {
+        "text_sent": "none",
+        "office_task": "Phone the customer to rebook, on Thu 2 Sep 2027"
+      }
+    }
+  },
+  "test_vectors": [
+    {
+      "due_date": "Thu 16 Sep 2027",
+      "reminder_1": "Thu 2 Sep 2027",
+      "reminder_2": "Thu 9 Sep 2027",
+      "call_task": "Thu 16 Sep 2027",
+      "lapsed_flag": "Thu 30 Sep 2027",
+      "options": [
+        "Thu 16 Sep, morning",
+        "Fri 17 Sep, afternoon",
+        "Mon 20 Sep, morning"
+      ],
+      "options_another_week": [
+        "Thu 23 Sep, morning",
+        "Fri 24 Sep, afternoon",
+        "Mon 27 Sep, morning"
+      ],
+      "last_treatment": "2027-03-16",
+      "interval": "6 months"
+    },
+    {
+      "due_date": "Tue 29 Feb 2028",
+      "reminder_1": "Tue 15 Feb 2028",
+      "reminder_2": "Tue 22 Feb 2028",
+      "call_task": "Tue 29 Feb 2028",
+      "lapsed_flag": "Tue 14 Mar 2028",
+      "options": [
+        "Tue 29 Feb, morning",
+        "Wed 1 Mar, afternoon",
+        "Thu 2 Mar, morning"
+      ],
+      "options_another_week": [
+        "Tue 7 Mar, morning",
+        "Wed 8 Mar, afternoon",
+        "Thu 9 Mar, morning"
+      ],
+      "last_treatment": "2027-08-31",
+      "interval": "6 months"
+    },
+    {
+      "due_date": "Thu 29 Apr 2027",
+      "reminder_1": "Thu 15 Apr 2027",
+      "reminder_2": "Thu 22 Apr 2027",
+      "call_task": "Thu 29 Apr 2027",
+      "lapsed_flag": "Thu 13 May 2027",
+      "options": [
+        "Thu 29 Apr, morning",
+        "Fri 30 Apr, afternoon",
+        "Mon 3 May, morning"
+      ],
+      "options_another_week": [
+        "Thu 6 May, morning",
+        "Fri 7 May, afternoon",
+        "Mon 10 May, morning"
+      ],
+      "last_treatment": "2027-01-29",
+      "interval": "3 months"
+    },
+    {
+      "due_date": "Thu 30 Nov 2028",
+      "reminder_1": "Thu 16 Nov 2028",
+      "reminder_2": "Thu 23 Nov 2028",
+      "call_task": "Thu 30 Nov 2028",
+      "lapsed_flag": "Thu 14 Dec 2028",
+      "options": [
+        "Thu 30 Nov, morning",
+        "Fri 1 Dec, afternoon",
+        "Mon 4 Dec, morning"
+      ],
+      "options_another_week": [
+        "Thu 7 Dec, morning",
+        "Fri 8 Dec, afternoon",
+        "Mon 11 Dec, morning"
+      ],
+      "last_treatment": "2027-11-30",
+      "interval": "12 months"
+    },
+    {
+      "due_date": "Tue 27 Apr 2027",
+      "reminder_1": "Tue 13 Apr 2027",
+      "reminder_2": "Tue 20 Apr 2027",
+      "call_task": "Tue 27 Apr 2027",
+      "lapsed_flag": "Tue 11 May 2027",
+      "options": [
+        "Tue 27 Apr, morning",
+        "Wed 28 Apr, afternoon",
+        "Thu 29 Apr, morning"
+      ],
+      "options_another_week": [
+        "Tue 4 May, morning",
+        "Wed 5 May, afternoon",
+        "Thu 6 May, morning"
+      ],
+      "last_treatment": "2027-03-16",
+      "interval": "6 weeks"
+    },
+    {
+      "due_date": "Fri 13 Aug 2027",
+      "reminder_1": "Fri 30 Jul 2027",
+      "reminder_2": "Fri 6 Aug 2027",
+      "call_task": "Fri 13 Aug 2027",
+      "lapsed_flag": "Fri 27 Aug 2027",
+      "options": [
+        "Fri 13 Aug, morning",
+        "Mon 16 Aug, afternoon",
+        "Tue 17 Aug, morning"
+      ],
+      "options_another_week": [
+        "Fri 20 Aug, morning",
+        "Mon 23 Aug, afternoon",
+        "Tue 24 Aug, morning"
+      ],
+      "last_treatment": "2027-07-02",
+      "interval": "6 weeks"
+    },
+    {
+      "due_date": "Sat 28 Aug 2027",
+      "reminder_1": "Mon 16 Aug 2027",
+      "reminder_2": "Mon 23 Aug 2027",
+      "call_task": "Mon 30 Aug 2027",
+      "lapsed_flag": "Mon 13 Sep 2027",
+      "options": [
+        "Mon 30 Aug, morning",
+        "Tue 31 Aug, afternoon",
+        "Wed 1 Sep, morning"
+      ],
+      "options_another_week": [
+        "Mon 6 Sep, morning",
+        "Tue 7 Sep, afternoon",
+        "Wed 8 Sep, morning"
+      ],
+      "last_treatment": "2027-05-28",
+      "interval": "3 months"
+    }
+  ],
+  "messages": [
+    {
+      "id": "reminder_house",
+      "channel": "SMS",
+      "when": "Reminder 1 date, 9 am, property type House",
+      "text": "Hi {first_name}, Example Pest Control here. Your {service} at {suburb} is due on {due_date}. Reply 1 for {opt1}, 2 for {opt2}, 3 for {opt3}, or 4 for a different week. Reply STOP to opt out."
+    },
+    {
+      "id": "reminder_rental",
+      "channel": "SMS",
+      "when": "Reminder 1 date, 9 am, property type Rental",
+      "text": "Hi {first_name}, Example Pest Control here. The {service} for the rental at {suburb} is due on {due_date}. Reply 1 for {opt1}, 2 for {opt2}, 3 for {opt3}, or 4 for a different week. We will confirm access with the tenant. Reply STOP to opt out."
+    },
+    {
+      "id": "reminder_strata",
+      "channel": "SMS",
+      "when": "Reminder 1 date, 9 am, property type Strata",
+      "text": "Hi {first_name}, Example Pest Control here. The {service} for the complex at {suburb} is due on {due_date}. Reply 1 for {opt1}, 2 for {opt2}, 3 for {opt3}, or 4 for a different week. Tell us how you want occupants notified. Reply STOP to opt out."
+    },
+    {
+      "id": "reminder_commercial",
+      "channel": "SMS",
+      "when": "Reminder 1 date, 9 am, property type Shop or office",
+      "text": "Hi {first_name}, Example Pest Control here. The {service} for the premises at {suburb} is due on {due_date}. Reply 1 for {opt1}, 2 for {opt2}, 3 for {opt3}, or 4 for a different week. Reply STOP to opt out."
+    },
+    {
+      "id": "reminder_2",
+      "channel": "SMS",
+      "when": "Reminder 2 date, 9 am, only if not booked; same wording for every property type",
+      "text": "Hi {first_name}, Example Pest Control again. We still have times for the {service} at {suburb}: 1 for {opt1}, 2 for {opt2}, 3 for {opt3}, or 4 for a different week. Reply STOP to opt out."
+    },
+    {
+      "id": "confirmation",
+      "channel": "SMS",
+      "when": "Immediately after the customer replies 1, 2 or 3",
+      "text": "Booked: {service} at {suburb} on {chosen}. We will send the treatment notice before the visit. Reply CHANGE to move it. Reply STOP to opt out."
+    },
+    {
+      "id": "another_week",
+      "channel": "SMS",
+      "when": "Immediately after the customer replies 4",
+      "text": "No problem. Here are times for the following week: 1 for {opt1}, 2 for {opt2}, 3 for {opt3}. Reply with a number. Reply STOP to opt out."
+    },
+    {
+      "id": "slot_taken",
+      "channel": "SMS",
+      "when": "When the chosen time was taken after the reminder went out",
+      "text": "Sorry, that time has just been taken. The next times are 1 for {opt1}, 2 for {opt2}, 3 for {opt3}. Reply with a number. Reply STOP to opt out."
+    },
+    {
+      "id": "day_before",
+      "channel": "SMS",
+      "when": "Weekday before the visit, 9 am",
+      "text": "Reminder from Example Pest Control: {service} at {suburb} on {chosen}. Reply with any access notes, such as a locked gate or a dog in the yard. Reply STOP to opt out."
+    },
+    {
+      "id": "stop_confirmation",
+      "channel": "SMS",
+      "when": "Once, immediately after STOP",
+      "text": "You will not get more texts from Example Pest Control."
+    },
+    {
+      "id": "post_treatment",
+      "channel": "Email",
+      "when": "After the treatment, before the technician leaves the property or within 24 hours if the property is unoccupied (Queensland's timing; state rules differ)",
+      "text": "Subject: Treatment notice for {suburb}. Example Pest Control contact details: [made-up business contact]. Technician licence number: [made-up number]. Product used (market name) and active constituent: [made-up product], [made-up constituent]. Where it was used: {areas}. When and for how long: {chosen}, [made-up duration]. Signed and dated: [made-up technician], {treatment_date}."
+    }
+  ],
+  "message_placeholders": {
+    "first_name": "recipient_by_property first_name_example (Priya, Marcus, Dana, Sam)",
+    "service": "service_labels[pest]",
+    "suburb": "Exampleton",
+    "due_date": "e.g. Thu 16 Sep 2027",
+    "opt1": "option 1 per R5, e.g. Thu 16 Sep, morning",
+    "opt2": "option 2 per R5",
+    "opt3": "option 3 per R5",
+    "chosen": "the booked option, e.g. Fri 17 Sep, afternoon",
+    "areas": "kitchen, laundry and outside the back door (made-up example)",
+    "treatment_date": "the booked date"
+  },
+  "office_tasks": [
+    "Phone the customer to rebook (no consent, or due date reached without booking)",
+    "Confirm access with the tenant (rental)",
+    "Confirm with the building manager how occupants are told (strata)",
+    "Review the lapsed list",
+    "Open jobs past their scheduled day"
+  ],
+  "terminology": {
+    "use": [
+      "treatment",
+      "service",
+      "visit",
+      "technician",
+      "property",
+      "licence number",
+      "active constituent",
+      "treatment notice",
+      "strata",
+      "property manager",
+      "due date",
+      "lapsed"
+    ],
+    "avoid": [
+      "appointment slot optimisation",
+      "guaranteed",
+      "one-time customers only",
+      "retention funnel",
+      "churn"
+    ]
+  }
+}

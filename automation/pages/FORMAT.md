@@ -43,7 +43,9 @@ It prints `PROBLEM` lines and exits 1 if anything breaks a rule. The page lands 
 ```
 
 - `inputs`, `rules`, `sample_run` and `messages` are the contract with the demo builder. Be exact: option lists, defaults, how each result is worked out.
+- Add `"test_vectors"`: five to eight worked cases (the inputs and the exact expected results), including the awkward ones (month ends, empty or invalid input, the boundary of every rule). The demo builder turns them into unit tests, so work them out by hand and get them right.
 - Every step has a failure path (no reply, out of area, fully booked, wrong details).
+- `content/pest-control.workflow.json` is the reference for the level of detail expected.
 - Anything in `rules` that states a fact about the industry (an interval, a legal requirement) must also be in `sources.json`. If it is only an example value, say so in the rule ("example interval, the business sets its own").
 
 ## `<slug>.sources.json`
@@ -62,7 +64,7 @@ An empty list is acceptable only when the page states no facts about the industr
 {
   "title": "Pest Control Website Design and Rebooking | Nunik Co.",
   "description": "110 to 160 characters.",
-  "eyebrow": "Trades",
+  "eyebrow": "Pest control websites",
   "h1": "Get the next pest treatment booked on time",
   "h1_em": "optional second line, shown in italics",
   "intro": "40 to 60 words. Answers the buyer decision in the first sentence.",
