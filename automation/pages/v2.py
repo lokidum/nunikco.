@@ -352,6 +352,14 @@ def check_content(page, c, body, demo, check_fragment):
         if 'data-eyebrow="' not in attrs or 'data-title="' not in attrs:
             probs.append(f"{s}.body.html: a <section> is missing data-eyebrow or data-title")
     if demo is not None:
+        probs += check_demo(s, c, demo, check_fragment)
+    return probs
+
+
+def check_demo(s, c, demo, check_fragment):
+    """The rules every worked example's static markup must meet (demos/KIT.md)."""
+    probs = []
+    if True:
         probs += check_fragment(f"{s}.demo.html", demo)
         for rx, why in DEMO_BANNED:
             if re.search(rx, demo, flags=re.I):
@@ -373,6 +381,39 @@ def check_content(page, c, body, demo, check_fragment):
         if not c.get("demo") or not all(c["demo"].get(k) for k in ("heading", "lede", "name")):
             probs.append(f"{s}: content needs demo.heading, demo.lede and demo.name")
     return probs
+
+
+# ── hand-maintained pages ───────────────────────────────────────────────
+
+MARKS = {
+    "main": ("<!-- demo:start -->", "<!-- demo:end -->"),
+    "css": ("<!-- demo:css:start -->", "<!-- demo:css:end -->"),
+    "js": ("<!-- demo:js:start -->", "<!-- demo:js:end -->"),
+}
+
+
+def inject_demo(page, source, check_fragment):
+    """Place a worked example into a hand-maintained page, between its three marker pairs."""
+    s = page["slug"]
+    c = load_content(s)
+    demo_path = CONTENT / f"{s}.demo.html"
+    if not c or not demo_path.exists():
+        return "", [f"{s}: needs content/{s}.json (demo block) and content/{s}.demo.html"]
+    demo = demo_path.read_text(encoding="utf-8")
+    probs = check_demo(s, c, demo, check_fragment)
+    blocks = {
+        "main": "\n" + demo_section(c, demo, page.get("demo_frosted", True)) + "\n        ",
+        "css": f'<link href="/demos/{s}.min.css" rel="stylesheet"/>',
+        "js": f'<script defer src="/demos/{s}.min.js"></script>',
+    }
+    out = source
+    for key, (a, b) in MARKS.items():
+        if out.count(a) != 1 or out.count(b) != 1:
+            probs.append(f"{s}: the page needs exactly one {a} ... {b} pair")
+            continue
+        i, j = out.index(a) + len(a), out.index(b)
+        out = out[:i] + blocks[key] + out[j:]
+    return out, probs
 
 
 # ── page ────────────────────────────────────────────────────────────────

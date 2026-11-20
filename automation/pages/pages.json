@@ -301,6 +301,17 @@
       "label": "Canberra",
       "mode": "hand",
       "card_blurb": "Home base. Web design, local SEO and lead follow-up for ACT businesses, with in-person meetings when they help.",
+      "lastmod": null,
+      "demo": true
+    },
+    {
+      "slug": "home",
+      "path": "",
+      "kind": "core",
+      "parent": null,
+      "label": "Home",
+      "mode": "hand",
+      "demo": true,
       "lastmod": null
     }
   ]

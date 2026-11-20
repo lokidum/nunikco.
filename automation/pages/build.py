@@ -172,8 +172,21 @@ def main(argv):
         # can be looked at without touching the published page.
         has_content = (CONTENT / f"{p['slug']}.json").exists()
         use_v2 = p.get("mode") == "v2" or (preview and has_content)
-        if p.get("mode") == "hand" or (not use_v2 and p.get("mode") != "legacy"):
-            continue  # hand-maintained page, or a planned page with nothing to show yet
+        if p.get("mode") == "hand":
+            if not p.get("demo") or not (CONTENT / f"{p['slug']}.demo.html").exists():
+                continue  # hand-maintained page with no worked example to place
+            from v2 import inject_demo
+            source = (ROOT / p["path"] / "index.html").read_text(encoding="utf-8")
+            text, probs = inject_demo(p, source, check_fragment)
+            problems += probs
+            if not check_only and not probs:
+                dest = out_path(p, base)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_text(text, encoding="utf-8")
+                built += 1
+            continue
+        if not use_v2 and p.get("mode") != "legacy":
+            continue  # planned page with nothing to show yet
         try:
             if not use_v2:
                 text, probs = render_legacy(template, p)
