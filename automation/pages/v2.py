@@ -290,6 +290,14 @@ def hub_cards(page, pages, contents, frosted, heading=None):
         pills = " ".join(
             f'<a href="/{k["path"]}/" class="text-xs font-mono px-3 py-1.5 rounded-full t-text nav-link hover:bg-white/5" style="border:1px solid var(--glass-border);">{esc(k["label"])}</a>'
             for k in pages if k.get("parent") == hub["slug"])
+        if heading:  # on a service page: the links only, without repeating the hubs' own descriptions
+            all_pill = (f'<a href="/{hub["path"]}/" class="text-xs font-mono px-3 py-1.5 rounded-full t-accent nav-link hover:bg-white/5" '
+                        f'style="border:1px solid var(--glass-border);">All {esc(hub["label"].lower())}</a>')
+            blocks.append(f'''                <div class="glass-card rounded-xl p-6 md:p-8 reveal-item">
+                    <h3 class="font-headline italic text-2xl md:text-3xl t-text mb-5">{esc(hub["label"])}</h3>
+                    <div class="flex flex-wrap gap-2">{pills} {all_pill}</div>
+                </div>''')
+            continue
         blocks.append(f'''                <div class="glass-card rounded-xl p-8 md:p-12 reveal-item">
                     <p class="font-mono text-xs t-accent mb-3" style="opacity:0.6;">{esc(hc.get("eyebrow", hub["label"]))}</p>
                     <h3 class="font-headline italic text-4xl md:text-5xl t-text mb-5">{esc(hub["label"])}</h3>
