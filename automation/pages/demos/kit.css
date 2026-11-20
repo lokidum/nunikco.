@@ -12,6 +12,12 @@
 .dm-stage,.dm-cols,.dm-field,.dm-card,.dm-steps{display:grid;gap:1.25rem;min-width:0}
 @media (min-width:900px){.dm-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .dm-tag{order:-2}
+/* On a phone the written-out example can run to ten screens. Keep it in the page, in a box the
+   visitor scrolls, so the rest of the page stays within reach. The live view is not capped. */
+@media (max-width:767px){
+.dm-root:not(.dm-live) .dm-stage{max-height:70vh;overflow-y:auto;padding:0 .35rem .75rem 0;border-bottom:1px dashed var(--dm-line)}
+.dm-root:not(.dm-live) .dm-actions::after{content:"Scroll inside the box below to read the whole example.";flex-basis:100%;font-size:.8rem;color:var(--text-muted)}
+}
 .dm-actions{order:-1;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--divider)}
 .dm-note,.dm-hint,.dm-step-text,.dm-choice-hint{font-size:.85rem;color:var(--text-muted)}
 .dm-btn,.dm-choice{min-height:44px;padding:.5rem 1.2rem;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:box-shadow .15s,border-color .15s,background-color .15s}
