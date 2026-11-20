@@ -25,7 +25,7 @@ Directories that ask for an hourly rate: you don't publish one. Pick the band th
 
 ## Description (about 120 words; change the first line for each site so they aren't copies)
 
-> Nunik Co. is a Canberra web design and development studio for small businesses. Small business websites start at $1,250 with no GST on top and no lock-in contract, and you own the site and domain once it is paid for. Every site is built mobile-first and fast, with one clear call to action, local SEO and AI search setup. We also set up Google Business Profiles and enquiry follow-up, so a busy day doesn't cost you the job. You deal with the founder, Lokesh (Loki) Barani Kumar, not an account manager. Recent work includes websites for two Adelaide driving schools, one of which now gets about 150 Google clicks a month after a rebrand and domain move.
+> Nunik Co. is a Canberra web design and development studio for small businesses. Small business websites start at $1,250 with no GST on top and no lock-in contract, and you own the site and domain once it is paid for. Every site is built mobile-first and fast, with one clear call to action, local SEO and AI search setup. We also set up Google Business Profiles and enquiry follow-up, so a busy day doesn't cost you the job. You deal with the founder, Lokesh (Loki) Barani Kumar, not an account manager. Recent work includes websites for two Adelaide driving schools, one of which had more than 150 Google clicks in the 28 days to 19 November 2026 after a rebrand and domain move.
 
 ## Portfolio items (Clutch "Portfolio", Bark "Photos")
 

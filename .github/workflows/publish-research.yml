@@ -37,7 +37,7 @@ jobs:
           [ -f "$MSG_FILE" ] && MSG="$(cat "$MSG_FILE")"
           git config user.name "nunik-publisher"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research sitemap.xml llms.txt _queue
+          git add -A
           git commit -m "$MSG"
           git push
           echo "pushed=true" >> "$GITHUB_OUTPUT"

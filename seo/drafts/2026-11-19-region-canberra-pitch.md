@@ -15,7 +15,7 @@ Hi [first name, if the site gives one],
 I run Nunik Co., a small web design studio in Canberra. I read your list of the best web designers in Canberra and wanted to put us forward for the next update. Here are a few facts you can check:
 
 - **We publish our prices.** Small business sites start at $1,250 and a 6 to 15 page site is $2,400. We're not registered for GST and there's no lock-in contract: https://nunik.co/locations/canberra/#pricing
-- **Results you can verify.** A driving school site we rebuilt and moved to a new domain had about 150 Google clicks and more than 7,400 impressions in the last 28 days (Search Console). Another has passed 100 Google reviews.
+- **Results you can verify.** A driving school site we rebuilt and moved to a new domain had more than 150 Google clicks and 7,400 impressions in the 28 days to 19 November 2026 (Search Console). Another has passed 100 Google reviews.
 - **Small-business focus.** We build for trades, hospitality and local service businesses, and set up their Google Business Profile, local SEO and enquiry follow-up as part of the job.
 - **Free guides.** We publish what we learn in a research series anyone can use: https://nunik.co/research/
 

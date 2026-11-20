@@ -36,7 +36,7 @@ Domain, hosting, updates, email on your domain, and any paid booking or form too
 
 **Is a cheap website worth it?**
 
-Sometimes. A simple, fast site beats no site at all. The better question is what one new customer is worth to you. One driving school site we built brings in about 5 new paying students a month. At that rate, the price of the build matters far less than whether the site actually works.
+Sometimes. A simple, fast site beats no site at all. The better question is what one new customer is worth to you. The owner of one driving school site we built reports about 5 new paying students a month from it. At that rate, the price of the build matters far less than whether the site actually works.
 
 The full guide, with a comparison of DIY builders, freelancers and agencies, is here: https://nunik.co/research/how-much-does-a-website-cost-australia/
 
