@@ -14,3 +14,9 @@
 
 ## 2026-11-19
 - "Around 300 clicks a month" removed from the four queued articles at the owner's instruction ("fix whatever is needed"). Replaced with Search Console figures for the 28 days to 19 Nov 2026: ACDA 154 clicks, 7,441 impressions; Rams 45 clicks, 1,857 impressions. Rams' 100+ reviews and about 5 students a month are the owner's figures, kept.
+
+## 2026-11-21
+- Adelaide Confident Driving Academy: Search Console now reads 157 clicks and 7,626 impressions for the 28 days to 19 Nov 2026 (it read 154 and 7,441 on 19 Nov; the last days were still settling). Every page now says "more than 150 clicks and 7,400 impressions in the 28 days to 19 November 2026", which is true under both readings. Never written as a monthly rate.
+- Rams Driving Academy: 46 clicks and 1,905 impressions in the same 28 days ("about 45 clicks"). "About 5 new paying students a month" has no record behind it; the owner chose to keep it worded as the school owner's own count ("the owner reports"). Use that wording everywhere or leave the figure out.
+- Adelaide Confident Driving Academy's domain is `www.adelaideconfidentdriving.com`. The `.com.au` domain written in the queued case study does not resolve; corrected before publication on 23 Nov.
+- Review requests: no page may tell a business to ask only happy customers (review gating). Corrected in the stand-out guide, the trades article, the queued Google Business Profile checklist and the restaurants page.

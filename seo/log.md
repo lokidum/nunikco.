@@ -20,3 +20,7 @@
 2026-11-19 | /locations/canberra/ | Sector list now links to the three industry hubs and seven industry pages (they had one internal link each) | https://nunik.co/locations/canberra/
 2026-11-19 | Search Console | Indexing requested for plumbing, electrical and restaurants industry pages (last crawled Jul to Sep) | https://nunik.co/industries/
 2026-11-19 | seo/parasite.md | Parasite SEO plan, tracking sheet and 6 drafts for the owner (GBP posts and review request, Region Canberra pitch, Clutch/Bark/Calso profiles, LinkedIn article, Quora answer, Reddit answers) | n/a
+
+2026-11-21 | research articles and /locations/canberra/ | Client figures quoted with dates, Rams students figure worded as the owner's count, review-gating wording removed, Adelaide academy domain corrected, stale report counts removed | https://nunik.co/research/
+2026-11-21 | publisher workflow | Daily publisher now commits every file it changes (case study links it switches on in other pages were being dropped) | .github/workflows/publish-research.yml
+2026-11-21 | baseline | Search Console and index status of all 35 URLs recorded before the national rebuild | seo/reports/2026-11-21-baseline.md
