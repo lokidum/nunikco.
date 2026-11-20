@@ -87,7 +87,9 @@ An empty list is acceptable only when the page states no facts about the industr
 
 - `related`: three to six sentences. Link syntax is `[anchor](/path/)`. Every target must exist.
 - FAQ answers are plain text (no HTML). The same text is written into the page's structured data, so it must read well on its own.
-- Hubs and the industries index use `children_heading` (and optional `children_lede`) instead of `faq`; their cards are generated from the registry and each child's `card_blurb` and `demo.name`.
+- Hubs, the industries index and the locations page use `children_heading` (and optional `children_eyebrow`, `children_lede`) instead of `faq`; their cards are generated from the registry and each child's `card_blurb` and `demo.name`. Do not write those cards yourself.
+- Service pages (`web`, `automation`, `brand`) are written like niche pages, with an FAQ. A service page may add `"industry_block": {"eyebrow": "...", "heading": "...", "lede": "..."}`: the build then adds a block that links every industry page, so do not list the industries by hand.
+- City pages are written like niche pages, with an FAQ. Their breadcrumb and structured data come from the registry.
 
 ## `<slug>.body.html`
 

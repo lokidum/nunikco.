@@ -105,24 +105,20 @@ def internal_ok(href):
 
 
 KNOWN_PATHS = set()
+FAQ_KINDS = ("niche", "city", "service")
 
 
 # ── pieces ──────────────────────────────────────────────────────────────
 
 def crumbs(page, by_slug):
+    """Home, then the page's parents from the registry, then the page."""
     trail = []
     cur = page
     while cur:
         trail.append(cur)
         cur = by_slug.get(cur.get("parent"))
     trail.reverse()
-    root_label, root_href = ("Locations", "/locations/") if page["kind"] == "city" else (None, None)
-    items = [("Home", "/")]
-    if root_label:
-        items.append((root_label, root_href))
-    for p in trail:
-        items.append((p["label"], "/" + p["path"] + "/"))
-    return items
+    return [("Home", "/")] + [(p["label"], "/" + p["path"] + "/") for p in trail]
 
 
 def breadcrumb_html(items):
@@ -236,7 +232,7 @@ def booking_section(c, frosted):
 
 
 def child_cards(page, pages, contents, frosted):
-    """Hub: one card per niche, generated from the registry and each niche's content."""
+    """Hub or locations page: one card per child, from the registry and each child's content."""
     kids = [p for p in pages if p.get("parent") == page["slug"]]
     cards = []
     for k in kids:
@@ -257,10 +253,12 @@ def child_cards(page, pages, contents, frosted):
     return section(inner, frosted)
 
 
-def hub_cards(page, pages, contents, frosted):
-    """Industries index: one large card per hub with a pill link to each of its niches."""
+def hub_cards(page, pages, contents, frosted, heading=None):
+    """One large card per industry hub with a pill link to each of its niches.
+
+    Used on the industries index, and on service pages that set "industry_block"."""
     blocks = []
-    for hub in [p for p in pages if p.get("parent") == page["slug"]]:
+    for hub in [p for p in pages if p.get("parent") == "industries"]:
         hc = contents.get(hub["slug"], {})
         pills = " ".join(
             f'<a href="/{k["path"]}/" class="text-xs font-mono px-3 py-1.5 rounded-full t-text nav-link hover:bg-white/5" style="border:1px solid var(--glass-border);">{esc(k["label"])}</a>'
@@ -274,8 +272,9 @@ def hub_cards(page, pages, contents, frosted):
                         Open {esc(hub["label"].lower())} {ARROW}
                     </a>
                 </div>''')
-    c = contents[page["slug"]]
-    inner = (heading_block(c.get("children_eyebrow", "By industry"), c["children_heading"], c.get("children_lede")) + "\n"
+    c = heading or contents[page["slug"]]
+    inner = (heading_block(c.get("children_eyebrow", c.get("eyebrow", "By industry")), c.get("children_heading") or c["heading"],
+                           c.get("children_lede") or c.get("lede")) + "\n"
              + '                <div class="space-y-5 md:space-y-7 reveal-container">\n' + "\n".join(blocks) + "\n                </div>")
     return section(inner, frosted)
 
@@ -283,10 +282,13 @@ def hub_cards(page, pages, contents, frosted):
 def jsonld(page, c, items, url):
     area = ({"@type": "City", "name": page["label"]} if page["kind"] == "city"
             else {"@type": "Country", "name": "Australia"})
-    graph = [{
-        "@type": "Service", "@id": f"{url}#service", "name": c["service_name"], "serviceType": c["service_type"],
-        "provider": ORG, "areaServed": area, "description": c["description"], "url": url,
-    }, {
+    if page["kind"] in ("index", "locations"):
+        first = {"@type": "CollectionPage", "@id": f"{url}#page", "name": c["h1"], "description": c["description"],
+                 "url": url, "inLanguage": "en-AU", "publisher": ORG}
+    else:
+        first = {"@type": "Service", "@id": f"{url}#service", "name": c["service_name"], "serviceType": c["service_type"],
+                 "provider": ORG, "areaServed": area, "description": c["description"], "url": url}
+    graph = [first, {
         "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": label, "item": SITE + href}
             for i, (label, href) in enumerate(items)],
@@ -302,13 +304,15 @@ def jsonld(page, c, items, url):
 
 def check_content(page, c, body, demo, check_fragment):
     s, probs = page["slug"], []
-    need = ["title", "description", "h1", "eyebrow", "intro", "cta_label", "service_name", "service_type", "related"]
-    if page["kind"] in ("niche", "city"):
-        need += ["faq", "faq_heading", "card_blurb"]
-    if page["kind"] in ("hub", "index"):
-        need += ["children_heading"]
-    if page["kind"] == "hub":
+    need = ["title", "description", "h1", "eyebrow", "intro", "cta_label", "related"]
+    if page["kind"] not in ("index", "locations"):
+        need += ["service_name", "service_type"]
+    if page["kind"] in FAQ_KINDS:
+        need += ["faq", "faq_heading"]
+    if page["kind"] in ("niche", "city", "hub"):
         need += ["card_blurb"]
+    if page["kind"] in ("hub", "index", "locations"):
+        need += ["children_heading"]
     for k in need:
         if not c.get(k):
             probs.append(f"{s}: content is missing {k!r}")
@@ -321,7 +325,7 @@ def check_content(page, c, body, demo, check_fragment):
     n = len(c["intro"].split())
     if not 35 <= n <= 70:
         probs.append(f"{s}: intro is {n} words (aim for 40 to 60)")
-    if page["kind"] in ("niche", "city") and not 3 <= len(c["faq"]) <= 5:
+    if page["kind"] in FAQ_KINDS and not 3 <= len(c["faq"]) <= 5:
         probs.append(f"{s}: {len(c['faq'])} FAQ items (3 to 5)")
     blob = json.dumps(c, ensure_ascii=False)
     for ch, label in (("—", "em dash"), ("–", "en dash")):
@@ -396,7 +400,7 @@ def render_v2(template, page, pages, fill, check_fragment, toggle_links=None):
     if demo is not None:
         parts.append(demo_section(c, demo, frosted))
         frosted = not frosted
-    if page["kind"] == "hub":
+    if page["kind"] in ("hub", "locations"):
         parts.append(child_cards(page, pages, contents, frosted))
         frosted = not frosted
     if page["kind"] == "index":
@@ -404,6 +408,9 @@ def render_v2(template, page, pages, fill, check_fragment, toggle_links=None):
         frosted = not frosted
     sections, frosted, titles = body_sections(body, frosted)
     parts += sections
+    if c.get("industry_block"):
+        parts.append(hub_cards(page, pages, contents, frosted, heading=c["industry_block"]))
+        frosted = not frosted
     if c.get("faq"):
         parts.append(faq_section(c, frosted))
         frosted = not frosted

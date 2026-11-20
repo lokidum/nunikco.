@@ -96,6 +96,19 @@ def fill(template, slots, head_extra="", body_extra=""):
     return out
 
 
+NAV_LINK = ('<a class="nav-link t-muted text-[10px] md:text-[11px] font-medium tracking-[0.12em] md:tracking-[0.15em] '
+            'uppercase whitespace-nowrap" href="{href}">')
+NAV_LINK_ACTIVE = ('<a class="nav-link t-accent text-[10px] md:text-[11px] font-medium tracking-[0.12em] md:tracking-[0.15em] '
+                   'uppercase whitespace-nowrap" style="border-bottom:1px solid var(--accent);padding-bottom:3px;" href="{href}">')
+
+
+def mark_nav(text, href):
+    """Highlight one item in the desktop nav, the way the hand-written service pages do."""
+    old, new = NAV_LINK.format(href=href), NAV_LINK_ACTIVE.format(href=href)
+    assert text.count(old) == 1, f"nav link {href} not found once"
+    return text.replace(old, new)
+
+
 def registry():
     return json.loads((HERE / "pages.json").read_text(encoding="utf-8"))["pages"]
 
@@ -142,6 +155,8 @@ def main(argv):
     problems, built = [], 0
     queries = {}
     for p in pages:
+        if p.get("mode") == "hand":
+            continue
         q = p.get("primary_query")
         if q:
             if q in queries:
@@ -155,8 +170,8 @@ def main(argv):
         # can be looked at without touching the published page.
         has_content = (CONTENT / f"{p['slug']}.json").exists()
         use_v2 = p.get("mode") == "v2" or (preview and has_content)
-        if not use_v2 and p.get("mode") != "legacy":
-            continue  # planned page with nothing to show yet
+        if p.get("mode") == "hand" or (not use_v2 and p.get("mode") != "legacy"):
+            continue  # hand-maintained page, or a planned page with nothing to show yet
         try:
             if not use_v2:
                 text, probs = render_legacy(template, p)
@@ -166,6 +181,8 @@ def main(argv):
         except (AssertionError, FileNotFoundError, KeyError) as e:
             problems.append(f"{p['slug']}: {e}")
             continue
+        if p.get("nav_active") and text:
+            text = mark_nav(text, p["nav_active"])
         problems += probs
         if not check_only and not probs:
             dest = out_path(p, base)

@@ -368,7 +368,12 @@ def main(argv):
     # chrome census
     def h(rx, raw):
         m = re.search(rx, raw, re.S)
-        return hashlib.md5(m.group(0).encode()).hexdigest()[:8] if m else "missing"
+        if not m:
+            return "missing"
+        block = m.group(0)  # the highlighted nav item is the one allowed difference
+        block = block.replace(' style="border-bottom:1px solid var(--accent);padding-bottom:3px;"', "")
+        block = block.replace("nav-link t-accent text-[10px]", "nav-link t-muted text-[10px]")
+        return hashlib.md5(block.encode()).hexdigest()[:8]
     rx = {"header": r'<header id="site-header".*?</header>', "mobile nav": r'<div id="mobile-nav".*?</nav>\s*</div>',
           "footer": r"<footer.*?</footer>"}
     ref = pages.get("services")
