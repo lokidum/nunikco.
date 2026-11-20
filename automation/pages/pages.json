@@ -7,7 +7,8 @@
       "parent": null,
       "label": "Industries",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "websites and automation by industry"
     },
     {
       "slug": "trades",
@@ -16,7 +17,8 @@
       "parent": "industries",
       "label": "Trades",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "tradie websites"
     },
     {
       "slug": "cleaning",
@@ -25,7 +27,8 @@
       "parent": "trades",
       "label": "Cleaning",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "cleaning business website design"
     },
     {
       "slug": "electrical",
@@ -34,7 +37,8 @@
       "parent": "trades",
       "label": "Electrical",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "electrician website design"
     },
     {
       "slug": "landscaping",
@@ -43,7 +47,8 @@
       "parent": "trades",
       "label": "Landscaping",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "landscaping website design"
     },
     {
       "slug": "pest-control",
@@ -52,7 +57,8 @@
       "parent": "trades",
       "label": "Pest Control",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "pest control website design"
     },
     {
       "slug": "plumbing",
@@ -61,7 +67,8 @@
       "parent": "trades",
       "label": "Plumbing",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "plumber website design"
     },
     {
       "slug": "hospitality",
@@ -70,7 +77,8 @@
       "parent": "industries",
       "label": "Hospitality",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "hospitality website design"
     },
     {
       "slug": "hotels",
@@ -79,16 +87,18 @@
       "parent": "hospitality",
       "label": "Hotels",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "hotel website design"
     },
     {
       "slug": "massage-parlours",
       "path": "industries/hospitality/massage-parlours",
       "kind": "niche",
       "parent": "hospitality",
-      "label": "Massage and Wellness",
+      "label": "Massage Therapy",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "massage therapy website design"
     },
     {
       "slug": "restaurants",
@@ -97,7 +107,8 @@
       "parent": "hospitality",
       "label": "Restaurants",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "restaurant website design"
     },
     {
       "slug": "salons",
@@ -106,7 +117,8 @@
       "parent": "hospitality",
       "label": "Salons",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "salon website design"
     },
     {
       "slug": "travel-agencies",
@@ -115,7 +127,8 @@
       "parent": "hospitality",
       "label": "Travel Agencies",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "travel agency website design"
     },
     {
       "slug": "automotive",
@@ -124,25 +137,28 @@
       "parent": "industries",
       "label": "Automotive",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "automotive website design"
     },
     {
       "slug": "auto-repair",
       "path": "industries/automotive/auto-repair",
       "kind": "niche",
       "parent": "automotive",
-      "label": "Auto Repair",
+      "label": "Mechanics",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "mechanic website design"
     },
     {
       "slug": "car-washing",
       "path": "industries/automotive/car-washing",
       "kind": "niche",
       "parent": "automotive",
-      "label": "Car Washing and Detailing",
+      "label": "Car Detailing",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "car detailing website design"
     },
     {
       "slug": "removalists",
@@ -151,16 +167,18 @@
       "parent": "automotive",
       "label": "Removalists",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "removalist website design"
     },
     {
       "slug": "scratch-and-dent",
       "path": "industries/automotive/scratch-and-dent",
       "kind": "niche",
       "parent": "automotive",
-      "label": "Mobile Scratch and Dent Repair",
+      "label": "Scratch and Dent Repair",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "scratch and dent repair website"
     },
     {
       "slug": "towing",
@@ -169,7 +187,58 @@
       "parent": "automotive",
       "label": "Towing",
       "mode": "legacy",
-      "lastmod": "2026-06-09"
+      "lastmod": "2026-06-09",
+      "primary_query": "towing website design"
+    },
+    {
+      "slug": "adelaide",
+      "path": "locations/adelaide",
+      "kind": "city",
+      "parent": null,
+      "label": "Adelaide",
+      "mode": "planned",
+      "lastmod": null,
+      "primary_query": "website design adelaide"
+    },
+    {
+      "slug": "sydney",
+      "path": "locations/sydney",
+      "kind": "city",
+      "parent": null,
+      "label": "Sydney",
+      "mode": "planned",
+      "lastmod": null,
+      "primary_query": "small business website design sydney"
+    },
+    {
+      "slug": "melbourne",
+      "path": "locations/melbourne",
+      "kind": "city",
+      "parent": null,
+      "label": "Melbourne",
+      "mode": "planned",
+      "lastmod": null,
+      "primary_query": "small business website design melbourne"
+    },
+    {
+      "slug": "brisbane",
+      "path": "locations/brisbane",
+      "kind": "city",
+      "parent": null,
+      "label": "Brisbane",
+      "mode": "planned",
+      "lastmod": null,
+      "primary_query": "small business website design brisbane"
+    },
+    {
+      "slug": "perth",
+      "path": "locations/perth",
+      "kind": "city",
+      "parent": null,
+      "label": "Perth",
+      "mode": "planned",
+      "lastmod": null,
+      "primary_query": "small business website design perth"
     }
   ]
 }

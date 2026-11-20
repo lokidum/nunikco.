@@ -15,7 +15,8 @@ Usage:
   python3 automation/pages/build.py                 build every page into the site
   python3 automation/pages/build.py --check         validate only, write nothing
   python3 automation/pages/build.py --only SLUG     one page (repeatable)
-  python3 automation/pages/build.py --out DIR       write under DIR instead of the site root
+  python3 automation/pages/build.py --out DIR       preview: write under DIR instead of the site root,
+                                                    and render any page that has content as v2
   python3 automation/pages/build.py --extract       (re)capture legacy/ from the published pages
 """
 import html
@@ -126,7 +127,8 @@ def main(argv):
     check_only = "--check" in argv
     only = [argv[i + 1] for i, a in enumerate(argv) if a == "--only" and i + 1 < len(argv)]
     base = ROOT
-    if "--out" in argv:
+    preview = "--out" in argv
+    if preview:
         base = (ROOT / argv[argv.index("--out") + 1]).resolve()
     pages = registry()
     if "--extract" in argv:
@@ -148,8 +150,15 @@ def main(argv):
     for p in pages:
         if only and p["slug"] not in only:
             continue
+        # A page renders as v2 once it is switched over in pages.json. In a preview build
+        # (--out) it renders as v2 as soon as its content file exists, so work in progress
+        # can be looked at without touching the published page.
+        has_content = (CONTENT / f"{p['slug']}.json").exists()
+        use_v2 = p.get("mode") == "v2" or (preview and has_content)
+        if not use_v2 and p.get("mode") != "legacy":
+            continue  # planned page with nothing to show yet
         try:
-            if p.get("mode") == "legacy":
+            if not use_v2:
                 text, probs = render_legacy(template, p)
             else:
                 from v2 import render_v2  # rebuilt pages
