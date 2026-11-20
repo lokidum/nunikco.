@@ -1,0 +1,145 @@
+<div class="dm-root" id="dm-automation" data-demo="automation">
+  <p class="dm-tag">Example</p>
+  <div class="dm-stage">
+    <div class="dm-au-intro">
+      <h3>Example Home Services: three enquiries, one pipeline</h3>
+      <p class="dm-au-lede">Three made-up enquiries arrive through the web form of Example Home Services: one new customer, one existing customer writing from a different email, and one incomplete form. All three go through the same six stages and end in different places. The names, emails and phone numbers are fictional (the phone numbers are from the list the ACMA publishes for use in fiction).</p>
+    </div>
+    <div class="dm-card">
+      <h4 class="dm-card-title">The settings for this run (example settings)</h4>
+      <dl class="dm-dl">
+        <div class="dm-row"><dt>How the automation looks for an existing customer (example setting, the business chooses)</dt><dd>Email, then phone</dd></div>
+        <div class="dm-row"><dt>Which enquiries wait for a person (example setting)</dt><dd>Merges and exceptions only</dd></div>
+        <div class="dm-row"><dt>What the person at the approval step does</dt><dd>Approve</dd></div>
+        <div class="dm-row"><dt>ENQ-1 ticked 'OK to text me about this enquiry'</dt><dd>Yes</dd></div>
+      </dl>
+      <p class="dm-note">In the CRM before the run: C1 Sam Example (sam@example.com, 0491570156, open deal D1 Gutter clean quote) and C2 Jo Example (jo@example.com, 0491570157, no open deal).</p>
+    </div>
+    <div class="dm-card dm-au-board">
+      <h4 class="dm-card-title">The pipeline after the run</h4>
+      <ol class="dm-au-legend">
+        <li>Capture</li>
+        <li>Clean</li>
+        <li>Match</li>
+        <li>Exception check</li>
+        <li>Approval</li>
+        <li>Handover</li>
+      </ol>
+      <p class="dm-note dm-au-key">Filled dot: the enquiry stopped there and passed. Ring: it passed without stopping. Exclamation mark: flagged for a person. Plain number: not reached yet.</p>
+      <div class="dm-au-lane" role="group" aria-labelledby="dm-automation-l1">
+        <div class="dm-au-head"><h4 id="dm-automation-l1">ENQ-1: Priya Example</h4><span class="dm-pill dm-pill-ok">Handed over: new contact and deal</span></div>
+        <p class="dm-au-raw">As received: email priya@example.com, phone 0491 570 006, request "Replace two bathroom taps", OK to text: Yes.</p>
+        <div class="dm-au-rail">
+          <ol class="dm-au-track">
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">1</span><span class="dm-sr">Capture: passed</span></li>
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">2</span><span class="dm-sr">Clean: passed</span></li>
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">3</span><span class="dm-sr">Match: passed</span></li>
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">4</span><span class="dm-sr">Exception check: passed</span></li>
+            <li class="dm-au-stop dm-au-skip"><span class="dm-au-n">5</span><span class="dm-sr">Approval: passed without stopping</span></li>
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">6</span><span class="dm-sr">Handover: passed</span></li>
+          </ol>
+          <p class="dm-au-card dm-au-p6">ENQ-1</p>
+        </div>
+        <ol class="dm-au-log">
+          <li><span class="dm-au-st">Capture</span> ENQ-1 captured: web form, Priya Example.</li>
+          <li><span class="dm-au-st">Clean</span> Cleaned. Email: priya@example.com. Phone: 0491570006. Request: present.</li>
+          <li><span class="dm-au-st">Match</span> Match check (email, then phone): no match.</li>
+          <li><span class="dm-au-st">Exception check</span> Route: new enquiry.</li>
+          <li><span class="dm-au-st">Approval</span> Approval: not required under this setting.</li>
+          <li><span class="dm-au-st">Handover</span> Handover: contact C3 Priya Example created, deal D2 'New enquiry' opened, acknowledgement text queued.</li>
+        </ol>
+      </div>
+      <div class="dm-au-lane" role="group" aria-labelledby="dm-automation-l2">
+        <div class="dm-au-head"><h4 id="dm-automation-l2">ENQ-2: S. Example</h4><span class="dm-pill dm-pill-ok">Handed over: merged into Sam Example</span></div>
+        <p class="dm-au-raw">As received: email sam.work@example.com, phone +61 491 570 156, request "Second quote: fix a leaking outdoor tap", OK to text: Yes.</p>
+        <div class="dm-au-rail">
+          <ol class="dm-au-track">
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">1</span><span class="dm-sr">Capture: passed</span></li>
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">2</span><span class="dm-sr">Clean: passed</span></li>
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">3</span><span class="dm-sr">Match: passed</span></li>
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">4</span><span class="dm-sr">Exception check: passed</span></li>
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">5</span><span class="dm-sr">Approval: passed</span></li>
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">6</span><span class="dm-sr">Handover: passed</span></li>
+          </ol>
+          <p class="dm-au-card dm-au-p6">ENQ-2</p>
+        </div>
+        <ol class="dm-au-log">
+          <li><span class="dm-au-st">Capture</span> ENQ-2 captured: web form, S. Example.</li>
+          <li><span class="dm-au-st">Clean</span> Cleaned. Email: sam.work@example.com. Phone: 0491570156. Request: present.</li>
+          <li><span class="dm-au-st">Match</span> Match check: phone matches C1 Sam Example (no email match).</li>
+          <li><span class="dm-au-st">Exception check</span> Route: possible duplicate of C1.</li>
+          <li><span class="dm-au-st">Approval</span> Approval needed: add this enquiry to Sam Example as a note and task, no new contact.</li>
+          <li><span class="dm-au-st">Approval</span> Decision: approved by the office.</li>
+          <li><span class="dm-au-st">Handover</span> Handover: note added to Sam Example and to open deal D1, task created for the office. No new contact, no text.</li>
+        </ol>
+      </div>
+      <div class="dm-au-lane" role="group" aria-labelledby="dm-automation-l3">
+        <div class="dm-au-head"><h4 id="dm-automation-l3">ENQ-3: Alex Example</h4><span class="dm-pill dm-pill-ok">Handed over: task for the office</span></div>
+        <p class="dm-au-raw">As received: email (blank), phone 0491 570 15, request (blank), OK to text: No.</p>
+        <div class="dm-au-rail">
+          <ol class="dm-au-track">
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">1</span><span class="dm-sr">Capture: passed</span></li>
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">2</span><span class="dm-sr">Clean: passed</span></li>
+            <li class="dm-au-stop dm-au-skip"><span class="dm-au-n">3</span><span class="dm-sr">Match: passed without stopping</span></li>
+            <li class="dm-au-stop dm-au-flag"><span class="dm-au-n">4</span><span class="dm-sr">Exception check: flagged</span></li>
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">5</span><span class="dm-sr">Approval: passed</span></li>
+            <li class="dm-au-stop dm-au-done"><span class="dm-au-n">6</span><span class="dm-sr">Handover: passed</span></li>
+          </ol>
+          <p class="dm-au-card dm-au-p6">ENQ-3</p>
+        </div>
+        <ol class="dm-au-log">
+          <li><span class="dm-au-st">Capture</span> ENQ-3 captured: web form, Alex Example.</li>
+          <li><span class="dm-au-st">Clean</span> Cleaned. Email: missing. Phone: invalid (9 digits). Request: missing.</li>
+          <li><span class="dm-au-st">Match</span> Match check skipped: no valid email or phone to match on.</li>
+          <li><span class="dm-au-st">Exception check</span> Route: exception, no valid email or phone, request empty.</li>
+          <li><span class="dm-au-st">Approval</span> Approval needed: create a task with the raw form, no contact, no deal.</li>
+          <li><span class="dm-au-st">Approval</span> Decision: approved by the office.</li>
+          <li><span class="dm-au-st">Handover</span> Handover: task created, raw form attached. No contact, no deal, no text.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="dm-cols">
+      <div class="dm-card">
+        <h4 class="dm-card-title">The CRM before and after</h4>
+        <table class="dm-au-crm">
+          <thead><tr><th scope="col">Record</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Contacts</th><td>2</td><td>3</td></tr>
+            <tr><th scope="row">Open deals</th><td>1</td><td>2</td></tr>
+            <tr><th scope="row">Tasks</th><td>0</td><td>2</td></tr>
+            <tr><th scope="row">Notes</th><td>0</td><td>2</td></tr>
+            <tr><th scope="row">Texts queued</th><td>0</td><td>1</td></tr>
+          </tbody>
+        </table>
+        <p class="dm-label">Result check (what the example knows, the automation cannot see)</p>
+        <p class="dm-au-check"><span class="dm-pill dm-pill-ok">No duplicate created.</span></p>
+      </div>
+      <div class="dm-card">
+        <h4 class="dm-card-title">What would be queued and created</h4>
+        <div class="dm-thread">
+          <div class="dm-msg dm-msg-out"><p class="dm-msg-meta">SMS to Priya Example, would be queued</p><p class="dm-msg-text">Hi Priya, Example Home Services here. We have your enquiry: Replace two bathroom taps. A person will reply with next steps. Reply STOP to opt out.</p></div>
+          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Task for the office, from ENQ-2</p><p class="dm-msg-text">Reply to Sam Example: new enquiry on an existing customer. Second quote: fix a leaking outdoor tap. Open deal D1 already exists.</p></div>
+          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Task for the office, from ENQ-3</p><p class="dm-msg-text">Incomplete enquiry, no way to reply. Raw form attached. Decide whether to close it.</p></div>
+        </div>
+        <p class="dm-note">Example wording. Nothing here is sent: "queued" and "created" mean what the automation would do.</p>
+      </div>
+    </div>
+    <div class="dm-card">
+      <h4 class="dm-card-title">When a setting or a system goes the other way</h4>
+      <ul class="dm-au-alt">
+        <li><strong>Match on email only.</strong> ENQ-2 shows "Match check (email only): no match.", routes as new, and creates C4 S. Example and deal D3 with a queued text. CRM after: 4 contacts, 3 open deals, 1 task, 0 notes, 2 texts. The result check reports: <span class="dm-pill dm-pill-fail">Duplicate created: ENQ-2 is the same person as C1 Sam Example, and the CRM now holds two records for them.</span></li>
+        <li><strong>The office sends back.</strong> ENQ-2 and ENQ-3 each log "Decision: sent back. Nothing changed in the CRM." then "Held: enquiry stays in the review list. Nothing created." and end as <span class="dm-pill dm-pill-fail">Held for review</span>. ENQ-1 still hands over because it did not wait. CRM after: 3 contacts, 2 open deals, 0 tasks, 0 notes, 1 text.</li>
+        <li><strong>Every enquiry waits, and the office sends back.</strong> All three are held. The CRM is unchanged: 2 contacts, 1 open deal, 0 tasks, 0 notes, 0 texts.</li>
+        <li><strong>ENQ-1 did not tick the text box.</strong> Its handover ends "no text (no consent ticked)". A new enquiry that ticked it but gave no mobile ends "no text (no mobile number)".</li>
+        <li><strong>The CRM or the automation is down at capture.</strong> The raw form still lands in the log or an email inbox, and an error alert goes to a named person (an n8n error workflow).</li>
+        <li><strong>Nobody approves.</strong> The item stays on the review list and shows as waiting. It is not processed by default.</li>
+        <li><strong>The CRM refuses the write at handover.</strong> An error alert goes to the named person and the enquiry stays on the review list.</li>
+      </ul>
+    </div>
+    <p class="dm-note">Example values the business sets, not industry or legal rules: the two settings, the six stages, and the rule that a record needs a name, a request and at least one valid way to reply. Whether your texts need consent depends on what they say. Check the ACMA guidance.</p>
+  </div>
+  <div class="dm-actions">
+    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
+    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
+  </div>
+</div>

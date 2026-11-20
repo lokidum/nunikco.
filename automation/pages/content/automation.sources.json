@@ -58,5 +58,11 @@
   "where": "faq",
   "url": "https://www.oaic.gov.au/privacy/privacy-for-organisations/small-business",
   "supports": "Same OAIC small business guidance."
+ },
+ {
+  "sentence": "The names, emails and phone numbers are fictional (the phone numbers are from the list the ACMA publishes for use in fiction).",
+  "where": "demo",
+  "url": "https://www.acma.gov.au/phone-numbers-use-tv-shows-films-and-creative-works",
+  "supports": "ACMA 'Phone numbers for use in TV shows, films and creative works' lists individual mobile numbers for fiction, including 0491 570 006, 0491 570 156 and 0491 570 157, the three used in the example. ENQ-3's '0491 570 15' has only nine digits and is not a phone number at all; it is the invalid input the example flags."
  }
 ]

@@ -1,0 +1,38 @@
+@import "./kit.css";
+/* Car detailing worked example: ranked package cards with a time bar. Everything else comes from kit.css. */
+#dm-car-washing .dm-cw-col{display:grid;gap:1rem;align-content:start;min-width:0}
+#dm-car-washing .dm-cw-lede,#dm-car-washing .dm-cw-key,#dm-car-washing .dm-cw-water{color:var(--text-muted)}
+#dm-car-washing .dm-cw-key,#dm-car-washing .dm-cw-water{font-size:.85rem}
+#dm-car-washing .dm-cw-list{display:grid;gap:.75rem;margin:0;padding:0;list-style:none}
+#dm-car-washing .dm-cw-card{display:grid;gap:.6rem;padding:.9rem 1rem;border:1px solid var(--glass-border-hover);border-radius:.75rem;background:var(--glass-bg)}
+#dm-car-washing .dm-cw-top{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+#dm-car-washing .dm-cw-off{border-style:dashed;border-color:var(--dm-line);background:none}
+#dm-car-washing .dm-cw-head{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem}
+#dm-car-washing .dm-cw-rank{flex:none;width:1.6rem;font:italic 400 2rem/1 'Newsreader',Georgia,serif;color:var(--accent-light)}
+#dm-car-washing .dm-cw-name{flex:1 1 9rem;min-width:0}
+#dm-car-washing .dm-cw-name h4{font-size:1.2rem}
+#dm-car-washing .dm-cw-min,#dm-car-washing .dm-cw-moved{font:.75rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text-muted)}
+#dm-car-washing .dm-cw-moved{color:var(--accent-light)}
+#dm-car-washing .dm-cw-barbox{display:block}
+#dm-car-washing .dm-cw-bar{display:block;width:100%;height:.6rem;border-radius:.3rem;overflow:hidden}
+#dm-car-washing .dm-cw-track{fill:var(--divider)}
+#dm-car-washing .dm-cw-fill{fill:var(--teal)}
+#dm-car-washing .dm-cw-over{fill:var(--brand-rust)}
+#dm-car-washing .dm-cw-off .dm-cw-fill{fill:var(--text-muted)}
+#dm-car-washing .dm-cw-slot{fill:var(--text)}
+#dm-car-washing .dm-cw-covers{font-size:.9rem}
+#dm-car-washing .dm-cw-why,#dm-car-washing .dm-cw-alt{display:grid;gap:.25rem;margin:0;padding-left:1.1rem;list-style:disc;font-size:.9rem}
+#dm-car-washing .dm-cw-alt{gap:.7rem;font-size:1rem}
+#dm-car-washing .dm-cw-why li::marker,#dm-car-washing .dm-cw-alt li::marker{color:var(--accent)}
+#dm-car-washing .dm-cw-card .dm-btn{justify-self:start}
+#dm-car-washing .dm-cw-banner{border-color:var(--accent)}
+#dm-car-washing .dm-cw-banner .dm-btn{justify-self:start}
+#dm-car-washing .dm-cw-warn{padding-left:.75rem;border-left:3px solid var(--accent)}
+#dm-car-washing .dm-cw-add{width:100%}
+#dm-car-washing .dm-cw-add::before{border-radius:.2rem}
+#dm-car-washing .dm-cw-add[aria-pressed=true]{border-color:var(--accent);background:var(--accent-glow)}
+#dm-car-washing .dm-cw-add[aria-pressed=true]::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 2px var(--bg)}
+#dm-car-washing .dm-cw-pick:focus,#dm-car-washing .dm-cw-done:focus{outline:none}
+#dm-car-washing .dm-cw-pick:focus-visible,#dm-car-washing .dm-cw-done:focus-visible{outline:2px solid var(--accent)}
+#dm-car-washing .dm-cw-head1{padding:.6rem .75rem;border-left:3px solid var(--accent);background:var(--glass-bg);font-weight:600}
+@media (min-width:900px){#dm-car-washing .dm-cw-head1{display:none}}

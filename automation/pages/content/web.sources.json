@@ -18,27 +18,15 @@
   "supports": "Nunik Co. published prices, owner-supplied (RULES.md section 2)."
  },
  {
-  "sentence": "Nunik Co. is not registered for GST, so nothing is added on top.",
-  "where": "faq",
+  "sentence": "Nunik Co. is not registered for GST.",
+  "where": "body",
   "url": "https://nunik.co/locations/canberra/#pricing",
   "supports": "Canberra page FAQ: Nunik Co. is not registered for GST, so there is no GST added to the prices."
  },
  {
   "sentence": "You own the site and the domain once it is paid for, and there is no lock-in contract.",
-  "where": "faq",
+  "where": "body",
   "url": "https://nunik.co/locations/canberra/#pricing",
   "supports": "Canberra page: once it is paid for, the website and the domain are yours, and there is no lock-in contract."
- },
- {
-  "sentence": "Adelaide Confident Driving Academy: more than 150 clicks and 7,400 impressions from Google Search in the 28 days to 19 November 2026 (Search Console).",
-  "where": "body",
-  "url": "https://www.adelaideconfidentdriving.com/",
-  "supports": "Owner-supplied client proof with fixed wording (RULES.md section 2)."
- },
- {
-  "sentence": "Rams Driving Academy: more than 100 Google reviews.",
-  "where": "body",
-  "url": "https://ramsdrivingacademy.com/",
-  "supports": "Owner-supplied client proof with fixed wording (RULES.md section 2)."
  }
 ]

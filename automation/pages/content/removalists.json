@@ -42,5 +42,6 @@
     "The [automotive hub](/industries/automotive/) lists the other vehicle and logistics businesses we have written pages for."
   ],
   "build_heading": "Removalist website design: what we build around the move brief",
-  "build_note": "We build a website whose brief form collects what the example above collects, then an [automation](/services/automation/) that builds the summary, counts the checks and sends the right message. Whether it connects to your quoting or job software depends on what that software allows."
+  "build_note": "We build a website whose brief form collects what the example above collects, then an [automation](/services/automation/) that builds the summary, counts the checks and sends the right message. Whether it connects to your quoting or job software depends on what that software allows.",
+  "cta_target": "demo"
 }

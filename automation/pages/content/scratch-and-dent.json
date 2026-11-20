@@ -42,5 +42,6 @@
     "The [automotive hub](/industries/automotive/) lists the other automotive pages."
   ],
   "build_heading": "Scratch and dent repair website design: what we build around the photo set",
-  "build_note": "We build the enquiry form that asks for the damage and the panel, the car diagram that shows each photo position, and the [automation](/services/automation/) that reads which positions are marked and sends the right message from step 3. Whether it connects to your quoting or job software depends on what that software allows."
+  "build_note": "We build the enquiry form that asks for the damage and the panel, the car diagram that shows each photo position, and the [automation](/services/automation/) that reads which positions are marked and sends the right message from step 3. Whether it connects to your quoting or job software depends on what that software allows.",
+  "cta_target": "demo"
 }

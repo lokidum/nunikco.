@@ -18,7 +18,7 @@
   "faq": [
     {
       "q": "What do I actually get from a brand identity job?",
-      "a": "A good job hands over files and rules, not only a logo. Our Tech Pack has primary and secondary logo marks in SVG, PNG and PDF, a colour palette with hex, RGB, CMYK and Pantone values, a type system, an icon library, templates for menus, flyers and business cards, social templates with a grid, and usage guidelines as a single PDF. Whoever you hire, check the list against the quote."
+      "a": "A good job hands over files and rules, not only a logo. Ask for the logo marks in vector and image formats, a colour palette with hex, RGB and CMYK values (and Pantone if you will print), a type system, templates you can edit yourself, and usage guidelines in one document. The sample kit above shows the shape. Whoever you hire, check this list against the quote."
     },
     {
       "q": "Who owns the logo once I have paid for it?",
@@ -30,11 +30,11 @@
     },
     {
       "q": "How long does a brand build take, and what slows it down?",
-      "a": "Four to eight weeks from kickoff to delivery. Discovery and direction take weeks one and two, design rounds weeks three to five, and final files and templates fill the closing weeks. Ask any designer for their own timeline in writing, and ask what happens to it if feedback arrives late."
+      "a": "It varies by designer and by how many design rounds you want. Ask any designer for a timeline in writing, with the dates for discovery, design rounds and final files. Then ask what slows it down. Late feedback, extra rounds, slow sign-off and missing content such as photos or copy are the usual questions to put to them, and what each one does to the delivery date."
     },
     {
-      "q": "Can you redo an existing brand, and will you show my team how to use it?",
-      "a": "Yes to both. A rebrand starts with an audit of what is working and what is not, so we keep what is right and rebuild what is dragging the business backwards. Every Tech Pack ships with usage guidelines and a short Loom, and a brand training session is a separate engagement."
+      "q": "Can an existing brand be redone, and will my team be shown how to use it?",
+      "a": "Ask any designer both questions before you commission. For a rebrand, ask whether they will first review what is working and what is not, so you keep what is right. For handover, ask whether usage guidelines come with the files, whether there is a walkthrough your team can replay, and whether training is included or priced separately. Ask for the answers in writing."
     }
   ],
   "related": [
@@ -44,6 +44,6 @@
     "[The Adelaide Confident Driving Academy case study](/research/case-study-adelaide-confident-driving-academy/) covers the rebrand, domain move and WhatsApp booking site we have published.",
     "[What a website costs in Australia](/research/how-much-does-a-website-cost-australia/) gives the published website prices, useful when you are budgeting a brand and a site together."
   ],
-  "build_heading": "Brand identity design for small business: what we build as a Tech Pack",
-  "build_note": "We hand over a kit shaped like the example: logo marks, a palette, a type system, icons, graphic templates for menus, flyers, business cards and social posts, and the rules in one PDF. We call it a Tech Pack. Pair it with [a website](/services/web/) where the kit gets used every day."
+  "build_heading": "Brand identity design for small business: what a handover kit should include",
+  "build_note": "A good handover kit looks like the example above: logo marks, a palette, a type system, templates for the print and social pieces you use, and the rules in one document. Pair it with [a website](/services/web/) where the kit gets used every day."
 }

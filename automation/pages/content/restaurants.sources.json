@@ -18,9 +18,15 @@
     "supports": "FSANZ allergen labelling page: if the food is not in packaging or does not need to have a label, the information must be displayed with the food or can be requested from the supplier, for example by asking about allergens in food prepared and sold from a takeaway shop."
   },
   {
-    "sentence": "How that applies to your venue is a matter for your state or territory food authority.",
-    "where": "body",
-    "url": "https://www.health.wa.gov.au/Articles/F_I/Food-allergen-declarations",
-    "supports": "WA Health explains allergen declaration rules for unpackaged food under the Food Standards Code as an example of a state authority applying the national code; the page does not address restaurant sales to diners directly, so the page sends owners to their own authority."
+    "sentence": "Keep both on your Google listing: it takes a single menu link and separate reservation links, and you can mark one booking link as preferred.",
+    "where": "faq",
+    "url": "https://support.google.com/business/answer/6218037?hl=en",
+    "supports": "Same help page: a single menu link, links to make a reservation in a category of up to 10 links, and a Business preferred link."
+  },
+  {
+    "sentence": "FSANZ says unpackaged food must have allergen information displayed with the food or available on request.",
+    "where": "faq",
+    "url": "https://www.foodstandards.gov.au/consumer/foodallergies/allergen-labelling",
+    "supports": "FSANZ allergen labelling page: food not in packaging or not needing a label must have the information displayed with the food or can be requested from the supplier."
   }
 ]

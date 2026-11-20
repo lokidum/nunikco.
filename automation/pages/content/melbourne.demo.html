@@ -1,0 +1,105 @@
+<div class="dm-root" id="dm-melbourne" data-demo="melbourne">
+  <p class="dm-tag">Example</p>
+  <div class="dm-stage">
+    <div class="dm-cols">
+      <div class="dm-mb-col">
+        <h3>Ruby asks for a table for 4 at 7:00 pm on a full Friday</h3>
+        <p class="dm-mb-lede">Example Laneway Dining is a made-up venue, Ruby is a made-up customer and every number on the board is an example setting. Here is what the booking page does when the time she wants is booked out.</p>
+        <dl class="dm-dl">
+          <div class="dm-row"><dt>Party size</dt><dd>4</dd></div>
+          <div class="dm-row"><dt>Requested time (Friday)</dt><dd>7:00 pm</dd></div>
+          <div class="dm-row"><dt>Access need</dt><dd>Wheelchair space at the table</dd></div>
+          <div class="dm-row"><dt>How flexible are you on time</dt><dd>Within 1 hour either side</dd></div>
+          <div class="dm-row"><dt>What the customer does next</dt><dd>Join the waitlist</dd></div>
+          <div class="dm-row"><dt>Something opens up at the requested time</dt><dd>Wheelchair-space table for 4 is released</dd></div>
+        </dl>
+        <div class="dm-field">
+          <p class="dm-label" id="dm-melbourne-board-label">Friday evening board, example numbers</p>
+          <ol class="dm-mb-board" aria-labelledby="dm-melbourne-board-label">
+            <li class="dm-mb-slot dm-mb-in"><span class="dm-mb-time">6:00 pm</span><span class="dm-pill dm-pill-ok">Earlier option</span><span class="dm-mb-meter"><span class="dm-mb-bar dm-mb-b4"></span></span><span class="dm-mb-facts">4 seats, 1 wheelchair table, 0 waiting</span></li>
+            <li class="dm-mb-slot dm-mb-in"><span class="dm-mb-time">6:30 pm</span><span class="dm-pill">Too few seats</span><span class="dm-mb-meter"><span class="dm-mb-bar dm-mb-b2"></span></span><span class="dm-mb-facts">2 seats, 0 wheelchair tables, 0 waiting</span></li>
+            <li class="dm-mb-slot dm-mb-in dm-mb-req"><span class="dm-mb-time">7:00 pm</span><span class="dm-pill dm-pill-fail">Requested, full</span><span class="dm-mb-meter"><span class="dm-mb-bar dm-mb-b0"></span></span><span class="dm-mb-facts">0 seats, 0 wheelchair tables, 3 waiting</span></li>
+            <li class="dm-mb-slot dm-mb-in"><span class="dm-mb-time">7:30 pm</span><span class="dm-pill">No seats</span><span class="dm-mb-meter"><span class="dm-mb-bar dm-mb-b0"></span></span><span class="dm-mb-facts">0 seats, 0 wheelchair tables, 5 waiting</span></li>
+            <li class="dm-mb-slot dm-mb-in"><span class="dm-mb-time">8:00 pm</span><span class="dm-pill">No seats</span><span class="dm-mb-meter"><span class="dm-mb-bar dm-mb-b0"></span></span><span class="dm-mb-facts">0 seats, 0 wheelchair tables, 2 waiting</span></li>
+            <li class="dm-mb-slot"><span class="dm-mb-time">8:30 pm</span><span class="dm-pill">No wheelchair table</span><span class="dm-mb-meter"><span class="dm-mb-bar dm-mb-b6"></span></span><span class="dm-mb-facts">6 seats, 0 wheelchair tables, 0 waiting</span></li>
+            <li class="dm-mb-slot"><span class="dm-mb-time">9:00 pm</span><span class="dm-pill dm-pill-wait">First later opening</span><span class="dm-mb-meter"><span class="dm-mb-bar dm-mb-b8"></span></span><span class="dm-mb-facts">8 seats, 1 wheelchair table, 0 waiting</span></li>
+          </ol>
+          <p class="dm-hint">The bar is the free seats out of 8. Rows with a solid edge are inside Ruby's window of 1 hour either side of 7:00 pm.</p>
+        </div>
+      </div>
+      <div class="dm-mb-col">
+        <div class="dm-card dm-mb-out">
+          <p class="dm-label">What Ruby sees on the booking page</p>
+          <h4>7:00 pm is full for a party of 4.</h4>
+          <dl class="dm-dl">
+            <div class="dm-row"><dt>Earlier</dt><dd>6:00 pm (4 seats, 1 wheelchair table)</dd></div>
+            <div class="dm-row"><dt>Later</dt><dd>None within an hour: 7:30 pm and 8:00 pm have no seats</dd></div>
+            <div class="dm-row"><dt>Waitlist</dt><dd>3 parties ahead. You would be number 4.</dd></div>
+          </dl>
+          <p>Nothing later within your window. The first later opening is 9:00 pm.</p>
+          <p class="dm-label">If you just come in</p>
+          <p>Door list opens 5:30 pm. If you arrive without a booking you join the end of the same list, at position 4.</p>
+          <p>Tell the host about the wheelchair space when you arrive: it goes first to the first waiting party that needs it.</p>
+          <p class="dm-label">Access details, before anyone asks</p>
+          <ul class="dm-mb-list">
+            <li>Example Laneway Dining: the side entrance from the laneway is level, with no steps from the footpath to the dining room. The accessible toilet is on the ground floor.</li>
+            <li>Example Laneway Dining: 2 tables in the dining room have a clear space for a wheelchair, with the entrance route above. Chairs are moved for you on arrival.</li>
+            <li>Tables with wheelchair space are limited, so one is not free at every time.</li>
+          </ul>
+          <p class="dm-mb-state">Ruby picks Join the waitlist: <span class="dm-pill dm-pill-wait">On the waitlist, number 4</span></p>
+        </div>
+        <div class="dm-card">
+          <p class="dm-label" id="dm-melbourne-q1">Host's list for 7:00 pm when Ruby joins</p>
+          <ol class="dm-mb-queue" aria-labelledby="dm-melbourne-q1">
+            <li class="dm-mb-tok"><span class="dm-mb-pos">1</span><span class="dm-mb-who">Party of 2</span></li>
+            <li class="dm-mb-tok"><span class="dm-mb-pos">2</span><span class="dm-mb-who">Party of 4</span></li>
+            <li class="dm-mb-tok dm-mb-w"><span class="dm-mb-pos">3</span><span class="dm-mb-who">Party of 2</span><span class="dm-mb-need">Wheelchair space</span></li>
+            <li class="dm-mb-tok dm-mb-w dm-mb-you"><span class="dm-mb-pos">4</span><span class="dm-mb-who">Ruby, party of 4</span><span class="dm-mb-need">Wheelchair space</span></li>
+          </ol>
+          <p class="dm-mb-release">A booking is cancelled: a wheelchair-space table for 4 is released. It goes first to the first waiting party that needs wheelchair space and fits, entry 3 (party of 2), held for 10 minutes.</p>
+          <p class="dm-label" id="dm-melbourne-q2">The list after the release</p>
+          <ol class="dm-mb-queue" aria-labelledby="dm-melbourne-q2">
+            <li class="dm-mb-tok"><span class="dm-mb-pos">1</span><span class="dm-mb-who">Party of 2</span></li>
+            <li class="dm-mb-tok"><span class="dm-mb-pos">2</span><span class="dm-mb-who">Party of 4</span></li>
+            <li class="dm-mb-tok dm-mb-w dm-mb-you"><span class="dm-mb-pos">3</span><span class="dm-mb-who">Ruby, party of 4</span><span class="dm-mb-need">Wheelchair space</span></li>
+          </ol>
+          <p class="dm-note">Ruby moves to number 3. If entry 3 does not reply in 10 minutes, the offer passes to the next fitting party.</p>
+        </div>
+        <div class="dm-phone" role="group" aria-label="Ruby's phone (example)">
+          <p class="dm-phone-bar">Example Laneway Dining</p>
+          <div class="dm-phone-screen">
+            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, straight after she joins</p><p class="dm-msg-text">You are number 4 on the waitlist for Friday 7:00 pm, party of 4. We will text if a table opens and hold it for 10 minutes. Reply LEAVE to come off the list. Reply STOP to opt out.</p></div>
+            <p class="dm-msg-sys">Table released to entry 3, so no offer text for Ruby yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ol class="dm-steps">
+      <li class="dm-step dm-step-done"><p class="dm-step-title">Request checked against the board</p><p class="dm-step-text">Friday 7:00 pm: 0 seats free, 0 wheelchair tables free, so it is booked out. The host's list logs the request with the party size and the wheelchair need.</p></li>
+      <li class="dm-step dm-step-done"><p class="dm-step-title">Nearest times inside her window</p><p class="dm-step-text">Earlier: 6:00 pm, which has the seats and a wheelchair table. Later: none within the hour, so the page names 9:00 pm as the first later opening instead of stopping.</p></li>
+      <li class="dm-step dm-step-done"><p class="dm-step-title">She joins the waitlist</p><p class="dm-step-text">3 parties are ahead and the cap is 5, so she is number 4 and gets the text.</p></li>
+      <li class="dm-step dm-step-done"><p class="dm-step-title">A table is released</p><p class="dm-step-text">The wheelchair-space table goes to entry 3, the first waiting party that needs it and fits. Ruby moves up to number 3.</p></li>
+      <li class="dm-step dm-step-done"><p class="dm-step-title">Walk-in guidance on the same screen</p><p class="dm-step-text">The door list and the online list are one list, so walking in puts her at the same position.</p></li>
+      <li class="dm-step dm-step-done"><p class="dm-step-title">Access details shown up front</p><p class="dm-step-text">Entrance, toilet and seating, and the plain note that wheelchair-space tables are limited. She can add detail by replying to the text.</p></li>
+    </ol>
+    <div class="dm-card">
+      <h4 class="dm-card-title">If Ruby, or the night, goes another way</h4>
+      <ul class="dm-mb-list">
+        <li><strong>She takes the earlier time.</strong> <span class="dm-pill dm-pill-ok">Booked, 6:00 pm</span> She gets: "Booked: table for 4 at Example Laneway Dining, Friday 6:00 pm. Table with wheelchair space noted. Reply CHANGE to move it. Reply STOP to opt out."</li>
+        <li><strong>She takes the later time.</strong> <span class="dm-pill dm-pill-fail">Unavailable</span> The page says "No later time fits within your window." and nothing is booked.</li>
+        <li><strong>She walks in.</strong> No text. The page shows the door list line and the wheelchair line above.</li>
+        <li><strong>She leaves without booking.</strong> Nothing is sent. The earlier time, the waitlist and the walk-in line stay on screen, so she was never left at a dead end.</li>
+        <li><strong>An ordinary table for 4 is released instead.</strong> It cannot take a wheelchair party, so entry 1 (party of 2) is offered it. Ruby still moves to number 3.</li>
+        <li><strong>She asks for 7:30 pm.</strong> 5 parties already wait, the cap. The page says "The list for 7:30 pm is full." and points her to a time with room.</li>
+        <li><strong>A party of 3 is first on the 6:30 pm list when a table for 4 is released.</strong> They get: "A table for 3 has opened at Example Laneway Dining for 6:30 pm. Reply YES within 10 minutes to take it. After that it goes to the next party. Reply STOP to opt out."</li>
+        <li><strong>A party of 8 asks.</strong> For a party over 6, the page asks you to send a message instead of showing a time.</li>
+        <li><strong>A party of 2 asks for 6:00 pm.</strong> It has room, so the page shows a plain confirmation: no waitlist, no walk-in text, no other times.</li>
+      </ul>
+    </div>
+    <p class="dm-note">Example settings the business chooses, not industry facts: times every 30 minutes from 6:00 pm to 9:00 pm, the free seats and wheelchair tables at each time, a waitlist cap of 5 parties per time, a released table held for 10 minutes and seating 4, the door list opening at 5:30 pm and a window of 1 hour either side.</p>
+  </div>
+  <div class="dm-actions">
+    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
+    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
+  </div>
+</div>

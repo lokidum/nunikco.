@@ -18,16 +18,10 @@
   "supports": "Google Hotel Center Help: \"With free booking links, your booking site can appear across Google when users search for hotels\"; hotel owners using a reservation system may already be connected to Google through their provider."
  },
  {
-  "sentence": "A message that promotes a service counts as a commercial message, so keep booking confirmations to the facts of the booking.",
+  "sentence": "A message that promotes a service counts as a commercial message: you need the customer's consent to send it and must be able to produce evidence of that consent if the ACMA asks.",
   "where": "body",
   "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
-  "supports": "ACMA fact sheet: \"If your message offers, advertises or promotes a product or service, it must comply with spam laws. Sometimes, this might be just one part of the message, but it is still commercial.\""
- },
- {
-  "sentence": "Keep a record of when each customer agreed to receive texts, because you must be able to show it if asked.",
-  "where": "body",
-  "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
-  "supports": "ACMA fact sheet: \"You must be able to produce the evidence of consent if asked by the ACMA.\""
+  "supports": "ACMA fact sheet: \"If your message offers, advertises or promotes a product or service, it must comply with spam laws.\" and \"Have the consent of each person who will be sent a message ... You must be able to produce the evidence of consent if asked by the ACMA.\""
  },
  {
   "sentence": "R8/R9: a message that promotes a service is a commercial message, so the example confirmations carry only booking facts.",

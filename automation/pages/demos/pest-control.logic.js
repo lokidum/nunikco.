@@ -43,7 +43,7 @@ export const TEMPLATES = {
   strata: HI + 'The {service} for the complex' + DUE + ' Tell us how you want occupants notified. ' + STOP,
   commercial: HI + 'The {service} for the premises' + DUE + ' ' + STOP,
   reminder_2: 'Hi {first_name}, ' + B + ' again. We still have times for the {service} at {suburb}: ' + OPTS + WEEK + ' ' + STOP,
-  confirmation: 'Booked: {service} at {suburb} on {chosen}. We will send the treatment notice before the visit. Reply CHANGE to move it. ' + STOP,
+  confirmation: 'Booked: {service} at {suburb} on {chosen}. Reply CHANGE to move it. ' + STOP,
   another_week: 'No problem. Here are times for the following week: ' + PICK + STOP,
   day_before: 'Reminder from ' + B + ': {service} at {suburb} on {chosen}. Reply with any access notes, such as a locked gate or a dog in the yard. ' + STOP,
   stop_confirmation: 'You will not get more texts from ' + B + '.',
@@ -55,6 +55,9 @@ export const SLOT_TAKEN = 'Sorry, that time has just been taken. The next times 
 export const POST_TREATMENT = 'Subject: Treatment notice for {suburb}. Example Pest Control contact details: [made-up business contact]. Technician licence number: [made-up number]. Product used (market name) and active constituent: [made-up product], [made-up constituent]. Where it was used: {areas}. When and for how long: {chosen}, [made-up duration]. Signed and dated: [made-up technician], {treatment_date}.';
 export const AREAS = 'kitchen, laundry and outside the back door';
 export const TERMITE_LINE = 'Certificate for this treatment: reference recorded. Check your state for what counts as the record.';
+
+/** A state id as visitors read it: 'opted_out' shows as 'opted out'. */
+export const stateLabel = (state) => state.replace('_', ' ');
 
 export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
 

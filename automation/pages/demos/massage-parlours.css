@@ -1,0 +1,43 @@
+@import "./kit.css";
+/* Massage studio treatment matcher. Everything else comes from kit.css. */
+#dm-massage-parlours .dm-mp-col,#dm-massage-parlours .dm-mp-result{display:grid;gap:1rem;align-content:start;min-width:0}
+#dm-massage-parlours .dm-mp-result{gap:.35rem}
+#dm-massage-parlours .dm-mp-menu{font-style:italic}
+#dm-massage-parlours .dm-mp-lede,#dm-massage-parlours .dm-mp-sum,#dm-massage-parlours .dm-mp-key{color:var(--text-muted)}
+#dm-massage-parlours .dm-mp-key{font-size:.85rem}
+#dm-massage-parlours .dm-mp-health{padding:.7rem .9rem;border-left:3px solid var(--accent);border-radius:.5rem;background:var(--glass-bg-hover);font-size:.92rem}
+#dm-massage-parlours .dm-mp-count{font:italic 400 1.6rem/1.2 'Newsreader',Georgia,serif}
+#dm-massage-parlours .dm-mp-count-sm,#dm-massage-parlours .dm-mp-len{font-weight:600}
+#dm-massage-parlours .dm-mp-alt{display:grid;gap:.8rem;margin:0;padding-left:1.1rem;list-style:disc}
+#dm-massage-parlours .dm-mp-alt li::marker{color:var(--accent)}
+#dm-massage-parlours .dm-mp-empty{display:grid;gap:.6rem;margin-top:.6rem;padding:.8rem .9rem;border:1px dashed var(--accent);border-radius:.75rem}
+#dm-massage-parlours ul.dm-mp-loosen{margin:0;padding-left:1.1rem;list-style:circle}
+#dm-massage-parlours div.dm-mp-loosen,#dm-massage-parlours .dm-mp-togs{display:flex;flex-wrap:wrap;gap:.5rem}
+#dm-massage-parlours .dm-mp-slot:empty{display:none}
+#dm-massage-parlours .dm-mp-list{display:grid;gap:.6rem;margin:0;padding:0;list-style:none}
+#dm-massage-parlours .dm-mp-item{display:grid;gap:.45rem;padding:.8rem 1rem;border:1px solid var(--glass-border-hover);border-radius:.75rem;background:var(--glass-bg);transition:background-color .2s,border-color .2s}
+#dm-massage-parlours .dm-mp-stay{border-color:var(--accent);background:var(--glass-bg-hover)}
+#dm-massage-parlours .dm-mp-out{border-style:dashed;background:none}
+#dm-massage-parlours .dm-mp-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem}
+#dm-massage-parlours .dm-mp-name{font-size:1.15rem}
+#dm-massage-parlours .dm-mp-out .dm-mp-name{color:var(--text-muted)}
+#dm-massage-parlours .dm-mp-mark,#dm-massage-parlours .dm-mp-gates{display:inline-flex;align-items:center;gap:.5rem}
+#dm-massage-parlours .dm-mp-gates{gap:.25rem}
+#dm-massage-parlours .dm-mp-g{position:relative;display:grid;place-items:center;width:1.45rem;height:1.45rem;border:1px dotted var(--dm-line);border-radius:.4rem;font:.72rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text-muted)}
+#dm-massage-parlours .dm-mp-g-pass{border:1px solid var(--accent);background:var(--accent);color:#fff}
+#dm-massage-parlours .dm-mp-g-fail{border:1px dashed var(--accent);color:var(--text)}
+#dm-massage-parlours .dm-mp-g-fail::after{content:"";position:absolute;left:10%;right:10%;top:50%;border-top:2px solid var(--accent);transform:rotate(-45deg)}
+#dm-massage-parlours .dm-mp-g-skip{border-style:solid;border-color:var(--glass-border-hover)}
+#dm-massage-parlours .dm-mp-g-off{border-style:dotted}
+#dm-massage-parlours .dm-mp-reason{font-size:.92rem}
+#dm-massage-parlours .dm-mp-why{display:grid;gap:.15rem;margin:0;padding:0;list-style:none;font-size:.92rem}
+#dm-massage-parlours .dm-mp-why li::before{content:"\2713  ";color:var(--accent-light);font-weight:700}
+#dm-massage-parlours .dm-mp-item .dm-btn{justify-self:start}
+#dm-massage-parlours .dm-mp-hand{display:grid;gap:.3rem;padding:.7rem .9rem;border-left:3px solid var(--accent);border-radius:.5rem;background:var(--glass-bg);font-size:.92rem}
+#dm-massage-parlours .dm-mp-tog{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:.5rem .9rem;border:1px solid var(--dm-line);border-radius:.75rem;background:none;color:var(--text);font:inherit;font-size:.9rem;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s}
+#dm-massage-parlours .dm-mp-tog::before{content:"";flex:none;width:.85rem;height:.85rem;border:1px solid var(--dm-line);border-radius:.2rem}
+#dm-massage-parlours .dm-mp-tog:hover{border-color:var(--accent);background:var(--glass-bg-hover)}
+#dm-massage-parlours .dm-mp-tog[aria-checked=true]{border-color:var(--accent);background:var(--accent-glow)}
+#dm-massage-parlours .dm-mp-tog[aria-checked=true]::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 2px var(--bg)}
+#dm-massage-parlours .dm-mp-count:focus,#dm-massage-parlours .dm-mp-hand:focus{outline:none}
+#dm-massage-parlours .dm-mp-count:focus-visible,#dm-massage-parlours .dm-mp-hand:focus-visible{outline:2px solid var(--accent)}

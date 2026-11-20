@@ -209,7 +209,7 @@
     }
   ],
   "messages": [
-    {"id": "safety_stop", "channel": "On screen", "when": "Branch A, a_danger is Yes, any time", "text": "If lives are in danger, call 000. For fallen powerlines, call your electricity distributor and the police. We have not created a job."},
+    {"id": "safety_stop", "channel": "On screen", "when": "Branch A, a_danger is Yes, any time", "text": "If lives are in danger, call 000. For fallen powerlines, call your electricity distributor. We have not created a job."},
     {"id": "distributor_redirect", "channel": "On screen", "when": "Branch A, neighbours or the street also out, any time", "text": "A street or area outage is fixed by your electricity distributor, not by an electrician. Call your distributor to report it. We have not created a job. If only your own property loses power later, come back and tell us."},
     {"id": "call_now", "channel": "On screen", "when": "Branch A, only this property or not sure, in service hours", "text": "Call the office now on [example number]. Your answers are on the job card. If neighbours also have no power, call your electricity distributor instead."},
     {"id": "callback_oncall", "channel": "SMS", "when": "Branch A after hours, oncall Yes", "text": "Example Electrical: we have your fault request. The on-call electrician will ring you within 30 minutes. If anyone is in danger, call 000."},

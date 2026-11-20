@@ -1,0 +1,46 @@
+@import "./kit.css";
+/* Landscaping project-fit worksheet. Everything else comes from kit.css. */
+#dm-landscaping .dm-ls-col{display:grid;gap:1.25rem;align-content:start;min-width:0}
+#dm-landscaping .dm-ls-lede,#dm-landscaping .dm-ls-why{color:var(--text-muted)}
+#dm-landscaping .dm-ls-why{font-size:.88rem}
+#dm-landscaping .dm-ls-sheet{display:grid;margin:0;padding:0;list-style:none;border-top:1px solid var(--divider)}
+#dm-landscaping .dm-ls-line{display:grid;gap:.5rem;padding:.9rem 0;border-bottom:1px solid var(--divider);transition:padding .15s,border-color .15s}
+#dm-landscaping .dm-ls-moved{padding-left:.75rem;border-left:3px solid var(--accent)}
+#dm-landscaping .dm-ls-q{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem 1rem}
+#dm-landscaping .dm-ls-factor,#dm-landscaping .dm-ls-pts,#dm-landscaping .dm-ls-delta,#dm-landscaping .dm-ls-unk,#dm-landscaping .dm-ls-run,#dm-landscaping .dm-ls-legend strong{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;letter-spacing:.04em}
+#dm-landscaping .dm-ls-factor{color:var(--text-muted);text-transform:uppercase}
+#dm-landscaping .dm-ls-ans{font-weight:600}
+#dm-landscaping .dm-ls-meter{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem}
+#dm-landscaping .dm-ls-bar{flex:1 1 8rem;height:.5rem;border-radius:999px}
+#dm-landscaping .dm-ls-track{fill:var(--glass-border-hover)}
+#dm-landscaping .dm-ls-fill{fill:var(--accent)}
+#dm-landscaping .dm-ls-pts{color:var(--text);white-space:nowrap}
+#dm-landscaping .dm-ls-delta,#dm-landscaping .dm-ls-unk{padding:.1rem .5rem;border:1px solid var(--dm-line);border-radius:999px;color:var(--text)}
+#dm-landscaping .dm-ls-delta{border-color:var(--accent);color:var(--accent-light)}
+#dm-landscaping .dm-ls-delta:empty,#dm-landscaping .dm-ls-unk:empty{display:none}
+#dm-landscaping .dm-ls-run{padding:.6rem .8rem;border:1px solid var(--glass-border-hover);border-radius:.75rem;color:var(--text)}
+#dm-landscaping .dm-ls-verdict{gap:.6rem}
+#dm-landscaping .dm-ls-score{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:2rem;line-height:1.15}
+#dm-landscaping .dm-ls-scale{width:100%;height:.9rem;border-radius:.3rem}
+#dm-landscaping .dm-ls-z1{fill:var(--glass-border-hover)}
+#dm-landscaping .dm-ls-z2{fill:var(--accent-glow)}
+#dm-landscaping .dm-ls-z3{fill:var(--teal);fill-opacity:.35}
+#dm-landscaping .dm-ls-mark{fill:var(--text)}
+#dm-landscaping .dm-ls-legend{display:grid;gap:.2rem;margin:0;padding:0;list-style:none;font-size:.85rem;color:var(--text-muted)}
+#dm-landscaping .dm-ls-legend strong{margin-right:.4rem;color:var(--text);font-weight:500}
+#dm-landscaping .dm-ls-outcome{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:1.6rem;line-height:1.2}
+#dm-landscaping .dm-ls-outcome .dm-pill{font-style:normal}
+#dm-landscaping .dm-ls-reasons{margin:0;padding-left:1.1rem;list-style:disc}
+#dm-landscaping .dm-ls-reasons li::marker{color:var(--accent)}
+#dm-landscaping .dm-ls-line-out,#dm-landscaping .dm-ls-alt-title{font-weight:600}
+#dm-landscaping .dm-ls-flag{padding:.5rem .75rem;border:1px dashed var(--accent);border-radius:.75rem}
+#dm-landscaping .dm-ls-alt{display:grid;gap:.6rem;padding-top:1rem;border-top:1px solid var(--divider)}
+#dm-landscaping .dm-ls-alt .dm-msg{max-width:100%}
+#dm-landscaping .dm-ls-next{display:flex;flex-wrap:wrap;gap:.5rem}
+#dm-landscaping .dm-thread:focus{outline:none}
+#dm-landscaping .dm-thread:focus-visible{outline:2px solid var(--accent)}
+@media (min-width:900px){#dm-landscaping .dm-thread .dm-msg-out{max-width:100%}}
+#dm-landscaping .dm-ls-line .dm-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+#dm-landscaping .dm-ls-line .dm-choice{gap:.45rem;padding:.35rem .6rem;font-size:.84rem;line-height:1.3}
+#dm-landscaping .dm-ls-line .dm-field{gap:.3rem}
+#dm-landscaping.dm-live .dm-ls-line{gap:.4rem;padding:.7rem 0}

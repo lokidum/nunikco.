@@ -33,12 +33,12 @@
           <div class="dm-phone-screen">
             <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, Thu 2 Sep 2027, 9:00 am</p><p class="dm-msg-text">Hi Priya, Example Pest Control here. Your ant treatment at Exampleton is due on Thu 16 Sep 2027. Reply 1 for Thu 16 Sep, morning, 2 for Fri 17 Sep, afternoon, 3 for Mon 20 Sep, morning, or 4 for a different week. Reply STOP to opt out.</p></div>
             <div class="dm-msg dm-msg-out"><p class="dm-msg-meta">Priya replies</p><p class="dm-msg-text">2</p></div>
-            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, straight after the reply</p><p class="dm-msg-text">Booked: ant treatment at Exampleton on Fri 17 Sep, afternoon. We will send the treatment notice before the visit. Reply CHANGE to move it. Reply STOP to opt out.</p></div>
+            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, straight after the reply</p><p class="dm-msg-text">Booked: ant treatment at Exampleton on Fri 17 Sep, afternoon. Reply CHANGE to move it. Reply STOP to opt out.</p></div>
             <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, Thu 16 Sep 2027, 9:00 am</p><p class="dm-msg-text">Reminder from Example Pest Control: ant treatment at Exampleton on Fri 17 Sep, afternoon. Reply with any access notes, such as a locked gate or a dog in the yard. Reply STOP to opt out.</p></div>
           </div>
         </div>
         <div class="dm-card">
-          <h4 class="dm-card-title">Treatment notice, by email after the visit</h4>
+          <h4 class="dm-card-title">Post-treatment notice (Queensland's list), given before the technician leaves</h4>
           <p class="dm-pc-mail">Subject: Treatment notice for Exampleton. Example Pest Control contact details: [made-up business contact]. Technician licence number: [made-up number]. Product used (market name) and active constituent: [made-up product], [made-up constituent]. Where it was used: kitchen, laundry and outside the back door. When and for how long: Fri 17 Sep, afternoon, [made-up duration]. Signed and dated: [made-up technician], Fri 17 Sep 2027.</p>
         </div>
       </div>
@@ -48,7 +48,7 @@
       <ul class="dm-pc-alt">
         <li><strong>Does not reply.</strong> Reminder 2 goes on Thu 9 Sep 2027. On Thu 16 Sep 2027 the office gets a task: phone the customer. On Thu 30 Sep 2027 the state becomes <span class="dm-pill dm-pill-fail">lapsed</span>: no more automatic texts, and the property goes on the lapsed list for the owner to review.</li>
         <li><strong>Replies 4.</strong> She gets: "No problem. Here are times for the following week: 1 for Thu 23 Sep, morning, 2 for Fri 24 Sep, afternoon, 3 for Mon 27 Sep, morning. Reply with a number. Reply STOP to opt out." The state is <span class="dm-pill dm-pill-wait">rescheduled</span> until she picks a number.</li>
-        <li><strong>Replies STOP.</strong> She gets "You will not get more texts from Example Pest Control." once. Every pending text is cancelled, the record says do not text, and the office still gets the call task on Thu 16 Sep 2027. The state is <span class="dm-pill dm-pill-fail">opted_out</span>.</li>
+        <li><strong>Replies STOP.</strong> She gets "You will not get more texts from Example Pest Control." once. Every pending text is cancelled, the record says do not text, and the office still gets the call task on Thu 16 Sep 2027. The state is <span class="dm-pill dm-pill-fail">opted out</span>.</li>
         <li><strong>No consent to text is recorded.</strong> No text is sent. On Thu 2 Sep 2027 the office gets the task: phone the customer to rebook.</li>
         <li><strong>Fri 17 Sep, afternoon was taken by someone else after the reminder went out.</strong> Instead of the booking text she gets: "Sorry, that time has just been taken. The next times are 1 for Mon 20 Sep, morning, 2 for Tue 21 Sep, afternoon, 3 for Wed 22 Sep, morning. Reply with a number. Reply STOP to opt out."</li>
       </ul>

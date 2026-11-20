@@ -135,7 +135,15 @@ def breadcrumb_html(items):
             + "".join(f"                    {x}\n" for x in parts) + "                </nav>")
 
 
-def hero(c, items):
+def hero(c, items, has_demo=True):
+    # The page's own call to action goes to the worked example when its label is about trying it
+    # ("Test three service areas"), otherwise to the booking calendar. The second link is the other one.
+    if c.get("cta_target") == "demo" and has_demo:
+        first, second = (c["cta_label"], "#demo"), ("Book a 15-minute call", "#book")
+    elif has_demo:
+        first, second = (c["cta_label"], "#book"), ("See the worked example", "#demo")
+    else:
+        first, second = (c["cta_label"], "#book"), ("Send a brief instead", "/contact/")
     h1 = esc(c["h1"]) + (f"<br><em>{esc(c['h1_em'])}</em>" if c.get("h1_em") else "")
     return f'''        <section class="page-hero relative px-6 md:px-12 lg:px-24">
             <div class="max-w-[1440px] mx-auto">
@@ -145,8 +153,8 @@ def hero(c, items):
                     <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">{h1}</h1>
                     <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">{esc(c["intro"])}</p>
                     <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
-                        <a href="#book" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">{esc(c["cta_label"])} {ARROW}</a>
-                        <a href="/contact/" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">Send a brief instead</a>
+                        <a href="{first[1]}" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">{esc(first[0])} {ARROW}</a>
+                        <a href="{second[1]}" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">{second[0]}</a>
                     </div>
                 </div>
             </div>
@@ -227,7 +235,7 @@ def booking_section(c, frosted):
     inner = f'''                <div class="mb-12 md:mb-16 reveal-container">
                     <span class="t-accent text-xs font-bold tracking-[0.3em] uppercase reveal-item eyebrow-rule">Book directly</span>
                     <h2 class="font-headline italic text-4xl sm:text-5xl md:text-7xl tracking-tighter reveal-item t-text">Pick a time. Talk to us.</h2>
-                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">{esc(lede)}</p>
+                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">{esc(lede)} Prefer to write it down? <a href="/contact/" class="t-accent nav-link">Send a short brief</a>.</p>
                 </div>
                 <div class="glass-card rounded-xl p-2 md:p-4 reveal-item overflow-hidden">
                     <div id="booking-widget" style="width:100%;min-height:570px;overflow:auto;" aria-busy="true"></div>
@@ -480,7 +488,7 @@ def render_v2(template, page, pages, fill, check_fragment, toggle_links=None):
 
     url = f"{SITE}/{page['path']}/"
     items = crumbs(page, by_slug)
-    parts = [hero(c, items)]
+    parts = [hero(c, items, demo is not None)]
     frosted = True
     if demo is not None:
         parts.append(demo_section(c, demo, frosted))

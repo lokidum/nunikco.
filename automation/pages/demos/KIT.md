@@ -9,7 +9,7 @@ Every rebuilt page carries one worked example ("demo") of the real workflow for 
 | `automation/pages/content/<slug>.demo.html` | The static, finished example. This is what Google and a visitor without JavaScript read. |
 | `automation/pages/demos/<slug>.logic.js` | Pure functions only (no `document`, no `window`). Named exports. Everything the demo calculates lives here. |
 | `automation/pages/demos/<slug>.js` | DOM wiring. Imports `./kit.js` and `./<slug>.logic.js`. |
-| `automation/pages/demos/<slug>.css` | Starts with `@import "./kit.css";`. Every other selector is scoped under `#dm-<slug>`. |
+| `automation/pages/demos/<slug>.css` | Starts with `@import "./kit.css";`. Every other selector starts with `#dm-<slug>` (or `.dark #dm-<slug>` for a dark-theme-only rule). |
 | `automation/pages/demos/<slug>.test.js` | `node --test` tests for the logic file, including edge cases. |
 
 Build and test:
@@ -305,7 +305,7 @@ Pure functions on ISO date strings (`"YYYY-MM-DD"`), with no time zones and no l
 - **Text contrast.** `--text-faint` is not text-safe in dark mode (15 percent white). Use `--text-muted` for secondary text and `--accent-light` (not `--accent`) for accent-coloured text. White text is only for `--accent` backgrounds.
 - **Keep the static example and the logic in step.** Test that the logic reproduces the exact dates and messages of the static example; when the spec changes, both change.
 - **Do not read the clock in logic.** Pass "today" in. Otherwise tests break on a later day.
-- **Size.** With every export used the kit is about 6.4 KB of the 15 KB script budget; `mount`, `h`, `replace` and `button` alone are about 2.5 KB. The kit stylesheet is about 5.5 KB of the 8 KB budget, all of it always included, so keep `<slug>.css` small (the reference demo's is under 1 KB). `build_demos.py` prints a PROBLEM line when a bundle is over; it says nothing about sizes otherwise, so run `ls -l demos/<slug>.min.*`. The pest control bundle is about 14.6 KB: a text-heavy spec fills the budget fast.
+- **Size.** With every export used the kit is about 6.4 KB of the 24 KB script budget; `mount`, `h`, `replace` and `button` alone are about 2.5 KB. The kit stylesheet is about 5.5 KB of the 12 KB budget, all of it always included, so keep `<slug>.css` small (the reference demo's is under 1 KB). `build_demos.py` prints a PROBLEM line when a bundle is over; it says nothing about sizes otherwise, so run `ls -l demos/<slug>.min.*`. The pest control bundle is about 14.6 KB: a text-heavy spec fills the budget fast.
 - **Tree shaking needs plain values.** esbuild drops an unused export only when it can prove it has no side effects. A string built with `+`, a `.split()`, `.map()` or any call at the top level is kept in every bundle even if nothing uses it. Write top-level constants as plain literals; put templates that only the static example needs in their own export (see `SLOT_TAKEN` and `POST_TREATMENT` in `pest-control.logic.js`).
 - **esbuild deletes empty CSS rules.** A rule like `#dm-x .dm-y{}` vanishes from the bundle, and then `check_site.py` reports the class as having no CSS. Give it a real declaration.
 - **Re-rendering moves focus.** If a button rebuilds the part of the page it sits in, the button is gone and focus falls to `<body>`. After the rebuild, focus the next sensible control or the result card (give it `tabindex="-1"`). The reference demo does this for the follow-up reply buttons.

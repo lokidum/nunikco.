@@ -1,0 +1,40 @@
+@import "./kit.css";
+/* Hospitality worked example: the booking-path matrix. Everything else comes from kit.css. */
+#dm-hospitality .dm-hp-col{display:grid;gap:1.1rem;align-content:start;min-width:0}
+#dm-hospitality .dm-hp-lede{color:var(--text-muted)}
+#dm-hospitality .dm-hp-matrix{width:100%;border-collapse:separate;border-spacing:.3rem;table-layout:fixed;margin:0 -.3rem}
+#dm-hospitality .dm-hp-cap{caption-side:top;padding:0 .3rem .4rem;text-align:left;font-size:.85rem;color:var(--text-muted)}
+#dm-hospitality .dm-hp-corner{width:27%}
+#dm-hospitality .dm-hp-head{padding:.3rem .2rem;border-radius:.5rem;font:500 .66rem/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);text-align:center;vertical-align:bottom;overflow-wrap:anywhere}
+#dm-hospitality th[scope=row]{text-align:left;vertical-align:middle;padding:0 .25rem 0 .3rem;font-family:inherit;font-weight:600;font-size:.74rem;line-height:1.25;letter-spacing:0;text-transform:none;color:var(--text);overflow-wrap:normal}
+#dm-hospitality .dm-hp-on{color:var(--text);background:var(--accent-glow)}
+#dm-hospitality .dm-hp-cell{padding:0;vertical-align:top}
+#dm-hospitality .dm-hp-box{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;width:100%;min-height:4.6rem;padding:.45rem .35rem;border:1px solid var(--glass-border-hover);border-radius:.6rem;background:var(--glass-bg);color:var(--text);font:inherit;text-align:left;transition:border-color .15s,background-color .15s}
+#dm-hospitality button.dm-hp-box{cursor:pointer;border-color:var(--dm-line)}
+#dm-hospitality button.dm-hp-box:hover{border-color:var(--accent);background:var(--glass-bg-hover)}
+#dm-hospitality .dm-hp-pick .dm-hp-box{border:2px solid var(--accent);background:var(--accent-glow)}
+#dm-hospitality .dm-hp-n{font-size:.8rem;font-weight:600;line-height:1.2;white-space:nowrap}
+#dm-hospitality .dm-hp-pips{display:flex;flex-wrap:wrap;gap:.2rem}
+#dm-hospitality .dm-hp-pip{width:.45rem;height:.45rem;border:1px solid var(--accent);border-radius:50%;background:var(--accent)}
+#dm-hospitality .dm-hp-pip-x{background:none;border-color:var(--text-muted)}
+#dm-hospitality .dm-hp-mark{font:.6rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+#dm-hospitality .dm-hp-pick .dm-hp-mark{color:var(--text)}
+#dm-hospitality .dm-hp-result{gap:.8rem;min-width:0}
+#dm-hospitality .dm-hp-facts{display:grid;gap:.7rem}
+#dm-hospitality .dm-hp-facts dd{margin:.15rem 0 0;font-size:.92rem;font-weight:400;text-align:left}
+#dm-hospitality .dm-hp-count{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;padding:.6rem 0;border-block:1px solid var(--divider)}
+#dm-hospitality .dm-hp-count strong{font:italic 400 1.6rem/1.1 'Newsreader',Georgia,serif}
+#dm-hospitality .dm-hp-cmp{font-size:.9rem;color:var(--text-muted)}
+#dm-hospitality .dm-hp-link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-light);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+#dm-hospitality .dm-hp-fixed{padding:.8rem 1rem;border-left:3px solid var(--accent);border-radius:.5rem;background:var(--glass-bg-hover)}
+#dm-hospitality .dm-hp-alts{display:grid;gap:1.25rem}
+#dm-hospitality .dm-hp-alt{display:grid;gap:.6rem;align-content:start}
+#dm-hospitality .dm-hp-alt .dm-msg{max-width:100%}
+#dm-hospitality .dm-hp-empty{font-weight:600}
+#dm-hospitality .dm-hp-slot{display:grid}
+#dm-hospitality .dm-hp-tools{display:flex}
+#dm-hospitality .dm-hp-result:focus{outline:none}
+@media (min-width:900px){#dm-hospitality .dm-hp-alts{grid-template-columns:1fr 1fr}#dm-hospitality .dm-hp-n{font-size:.95rem}}
+/* Narrow phones: the 3 by 3 matrix gets about 70 px a column, so uppercase letter-spaced monospace words no longer fit.
+   Labels drop to plain sans text that breaks only between words, and the row-header column widens to hold "Appointment". */
+@media (max-width:399px){#dm-hospitality .dm-hp-matrix{border-spacing:.2rem;margin:0 -.2rem}#dm-hospitality .dm-hp-cap{padding:0 .2rem .4rem}#dm-hospitality .dm-hp-corner{width:32%}#dm-hospitality .dm-hp-head{padding:.3rem .1rem;font-family:inherit;font-size:.66rem;letter-spacing:0;text-transform:none;overflow-wrap:normal}#dm-hospitality th[scope=row]{padding:0 .15rem 0 .2rem;font-size:.66rem}#dm-hospitality .dm-hp-box{padding:.4rem .25rem}#dm-hospitality .dm-hp-n{font-size:.7rem}#dm-hospitality .dm-hp-mark{font-family:inherit;font-size:.64rem;letter-spacing:0;text-transform:none}}

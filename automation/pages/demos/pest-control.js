@@ -51,21 +51,21 @@ mount('pest-control', (root, api) => {
       if (!quiet) api.announce(r.error);
       return;
     }
-    render(r);
+    render(r, focusNext);
     if (focusNext) (out.querySelector('.dm-pc-next button') || out.firstChild).focus();
     if (!quiet) {
-      api.announce('Next due date ' + L.day(r.sched.due) + '. State: ' + r.state.replace('_', ' ') + '.'
+      api.announce('Next due date ' + L.day(r.sched.due) + '. State: ' + L.stateLabel(r.state) + '.'
         + (r.chosen ? ' Booked for ' + L.slotText(r.chosen) + '.' : ''));
     }
   }
 
-  function render(r) {
+  function render(r, followUp) {
     const past = r.sched.due < today ? L.stateOn(r.sched, today) : null;
     const kids = [
       h('div', { class: 'dm-card dm-pc-result', tabindex: '-1' },
         h('p', { class: 'dm-label' }, 'Next due date'),
         h('p', { class: 'dm-pc-big' }, L.day(r.sched.due)),
-        h('p', { class: 'dm-pc-state' }, 'State: ', pill(r.state, TONE[r.state])),
+        h('p', { class: 'dm-pc-state' }, 'State: ', pill(L.stateLabel(r.state), TONE[r.state])),
         h('p', { class: 'dm-note' }, 'The reminder goes to ' + r.recipient + '.'),
         r.certificate && h('p', { class: 'dm-note' }, 'Property record: ' + r.certificate),
         past ? h('p', { class: 'dm-note' }, 'This due date has passed. With no reply, the loop would be ' + past + ' today.') : null),
@@ -86,8 +86,11 @@ mount('pest-control', (root, api) => {
       }));
     }
     replace(out, kids);
-    // Show the newest message: the phone screen scrolls in live mode.
-    const screen = out.querySelector('.dm-phone-screen');
-    screen.scrollTop = screen.scrollHeight;
+    // The phone is rebuilt at the top, so the reminder text shows first. Only after a
+    // follow-up reply button does it scroll to the newest message, the one just added.
+    if (followUp) {
+      const screen = out.querySelector('.dm-phone-screen');
+      screen.scrollTop = screen.scrollHeight;
+    }
   }
 });

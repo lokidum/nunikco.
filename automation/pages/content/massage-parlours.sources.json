@@ -45,12 +45,7 @@
     "sentence": "The Office of the Australian Information Commissioner publishes a guide to health privacy for health service providers.",
     "where": "faq",
     "url": "https://www.oaic.gov.au/privacy/guidance-and-advice/guide-to-health-privacy/introduction-and-key-concepts/",
-    "supports": "OAIC, Guide to health privacy, introduction and key concepts. The page was listed by search but could not be fetched (HTTP 403) when checked. The page only points to the guide and makes no claim about what it says."
-  },
-  {
-    "sentence": "Consent to text is required, with a stop option actioned within five working days (workflow step 6).",
-    "where": "workflow",
-    "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
-    "supports": "ACMA fact sheet on consent and unsubscribe rules for commercial electronic messages."
+    "supports": "OAIC, Guide to health privacy, introduction and key concepts. The page was listed by search but could not be fetched (HTTP 403) when checked. The page only points to the guide and makes no claim about what it says.",
+    "needs_human_check": true
   }
 ]

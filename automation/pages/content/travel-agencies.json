@@ -3,7 +3,7 @@
   "description": "For travel agency owners: a trip brief workflow you can copy, what to collect before you quote, and questions to ask any website or automation provider.",
   "eyebrow": "Travel agency websites",
   "h1": "Collect trip details before you start quoting",
-  "intro": "You need the stops in order, the nights at each, the travellers, a date window and a budget band before a quote is worth your time. Collect them one stop at a time on your travel agency website design, so each enquiry arrives as a structured brief, not a paragraph.",
+  "intro": "You need the stops in order, the nights at each, the travellers, a date window and a budget band before a quote is worth your time. Good travel agency website design collects them one stop at a time, so each enquiry arrives as a structured brief, not a paragraph.",
   "cta_label": "Try the trip brief",
   "service_name": "Travel agency websites and trip brief automation",
   "service_type": "Website design and enquiry automation for travel agencies",
@@ -17,7 +17,7 @@
   "faq": [
     {
       "q": "How much should a first enquiry form ask for?",
-      "a": "Ask for the stops in order, the nights at each, travellers, a preferred departure date and how flexible it is, and a budget band. That is enough to decide whether to start researching. Collect children's ages, passport names and preferences once the traveller replies to your options, so the first form stays short enough to finish."
+      "a": "Ask for the stops in order, the nights at each, travellers, a preferred departure date and how flexible it is, and a budget band. That is enough to decide whether to start researching. Ask for children's ages in a follow-up email before you price options, and collect passport names and preferences once the traveller replies to your options. That keeps the first form short enough to finish."
     },
     {
       "q": "Should the form show prices?",
@@ -38,11 +38,13 @@
   ],
   "related": [
     "The [hospitality hub](/industries/hospitality/) compares tables, rooms and appointments, and shows where a trip brief fits.",
+    "[Restaurants collecting group size and dates before a booking](/industries/hospitality/restaurants/) face the same problem on a smaller scale: a request is only useful once the party and the date are known.",
     "[Hotels persuading guests to book direct](/industries/hospitality/hotels/) deal with the next step, a guest comparing rooms, once a traveller has chosen a destination.",
     "[Removalists collecting a move brief](/industries/automotive/removalists/) also need an ordered list of locations before they can quote.",
     "[Perth businesses collecting what they need to quote](/locations/perth/) use a completeness check like the gaps list in this brief.",
     "[How fast to reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) covers the gap between a brief arriving and options going out."
   ],
   "build_heading": "Travel agency website design: what we build around the trip brief",
-  "build_note": "We build an enquiry page that is the trip brief above, then an [automation](/services/automation/) that delivers it to your inbox or CRM, flags the gaps and records the status. Whether it connects to your booking system depends on what that system allows, and we check before we quote."
+  "build_note": "We build an enquiry page that is the trip brief above, then an [automation](/services/automation/) that delivers it to your inbox or CRM, flags the gaps and records the status. Whether it connects to your booking system depends on what that system allows, and we check before we quote.",
+  "cta_target": "demo"
 }

@@ -48,9 +48,15 @@
     "supports": "Small Business Commission SA About us: \"The Small Business Commission is a statutory authority that works with small business across South Australia.\""
   },
   {
-    "sentence": "A WhatsApp link can open a chat with a message already in the text box, and the number must be in international format without zeroes, brackets or dashes.",
+    "sentence": "A WhatsApp link can open a chat with a message already in the text box, and the number must be in international format, written without a plus sign, brackets or dashes.",
     "where": "body",
     "url": "https://faq.whatsapp.com/5913398998672934",
-    "supports": "WhatsApp Help Centre, About click to chat: the link form is https://wa.me/<number>?text=<urlencodedtext>, the number is a full phone number in international format without zeroes, brackets or dashes, and the pre-filled message appears in the text field of the chat."
+    "supports": "WhatsApp Help Centre, About click to chat: the link form is https://wa.me/<number>?text=<urlencodedtext>, the number is a full phone number in international format without zeroes, brackets or dashes, and the pre-filled message appears in the text field of the chat. For an Australian number the international format is 61 followed by the number without its leading 0; that conversion is ours, applied to the page's rule about leading zeroes."
+  },
+  {
+    "sentence": "The Small Business Commission provides dispute resolution for small businesses.",
+    "where": "faq",
+    "url": "https://www.sbc.sa.gov.au/about-us",
+    "supports": "Small Business Commission SA About us: \"The Small Business Commission SA provides practical support, clear guidance, and dispute resolution to help small businesses work through challenges and move forward with confidence.\""
   }
 ]

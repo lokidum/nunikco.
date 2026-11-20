@@ -14,8 +14,8 @@
   {
     "sentence": "Victoria: records kept at the business address for at least three years.",
     "where": "body",
-    "url": "https://www.health.vic.gov.au/sites/default/files/migrated/files/collections/policies-and-guidelines/p/pestcontrol-operators-guidelines-pdf.pdf",
-    "supports": "Guidelines for pest control operators in Victoria, section 3.6: \"They must be kept at the business address for a minimum of three years.\""
+    "url": "https://www.health.vic.gov.au/environmental-health/record-keeping-for-pest-controllers",
+    "supports": "Victorian Department of Health, Record keeping for pest controllers (updated 27 December 2024, citing r. 69(1) of the Public Health and Wellbeing Regulations 2019): \"All records must be kept at the business address for a minimum of 3 years.\""
   },
   {
     "sentence": "Queensland and Victoria both list location in the record",
@@ -26,14 +26,14 @@
   {
     "sentence": "Queensland and Victoria both list location in the record",
     "where": "body",
-    "url": "https://www.health.vic.gov.au/sites/default/files/migrated/files/collections/policies-and-guidelines/p/pestcontrol-operators-guidelines-pdf.pdf",
-    "supports": "Victorian list includes \"the location of the pesticide application (including street address, if applicable)\" and \"a description of treated areas\"."
+    "url": "https://www.health.vic.gov.au/environmental-health/record-keeping-for-pest-controllers",
+    "supports": "Victorian list includes \"location of the pesticide application (including street address of property, if applicable)\" and \"specific location of the pesticide application within the property\"."
   },
   {
     "sentence": "Victoria lists the pest treated",
     "where": "body",
-    "url": "https://www.health.vic.gov.au/sites/default/files/migrated/files/collections/policies-and-guidelines/p/pestcontrol-operators-guidelines-pdf.pdf",
-    "supports": "Victorian list includes \"the pest treated\"."
+    "url": "https://www.health.vic.gov.au/environmental-health/record-keeping-for-pest-controllers",
+    "supports": "Victorian list includes \"pests treated\"."
   },
   {
     "sentence": "Queensland lists the active constituent and its strength. Victoria lists trade name and batch number",
@@ -44,8 +44,8 @@
   {
     "sentence": "Queensland lists the active constituent and its strength. Victoria lists trade name and batch number",
     "where": "body",
-    "url": "https://www.health.vic.gov.au/sites/default/files/migrated/files/collections/policies-and-guidelines/p/pestcontrol-operators-guidelines-pdf.pdf",
-    "supports": "Victorian list includes \"the trade name of the pesticide\" and \"the batch number of the pesticide\"."
+    "url": "https://www.health.vic.gov.au/environmental-health/record-keeping-for-pest-controllers",
+    "supports": "Victorian list includes \"trade name of pesticide\" and \"batch number of pesticide\"."
   },
   {
     "sentence": "Queensland and Victoria both list it",
@@ -56,14 +56,14 @@
   {
     "sentence": "Queensland and Victoria both list it",
     "where": "body",
-    "url": "https://www.health.vic.gov.au/sites/default/files/migrated/files/collections/policies-and-guidelines/p/pestcontrol-operators-guidelines-pdf.pdf",
-    "supports": "Victorian list includes \"the name and licence number of the person applying the pesticide\"."
+    "url": "https://www.health.vic.gov.au/environmental-health/record-keeping-for-pest-controllers",
+    "supports": "Victorian list includes \"name and licence number of the person supervising the application (if applicable)\"."
   },
   {
     "sentence": "Victoria lists the person the work was done for",
     "where": "body",
-    "url": "https://www.health.vic.gov.au/sites/default/files/migrated/files/collections/policies-and-guidelines/p/pestcontrol-operators-guidelines-pdf.pdf",
-    "supports": "Victorian list includes \"the name and address of the person for whom the work was carried out\"."
+    "url": "https://www.health.vic.gov.au/environmental-health/record-keeping-for-pest-controllers",
+    "supports": "Victorian list includes \"name, phone number and address of the person for whom the application was carried out\"."
   },
   {
     "sentence": "The ACMA says you must produce evidence of consent if asked",
@@ -116,8 +116,8 @@
   {
     "sentence": "Victoria also lists the pest treated, trade name and batch number.",
     "where": "faq",
-    "url": "https://www.health.vic.gov.au/sites/default/files/migrated/files/collections/policies-and-guidelines/p/pestcontrol-operators-guidelines-pdf.pdf",
-    "supports": "Victorian list includes the pest treated, the trade name of the pesticide and the batch number."
+    "url": "https://www.health.vic.gov.au/environmental-health/record-keeping-for-pest-controllers",
+    "supports": "Victorian list includes \"trade name of pesticide\" and \"batch number of pesticide\"."
   },
   {
     "sentence": "NSW sets a 48 hour deadline and three year retention.",
@@ -172,5 +172,11 @@
     "where": "workflow",
     "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
     "supports": "Fact sheet on consent and unsubscribe rules for commercial electronic messages."
+  },
+  {
+    "sentence": "Use the national licence finder to find your state or territory's regulator.",
+    "where": "body",
+    "url": "https://ablis.business.gov.au/",
+    "supports": "Australian Business Licence and Information Service (ABLIS), a government tool that helps businesses find out which licences they need; it lists state and territory pest control licences, each naming its regulator."
   }
 ]

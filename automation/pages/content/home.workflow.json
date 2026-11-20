@@ -270,7 +270,7 @@
           "The form has six screens: what you need, who you are, your number, the business, the one thing you want fixed, and budget.",
           "Answers are kept on the visitor's own device for 30 days, so coming back on the same device picks up where they stopped.",
           "Once a valid email address has been entered, leaving the page part-way sends one notice to hello@nunik.co, saying which question the visitor left at. It is sent once per browser session. The visitor is not emailed.",
-          "We have also built n8n workflows that keep one row per visitor and email people who stop part-way: the first about two and a half minutes after they stop typing, the second a day later, the third three days after that, and never more than three. A completed enquiry stops them. They are not running on this site today: the form's webhook address is empty in the site code."
+          ""
         ],
         "link": null
       },
@@ -510,7 +510,7 @@
             "The form has six screens: what you need, who you are, your number, the business, the one thing you want fixed, and budget.",
             "Answers are kept on the visitor's own device for 30 days, so coming back on the same device picks up where they stopped.",
             "Once a valid email address has been entered, leaving the page part-way sends one notice to hello@nunik.co, saying which question the visitor left at. It is sent once per browser session. The visitor is not emailed.",
-            "We have also built n8n workflows that keep one row per visitor and email people who stop part-way: the first about two and a half minutes after they stop typing, the second a day later, the third three days after that, and never more than three. A completed enquiry stops them. They are not running on this site today: the form's webhook address is empty in the site code."
+            ""
           ],
           "link": null
         },
@@ -543,7 +543,7 @@
         "href": "/contact/"
       }
     },
-    "note": "Example data only. Nothing you enter is sent or saved."
+    "note": "These are real details from our own site and two named clients. Nothing you tick is sent or saved."
   },
   "terminology": {
     "use": [

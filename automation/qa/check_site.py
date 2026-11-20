@@ -155,8 +155,9 @@ def main(argv):
     strict_paths = set(json.loads(strict_file.read_text())) if strict_file.exists() else set()
     slug_of = {p["path"]: p["slug"] for p in registry}
     v2_paths = {p["path"] for p in registry if p.get("mode") == "v2"}
-    if overlay:  # anything built into the overlay is under test
-        v2_paths |= {p["path"] for p in registry if (overlay / p["path"] / "index.html").exists()}
+    if overlay:  # generated pages built into the overlay are under test (hand-maintained pages keep their own chrome)
+        v2_paths |= {p["path"] for p in registry
+                     if p.get("mode") != "hand" and (overlay / p["path"] / "index.html").exists()}
 
     def file_for(path):
         rel = (path.strip("/") + "/index.html").lstrip("/")
@@ -248,9 +249,10 @@ def main(argv):
                 if node.get("@type") == "FAQPage":
                     for q in node.get("mainEntity", []):
                         faq_texts += [q.get("name", ""), q.get("acceptedAnswer", {}).get("text", "")]
-        visible = norm(" ".join(p.text_all))
+        squash = lambda s: re.sub(r"\s+", "", html.unescape(s or ""))  # links split the visible text
+        visible = squash(" ".join(p.text_all))
         for ft in faq_texts:
-            if norm(ft) and norm(ft) not in visible:
+            if squash(ft) and squash(ft) not in visible:
                 report(path, f"FAQ markup text is not on the page: {norm(ft)[:60]!r}")
         # wording
         main_text = norm(" ".join(p.text_main))

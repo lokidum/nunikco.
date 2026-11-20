@@ -1,8 +1,14 @@
 [
  {
-  "sentence": "If a follow-up text offers or promotes a service, spam law applies to it.",
+  "sentence": "A follow-up that offers or promotes a service falls under spam law, so ask who is responsible if it goes wrong.",
   "where": "body",
   "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
   "supports": "\"If your message offers, advertises or promotes a product or service, it must comply with spam laws. Sometimes, this might be just one part of the message, but it is still commercial.\" (ACMA fact sheet on email and SMS unsubscribe rules.)"
+ },
+ {
+  "sentence": "Licences depend on your state or territory and council, so find yours on the Australian Business Licence and Information Service and confirm with your regulator.",
+  "where": "body",
+  "url": "https://business.gov.au/registrations/register-licences-and-permits",
+  "supports": "\"The licences and permits you need depend on your: business type, business activities, state or territory, local government area.\" and \"Find the licences and permits you need on the Australian Business Licence and Information Service (ABLIS).\" (business.gov.au, Register licences and permits.)"
  }
 ]

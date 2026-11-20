@@ -1,0 +1,121 @@
+<div class="dm-root" id="dm-restaurants" data-demo="restaurants">
+  <p class="dm-tag">Example</p>
+  <div class="dm-stage">
+    <div class="dm-rs-intro">
+      <h3>Sam books a table for 4 at Example Bistro</h3>
+      <p class="dm-rs-lede">Sam finds Example Bistro on a map listing, opens the menu, then books for tonight. The counter under each screen adds up every tap. Example Bistro and Sam are made up.</p>
+      <dl class="dm-dl">
+        <div class="dm-row"><dt>How the diner gets from the map listing to the booking</dt><dd>Menu link on the map listing</dd></div>
+        <div class="dm-row"><dt>Party size</dt><dd>4</dd></div>
+        <div class="dm-row"><dt>Party size control on the booking screen</dt><dd>Row of size buttons</dd></div>
+        <div class="dm-row"><dt>Day</dt><dd>Tonight</dd></div>
+        <div class="dm-row"><dt>Time the diner picks</dt><dd>7:30 pm</dd></div>
+        <div class="dm-row"><dt>Contact details</dt><dd>Phone autofill fills name and mobile</dd></div>
+        <div class="dm-row"><dt>Does the diner have an allergen question?</dt><dd>No allergen question</dd></div>
+        <div class="dm-row"><dt>Where allergen information sits on the site</dt><dd>Link on the menu screen</dd></div>
+      </dl>
+    </div>
+
+    <ol class="dm-rs-film">
+      <li class="dm-rs-shot">
+        <div class="dm-phone" role="group" aria-label="Screen 1 of 4, Map listing (example)">
+          <p class="dm-phone-bar">1. Map listing</p>
+          <div class="dm-phone-screen">
+            <p class="dm-rs-name">Example Bistro</p>
+            <p class="dm-rs-mark"><span class="dm-rs-key">Opening hours</span> Tuesday to Sunday 5 pm to 10 pm, closed Monday (example)</p>
+            <p class="dm-rs-btns"><span class="dm-rs-btn">Reserve</span> <span class="dm-rs-btn dm-rs-hit">Menu, tapped</span> <span class="dm-rs-btn">Website</span></p>
+          </div>
+        </div>
+        <p class="dm-rs-count">Map listing: 1 tap (Menu)</p>
+      </li>
+      <li class="dm-rs-shot">
+        <div class="dm-phone" role="group" aria-label="Screen 2 of 4, Menu (example)">
+          <p class="dm-phone-bar">2. Menu</p>
+          <div class="dm-phone-screen">
+            <p class="dm-rs-name">Menu</p>
+            <p class="dm-rs-dish">Example dish one</p>
+            <p class="dm-rs-dish">Example dish two</p>
+            <p class="dm-rs-mark"><span class="dm-rs-key">Allergen information</span> A link to the kitchen's list. Check your state food authority for what applies to your menu.</p>
+            <p class="dm-rs-btns"><span class="dm-rs-btn dm-rs-hit">Book a table, tapped</span></p>
+          </div>
+        </div>
+        <p class="dm-rs-count">Menu: 2 taps (Book a table)</p>
+      </li>
+      <li class="dm-rs-shot">
+        <div class="dm-phone" role="group" aria-label="Screen 3 of 4, Time and party size (example)">
+          <p class="dm-phone-bar">3. Time and party size</p>
+          <div class="dm-phone-screen">
+            <p class="dm-rs-mark"><span class="dm-rs-key">Opening hours</span> Open Tuesday to Sunday 5 pm to 10 pm (example)</p>
+            <p class="dm-label">Party size, opens on 2</p>
+            <p class="dm-rs-btns"><span class="dm-rs-btn">1</span> <span class="dm-rs-btn">2</span> <span class="dm-rs-btn">3</span> <span class="dm-rs-btn dm-rs-hit">4, tapped</span> <span class="dm-rs-btn">5</span> <span class="dm-rs-btn">6</span> <span class="dm-rs-btn">7</span> <span class="dm-rs-btn">8</span></p>
+            <p class="dm-label">Day, opens on tonight</p>
+            <p class="dm-rs-btns"><span class="dm-rs-btn dm-rs-on">Tonight</span> <span class="dm-rs-btn">Another day</span></p>
+            <p class="dm-label">Times</p>
+            <p class="dm-rs-btns"><span class="dm-rs-btn">6:00 pm</span> <span class="dm-rs-btn dm-rs-hit">7:30 pm, tapped</span> <span class="dm-rs-btn">8:30 pm</span></p>
+            <p class="dm-rs-dish">Name and mobile: filled by phone autofill</p>
+            <p class="dm-rs-btns"><span class="dm-rs-btn dm-rs-hit">Confirm booking, tapped</span></p>
+          </div>
+        </div>
+        <p class="dm-rs-count">Time and party size: 3 taps (party of 4), 4 taps (7:30 pm), 5 taps (Confirm booking)</p>
+      </li>
+      <li class="dm-rs-shot">
+        <div class="dm-phone" role="group" aria-label="Screen 4 of 4, Confirmation (example)">
+          <p class="dm-phone-bar">4. Confirmation</p>
+          <div class="dm-phone-screen">
+            <p class="dm-rs-name">Booked: table for 4, Tonight, 7:30 pm</p>
+            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, immediately after Confirm booking</p><p class="dm-msg-text">Example Bistro: your table for 4 tonight at 7:30 pm is booked. To change or cancel, reply CHANGE. Reply STOP to opt out.</p></div>
+            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, morning of the booking, example timing the venue sets</p><p class="dm-msg-text">Example Bistro: see you tonight at 7:30 pm for 4. Reply CHANGE to move or cancel your table. Reply STOP to opt out.</p></div>
+          </div>
+        </div>
+        <p class="dm-rs-count">Confirmation: total 5 taps</p>
+      </li>
+    </ol>
+
+    <div class="dm-cols">
+      <div class="dm-card dm-rs-result">
+        <p class="dm-label">Taps from map listing to confirmed table</p>
+        <p class="dm-rs-big">5 taps</p>
+        <p><span class="dm-pill dm-pill-ok">Booking confirmed</span> <span class="dm-pill">Allergen flag: none</span></p>
+        <dl class="dm-dl">
+          <div class="dm-row"><dt>Getting to the booking screen</dt><dd>2</dd></div>
+          <div class="dm-row"><dt>Allergen information</dt><dd>0</dd></div>
+          <div class="dm-row"><dt>Party size</dt><dd>1</dd></div>
+          <div class="dm-row"><dt>Day</dt><dd>0</dd></div>
+          <div class="dm-row"><dt>Time</dt><dd>1</dd></div>
+          <div class="dm-row"><dt>Name and mobile</dt><dd>0</dd></div>
+          <div class="dm-row"><dt>Confirm booking</dt><dd>1</dd></div>
+        </dl>
+      </div>
+      <div class="dm-card">
+        <h4 class="dm-card-title">The same choices on each route</h4>
+        <table class="dm-rs-table">
+          <thead><tr><th scope="col">Route</th><th scope="col">Taps</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Reserve button on the map listing</th><td>4, fewest</td></tr>
+            <tr class="dm-rs-you"><th scope="row">Menu link on the map listing</th><td>5, Sam's route</td></tr>
+            <tr><th scope="row">Website home page first</th><td>6</td></tr>
+          </tbody>
+        </table>
+        <p class="dm-rs-saved">Taps saved by the best route: 1</p>
+        <p class="dm-note">After Confirm booking the booking appears in the reservation book with party size, time and any note. Changes and cancellations from the reminder update it. If Sam does not arrive, the table is released after the hold time the venue sets and the no-show is recorded.</p>
+      </div>
+    </div>
+
+    <div class="dm-card">
+      <h4 class="dm-card-title">If something is different</h4>
+      <ul class="dm-rs-alt">
+        <li><strong>Reserve button and a party of 2.</strong> The menu is skipped and the booking screen already shows 2 and tonight: 3 taps in total. Taps saved by the best route: 0.</li>
+        <li><strong>A group of 8 with a plus and minus stepper.</strong> Eight is above the online limit of 6, so no times are offered. The stepper costs 6 taps from 2 to 8, then Send group enquiry: 9 taps, ending on the Group enquiry received screen, <span class="dm-pill dm-pill-wait">Group enquiry sent</span>. The email says: "Subject: We have your group enquiry. Thanks for asking about a table for 8 tonight. A person at Example Bistro will reply about your group. This is an example message; nothing was sent." The manager answers the enquiry by hand; one nobody answers stays on the open list and is rechecked each morning.</li>
+        <li><strong>An allergen question, and allergen information not on the website.</strong> Still 5 taps, but the result is flagged <span class="dm-pill dm-pill-fail">allergen question unresolved: the diner has to phone or ask when they arrive</span></li>
+        <li><strong>Two diners go for the last table at once.</strong> The second sees the time as taken and is offered the next free times. A time that is full shows as full and cannot be tapped.</li>
+        <li><strong>The listing hours are wrong or the Reserve button is missing.</strong> The diner phones, tries another venue or arrives to a closed door. The owner checks the listing's hours and links on a set day each month.</li>
+      </ul>
+    </div>
+
+    <p class="dm-note">Example values that Example Bistro sets, not industry facts: opening hours Tuesday to Sunday 5 pm to 10 pm, closed Monday; times offered 6:00 pm, 7:30 pm and 8:30 pm; the booking screen opens on a party of 2 and tonight; online party limit 6; the three routes above. The example gives no allergy advice and states no allergen content for any dish.</p>
+  </div>
+  <div class="dm-actions">
+    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
+    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
+  </div>
+</div>

@@ -1,29 +1,31 @@
 {
- "title": "Tradie Websites and Lead Handling | Nunik Co.",
- "description": "For tradies: score eight yes or no checks to find the stage where enquiries go cold, then open the trade page whose worked example fixes it.",
- "eyebrow": "Tradie websites and lead handling",
- "h1": "Turn trade enquiries into jobs you can quote",
- "h1_em": null,
- "intro": "Jobs are usually lost at the stage nobody owns: being found, the first reply, the quote or the follow-up. Score eight yes or no checks below to find your weakest stage, then open the trade page whose example handles it. This guide to tradie websites and lead handling covers all four stages.",
- "cta_label": "Audit your enquiry flow",
- "service_name": "Tradie websites and lead handling",
- "service_type": "Website design and enquiry automation for trade businesses",
- "card_blurb": "A yes or no audit that finds the stage where trade enquiries go cold and the page that fixes it.",
- "demo": {
-  "name": "Lead-leak audit",
-  "heading": "Answer eight checks and see which stage is losing you jobs",
-  "lede": "Answer yes or no to each check for a made-up business. The example counts each stage, names the weakest one and points to the trade page that fixes it. Nothing you press is sent or saved."
- },
- "children_eyebrow": "Pick your fit",
- "children_heading": "Open the trade page that matches your weakest stage",
- "children_lede": "Each page below is built around one stage of the enquiry, with its own worked example. Start with the one the audit names.",
- "related": [
-  "The [industries guide](/industries/) sorts businesses by how customers reach them, which helps if your work is not a trade.",
-  "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) looks at the first impression, the stage before this audit starts.",
-  "[Plumbers deciding what a mobile page shows first](/industries/trades/plumbing/) is the place to start if your weakest stage is being found.",
-  "[Electricians splitting urgent faults from planned jobs](/industries/trades/electrical/) shows the first-contact fix, and the same split suits any trade with emergencies.",
-  "[Restaurants, salons and hotels](/industries/hospitality/) and [workshops, towing and removalists](/industries/automotive/) have their own hubs if your customers book rather than request quotes."
- ],
- "build_heading": "Tradie websites: what we build for the four enquiry stages",
- "build_note": "A [website](/services/web/) that leads with the job and the area and sends urgent and planned enquiries different ways, plus automation that acknowledges each enquiry, asks for quote details and schedules the chase, built with n8n workflows and GoHighLevel."
+  "title": "Tradie Websites and Lead Handling | Nunik Co.",
+  "description": "For tradies: score eight yes or no checks to find the stage where enquiries go cold, then open the trade page whose worked example fixes it.",
+  "eyebrow": "Tradie websites and lead handling",
+  "h1": "Turn trade enquiries into jobs you can quote",
+  "h1_em": null,
+  "intro": "A job can be lost at any of four stages: being found, the first reply, the quote or the follow-up. Score eight yes or no checks below to find your weakest stage, then open the trade page whose example handles it. This guide to tradie websites and lead handling covers all four stages.",
+  "cta_label": "Audit your enquiry flow",
+  "service_name": "Tradie websites and lead handling",
+  "service_type": "Website design and enquiry automation for trade businesses",
+  "card_blurb": "A yes or no audit that finds the stage where trade enquiries go cold and the page that fixes it.",
+  "demo": {
+    "name": "Lead-leak audit",
+    "heading": "Answer eight checks and see which stage is losing you jobs",
+    "lede": "Answer yes or no to each check for a made-up business. The example counts each stage, names the weakest one and points to the trade page that fixes it. Nothing you press is sent or saved."
+  },
+  "children_eyebrow": "Pick your fit",
+  "children_heading": "Open the trade page that matches your weakest stage",
+  "children_lede": "Each page below is built around one stage of the enquiry, with its own worked example. Start with the one the audit names.",
+  "related": [
+    "The [industries guide](/industries/) sorts businesses by how customers reach them, which helps if your work is not a trade.",
+    "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) looks at the first impression, the stage before this audit starts.",
+    "[Plumbers deciding what a mobile page shows first](/industries/trades/plumbing/) is the place to start if your weakest stage is being found.",
+    "[Electricians splitting urgent faults from planned jobs](/industries/trades/electrical/) shows the first-contact fix, and the same split suits any trade with emergencies.",
+    "[Restaurants, salons and hotels](/industries/hospitality/) and [workshops, towing and removalists](/industries/automotive/) have their own hubs if your customers book rather than request quotes.",
+    "When weather cancels a day of jobs, the [Brisbane page](/locations/brisbane/) works through moving them and telling every customer."
+  ],
+  "build_heading": "Tradie websites: what we build for the four enquiry stages",
+  "build_note": "A [website](/services/web/) that leads with the job and the area and sends urgent and planned enquiries different ways, plus automation that acknowledges each enquiry, asks for quote details and schedules the chase, built with n8n workflows and GoHighLevel.",
+  "cta_target": "demo"
 }

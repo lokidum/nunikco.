@@ -25,5 +25,6 @@
     "The [automation service](/services/automation/) page explains how the routing and replies in the example are set up."
   ],
   "build_heading": "Automotive website design: what we build for each intake lane",
-  "build_note": "A website that sends the booked-service customer to a calendar, the photo-quote customer to a form with set photo angles, and the stranded customer to a phone number and location prompt, plus [automation](/services/automation/) that sends the first reply and tells the right person. Whether it connects to your job software depends on what that software allows."
+  "build_note": "A website that sends the booked-service customer to a calendar, the photo-quote customer to a form with set photo angles, and the stranded customer to a phone number and location prompt, plus [automation](/services/automation/) that sends the first reply and tells the right person. Whether it connects to your job software depends on what that software allows.",
+  "cta_target": "demo"
 }

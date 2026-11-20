@@ -64,5 +64,11 @@
     "where": "demo",
     "url": "https://www.qld.gov.au/recreation/travel/holidays/public",
     "supports": "Queensland Government, Public holidays, 2027 list."
+  },
+  {
+    "sentence": "Other show holidays apply to other areas, not the whole state.",
+    "where": "faq",
+    "url": "https://www.qld.gov.au/recreation/travel/holidays/public",
+    "supports": "Queensland Government, Public holidays: labels only the Royal Queensland Show \"Brisbane area only\" and links separately to \"Other show holidays\"."
   }
 ]

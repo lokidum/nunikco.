@@ -325,6 +325,10 @@ body {
 
 /* Utilities the prebuilt Tailwind file does not contain. */
 .leading-\[1\.05\] { line-height: 1.05; }
+.gap-x-6 { column-gap: 1.5rem; }
+.gap-y-2 { row-gap: 0.5rem; }
+.hover\:t-text:hover { color: var(--text); }
+.hover\:t-accent:hover { color: var(--accent); }
 
 /* ================================================
    Research article body (/research/*)

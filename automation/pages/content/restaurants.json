@@ -4,7 +4,7 @@
   "eyebrow": "Restaurant websites",
   "h1": "Let diners see the menu and book in seconds",
   "h1_em": null,
-  "intro": "A diner on a phone should reach a confirmed table in as few taps as your booking system allows, and restaurant website design is mostly the work of counting them. Below are the route from map listing to menu to time to confirmation, where hours and allergen information sit, and questions for any provider.",
+  "intro": "In the example, a Reserve button gets a party of 2 to a confirmed table in 3 taps; a menu-first route adds one. Restaurant website design is mostly the work of counting those taps. Below are the route from map listing to menu to time to confirmation, where hours and allergen information sit, and questions for any provider.",
   "cta_label": "Review your mobile menu",
   "service_name": "Restaurant websites and reservation paths",
   "service_type": "Website design and booking path for restaurants",
@@ -22,7 +22,7 @@
     },
     {
       "q": "Where should allergen information go on the website?",
-      "a": "Put a link on the menu page, so a diner with a question does not leave the booking path. FSANZ says unpackaged food must have allergen information displayed with the food or available on request. Ask your state or territory food authority what applies to your menu. The website should never guess at what is in a dish."
+      "a": "Put a link on the menu page, so a diner with a question does not leave the booking path. FSANZ says unpackaged food must have allergen information displayed with the food or available on request. Ask your state or territory food authority or your local council what applies to your menu. The website should never guess at what is in a dish."
     },
     {
       "q": "What should happen when a big group wants to book?",
@@ -44,6 +44,6 @@
     "[Page speed and restaurant booking rates](/research/page-speed-restaurant-booking-rates/) covers the load time of the screens before the first tap.",
     "The [hospitality hub](/industries/hospitality/) compares booking paths for tables, rooms and appointments."
   ],
-  "build_heading": "Restaurant website design: what we build around the menu and the booking",
+  "build_heading": "What we build around the menu and the booking",
   "build_note": "We build a site where the menu is a page with a Book a table button on it, so a diner on a phone reaches the time screen in the fewest taps your booking system allows. Where that system allows it, we connect the page to your booking system or reservation book. See [website design](/services/web/) and [automation](/services/automation/)."
 }

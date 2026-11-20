@@ -2,8 +2,8 @@
  {
   "sentence": "Perth stays on UTC+8 all year.",
   "where": "body",
-  "url": "https://www.nsw.gov.au/about-nsw/daylight-saving",
-  "supports": "NSW Government daylight saving page: Queensland, Western Australia and the Northern Territory do not observe daylight saving."
+  "url": "https://legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_2124.pdf/$FILE/Standard%20Time%20Act%202005%20-%20[00-a0-08].pdf",
+  "supports": "Standard Time Act 2005 (WA), section 4: \"Standard time throughout Western Australia is 8 hours in advance of Co-ordinated Universal Time.\""
  },
  {
   "sentence": "Canberra goes on daylight saving from 2 am on the first Sunday in October until the first Sunday in April, so the gap moves.",
@@ -44,8 +44,14 @@
  {
   "sentence": "Perth is on AWST (UTC+8, Australia/Perth); Canberra is AEST (UTC+10) or AEDT (UTC+11), so the gap is 2 or 3 hours.",
   "where": "faq",
-  "url": "https://www.nsw.gov.au/about-nsw/daylight-saving",
-  "supports": "Western Australia does not observe daylight saving; the ACT does, from the first Sunday in October (ACT Government page above) to the first Sunday in April. The hour arithmetic follows from UTC+8 against UTC+10 and UTC+11."
+  "url": "https://legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_2124.pdf/$FILE/Standard%20Time%20Act%202005%20-%20[00-a0-08].pdf",
+  "supports": "Standard Time Act 2005 (WA), section 4: \"Standard time throughout Western Australia is 8 hours in advance of Co-ordinated Universal Time.\" The ACT offsets are in the next entry; the hour arithmetic follows from UTC+8 against UTC+10 and UTC+11."
+ },
+ {
+  "sentence": "Canberra is AEST (UTC+10) or AEDT (UTC+11)",
+  "where": "faq and body table",
+  "url": "https://www.legislation.act.gov.au/DownloadFile/a/1972-34/current/PDF/1972-34.PDF",
+  "supports": "Standard Time and Summer Time Act 1972 (ACT), section 4: \"Standard time in the ACT is 10 hours in advance of coordinated universal time.\" Section 5 sets summer time, one hour ahead of standard time."
  },
  {
   "sentence": "Public holidays differ between Western Australia and the ACT; the example does not model them.",

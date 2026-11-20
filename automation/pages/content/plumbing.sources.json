@@ -36,16 +36,16 @@
   "supports": "Google Business Profile Help, manage your service areas: service area cannot be set as a radius, is defined by cities, postal codes or similar places, with a cap of 20 areas."
  },
  {
-  "sentence": "Victoria: for plumbing work valued at $750 or more, a licensed plumber gives the customer a signed compliance certificate.",
+  "sentence": "Victoria: for plumbing work valued at $750 or more, the plumber must give the customer a compliance certificate.",
   "where": "body",
-  "url": "https://www.vba.vic.gov.au/consumers/home-renovation-essentials/plumbing-compliance-certificates",
-  "supports": "Victorian Building Authority consumer page on plumbing compliance certificates: work valued at $750 or more needs a signed certificate issued by a licensed plumber."
+  "url": "https://www.consumer.vic.gov.au/housing-and-accommodation/building-and-renovating/plan-and-manage-your-building-project/about-builders-tradespeople-and-other-building-practitioners",
+  "supports": "Consumer Affairs Victoria: \"for all work valued at $750 or more, the plumber must give you a compliance certificate.\" (The VBA consumer page returned HTTP 403 to automated fetches; one search summary said it words the threshold as \"exceeds $750\", so the sentence uses the readable government page.)"
  },
  {
-  "sentence": "Victoria: for plumbing work valued at $750 or more, a licensed plumber gives the customer a signed compliance certificate (FAQ).",
+  "sentence": "Victoria: for plumbing work valued at $750 or more, the plumber must give the customer a compliance certificate (FAQ).",
   "where": "faq",
-  "url": "https://www.vba.vic.gov.au/consumers/home-renovation-essentials/plumbing-compliance-certificates",
-  "supports": "Same VBA page."
+  "url": "https://www.consumer.vic.gov.au/housing-and-accommodation/building-and-renovating/plan-and-manage-your-building-project/about-builders-tradespeople-and-other-building-practitioners",
+  "supports": "Consumer Affairs Victoria: \"for all work valued at $750 or more, the plumber must give you a compliance certificate.\" (The VBA consumer page returned HTTP 403 to automated fetches; one search summary said it words the threshold as \"exceeds $750\", so the sentence uses the readable government page.)"
  },
  {
   "sentence": "New South Wales plumbing and drainage work uses a Notice of Work and a Certificate of Compliance.",

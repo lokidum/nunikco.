@@ -40,5 +40,11 @@
     "where": "body",
     "url": "https://www.cityofsydney.nsw.gov.au/business-permits-approvals-tenders",
     "supports": "City of Sydney, Business permits, approvals and tenders: \"Some businesses need approval to operate including food and drink, markets, stalls and events.\" The page's service-area map shows the boundaries of the City of Sydney local area."
+  },
+  {
+    "sentence": "In NSW the licensee's name and licence number must be shown in all advertising, a website included, for residential building work over $5,000 and for specialist work of any value (electrical, plumbing, draining, gas fitting, air conditioning and refrigeration).",
+    "where": "body and faq",
+    "url": "https://www.nsw.gov.au/business-and-economy/running-a-business/advertising-laws-and-your-business/building-trade-advertisements",
+    "supports": "NSW Government, Building trade advertisements: \"The licensee's name and licence number must be shown in all advertising.\" The Act prohibits advertising residential building work over $5,000 or specialist work of any value without a current contractor licence, for electrical wiring, plumbing, draining, gas fitting, and air conditioning and refrigeration. The page lists internet among the media covered."
   }
 ]

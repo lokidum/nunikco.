@@ -45,5 +45,6 @@
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers what happens before the form is filled in."
   ],
   "build_heading": "Mechanic website design: what we build around the booking request",
-  "build_note": "We build a website whose booking form collects the vehicle and job details, then an [automation](/services/automation/) that runs the confirmation, the offer of another day and the day-before text. Whether it connects to your workshop software depends on what that software allows. We check before we quote."
+  "build_note": "We build a website whose booking form collects the vehicle and job details, then an [automation](/services/automation/) that runs the confirmation, the offer of another day and the day-before text. Whether it connects to your workshop software depends on what that software allows. We check before we quote.",
+  "cta_target": "demo"
 }

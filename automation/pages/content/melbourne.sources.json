@@ -27,7 +27,8 @@
   "sentence": "The Australian Human Rights Commission's 2025 guidelines on digital accessibility point to WCAG 2.2 Level AA as the minimum. They are guidance, not law.",
   "where": "body",
   "url": "https://humanrights.gov.au/resource-hub/resources-for-organisations-businesses/disability-resources-employers/guidelines-equal-access-digital-goods-and-services",
-  "supports": "Australian Human Rights Commission, Guidelines on equal access to digital goods and services (April 2025): organisations should conform with WCAG 2.2 at a minimum of Level AA; the guidelines are not legally binding and are read with the Disability Discrimination Act 1992 (Cth). Read from search-result excerpts of the Commission's pages, as the site blocked direct fetching; recheck before relying on the wording."
+  "supports": "Australian Human Rights Commission, Guidelines on equal access to digital goods and services (April 2025): organisations should conform with WCAG 2.2 at a minimum of Level AA; the guidelines are not legally binding and are read with the Disability Discrimination Act 1992 (Cth). Read from search-result excerpts of the Commission's pages, as the site blocked direct fetching; recheck before relying on the wording. The Commission's pages and PDF returned HTTP 403 to every fetch in the second review; search excerpts of its own pages say the guidelines were issued in April 2025 under s67(1)(k) of the DDA, lack legal force, and advise WCAG 2.2 at a minimum of Level AA. Open the PDF in a browser and confirm the exact sentences before relying on the wording.",
+  "needs_human_check": true
  },
  {
   "sentence": "Consumer Affairs Victoria's guidance for tourism businesses says deposits above 10 per cent of the total cost of a booking may be treated as prepayments, and recommends a written cancellation policy.",
@@ -51,6 +52,7 @@
   "sentence": "The Australian Human Rights Commission's 2025 guidelines point to WCAG 2.2 Level AA for the page itself.",
   "where": "faq",
   "url": "https://humanrights.gov.au/resource-hub/resources-for-organisations-businesses/disability-resources-employers/guidelines-equal-access-digital-goods-and-services",
-  "supports": "Same page as the body entry."
+  "supports": "Same page as the body entry.",
+  "needs_human_check": true
  }
 ]

@@ -120,7 +120,7 @@
     "supports": "Line under the Proof heading."
   },
   {
-    "sentence": "A new name, a new domain and a thirteen page site built around a four-step WhatsApp booking. It showed in Google searches more than 7,400 times in the 28 days to 19 November 2026 (Search Console).",
+    "sentence": "A new name, a new domain and a thirteen page site built around a four-step WhatsApp booking. It had more than 150 clicks and 7,400 impressions from Google Search in the 28 days to 19 November 2026 (Search Console).",
     "where": "demo",
     "url": "https://nunik.co/locations/canberra/",
     "supports": "Adelaide Confident Driving Academy proof card."
@@ -256,5 +256,17 @@
     "where": "demo",
     "url": "repo: main.js",
     "supports": "MIN_WORDS_DEFAULT = 10, MIN_WORDS_OTHER = 50 (the 'Other' need is the 'Not sure yet' option); the counter reads '0 / 10 words' on the contact page."
+  },
+  {
+    "sentence": "Google decides what it shows and may rewrite either line.",
+    "where": "demo",
+    "url": "https://developers.google.com/search/docs/appearance/title-link",
+    "supports": "Google's documentation says title links are generated automatically and may use sources other than the title element."
+  },
+  {
+    "sentence": "Google decides what it shows and may rewrite either line.",
+    "where": "demo",
+    "url": "https://developers.google.com/search/docs/appearance/snippet",
+    "supports": "Google's documentation says snippets are created automatically from page content and the meta description is used only when it describes the page better."
   }
 ]

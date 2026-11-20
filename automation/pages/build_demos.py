@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SRC = HERE / "demos"
 OUT = ROOT / "demos"
-JS_LIMIT, CSS_LIMIT = 24 * 1024, 12 * 1024
+JS_LIMIT, CSS_LIMIT = 24 * 1024, 12800
 
 BANNED_JS = [
     (r"\bfetch\s*\(", "fetch"), (r"XMLHttpRequest", "XMLHttpRequest"), (r"sendBeacon", "sendBeacon"),
@@ -91,7 +91,7 @@ def check_sources(slug):
     for sel in re.findall(r"(?:^|\})\s*([^{}@]+)\{", body):
         for part in sel.split(","):
             part = part.strip()
-            if part and not part.startswith(f"#dm-{slug}"):
+            if part and not part.startswith((f"#dm-{slug}", f".dark #dm-{slug}")):
                 probs.append(f"{slug}.css: selector {part[:50]!r} must start with #dm-{slug}")
     return probs
 

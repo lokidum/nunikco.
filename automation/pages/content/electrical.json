@@ -34,7 +34,7 @@
     },
     {
       "q": "Can I set different after-hours rules for different jobs?",
-      "a": "Yes. The hours, the on-call option and the callback wording in the example are values you choose. A common choice is to let a fault ring through to an on-call phone while switchboard and planned work wait for the next opening with a stated time. Write down who is on call, for how long and what happens when they miss a call."
+      "a": "Yes. The hours, the on-call option and the callback wording in the example are values you choose. One option is to let a fault ring through to an on-call phone while switchboard and planned work wait for the next opening with a stated time. Write down who is on call, for how long and what happens when they miss a call."
     }
   ],
   "related": [

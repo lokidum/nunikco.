@@ -1,12 +1,12 @@
 {
   "title": "Web Design Across Australia: Where We Work | Nunik Co.",
-  "description": "Nunik Co. is a Canberra studio that designs and builds for businesses in every state and territory. See how remote work runs and when calls fit your hours.",
+  "description": "Nunik Co. is a Canberra studio that works remotely with businesses anywhere in Australia. See how remote work runs and when your hours overlap a call.",
   "eyebrow": "Where we work",
   "h1": "Working with businesses across Australia",
   "h1_em": null,
-  "intro": "Yes. Nunik Co. is based in Canberra and delivers web design across Australia remotely, so you can work with it from any state or territory. You deal with the founder, most of the work is written and reviewed online, and a call fits inside your hours. Check your own state below.",
+  "intro": "Yes. Nunik Co. is based in Canberra and delivers web design across Australia remotely, so you can work with it from any state or territory. You deal with the founder, and you can book a 15 minute call on the booking page. Check your own state below.",
   "cta_label": "Ask about your project",
-  "card_blurb": "How a Canberra studio works with businesses in every state and territory.",
+  "card_blurb": "How a Canberra studio works with businesses in any state or territory.",
   "demo": {
     "name": "Call-window planner",
     "heading": "Find the hours when your business and a Canberra call overlap",
@@ -14,7 +14,7 @@
   },
   "children_eyebrow": "City pages",
   "children_heading": "Six pages for six cities, each about a different problem",
-  "children_lede": "Each city page looks at one thing a business there is likely to ask, with its own made-up worked example.",
+  "children_lede": "Each city page looks at one thing a business there is likely to ask, with its own made-up worked example. Tasmania, the Northern Territory and regional towns have no page of their own yet. The same working pattern applies.",
   "related": [
     "[Websites and automation by industry](/industries/) sorts businesses by how customers first reach them, which is the better starting point if your city does not matter and your trade does.",
     "[The Canberra page](/locations/canberra/) is the local one, with the published price list.",

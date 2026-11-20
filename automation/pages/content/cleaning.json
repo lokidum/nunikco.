@@ -41,5 +41,6 @@
     "The [trades hub](/industries/trades/) lists the other trades pages and where in the job each one helps."
   ],
   "build_heading": "Cleaning business website design: what we build around the scope brief",
-  "build_note": "We build a website whose enquiry form asks the questions above for each type of clean, then an [automation](/services/automation/) that turns the answers into a written brief and sends it to you. Whether it connects to your job software depends on what that software allows. We check before we quote."
+  "build_note": "We build a website whose enquiry form asks the questions above for each type of clean, then an [automation](/services/automation/) that turns the answers into a written brief and sends it to you. Whether it connects to your job software depends on what that software allows. We check before we quote.",
+  "cta_target": "demo"
 }

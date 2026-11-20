@@ -1,42 +1,36 @@
 [
   {
-    "sentence": "Fresha separates processing time, where the client is still present while the team member is free to take another appointment, from blocked time, where the team member is unavailable.",
+    "sentence": "Fresha, for example, separates processing time (the client stays, the team member can take another appointment) from blocked time (they cannot)",
     "where": "body",
     "url": "https://www.fresha.com/help-center/knowledge-base/catalog/101630-add-extra-time-to-services-and-appointments-1",
     "supports": "Fresha help centre: processing time is where \"The client is still present while the team member is available to take another appointment.\" Blocked time is where \"The client is not present, and the team member is unavailable for new bookings.\""
   },
   {
-    "sentence": "Fresha separates processing time, where the client is still present while the team member is free to take another appointment, from blocked time, where the team member is unavailable.",
+    "sentence": "Fresha, for example, separates processing time, where the client stays and the team member can take another appointment, from blocked time, where they cannot.",
     "where": "faq",
     "url": "https://www.fresha.com/help-center/knowledge-base/catalog/101630-add-extra-time-to-services-and-appointments-1",
     "supports": "Same Fresha help centre article on processing and blocked time."
   },
   {
-    "sentence": "Some booking software counts a service's extra time when it offers online slots, and does not offer a slot a service does not fit into.",
+    "sentence": "Fresha's help centre says a service that does not fit the available time slot is not offered.",
     "where": "body",
     "url": "https://www.fresha.com/help-center/knowledge-base/calendar/496-optimize-online-schedule-availability",
-    "supports": "Fresha help centre: processing time is treated as part of the duration \"when suggesting time slots\", and a slot is unavailable when \"The service duration doesn't fit into the available time slot.\""
+    "supports": "Fresha help centre: a slot is unavailable when \"The service duration doesn't fit into the available time slot.\", and processing time is treated as part of the duration \"when suggesting time slots\"."
   },
   {
-    "sentence": "Some booking software counts a service's extra time when it offers online slots, and does not offer a slot a service does not fit into.",
-    "where": "faq",
-    "url": "https://www.fresha.com/help-center/knowledge-base/calendar/496-optimize-online-schedule-availability",
-    "supports": "Same Fresha help centre article on optimising online availability."
-  },
-  {
-    "sentence": "Marketing messages need the consent of each person, an unsubscribe actioned within five working days, and you stay liable when a provider sends for you.",
+    "sentence": "The Australian Communications and Media Authority says marketing messages need the consent of each person and an unsubscribe actioned within five working days, and that you stay liable when a provider sends for you.",
     "where": "faq",
     "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
     "supports": "ACMA fact sheet: consent of each person who will be sent a message, an unsubscribe that \"is actioned within 5 working days\", and \"Your business is liable, and you cannot outsource your risk.\""
   },
   {
-    "sentence": "A text that offers or promotes a service may count as marketing.",
+    "sentence": "A text that offers a service may count as marketing.",
     "where": "faq",
     "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
     "supports": "\"If your message offers, advertises or promotes a product or service, it must comply with spam laws.\""
   },
   {
-    "sentence": "Consent to text, and the date it was given, is kept against the client.",
+    "sentence": "The ACMA says you must be able to produce evidence of consent if asked",
     "where": "body",
     "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
     "supports": "\"You must be able to produce the evidence of consent if asked by the ACMA.\""

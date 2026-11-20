@@ -34,7 +34,7 @@
     },
     {
       "q": "Where do I see what each part costs?",
-      "a": "The published price list sits on the [Canberra page](/locations/canberra/#pricing), and the calculator above totals it for the size and extras you pick. Compare it with any other quote line by line, not by the headline figure."
+      "a": "The published price list is on the Canberra page under Pricing, and the calculator on this page totals it for the size and extras you pick. Compare that total with any other quote line by line, not by the headline figure, and ask each provider what sits outside the fixed price, such as copywriting, photos and domain registration."
     }
   ],
   "industry_block": {
@@ -50,5 +50,7 @@
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) shows the customer actions worth listing first.",
     "The [services overview](/services/) helps you choose which of the three services to start with."
   ],
-  "terms_block": false
+  "build_heading": "Website design built around your list of customer actions",
+  "build_note": "We build each page around the actions on your list, then connect the site to the [automation](/services/automation/) that follows an enquiry up. If you also need a mark and guidelines, see [brand identity](/services/brand/). Ask for a short brief at the contact page and you get one fixed price in writing.",
+  "cta_target": "demo"
 }

@@ -60,9 +60,9 @@
     "R9. Daylight saving line: say whether Canberra is on daylight saving on this date (Canberra offset 660 minutes means yes, 600 means no) and whether the chosen state is (its offset is greater than its standard offset: ACT, NSW, VIC, TAS standard 600, SA standard 570, QLD standard 600, NT standard 570, WA standard 480). Example standard offsets in this rule are only for picking the sentence, and are sourced.",
     "R10. Label by length: 360 minutes or more is 'Wide window', 180 to 359 is 'Narrow window', 1 to 179 is 'Very narrow window', 0 is 'No overlap'. These labels are the demo's own example thresholds.",
     "R11. Time display: 12 hour clock with am and pm, '9:00 am', '12:00 pm', '5:00 pm'. Minutes always two digits.",
-    "R12. Weekend: if the chosen date is a Saturday or Sunday, add the line 'This date is a Saturday (or Sunday). Calls are on weekdays, the chart shows how the two clocks line up on this date.' Results are not changed.",
-    "R13. Invalid, empty or out-of-range date: show 'Enter a date between 2020-01-01 and 2035-12-31' in place of results and draw no chart.",
-    "R14. Call message preview uses the start of the overlap as the example call time, shown on both clocks, with the state's full name (for example 'Western Australia') for the second clock, and the line 'Example only. Nothing is sent.'",
+    "R12. Weekend: if the chosen date is a Saturday or Sunday, add the line 'This date is a Saturday (or Sunday). Calls are on weekdays, the chart shows how the two clocks line up on this date.' The overlap results and the chart are not changed, but no call is confirmed: the call preview and the email are replaced by 'Calls are on weekdays, so no call is set on this date. Pick a weekday to see the example confirmation.'",
+    "R13. Invalid, empty or out-of-range date: show 'Enter a date between 1 Jan 2020 and 31 Dec 2035.' in place of results and draw no chart.",
+    "R14. Call message preview uses the start of the overlap as the example call time, shown on both clocks, with the state's full name (for example 'Western Australia') for the second clock, and the line 'Example only. Nothing is sent.' For ACT the visitor is on the Canberra clock, so the preview and the email show only Canberra time: 'Example call at 9:00 am Canberra time' and 'Hi, your 15 minute call is set for 9:00 am Canberra time on Mon 18 Jan 2027. Example only. Nothing is sent.'",
     "R15. The demo sends, saves and requests nothing. No network calls, no storage, no booking link. A button saying 'Book a call' is not part of the demo."
   ],
   "steps": [
@@ -314,7 +314,7 @@
         "date": "2027-13-45",
         "hours": "9:00 to 17:00"
       },
-      "error": "Enter a date between 2020-01-01 and 2035-12-31",
+      "error": "Enter a date between 1 Jan 2020 and 31 Dec 2035.",
       "note": "Invalid calendar date: no results, no chart."
     }
   ]

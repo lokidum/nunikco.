@@ -1,0 +1,73 @@
+<div class="dm-root" id="dm-plumbing" data-demo="plumbing">
+  <p class="dm-tag">Example</p>
+  <div class="dm-stage">
+    <div class="dm-cols">
+      <div class="dm-pl-col">
+        <h3>A burst pipe in Exampleton, Tuesday morning</h3>
+        <p class="dm-pl-lede">Example Plumbing Co's mobile page. The business, suburbs, number and licence are made up.</p>
+        <dl class="dm-dl">
+          <div class="dm-row"><dt>What is the job</dt><dd>Burst pipe or leak</dd></div>
+          <div class="dm-row"><dt>Suburb (made-up)</dt><dd>Exampleton</dd></div>
+          <div class="dm-row"><dt>When the visitor arrives</dt><dd>In hours (Tue 10:30 am)</dd></div>
+          <div class="dm-row"><dt>Crew status the business has set</dt><dd>Crew free</dd></div>
+        </dl>
+        <ol class="dm-steps">
+          <li class="dm-step dm-step-done"><p class="dm-step-title">The visitor taps "Burst pipe or leak"</p><p class="dm-step-text">The page reorders at once into the order on the phone. The office sees the job type on the enquiry before reading it.</p></li>
+          <li class="dm-step dm-step-done"><p class="dm-step-title">Suburb and crew status read</p><p class="dm-step-text">Exampleton is inside the area and the crew is free, so the banner gives the 60 minute estimate (90 for the outer zone). In office hours the call button rings the office.</p></li>
+          <li class="dm-step dm-step-done"><p class="dm-step-title">The visitor taps Today 11:30 am to 12:30 pm</p><p class="dm-step-text">The time shows "Selected (simulated)" and the booking text goes out. A call would ring the office; a form would land in the urgent list.</p></li>
+          <li class="dm-step dm-step-done"><p class="dm-step-title">Office follows up</p><p class="dm-step-text">Urgent forms and missed calls top the list; anything unanswered after 20 minutes (example) is flagged red for the owner.</p></li>
+        </ol>
+      </div>
+      <div class="dm-pl-col">
+        <div class="dm-phone" role="group" aria-label="Example Plumbing Co mobile page, burst pipe order">
+          <p class="dm-phone-bar">Example Plumbing Co</p>
+          <ol class="dm-pl-page">
+            <li class="dm-pl-block dm-pl-banner" data-b="banner"><p class="dm-pl-name">1 Status banner</p><p class="dm-pl-strong">Crew free now. Estimated arrival about 60 minutes.</p></li>
+            <li class="dm-pl-block" data-b="call"><p class="dm-pl-name">2 Call button</p><p class="dm-pl-call">Call the office</p><p class="dm-pl-small">(00) 0000 0000 (example, not a real number)</p></li>
+            <li class="dm-pl-block" data-b="area"><p class="dm-pl-name">3 Suburb check</p><p>Exampleton: inside our service area.</p></li>
+            <li class="dm-pl-block" data-b="slots"><p class="dm-pl-name">4 Times</p><h4 class="dm-pl-h">Booking times</h4><ul class="dm-pl-slots"><li class="dm-pl-slot dm-pl-on">Today 11:30 am to 12:30 pm <span class="dm-pl-sel">Selected (simulated)</span></li><li class="dm-pl-slot">Today 1:00 to 2:00 pm</li><li class="dm-pl-slot">Today 3:30 to 4:30 pm</li></ul></li>
+            <li class="dm-pl-block" data-b="form"><p class="dm-pl-name">5 Form</p><ul class="dm-pl-fields"><li>Name</li><li>Mobile</li><li>Street address</li><li>What is happening (one line)</li></ul><p class="dm-pl-send">Cannot call? Send your details</p></li>
+            <li class="dm-pl-block" data-b="licence"><p class="dm-pl-name">6 Licence</p><p class="dm-pl-small">Licence number and category: EX-000000, plumbing (example, not a real licence)</p></li>
+          </ol>
+        </div>
+        <div class="dm-thread">
+          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS after the visitor taps a time</p><p class="dm-msg-text">Example Plumbing Co: you are booked for Today 11:30 am to 12:30 pm at Exampleton. Reply 2 to change the time. (Example message, nothing is sent.)</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="dm-card">
+      <h4 class="dm-card-title">The order for the other jobs</h4>
+      <div class="dm-pl-table">
+        <table>
+          <thead><tr><th scope="col">Job</th><th scope="col">Top to bottom</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Blocked drain</th><td>Banner, suburb check, times, call button, form, licence</td></tr>
+            <tr><th scope="row">Hot water</th><td>Banner, times, suburb check, call button, form, licence</td></tr>
+            <tr><th scope="row">Planned work (renovation or fit-out)</th><td>Brief form, suburb check, site visit times, call button, licence. No banner.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="dm-card">
+      <h4 class="dm-card-title">When it does not go to plan</h4>
+      <ul class="dm-pl-alt">
+        <li><strong>The suburb is Outerfield.</strong> Only the suburb check and licence stay: "Outerfield is outside our service area. We cannot attend."</li>
+        <li><strong>Nothing chosen yet.</strong> The call button and suburb check sit at the top. Nobody has to choose before they can call.</li>
+        <li><strong>Crew status 30 minutes old (example).</strong> Banner and times go; only the call button is shown.</li>
+        <li><strong>The chosen time was taken meanwhile.</strong> The page offers the next open times.</li>
+        <li><strong>Sampleby, the outer zone.</strong> Under the times: "Outer suburb: allow 30 minutes either side of each window."</li>
+        <li><strong>After hours, on-call crew busy.</strong> The banner asks the visitor to call and leave details; they get the first text below.</li>
+        <li><strong>Planned work.</strong> The brief form asks who is paying; the reply promises a site visit time. Unanswered after 1 business day (example): flagged red.</li>
+      </ul>
+      <div class="dm-thread">
+        <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, after hours, on-call crew busy</p><p class="dm-msg-text">Example Plumbing Co: we have your details and the on-call crew is on another job. We will call you within 20 minutes. (Example message, nothing is sent.)</p></div>
+        <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, after a planned work brief</p><p class="dm-msg-text">Example Plumbing Co: we have your brief. We reply within 1 business day with a site visit time. (Example message, nothing is sent.)</p></div>
+      </div>
+    </div>
+    <p class="dm-note">Example values the business sets, not industry facts: office hours 7:00 am to 5:00 pm, the 60 and 90 minute estimates, the time lists, the 20 minute callback, the two 30 minute limits and the 1 business day reply. Calling, booking and sending are simulated; no plumbing advice is given.</p>
+  </div>
+  <div class="dm-actions">
+    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
+    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
+  </div>
+</div>

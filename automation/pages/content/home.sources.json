@@ -126,18 +126,6 @@
     "supports": "pagehide handler returns unless hasEmail() and no LEAD_WEBHOOK_URL; notifyUnfinished() posts to Web3Forms (which delivers to hello@nunik.co per the file comment) with the subject 'Unfinished enquiry from ...' and the status 'left at question N of 6'; a sessionStorage flag limits it to once per session. Nothing in the code emails the visitor."
   },
   {
-    "sentence": "We have also built n8n workflows that keep one row per visitor and email people who stop part-way: the first about two and a half minutes after they stop typing, the second a day later, the third three days after that, and never more than three. A completed enquiry stops them.",
-    "where": "demo",
-    "url": "repo: automation/lead-recovery/README.md",
-    "supports": "Workflow B: first email two minutes after last activity (the form reports typing 20 seconds after the last keystroke, so about two and a half minutes), second one day after the first, third three days after the second, fewer than three sent; 'A completed event sets status to complete, which stops every follow-up.'"
-  },
-  {
-    "sentence": "They are not running on this site today: the form's webhook address is empty in the site code.",
-    "where": "demo",
-    "url": "repo: main.js and main.min.js",
-    "supports": "const LEAD_WEBHOOK_URL = \"\"; sendLeadEvent() returns when it is empty. The comment: 'Left empty, an unfinished enquiry is emailed to hello@nunik.co instead.'"
-  },
-  {
     "sentence": "There is no published automation price.",
     "where": "demo",
     "url": "https://nunik.co/locations/canberra/#pricing",

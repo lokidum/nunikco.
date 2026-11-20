@@ -22,7 +22,7 @@
     },
     {
       "q": "Who decides where the vehicle is towed?",
-      "a": "It varies by state. Queensland says it is the owner's choice where the vehicle is towed to, and the form must show the full destination address. Victoria says to ask for delivery to your home before signing. Capture the destination before loading, and check your own state's regulator."
+      "a": "It varies by state. After a crash in one of Queensland's regulated towing areas, Queensland says it is the owner's choice where the vehicle is towed to, and the form must show the full destination address. Victoria says that if you want it taken home after an accident, ask before signing. Capture the destination before loading, and check your own state's regulator."
     },
     {
       "q": "What should I say to someone outside my area?",
@@ -30,7 +30,7 @@
     },
     {
       "q": "Can my website show the price of a tow?",
-      "a": "Only if you know it. NSW gives customers a right to a quotation, and Queensland regulates the maximum for a standard tow. Victoria's accident towing fee review covered Melbourne and the Mornington Peninsula only. Ask your regulator which fees apply to you before putting any number on a page."
+      "a": "Only if you know it. NSW gives customers a right to a quotation, and after a crash in Queensland's regulated towing areas the maximum for a standard tow is regulated. Victoria's accident towing fee review covered Melbourne and the Mornington Peninsula only. Ask your regulator which fees apply to you before putting any number on a page."
     },
     {
       "q": "Should the website promise an arrival time?",
@@ -46,5 +46,6 @@
     "The [automotive hub](/industries/automotive/) lists the other vehicle businesses we have written pages for."
   ],
   "build_heading": "Towing website design: what we build around the suburb-first call",
-  "build_note": "The enquiry path asks for the suburb first and handles three outcomes: in area, out of area and in danger. Your office gets a clear dispatch summary, and an [automation](/services/automation/) can text the caller and create the office tasks. Whether it connects to your dispatch software depends on what that software allows."
+  "build_note": "The enquiry path asks for the suburb first and handles three outcomes: in area, out of area and in danger. Your office gets a clear dispatch summary, and an [automation](/services/automation/) can text the caller and create the office tasks. Whether it connects to your dispatch software depends on what that software allows.",
+  "cta_target": "demo"
 }

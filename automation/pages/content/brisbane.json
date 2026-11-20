@@ -26,7 +26,7 @@
     },
     {
       "q": "Do I need consent to text customers when a job moves?",
-      "a": "Ask the ACMA or your adviser, because this is general information only. The ACMA says a message that offers, advertises or promotes a service must comply with spam laws, that you must be able to show evidence of consent, and that unsubscribe requests must be actioned within five working days. The safe habit is to record consent when the job is booked and include a stop option."
+      "a": "Ask the ACMA or your adviser, because this is general information only. The ACMA says a message that offers, advertises or promotes a service must comply with spam laws, that you must be able to show evidence of consent, and that unsubscribe requests must be actioned within five working days. Ask the ACMA whether a text that only gives the new day counts as a commercial message."
     },
     {
       "q": "Should software decide whether it is safe to work?",
@@ -34,7 +34,7 @@
     },
     {
       "q": "Which days should a rescheduler skip in Brisbane?",
-      "a": "Weekends and public holidays. Queensland's list includes the Royal Queensland Show day, which applies to the Brisbane area only: Wednesday 12 August 2026 and Wednesday 11 August 2027. Other holidays apply statewide. Check the Queensland Government public holidays page each year and load the dates your technicians actually work around into the schedule."
+      "a": "Weekends and public holidays. Queensland's list includes the Royal Queensland Show day, which applies to the Brisbane area only: Wednesday 12 August 2026 and Wednesday 11 August 2027. Other show holidays apply to other areas, so check the list for every area your technicians work in. Check the Queensland Government public holidays page each year and load the dates your technicians actually work around into the schedule."
     }
   ],
   "related": [
@@ -46,5 +46,6 @@
     "The [locations hub](/locations/) lists every city we have written for."
   ],
   "build_heading": "Brisbane small business website design: what we build for bad weather",
-  "build_note": "We build a website with a booking path that records the job type and text consent, then an [automation](/services/automation/) that runs the disrupted-day plan above against your job software, if that software allows it. We check what it allows before we quote."
+  "build_note": "We build the website with a booking path that captures job type, suburb and text consent, and a notice the office can update on a disrupted day. An [automation](/services/automation/) can then run the plan above against your job software, if that software allows it. We check what it allows before we quote.",
+  "cta_target": "demo"
 }

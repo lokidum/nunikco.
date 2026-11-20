@@ -1,0 +1,42 @@
+@import "./kit.css";
+/* Hotels worked example: the room comparison table. Everything else comes from kit.css. */
+#dm-hotels .dm-ho-head,#dm-hotels .dm-ho-col,#dm-hotels .dm-ho-out,#dm-hotels .dm-ho-bar{display:grid;gap:1rem;align-content:start;min-width:0}
+#dm-hotels .dm-ho-head{gap:.5rem}
+#dm-hotels .dm-ho-lede{color:var(--text-muted)}
+#dm-hotels .dm-ho-search{column-gap:2rem}
+@media (min-width:900px){#dm-hotels .dm-ho-search{grid-template-columns:1fr 1fr}#dm-hotels .dm-ho-bar{grid-template-columns:1fr 1fr;gap:1.25rem 2rem}}
+#dm-hotels .dm-ho-wrap{min-width:0}
+#dm-hotels table{width:100%;border-collapse:collapse;font-size:.9rem;text-align:left}
+#dm-hotels caption{padding-bottom:.6rem;text-align:left}
+#dm-hotels th,#dm-hotels td{padding:.65rem .75rem;border-bottom:1px solid var(--divider);vertical-align:top}
+#dm-hotels tbody th{font-weight:600}
+#dm-hotels .dm-ho-table thead th{font:italic 400 1.15rem/1.2 'Newsreader',Georgia,serif}
+#dm-hotels .dm-ho-table tbody th{width:20%}
+#dm-hotels .dm-ho-corner{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+#dm-hotels .dm-ho-c{transition:background-color .2s,color .2s}
+#dm-hotels .dm-ho-no{background:var(--glass-bg-hover);color:var(--text-muted)}
+#dm-hotels .dm-ho-pick{background:var(--accent-glow);box-shadow:inset 2px 0 var(--accent),inset -2px 0 var(--accent)}
+#dm-hotels .dm-ho-total{font:italic 400 1.7rem/1.1 'Newsreader',Georgia,serif;color:var(--text)}
+#dm-hotels .dm-ho-money td{padding-top:.85rem;padding-bottom:.85rem}
+#dm-hotels .dm-ho-break{margin-top:.3rem;font-size:.78rem;color:var(--text-muted)}
+#dm-hotels td .dm-pill{white-space:normal;border-radius:.75rem}
+#dm-hotels .dm-ho-book{width:100%;padding:.45rem .6rem;font-size:.84rem;line-height:1.25}
+#dm-hotels .dm-ho-engine{border-top:3px solid var(--accent)}
+#dm-hotels .dm-ho-url code{display:block;padding:.6rem .75rem;border:1px solid var(--dm-line);border-radius:.75rem;background:var(--bg);font:.8rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+#dm-hotels .dm-ho-btns{display:flex;flex-wrap:wrap;gap:.6rem}
+#dm-hotels .dm-ho-num .dm-choices{gap:.4rem}
+#dm-hotels .dm-ho-num .dm-choice{min-width:3.4rem;padding:.5rem .7rem}
+#dm-hotels .dm-ho-out:focus{outline:none}
+#dm-hotels .dm-ho-out:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media (max-width:639px){
+#dm-hotels .dm-ho-table,#dm-hotels .dm-ho-table thead,#dm-hotels .dm-ho-table tbody,#dm-hotels .dm-ho-table caption{display:block}
+#dm-hotels .dm-ho-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#dm-hotels .dm-ho-table th,#dm-hotels .dm-ho-table td{padding:.5rem .3rem;font-size:.8rem;hyphens:auto}
+#dm-hotels .dm-ho-table tr>:first-child{grid-column:1/-1;width:auto;padding:.7rem .4rem .1rem;border:0;font-size:.72rem}
+#dm-hotels .dm-ho-table thead th{font-size:.95rem}
+#dm-hotels .dm-ho-total{font-size:1.25rem}
+#dm-hotels td .dm-pill{max-width:100%;gap:.25rem;padding:.1rem .3rem;font-size:.62rem;letter-spacing:0}
+#dm-hotels td .dm-pill::before{width:.4rem;height:.4rem}
+#dm-hotels .dm-ho-book{padding:.4rem .3rem;font-size:.78rem}
+#dm-hotels .dm-ho-alt th,#dm-hotels .dm-ho-alt td{padding:.5rem .4rem;font-size:.85rem}
+}

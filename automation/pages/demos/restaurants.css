@@ -1,0 +1,44 @@
+@import "./kit.css";
+/* Restaurant worked example. Everything else comes from kit.css. */
+#dm-restaurants .dm-rs-intro,#dm-restaurants .dm-rs-col,#dm-restaurants .dm-rs-shot{display:grid;gap:1rem;align-content:start;min-width:0}
+#dm-restaurants .dm-rs-lede,#dm-restaurants .dm-rs-dish{color:var(--text-muted)}
+#dm-restaurants .dm-rs-dish{font-size:.88rem}
+#dm-restaurants .dm-rs-film{display:grid;gap:1.5rem;margin:0;padding:0;list-style:none}
+@media (min-width:640px){#dm-restaurants .dm-rs-film{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#dm-restaurants .dm-rs-shot{gap:.6rem}
+#dm-restaurants .dm-rs-count,#dm-restaurants .dm-rs-key,#dm-restaurants .dm-rs-strip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem}
+#dm-restaurants .dm-rs-count{color:var(--accent-light);text-align:center}
+#dm-restaurants .dm-phone-screen{gap:.7rem}
+#dm-restaurants.dm-live .dm-phone-screen{max-height:none}
+#dm-restaurants .dm-rs-name{font:italic 400 1.25rem/1.2 'Newsreader',Georgia,serif}
+#dm-restaurants .dm-rs-name:focus{outline:none}
+#dm-restaurants .dm-rs-name:focus-visible{outline:2px solid var(--accent)}
+#dm-restaurants .dm-rs-mark{padding:.5rem .65rem;border:1px dashed var(--accent);border-radius:.75rem;font-size:.85rem}
+#dm-restaurants .dm-rs-flag{border-style:solid;background:var(--accent-glow)}
+#dm-restaurants .dm-rs-key{display:block;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-light)}
+#dm-restaurants .dm-rs-btns{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+#dm-restaurants .dm-rs-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:.4rem .75rem;border:1px solid var(--dm-line);border-radius:.75rem;background:none;color:var(--text);font:inherit;font-size:.88rem}
+#dm-restaurants button.dm-rs-btn{cursor:pointer;transition:background-color .15s,border-color .15s}
+#dm-restaurants button.dm-rs-btn:hover{border-color:var(--accent);background:var(--glass-bg-hover)}
+#dm-restaurants .dm-rs-btn.dm-rs-hit,#dm-restaurants .dm-rs-btn[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:#fff}
+#dm-restaurants .dm-rs-on{border-color:var(--accent);background:var(--accent-glow)}
+#dm-restaurants .dm-rs-btn:disabled{opacity:.5;cursor:not-allowed}
+#dm-restaurants .dm-rs-size{min-width:5.5rem;text-align:center;font-weight:600}
+#dm-restaurants .dm-rs-big{font:italic 400 2rem/1.15 'Newsreader',Georgia,serif}
+#dm-restaurants .dm-rs-result{gap:.6rem}
+#dm-restaurants .dm-rs-result>p:nth-child(3){display:flex;flex-wrap:wrap;gap:.5rem}
+#dm-restaurants .dm-pill{white-space:normal;border-radius:.75rem}
+#dm-restaurants .dm-rs-table{width:100%;border-collapse:collapse;font-size:.9rem}
+#dm-restaurants .dm-rs-table th,#dm-restaurants .dm-rs-table td{padding:.5rem .25rem;border-bottom:1px solid var(--divider);text-align:left;font-weight:400;vertical-align:top}
+#dm-restaurants .dm-rs-table thead th{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;letter-spacing:.06em;color:var(--text-muted)}
+#dm-restaurants .dm-rs-table td{text-align:right;white-space:nowrap}
+#dm-restaurants .dm-rs-you th,#dm-restaurants .dm-rs-you td{font-weight:600}
+#dm-restaurants .dm-rs-saved{font-weight:600}
+#dm-restaurants .dm-rs-alt{display:grid;gap:.8rem;margin:0;padding-left:1.1rem;list-style:disc}
+#dm-restaurants .dm-rs-alt li::marker{color:var(--accent)}
+#dm-restaurants .dm-rs-counter{gap:.4rem}
+#dm-restaurants .dm-rs-strip{display:flex;flex-wrap:wrap;gap:.35rem;margin:0;padding:0;list-style:none;color:var(--text-muted)}
+#dm-restaurants .dm-rs-strip li{padding:.2rem .55rem;border:1px solid var(--dm-line);border-radius:999px}
+#dm-restaurants .dm-rs-strip .dm-rs-done{color:var(--text)}
+#dm-restaurants .dm-rs-strip .dm-rs-now{border-color:var(--accent);color:var(--text);box-shadow:0 0 0 3px var(--accent-glow)}
+#dm-restaurants .dm-rs-result .dm-row{flex-wrap:nowrap;align-items:baseline}

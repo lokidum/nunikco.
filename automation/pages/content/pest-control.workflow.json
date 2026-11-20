@@ -438,7 +438,7 @@
       "id": "confirmation",
       "channel": "SMS",
       "when": "Immediately after the customer replies 1, 2 or 3",
-      "text": "Booked: {service} at {suburb} on {chosen}. We will send the treatment notice before the visit. Reply CHANGE to move it. Reply STOP to opt out."
+      "text": "Booked: {service} at {suburb} on {chosen}. Reply CHANGE to move it. Reply STOP to opt out."
     },
     {
       "id": "another_week",

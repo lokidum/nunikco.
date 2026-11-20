@@ -26,7 +26,7 @@
     },
     {
       "q": "Can clients pick their stylist, and do durations differ by stylist?",
-      "a": "Offering a choice of stylist is common, and so is a junior taking longer than a director for the same cut. Ask whether the software lets you set a duration per stylist for each service, or only one duration for the whole salon. If it is one duration, decide which stylist it is right for."
+      "a": "If your stylists take different times for the same service, ask whether the software lets you set a duration per stylist for each service, or only one duration for the whole salon. If it is one duration, decide which stylist it is right for."
     },
     {
       "q": "Can I text clients about rebooking?",

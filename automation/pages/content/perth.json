@@ -4,7 +4,7 @@
   "eyebrow": "Small business website design Perth",
   "h1": "Small business website design for Perth",
   "h1_em": "That gets the details before you quote.",
-  "intro": "Yes, a Canberra studio can build small business website design for Perth, because the work runs on a written brief and booked calls. Nunik Co. has no Perth office. The harder problem is quote requests that arrive without size, site or date. Below: the clock, the gate and the facts.",
+  "intro": "Yes. Small business website design for Perth works from Canberra, because the work runs on a written brief and booked calls. Nunik Co. has no Perth office. The harder problem is quote requests that arrive without size, site or date. Below: the clock, the gate and the facts.",
   "cta_label": "Bring one recent quote request",
   "service_name": "Website design and quote-form automation for Perth businesses",
   "service_type": "Remote website design and quote-request automation for small businesses in Perth",
@@ -18,7 +18,7 @@
   "faq": [
     {
       "q": "Do you have an office in Perth?",
-      "a": "No. Nunik Co. is based in Canberra and works with businesses across Australia remotely. Work runs on a short written brief at /contact/ and calls booked ahead at /book/, with the time zone shown before you confirm. Nothing in the process needs anyone to be in the same room."
+      "a": "No. Nunik Co. is based in Canberra and works with businesses across Australia remotely. Work runs on a short written brief at /contact/ and calls booked ahead at /book/. Nothing in the process needs anyone to be in the same room."
     },
     {
       "q": "How big is the time difference between Perth and Canberra?",
@@ -26,11 +26,11 @@
     },
     {
       "q": "Can you build a form that refuses incomplete quote requests?",
-      "a": "Yes, that is what the example on this page shows. The form can hold a request until the details you need to price a job are in, tell the buyer exactly what is missing, and keep what they typed. Which details are required is your decision. We check what your quoting software accepts before we quote."
+      "a": "Yes, that is what the example on this page shows. The form can hold a request until the details you need to price a job are in, tell the buyer exactly what is missing, and keep what they typed. Which details are required is your decision. Ask any provider what your quoting software accepts before they quote."
     },
     {
       "q": "Is a Canberra studio priced differently for a Perth business?",
-      "a": "No. Website prices are published and do not change with your postcode, so you can read the price list before you send a quote request or book a call. What does vary is the automation, which depends on how your quoting software accepts requests. That part is quoted after a short brief."
+      "a": "No. Website prices are published and do not change with your postcode, so you can read the price list before you send a quote request or book a call. Automation is different, because it depends on how your quoting software accepts requests, so ask any provider what it needs to connect to yours."
     },
     {
       "q": "Where can I get free advice as a Western Australian small business?",
@@ -43,8 +43,9 @@
     "[Sydney businesses with a spread-out service area](/locations/sydney/) face a quote-routing problem, where Perth's is distance and the clock.",
     "[Cleaners working out what to ask so they can quote without a site visit](/industries/trades/cleaning/) use the same idea of required details before a price.",
     "[Removalists collecting a move brief before quoting](/industries/automotive/removalists/) show a longer list of details for a different job.",
-    "[How fast you should reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) covers what happens after the request passes the gate."
+    "[How fast you should reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) covers what happens after the request passes the gate.",
+    "For field work that weather keeps moving, see the rescheduling example on the [Brisbane page](/locations/brisbane/)."
   ],
   "build_heading": "Small business website design for Perth: what we build around the quote request",
-  "build_note": "We build a website with a quote form that works as the gate above, then an [automation](/services/automation/) that sends held requests their reminder and tells the buyer the pickup time. Whether it connects to your job or quoting software depends on what that software allows, so we check first."
+  "build_note": "We build a website with a quote form that works as the gate above, then an [automation](/services/automation/) that sends held requests their reminder and tells the buyer the pickup time. Whether it connects to your job or quoting software depends on what that software allows, so ask any provider what it needs first."
 }

@@ -11,7 +11,8 @@
 .dm-tag,.dm-step-when{color:var(--accent-light)}
 .dm-stage,.dm-cols,.dm-field,.dm-card,.dm-steps{display:grid;gap:1.25rem;min-width:0}
 @media (min-width:900px){.dm-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
-.dm-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;padding-top:1.25rem;border-top:1px solid var(--divider)}
+.dm-tag{order:-2}
+.dm-actions{order:-1;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--divider)}
 .dm-note,.dm-hint,.dm-step-text,.dm-choice-hint{font-size:.85rem;color:var(--text-muted)}
 .dm-btn,.dm-choice{min-height:44px;padding:.5rem 1.2rem;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:box-shadow .15s,border-color .15s,background-color .15s}
 .dm-run{letter-spacing:.02em}

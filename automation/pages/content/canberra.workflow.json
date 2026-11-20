@@ -87,7 +87,7 @@
           }
         ],
         "note": "Google decides what it shows and may rewrite either line. This is what the page offers.",
-        "decision": "A search result is read in a second, before anyone has seen your site. The title says the service and the place first, then the one fact a buyer checks before clicking, the starting price. The description says what you get and names the two things people worry about, GST and being locked in.",
+        "decision": "A search result is judged before anyone has seen your site. The title says the service and the place first, then the one fact a buyer checks before clicking, the starting price. The description says what you get and names the two things people worry about, GST and being locked in.",
         "check": "Search your own business name and town. Read your title and description as a stranger would: can they tell what you sell, where, and roughly what it costs?"
       },
       {
@@ -167,7 +167,7 @@
           }
         ],
         "note": "The page also says: every quote is a fixed price in writing.",
-        "decision": "Price is usually the first thing a buyer wants and the last thing a small business shows. Printing it lets a buyer rule themselves in or out before they spend a call, and the ownership and lock-in lines answer the next two questions. The list is plain rows, not a package maze.",
+        "decision": "Printing the price lets a buyer rule themselves in or out before they spend a call, and the ownership and lock-in lines answer the next two questions. The list is plain rows, not a package maze.",
         "check": "Write down the three questions customers ask first on the phone. Is each answered on your site? Search your pages for a dollar sign."
       },
       {
@@ -187,7 +187,7 @@
           },
           {
             "label": "Card 1",
-            "text": "Adelaide Confident Driving Academy. A new name, a new domain and a thirteen page site built around a four-step WhatsApp booking. It showed in Google searches more than 7,400 times in the 28 days to 19 November 2026 (Search Console)."
+            "text": "Adelaide Confident Driving Academy. A new name, a new domain and a thirteen page site built around a four-step WhatsApp booking. It had more than 150 clicks and 7,400 impressions from Google Search in the 28 days to 19 November 2026 (Search Console)."
           },
           {
             "label": "Card 2",

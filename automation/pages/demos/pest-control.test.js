@@ -148,7 +148,7 @@ test('the static example shows the sample run exactly', () => {
   const must = [
     'Example Pest Control', 'Priya', 'Exampleton', 'Tue 16 Mar 2027', 'Thu 16 Sep 2027', 'Thu 2 Sep 2027', 'Thu 9 Sep 2027',
     'Fri 17 Sep, afternoon', 'Fri 17 Mar 2028', 'Thu 30 Sep 2027', 'Thu 23 Sep, morning', 'Fri 24 Sep, afternoon', 'Mon 27 Sep, morning',
-    'Check your state regulator for record rules', 'booked', 'rescheduled', 'lapsed', 'opted_out',
+    'Check your state regulator for record rules', 'booked', 'rescheduled', 'lapsed', 'opted out',
     ...r.messages.filter((m) => m.side !== 'system').map((m) => m.text),
     L.treatmentNotice(r.chosen),
     L.TEMPLATES.stop_confirmation,
@@ -267,6 +267,23 @@ test('a due date already in the past: where the loop would be today', () => {
   assert.equal(L.stateOn(s, '2027-09-30'), 'lapsed');
   assert.equal(L.stateOn(L.schedule('2020-01-01', '6 weeks'), '2026-11-21'), 'lapsed');
   assert.equal(L.run({ ...D, last: '2020-01-01', interval: '6 weeks' }).sched.due, '2020-02-12'); // still worked through
+});
+
+test('the booking confirmation makes no promise about a notice before the visit', () => {
+  // The only treatment notice in the loop is the post-treatment one, after the visit (step 7).
+  const r = L.run(D);
+  assert.equal(r.messages[2].text, 'Booked: ant treatment at Exampleton on Fri 17 Sep, afternoon. Reply CHANGE to move it. Reply STOP to opt out.');
+  assert.equal(spec.messages.find((m) => m.id === 'confirmation').text, L.TEMPLATES.confirmation);
+  for (const t of Object.values(L.TEMPLATES)) assert.ok(!/notice/i.test(t), t);
+  assert.ok(!/notice before the visit/.test(textOf(staticHtml)));
+});
+
+test('state ids are shown to visitors without underscores', () => {
+  assert.equal(L.stateLabel('opted_out'), 'opted out');
+  for (const id of spec.states) assert.ok(!L.stateLabel(id).includes('_'), id);
+  assert.equal(L.stateLabel(L.run({ ...D, reply: 'Replies STOP' }).state), 'opted out');
+  assert.equal(L.stateLabel('booked'), 'booked');
+  assert.ok(!/opted_out/.test(textOf(staticHtml)), 'static example shows a raw state id');
 });
 
 test('no output contains an em or en dash', () => {

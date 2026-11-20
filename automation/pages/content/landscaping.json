@@ -20,11 +20,11 @@
   "faq": [
     {
       "q": "How do I tell a serious landscaping enquiry from someone just browsing?",
-      "a": "Look at budget and timing first, because someone with no date and a budget far below the job is rarely ready. Then check the project itself. Treat \"not sure\" as a gap to fill, not a no. A short list of questions sent back tells you quickly whether they are ready, and costs you a message, not a drive."
+      "a": "Look at budget and timing first, because someone with no date and a budget far below the job may not be ready yet. Then check the project itself. Treat \"not sure\" as a gap to fill, not a no. A short list of questions sent back tells you quickly whether they are ready, and costs you a message, not a drive."
     },
     {
       "q": "Should I quote a landscaping job from photos?",
-      "a": "For simple work on flat, open ground, a first range from photos is reasonable if you say it is a range and what it assumes. Walls, decks, steep ground and tight access are different, because the photos hide what costs money. Many owners look at those on site and use photos only to confirm budget and timing before the drive."
+      "a": "For simple work on flat, open ground, a first range from photos is reasonable if you say it is a range and what it assumes. Walls, decks, steep ground and tight access are different, because the photos hide what costs money. Look at those on site, and use photos to confirm budget and timing before the drive."
     },
     {
       "q": "Do I need a licence for retaining walls or structural landscaping?",
@@ -46,5 +46,6 @@
     "[Electricians separating urgent faults from planned jobs](/industries/trades/electrical/) route different job types differently, much like your site-visit and photo-quote lanes.",
     "Read [why trades lose clients before the first call](/research/trades-lose-clients-before-first-call/) for the reply-speed side of the same problem.",
     "Our [website design service](/services/web/) and [automation service](/services/automation/) cover the form and the reply."
-  ]
+  ],
+  "cta_target": "demo"
 }

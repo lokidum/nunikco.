@@ -4,7 +4,7 @@
     <li><strong>Capture.</strong> Save the raw form first, with an id, before anything changes it. If the CRM is down, the raw copy still exists. In n8n an error workflow can alert a named person when a run fails.</li>
     <li><strong>Clean.</strong> Trim and lower-case the email, strip spaces from the phone number, and mark what is missing or invalid. Never guess a missing field.</li>
     <li><strong>Match.</strong> Look for an existing customer by email, then by phone. Do not match on names, because people write them differently. GoHighLevel has a setting that decides whether a new form submission updates an existing contact or creates another one, and n8n has a node that drops items it has already processed.</li>
-    <li><strong>Exception check.</strong> No way to reply, or no request, means a person looks at it. It never goes into the CRM as a contact on a guess.</li>
+    <li><strong>Exception check.</strong> No name, no request, or no valid way to reply means a person looks at it. It never goes into the CRM as a contact on a guess.</li>
     <li><strong>Approval.</strong> Merges and exceptions wait for a person. An n8n workflow can pause at a Wait node until a webhook call tells it to continue. If nobody approves, the item stays waiting. It does not proceed by default.</li>
     <li><strong>Handover.</strong> A new enquiry becomes a contact and a deal. A duplicate becomes a note on the existing contact and deal, plus a task. An exception becomes a task. A text goes out only when consent was ticked and a mobile number was given.</li>
   </ol>

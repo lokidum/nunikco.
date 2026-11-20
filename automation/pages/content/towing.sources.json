@@ -1,30 +1,30 @@
 [
   {
-    "sentence": "Queensland: the form must include the full destination address and the fees the operator will charge.",
+    "sentence": "Queensland, after a crash in a regulated area: the form must include the full destination address and the fees the operator will charge.",
     "where": "body",
     "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
     "supports": "Queensland Government, Crash towing: the towing authority form must include the full destination address and the fees the operator will charge."
   },
   {
-    "sentence": "Queensland says it must be signed before the vehicle is towed.",
+    "sentence": "After a crash in one of Queensland's regulated towing areas, Queensland says the form must be signed before the vehicle is towed.",
     "where": "body",
     "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
     "supports": "\"You must sign the towing authority form before your vehicle is towed.\""
   },
   {
-    "sentence": "Queensland: do not sign a blank or incomplete towing authority form.",
+    "sentence": "Queensland, after a crash in a regulated area: do not sign a blank or incomplete towing authority form.",
     "where": "body",
     "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
     "supports": "\"Don't sign a blank or incomplete towing authority form and carefully read the form before you sign.\""
   },
   {
-    "sentence": "In Queensland the vehicle owner chooses who tows and where it goes.",
+    "sentence": "After a crash in one of Queensland's regulated towing areas, the vehicle owner chooses who tows and where it goes.",
     "where": "faq",
     "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
     "supports": "\"You have the right to decide who will tow your vehicle.\" and \"It's your choice where your vehicle is towed to.\""
   },
   {
-    "sentence": "Queensland: the maximum for a standard tow is regulated by Transport and Main Roads and includes 60 minutes at the scene and 72 hours of yard storage.",
+    "sentence": "Queensland, after a crash in a regulated area: the maximum for a standard tow is regulated by Transport and Main Roads and includes 60 minutes at the scene and 72 hours of yard storage.",
     "where": "body",
     "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
     "supports": "The maximum a tow truck operator can charge for a standard tow is regulated by Transport and Main Roads; a standard tow includes 60 minutes of working time at the scene and 72 hours storage in the holding yard."
@@ -54,25 +54,25 @@
     "supports": "The page lists the right to refuse to accept a tow for any reason, for example if the tow truck is not suitable."
   },
   {
-    "sentence": "Victoria: you are not obliged to have your vehicle towed just because a tow truck arrives.",
+    "sentence": "Victoria says that after an accident you are not obliged to have your vehicle towed just because a tow truck arrives.",
     "where": "body",
     "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/getting-your-car-towed-after-an-accident",
     "supports": "Consumer Affairs Victoria: \"You are not obliged to have your vehicle towed just because a tow truck arrives at the scene.\""
   },
   {
-    "sentence": "Victoria: you can ask the operator to tow directly to your preferred repairer.",
+    "sentence": "Victoria, after an accident: you can ask the operator to tow directly to your preferred repairer.",
     "where": "body",
     "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/getting-your-car-towed-after-an-accident",
     "supports": "\"If you have a preferred repairer, you can ask the towing operator to tow your car directly to that repairer.\""
   },
   {
-    "sentence": "Victoria warns that some towing contracts may tie you to a specific smash repairer.",
+    "sentence": "Victoria also warns, after an accident, that some towing contracts may tie you to a specific smash repairer.",
     "where": "body",
     "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/getting-your-car-towed-after-an-accident",
     "supports": "Read any towing contract carefully; some terms may tie you to a specific smash repairer."
   },
   {
-    "sentence": "Victoria: ask for delivery to your home before you sign.",
+    "sentence": "Victoria says that if you want it taken home after an accident, ask before signing.",
     "where": "faq",
     "url": "https://www.consumer.vic.gov.au/consumers-and-businesses/cars/maintenance-and-repairs/getting-your-car-towed-after-an-accident",
     "supports": "\"If you want your car to be towed to your home, ask the driver to do this before you sign the contract.\""
@@ -88,5 +88,11 @@
     "where": "faq",
     "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
     "supports": "The page says to consider contacting your insurance company, and that your insurer may be able to arrange for your vehicle to be towed."
+  },
+  {
+    "sentence": "After a crash in one of Queensland's regulated towing areas: the page opens with 'In some areas of Queensland, we regulate towing after a crash' and refers to the 'regulated area where the above rules apply'.",
+    "where": "body",
+    "url": "https://www.qld.gov.au/transport/vehicle-safety/accidents-and-breakdowns/accident-towing",
+    "supports": "\"In some areas of Queensland, we regulate towing after a crash.\" and \"Find out if you're in a regulated area where the above rules apply.\""
   }
 ]

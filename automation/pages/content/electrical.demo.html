@@ -1,0 +1,121 @@
+<div class="dm-root" id="dm-electrical" data-demo="electrical">
+  <p class="dm-tag">Example</p>
+  <div class="dm-stage">
+    <p class="dm-el-danger">If anyone is in danger, call 000.</p>
+    <div class="dm-cols">
+      <div class="dm-el-col">
+        <h3>A fault arrives on Thursday at 7:30 pm</h3>
+        <p class="dm-el-lede">A customer of Example Electrical has no power and fills in the website intake after the office has closed. The business, its hours and the customer are made up.</p>
+        <ol class="dm-steps">
+          <li class="dm-step dm-step-done"><p class="dm-step-when">What do you need?</p><p class="dm-step-title">No power or a safety fault</p><p class="dm-step-text">One of three plain buttons, no typing.</p></li>
+          <li class="dm-step dm-step-done"><p class="dm-step-when">Is anyone in danger, or is there fire or smoke?</p><p class="dm-step-title">No</p><p class="dm-step-text">A Yes stops the form with the safety message and creates no job.</p></li>
+          <li class="dm-step dm-step-done"><p class="dm-step-when">Who else has no power?</p><p class="dm-step-title">Only this property</p><p class="dm-step-text">If the neighbours or the street were out too, the customer would be sent to the distributor and no job created.</p></li>
+          <li class="dm-step dm-step-now"><p class="dm-step-when">Thu 7:30 pm</p><p class="dm-step-title">The clock: after hours</p><p class="dm-step-text">In service hours: No (Thursday after 5:00 pm). Example setting, an on-call electrician is available after hours: No. So the office rings at the next opening.</p></li>
+        </ol>
+        <div class="dm-el-week" role="group" aria-labelledby="dm-electrical-wk">
+          <p class="dm-label" id="dm-electrical-wk">Example service hours, and when the request arrived</p>
+          <div class="dm-el-days">
+            <div class="dm-el-day"><span class="dm-el-dn">Mon</span> <span class="dm-el-bar"><span class="dm-el-open dm-el-wd"></span></span> <span class="dm-el-hrs">7:00 am to 5:00 pm</span></div>
+            <div class="dm-el-day"><span class="dm-el-dn">Tue</span> <span class="dm-el-bar"><span class="dm-el-open dm-el-wd"></span></span> <span class="dm-el-hrs">7:00 am to 5:00 pm</span></div>
+            <div class="dm-el-day"><span class="dm-el-dn">Wed</span> <span class="dm-el-bar"><span class="dm-el-open dm-el-wd"></span></span> <span class="dm-el-hrs">7:00 am to 5:00 pm</span></div>
+            <div class="dm-el-day dm-el-sel"><span class="dm-el-dn">Thu</span> <span class="dm-el-bar"><span class="dm-el-open dm-el-wd"></span><span class="dm-el-pin dm-el-t9"></span></span> <span class="dm-el-hrs">7:00 am to 5:00 pm</span></div>
+            <div class="dm-el-day"><span class="dm-el-dn">Fri</span> <span class="dm-el-bar"><span class="dm-el-open dm-el-wd"></span><span class="dm-el-nx dm-el-t1"></span></span> <span class="dm-el-hrs">7:00 am to 5:00 pm</span></div>
+            <div class="dm-el-day"><span class="dm-el-dn">Sat</span> <span class="dm-el-bar"><span class="dm-el-open dm-el-sa"></span></span> <span class="dm-el-hrs">8:00 am to 12:00 pm</span></div>
+            <div class="dm-el-day"><span class="dm-el-dn">Sun</span> <span class="dm-el-bar"></span> <span class="dm-el-hrs">Closed</span></div>
+          </div>
+          <p class="dm-el-key"><span class="dm-el-kp">Arrived Thu 7:30 pm, after hours</span> <span class="dm-el-kn">Next opening Fri 7:00 am</span></p>
+        </div>
+      </div>
+      <div class="dm-el-col">
+        <figure class="dm-el-board">
+          <figcaption class="dm-label">The router: three doors, five routes</figcaption>
+          <div class="dm-el-grid">
+            <p class="dm-el-door dm-el-on">No power or a safety fault</p>
+            <p class="dm-el-door">Switchboard or EV charger work</p>
+            <p class="dm-el-door">Planned work</p>
+            <svg class="dm-el-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path data-w="a1" d="M0 30C50 30 50 10 100 10"/>
+              <path data-w="a2" d="M0 30H100"/>
+              <path data-w="a3" d="M0 30C50 30 50 50 100 50"/>
+              <path data-w="b5" d="M0 70C50 70 50 90 100 90"/>
+              <path data-w="c4" d="M0 90C50 90 50 70 100 70"/>
+              <path data-w="c5" d="M0 90H100"/>
+              <path data-w="a4" class="dm-el-on" d="M0 30C50 30 50 70 100 70"/>
+            </svg>
+            <p class="dm-el-term">Safety stop</p>
+            <p class="dm-el-term">Distributor</p>
+            <p class="dm-el-term">Call now</p>
+            <p class="dm-el-term dm-el-on">Callback</p>
+            <p class="dm-el-term">Quote visit</p>
+          </div>
+        </figure>
+        <div class="dm-card dm-el-route">
+          <p class="dm-label">Route</p>
+          <p class="dm-el-big">Callback</p>
+          <p class="dm-el-contact">Office rings at Fri 7:00 am</p>
+          <p class="dm-note">In service hours: No (Thursday after 5:00 pm). Received Thu 7:30 pm.</p>
+          <p class="dm-el-state"><span class="dm-pill dm-pill-ok">Job card created</span></p>
+        </div>
+        <div class="dm-phone" role="group" aria-label="Customer's phone (example)">
+          <p class="dm-phone-bar">Example Electrical</p>
+          <div class="dm-phone-screen">
+            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, Thu 7:30 pm (would be sent)</p><p class="dm-msg-text">Example Electrical: we have your request. We are closed now. The office will ring you at Fri 7:00 am. If anyone is in danger, call 000.</p></div>
+          </div>
+        </div>
+        <div class="dm-card">
+          <h4 class="dm-card-title">Job card the office sees</h4>
+          <dl class="dm-dl">
+            <div class="dm-row"><dt>Branch</dt><dd>No power or a safety fault</dd></div>
+            <div class="dm-row"><dt>Is anyone in danger, or is there fire or smoke?</dt><dd>No</dd></div>
+            <div class="dm-row"><dt>Who else has no power?</dt><dd>Only this property</dd></div>
+            <div class="dm-row"><dt>Route</dt><dd>Callback</dd></div>
+            <div class="dm-row"><dt>Received</dt><dd>Thu 7:30 pm</dd></div>
+            <div class="dm-row"><dt>Contact line</dt><dd>Office rings at Fri 7:00 am</dd></div>
+            <div class="dm-row"><dt>Note</dt><dd>Customer was told to call the distributor if neighbours also have no power</dd></div>
+          </dl>
+        </div>
+        <div class="dm-card">
+          <h4 class="dm-card-title">If the customer does not answer</h4>
+          <p>On Friday the office rings twice with no answer. The job stays on the office's waiting list, marked <span class="dm-pill dm-pill-wait">Waiting</span>, and the customer gets this text:</p>
+          <div class="dm-thread">
+            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, after two tries (would be sent)</p><p class="dm-msg-text">Example Electrical: we tried to ring you about your request and missed you. Reply with a good time, or ring [example number].</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dm-card">
+      <h4 class="dm-card-title">The same form with other answers, and what the customer sees</h4>
+      <table class="dm-el-tbl">
+        <thead><tr><th scope="col">Answers</th><th scope="col">Arrives</th><th scope="col">Route and contact line</th><th scope="col">What the customer sees</th></tr></thead>
+        <tbody>
+          <tr><td data-dm-l="Answers">No power, nobody in danger, only this property</td><td data-dm-l="Arrives">Thu 10:00 am</td><td data-dm-l="Route"><strong>Call now</strong></td><td data-dm-l="Customer sees"><div class="dm-msg dm-msg-in"><p class="dm-msg-meta">On screen</p><p class="dm-msg-text">Call the office now on [example number]. Your answers are on the job card. If neighbours also have no power, call your electricity distributor instead.</p></div></td></tr>
+          <tr><td data-dm-l="Answers">The same fault, with the example on-call setting Yes</td><td data-dm-l="Arrives">Thu 7:30 pm</td><td data-dm-l="Route"><strong>Callback.</strong> On-call electrician rings within 30 minutes</td><td data-dm-l="Customer sees"><div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS</p><p class="dm-msg-text">Example Electrical: we have your fault request. The on-call electrician will ring you within 30 minutes. If anyone is in danger, call 000.</p></div></td></tr>
+          <tr><td data-dm-l="Answers">No power, nobody in danger, not sure who else is out</td><td data-dm-l="Arrives">Fri 5:00 pm</td><td data-dm-l="Route"><strong>Callback.</strong> Office rings at Sat 8:00 am</td><td data-dm-l="Customer sees">The text on the phone above, with Sat 8:00 am.</td></tr>
+          <tr><td data-dm-l="Answers">Someone in danger, or fire or smoke</td><td data-dm-l="Arrives">Any time</td><td data-dm-l="Route"><strong>Safety stop.</strong> No job created</td><td data-dm-l="Customer sees"><div class="dm-msg dm-msg-in"><p class="dm-msg-meta">On screen</p><p class="dm-msg-text">If lives are in danger, call 000. For fallen powerlines, call your electricity distributor. We have not created a job.</p></div></td></tr>
+          <tr><td data-dm-l="Answers">Neighbours or the street also out</td><td data-dm-l="Arrives">Any time</td><td data-dm-l="Route"><strong>Distributor.</strong> No job created</td><td data-dm-l="Customer sees"><div class="dm-msg dm-msg-in"><p class="dm-msg-meta">On screen</p><p class="dm-msg-text">A street or area outage is fixed by your electricity distributor, not by an electrician. Call your distributor to report it. We have not created a job. If only your own property loses power later, come back and tell us.</p></div></td></tr>
+          <tr><td data-dm-l="Answers">EV charger install, no photo yet</td><td data-dm-l="Arrives">Thu 10:00 am</td><td data-dm-l="Route"><strong>Quote visit.</strong> Office confirms a visit time today</td><td data-dm-l="Customer sees"><div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS</p><p class="dm-msg-text">Example Electrical: thanks for your EV charger install request. The office will confirm a time for a quote visit today.</p></div><div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, with it: no photo yet</p><p class="dm-msg-text">Please reply with a photo of your switchboard so we can plan the visit.</p></div><div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, with it: EV charger</p><p class="dm-msg-text">Please reply with the make and model of the charger, if you have one, and where you want it mounted.</p></div></td></tr>
+          <tr><td data-dm-l="Answers">EV charger install, no photo yet</td><td data-dm-l="Arrives">Sat 12:00 pm</td><td data-dm-l="Route"><strong>Quote visit.</strong> Office confirms a visit time at Mon 7:00 am</td><td data-dm-l="Customer sees"><div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, then the same two questions</p><p class="dm-msg-text">Example Electrical: thanks for your EV charger install request. We are closed now. The office will confirm a time for a quote visit at Mon 7:00 am.</p></div></td></tr>
+          <tr><td data-dm-l="Answers">Switchboard upgrade or repair, photo ready (job card: Photo attached)</td><td data-dm-l="Arrives">Wed 6:30 am</td><td data-dm-l="Route"><strong>Quote visit.</strong> Office confirms a visit time at Wed 7:00 am</td><td data-dm-l="Customer sees">The closed-now quote text, with Wed 7:00 am, and no photo request.</td></tr>
+          <tr><td data-dm-l="Answers">Extra lights or power points, needed this week</td><td data-dm-l="Arrives">Thu 10:00 am</td><td data-dm-l="Route"><strong>Callback.</strong> Office rings today</td><td data-dm-l="Customer sees"><div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS</p><p class="dm-msg-text">Example Electrical: thanks for your extra lights or power points request. The office will ring you today to see when we can fit it in.</p></div></td></tr>
+          <tr><td data-dm-l="Answers">Renovation or rewire, needed this week</td><td data-dm-l="Arrives">Sat 7:59 am</td><td data-dm-l="Route"><strong>Callback.</strong> Office rings at Sat 8:00 am</td><td data-dm-l="Customer sees">The text on the phone above, with Sat 8:00 am.</td></tr>
+        </tbody>
+      </table>
+      <p class="dm-note">Planned work needed within 2 weeks or flexible is a quote visit. Switchboard and EV charger work is always a quote visit. The on-call setting only changes a fault after hours, and an after-hours fault never rings the office.</p>
+    </div>
+    <div class="dm-card">
+      <h4 class="dm-card-title">When the form cannot route</h4>
+      <ul class="dm-el-list">
+        <li><strong>A question is left blank.</strong> The page shows "Answer every question to see the route" and no route.</li>
+        <li><strong>The request cannot be read.</strong> It goes to the office as a message and no route is shown.</li>
+        <li><strong>The visitor never picks a door.</strong> The page shows the office number, [example number], and nothing is created.</li>
+        <li><strong>The visitor leaves halfway.</strong> Nothing is sent. Keeping a part-filled form is a setting to decide, and it needs the customer's agreement.</li>
+      </ul>
+    </div>
+    <p class="dm-note">Which certificate you give after the job depends on your state: see the paperwork table on this page. The office closes a job only after the certificate step.</p>
+    <p class="dm-note">Example values the business sets, not industry facts: service hours Monday to Friday 7:00 am to 5:00 pm, Saturday 8:00 am to 12:00 pm, Sunday closed (5:00 pm and 12:00 pm count as closed); whether anyone is on call; the 30 minute on-call callback; and every message. [example number] stands in for the office number.</p>
+  </div>
+  <div class="dm-actions">
+    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
+    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
+  </div>
+</div>
