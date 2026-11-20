@@ -1,0 +1,175 @@
+{
+  "pages": [
+    {
+      "slug": "industries",
+      "path": "industries",
+      "kind": "index",
+      "parent": null,
+      "label": "Industries",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "trades",
+      "path": "industries/trades",
+      "kind": "hub",
+      "parent": "industries",
+      "label": "Trades",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "cleaning",
+      "path": "industries/trades/cleaning",
+      "kind": "niche",
+      "parent": "trades",
+      "label": "Cleaning",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "electrical",
+      "path": "industries/trades/electrical",
+      "kind": "niche",
+      "parent": "trades",
+      "label": "Electrical",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "landscaping",
+      "path": "industries/trades/landscaping",
+      "kind": "niche",
+      "parent": "trades",
+      "label": "Landscaping",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "pest-control",
+      "path": "industries/trades/pest-control",
+      "kind": "niche",
+      "parent": "trades",
+      "label": "Pest Control",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "plumbing",
+      "path": "industries/trades/plumbing",
+      "kind": "niche",
+      "parent": "trades",
+      "label": "Plumbing",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "hospitality",
+      "path": "industries/hospitality",
+      "kind": "hub",
+      "parent": "industries",
+      "label": "Hospitality",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "hotels",
+      "path": "industries/hospitality/hotels",
+      "kind": "niche",
+      "parent": "hospitality",
+      "label": "Hotels",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "massage-parlours",
+      "path": "industries/hospitality/massage-parlours",
+      "kind": "niche",
+      "parent": "hospitality",
+      "label": "Massage and Wellness",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "restaurants",
+      "path": "industries/hospitality/restaurants",
+      "kind": "niche",
+      "parent": "hospitality",
+      "label": "Restaurants",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "salons",
+      "path": "industries/hospitality/salons",
+      "kind": "niche",
+      "parent": "hospitality",
+      "label": "Salons",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "travel-agencies",
+      "path": "industries/hospitality/travel-agencies",
+      "kind": "niche",
+      "parent": "hospitality",
+      "label": "Travel Agencies",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "automotive",
+      "path": "industries/automotive",
+      "kind": "hub",
+      "parent": "industries",
+      "label": "Automotive",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "auto-repair",
+      "path": "industries/automotive/auto-repair",
+      "kind": "niche",
+      "parent": "automotive",
+      "label": "Auto Repair",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "car-washing",
+      "path": "industries/automotive/car-washing",
+      "kind": "niche",
+      "parent": "automotive",
+      "label": "Car Washing and Detailing",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "removalists",
+      "path": "industries/automotive/removalists",
+      "kind": "niche",
+      "parent": "automotive",
+      "label": "Removalists",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "scratch-and-dent",
+      "path": "industries/automotive/scratch-and-dent",
+      "kind": "niche",
+      "parent": "automotive",
+      "label": "Mobile Scratch and Dent Repair",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    },
+    {
+      "slug": "towing",
+      "path": "industries/automotive/towing",
+      "kind": "niche",
+      "parent": "automotive",
+      "label": "Towing",
+      "mode": "legacy",
+      "lastmod": "2026-06-09"
+    }
+  ]
+}

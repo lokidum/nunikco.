@@ -1,0 +1,13 @@
+{
+  "title": "<title>Automation for Automotive Workshops | Nunik Co.</title>",
+  "description": "<meta name=\"description\" content=\"Booking automation, service-reminder CRM and customer portals for mechanics and auto repair shops across Australia.\"/>",
+  "canonical": "<link rel=\"canonical\" href=\"https://nunik.co/industries/automotive/\"/>",
+  "hreflang_au": "<link rel=\"alternate\" hreflang=\"en-au\" href=\"https://nunik.co/industries/automotive/\"/>",
+  "hreflang_x": "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://nunik.co/industries/automotive/\"/>",
+  "og_title": "<meta property=\"og:title\" content=\"Automation for Automotive Workshops | Nunik Co.\"/>",
+  "og_description": "<meta property=\"og:description\" content=\"Booking automation, service-reminder CRM and customer portals for mechanics and auto repair shops across Australia.\"/>",
+  "og_url": "<meta property=\"og:url\" content=\"https://nunik.co/industries/automotive/\"/>",
+  "twitter_title": "<meta name=\"twitter:title\" content=\"Automation for Automotive Workshops | Nunik Co.\"/>",
+  "twitter_description": "<meta name=\"twitter:description\" content=\"Booking automation, service-reminder CRM and customer portals for mechanics and auto repair shops across Australia.\"/>",
+  "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"@id\":\"https://nunik.co/industries/automotive/#service\",\"name\":\"Automotive\",\"serviceType\":\"Business automation for automotive\",\"provider\":{\"@type\":\"ProfessionalService\",\"name\":\"Nunik Co.\",\"url\":\"https://nunik.co/\",\"email\":\"hello@nunik.co\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Canberra\",\"addressRegion\":\"ACT\",\"addressCountry\":\"AU\"}},\"areaServed\":\"Australia\",\"description\":\"Booking automation, service-reminder CRM and customer portals for mechanics and auto repair shops across Australia.\",\"url\":\"https://nunik.co/industries/automotive/\"},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://nunik.co/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Industries\",\"item\":\"https://nunik.co/industries/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Automotive\",\"item\":\"https://nunik.co/industries/automotive/\"}]}]}</script>"
+}

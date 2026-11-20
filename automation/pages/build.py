@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Build the industry and city pages.
+
+Every page listed in pages.json is rendered from the site chrome (head, header, nav,
+footer and scripts, taken from services/index.html so it always matches the live site)
+plus that page's own content.
+
+Two modes per page:
+  legacy  the page's current <main> and head tags, stored verbatim in legacy/. Rendering
+          a legacy page must reproduce the published file byte for byte; that is the
+          proof the chrome is right.
+  v2      the rebuilt page, rendered from content/<slug>.json, .body.html and .demo.html.
+
+Usage:
+  python3 automation/pages/build.py                 build every page into the site
+  python3 automation/pages/build.py --check         validate only, write nothing
+  python3 automation/pages/build.py --only SLUG     one page (repeatable)
+  python3 automation/pages/build.py --out DIR       write under DIR instead of the site root
+  python3 automation/pages/build.py --extract       (re)capture legacy/ from the published pages
+"""
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+CHROME_SRC = ROOT / "services/index.html"
+SITE = "https://nunik.co"
+LEGACY = HERE / "legacy"
+CONTENT = HERE / "content"
+
+
+
+def _load(name, path):
+    """Import a sibling script by path (both generators are called build.py)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+research_build = _load("research_build", ROOT / "automation/research-queue/build.py")
+check_fragment = research_build.check_fragment  # unbalanced tags, em and en dashes
+sys.path.insert(0, str(HERE))
+
+# Each slot must match exactly once in the chrome source and in every legacy page.
+SLOTS = [
+    ("title", r"<title>.*?</title>"),
+    ("description", r'<meta name="description" content="[^"]*"/>'),
+    ("canonical", r'<link rel="canonical" href="[^"]*"/>'),
+    ("hreflang_au", r'<link rel="alternate" hreflang="en-au" href="[^"]*"/>'),
+    ("hreflang_x", r'<link rel="alternate" hreflang="x-default" href="[^"]*"/>'),
+    ("og_title", r'<meta property="og:title" content="[^"]*"/>'),
+    ("og_description", r'<meta property="og:description" content="[^"]*"/>'),
+    ("og_url", r'<meta property="og:url" content="[^"]*"/>'),
+    ("twitter_title", r'<meta name="twitter:title" content="[^"]*"/>'),
+    ("twitter_description", r'<meta name="twitter:description" content="[^"]*"/>'),
+    ("jsonld", r'<script type="application/ld\+json">.*?</script>'),
+    ("main", r"<main>.*?</main>"),
+]
+MAIN_JS = '<script defer src="/main.min.js"></script>'
+
+
+def ph(name):
+    return "{{" + name.upper() + "}}"
+
+
+def one(rx, text, what):
+    found = re.findall(rx, text, flags=re.S)
+    assert len(found) == 1, f"{what}: expected one match for {rx[:50]!r}, found {len(found)}"
+    return found[0]
+
+
+def load_template():
+    t = CHROME_SRC.read_text(encoding="utf-8")
+    for name, rx in SLOTS:
+        one(rx, t, "chrome source")
+        t = re.sub(rx, lambda _m, n=name: ph(n), t, count=1, flags=re.S)
+    assert t.count("</head>") == 1 and t.count(MAIN_JS) == 1
+    t = t.replace("</head>", ph("head_extra") + "</head>")
+    t = t.replace(MAIN_JS, MAIN_JS + ph("body_extra"))
+    return t
+
+
+def fill(template, slots, head_extra="", body_extra=""):
+    out = template
+    for name, _ in SLOTS:
+        out = out.replace(ph(name), slots[name])
+    out = out.replace(ph("head_extra"), head_extra).replace(ph("body_extra"), body_extra)
+    assert "{{" not in out.split("<main>")[0], "unfilled placeholder in head"
+    return out
+
+
+def registry():
+    return json.loads((HERE / "pages.json").read_text(encoding="utf-8"))["pages"]
+
+
+def out_path(page, base):
+    return base / page["path"] / "index.html"
+
+
+# ── legacy ──────────────────────────────────────────────────────────────
+
+def extract_legacy(page):
+    src = (ROOT / page["path"] / "index.html").read_text(encoding="utf-8")
+    slots = {name: one(rx, src, page["slug"]) for name, rx in SLOTS}
+    main = slots.pop("main")
+    LEGACY.mkdir(exist_ok=True)
+    (LEGACY / f"{page['slug']}.json").write_text(json.dumps(slots, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (LEGACY / f"{page['slug']}.main.html").write_text(main, encoding="utf-8")
+
+
+def render_legacy(template, page):
+    slots = json.loads((LEGACY / f"{page['slug']}.json").read_text(encoding="utf-8"))
+    slots["main"] = (LEGACY / f"{page['slug']}.main.html").read_text(encoding="utf-8")
+    return fill(template, slots), []
+
+
+# ── main ────────────────────────────────────────────────────────────────
+
+def main(argv):
+    check_only = "--check" in argv
+    only = [argv[i + 1] for i, a in enumerate(argv) if a == "--only" and i + 1 < len(argv)]
+    base = ROOT
+    if "--out" in argv:
+        base = (ROOT / argv[argv.index("--out") + 1]).resolve()
+    pages = registry()
+    if "--extract" in argv:
+        for p in pages:
+            if p.get("mode") == "legacy" and (not only or p["slug"] in only):
+                extract_legacy(p)
+        print("captured legacy content")
+        return 0
+
+    template = load_template()
+    problems, built = [], 0
+    queries = {}
+    for p in pages:
+        q = p.get("primary_query")
+        if q:
+            if q in queries:
+                problems.append(f"{p['slug']}: primary query {q!r} is already used by {queries[q]}")
+            queries[q] = p["slug"]
+    for p in pages:
+        if only and p["slug"] not in only:
+            continue
+        try:
+            if p.get("mode") == "legacy":
+                text, probs = render_legacy(template, p)
+            else:
+                from v2 import render_v2  # rebuilt pages
+                text, probs = render_v2(template, p, pages, fill)
+        except (AssertionError, FileNotFoundError, KeyError) as e:
+            problems.append(f"{p['slug']}: {e}")
+            continue
+        problems += probs
+        if not check_only and not probs:
+            dest = out_path(p, base)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(text, encoding="utf-8")
+            built += 1
+    print(f"built {built} of {len(pages) if not only else len(only)} pages" + (" (check only)" if check_only else ""))
+    for x in problems:
+        print("PROBLEM", x)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

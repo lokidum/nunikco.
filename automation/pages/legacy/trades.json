@@ -1,0 +1,13 @@
+{
+  "title": "<title>Tradie Websites and Booking Automation | Nunik Co.</title>",
+  "description": "<meta name=\"description\" content=\"Tradie websites with online booking and quote forms, plus CRM and lead follow-up for plumbers, electricians, pest control, cleaners and landscapers.\"/>",
+  "canonical": "<link rel=\"canonical\" href=\"https://nunik.co/industries/trades/\"/>",
+  "hreflang_au": "<link rel=\"alternate\" hreflang=\"en-au\" href=\"https://nunik.co/industries/trades/\"/>",
+  "hreflang_x": "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://nunik.co/industries/trades/\"/>",
+  "og_title": "<meta property=\"og:title\" content=\"Tradie Websites and Booking Automation | Nunik Co.\"/>",
+  "og_description": "<meta property=\"og:description\" content=\"Tradie websites with online booking and quote forms, plus CRM and lead follow-up for plumbers, electricians, pest control, cleaners and landscapers.\"/>",
+  "og_url": "<meta property=\"og:url\" content=\"https://nunik.co/industries/trades/\"/>",
+  "twitter_title": "<meta name=\"twitter:title\" content=\"Tradie Websites and Booking Automation | Nunik Co.\"/>",
+  "twitter_description": "<meta name=\"twitter:description\" content=\"Tradie websites with online booking and quote forms, plus CRM and lead follow-up for plumbers, electricians, pest control, cleaners and landscapers.\"/>",
+  "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"@id\":\"https://nunik.co/industries/trades/#service\",\"name\":\"Trades\",\"serviceType\":\"Business automation for trades\",\"provider\":{\"@type\":\"ProfessionalService\",\"name\":\"Nunik Co.\",\"url\":\"https://nunik.co/\",\"email\":\"hello@nunik.co\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Canberra\",\"addressRegion\":\"ACT\",\"addressCountry\":\"AU\"}},\"areaServed\":\"Australia\",\"description\":\"Tradie websites with online booking and quote forms, plus CRM and lead follow-up for plumbers, electricians, pest control, cleaners and landscapers.\",\"url\":\"https://nunik.co/industries/trades/\"},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://nunik.co/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Industries\",\"item\":\"https://nunik.co/industries/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Trades\",\"item\":\"https://nunik.co/industries/trades/\"}]}]}</script>"
+}
