@@ -178,6 +178,9 @@ def main(argv):
             from v2 import inject_demo
             source = (ROOT / p["path"] / "index.html").read_text(encoding="utf-8")
             text, probs = inject_demo(p, source, check_fragment)
+            if preview and not p["path"]:
+                # the home page uses relative asset paths; in a preview folder they must resolve from the site root
+                text = text.replace("<head>", '<head>\n    <base href="/"/>', 1)
             problems += probs
             if not check_only and not probs:
                 dest = out_path(p, base)
