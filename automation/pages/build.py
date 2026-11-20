@@ -44,6 +44,7 @@ def _load(name, path):
 
 research_build = _load("research_build", ROOT / "automation/research-queue/build.py")
 check_fragment = research_build.check_fragment  # unbalanced tags, em and en dashes
+toggle_links = _load("research_publish", ROOT / "automation/research-queue/publish.py").toggle_links
 sys.path.insert(0, str(HERE))
 
 # Each slot must match exactly once in the chrome source and in every legacy page.
@@ -152,7 +153,7 @@ def main(argv):
                 text, probs = render_legacy(template, p)
             else:
                 from v2 import render_v2  # rebuilt pages
-                text, probs = render_v2(template, p, pages, fill)
+                text, probs = render_v2(template, p, pages, fill, check_fragment, toggle_links)
         except (AssertionError, FileNotFoundError, KeyError) as e:
             problems.append(f"{p['slug']}: {e}")
             continue
