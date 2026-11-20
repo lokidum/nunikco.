@@ -33,3 +33,20 @@ Ordered by expected enquiries per hour of work. Top item ships next. Evidence co
 | d5 | 17-article research queue: one article every three days 17 Nov to 4 Jan via GitHub Actions (automation/research-queue/) | 2026-11-17 |
 | d2 | 12 meta descriptions over 160 characters and 4 titles over 60 (or under 25) rewritten within range; og: and twitter: tags kept in sync. | 2026-11-11 |
 | d3 | seo/ and the internal markdown docs excluded from the published site with `_config.yml`. | 2026-11-11 |
+
+## National rebuild, 2026-11-21 (branch `national-rebuild`)
+
+Item 17 (industry pages crawled but not indexed) is addressed on the branch: every industry page is rebuilt with its own search, sourced copy and worked example. Nothing is live until the owner says push.
+
+| # | What | Who | Status |
+| --- | --- | --- | --- |
+| n1 | Push the corrections commit (`6c54dda`) before 7:30am on 23 Nov: the Adelaide case study publishes that morning with a domain that does not exist and "150 clicks a month" | owner says, then push | waiting |
+| n2 | Preview the rebuild at http://localhost:8080/ and say push (all at once, or core and pilot pages first) | owner | waiting |
+| n3 | After the push: live `crawl_check.py`, confirm `/seo/`, `/automation/`, `/_preview/` return 404, resubmit the sitemap, request indexing about 10 URLs a day (core, hubs, niches, cities) | agent, in the owner's Search Console | after n2 |
+| n4 | Checks at 28, 56 and 90 days after the push against `seo/reports/2026-11-21-baseline.md`: indexed count, non-brand impressions and clicks by page, enquiries | agent | after n2 |
+| n5 | URL `/industries/hospitality/massage-parlours/`: "massage parlour" is often read as adult services in Australia. The page is about massage therapy. Decide whether to move it to `/massage-therapy/` with a redirect before requesting indexing | owner | open |
+| n6 | The enquiry form says "we may email you a link to finish", but `LEAD_WEBHOOK_URL` is empty, so no visitor is ever emailed. Switch the recovery workflows on or reword the line | owner | open |
+| n7 | The four older research reports still carry benchmarks with no stated method ("forty Australian hospitality venues" and others). Supply sources or approve softened wording | owner | open, not touched in the rebuild |
+| n8 | Small accent-coloured labels (the "Worked example" eyebrow and others site-wide) measure about 4.1 to 4.2 to 1 contrast, just under the 4.5 to 1 guideline. A brand colour decision | owner | note |
+| n9 | Titles are frozen until early January 2027 so Search Console has a stable window (third retitle since 11 Nov) | agent | rule |
+| n10 | Not checked by anyone: real Safari and Firefox, a real touch phone, screen reader audio. Headless Chrome only | owner or agent | open |

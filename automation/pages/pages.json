@@ -6,8 +6,8 @@
       "kind": "index",
       "parent": null,
       "label": "Industries",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "websites and automation by industry"
     },
     {
@@ -16,8 +16,8 @@
       "kind": "hub",
       "parent": "industries",
       "label": "Trades",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "tradie websites"
     },
     {
@@ -26,8 +26,8 @@
       "kind": "niche",
       "parent": "trades",
       "label": "Cleaning",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "cleaning business website design"
     },
     {
@@ -36,8 +36,8 @@
       "kind": "niche",
       "parent": "trades",
       "label": "Electrical",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "electrician website design"
     },
     {
@@ -46,8 +46,8 @@
       "kind": "niche",
       "parent": "trades",
       "label": "Landscaping",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "landscaping website design"
     },
     {
@@ -56,8 +56,8 @@
       "kind": "niche",
       "parent": "trades",
       "label": "Pest Control",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "pest control website design"
     },
     {
@@ -66,8 +66,8 @@
       "kind": "niche",
       "parent": "trades",
       "label": "Plumbing",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "plumber website design"
     },
     {
@@ -76,8 +76,8 @@
       "kind": "hub",
       "parent": "industries",
       "label": "Hospitality",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "hospitality website design"
     },
     {
@@ -86,8 +86,8 @@
       "kind": "niche",
       "parent": "hospitality",
       "label": "Hotels",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "hotel website design"
     },
     {
@@ -96,8 +96,8 @@
       "kind": "niche",
       "parent": "hospitality",
       "label": "Massage Therapy",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "massage therapy website design"
     },
     {
@@ -106,8 +106,8 @@
       "kind": "niche",
       "parent": "hospitality",
       "label": "Restaurants",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "restaurant website design"
     },
     {
@@ -116,8 +116,8 @@
       "kind": "niche",
       "parent": "hospitality",
       "label": "Salons",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "salon website design"
     },
     {
@@ -126,8 +126,8 @@
       "kind": "niche",
       "parent": "hospitality",
       "label": "Travel Agencies",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "travel agency website design"
     },
     {
@@ -136,8 +136,8 @@
       "kind": "hub",
       "parent": "industries",
       "label": "Automotive",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "automotive website design"
     },
     {
@@ -146,8 +146,8 @@
       "kind": "niche",
       "parent": "automotive",
       "label": "Mechanics",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "mechanic website design"
     },
     {
@@ -156,8 +156,8 @@
       "kind": "niche",
       "parent": "automotive",
       "label": "Car Detailing",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "car detailing website design"
     },
     {
@@ -166,8 +166,8 @@
       "kind": "niche",
       "parent": "automotive",
       "label": "Removalists",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "removalist website design"
     },
     {
@@ -176,8 +176,8 @@
       "kind": "niche",
       "parent": "automotive",
       "label": "Scratch and Dent Repair",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "scratch and dent repair website"
     },
     {
@@ -186,8 +186,8 @@
       "kind": "niche",
       "parent": "automotive",
       "label": "Towing",
-      "mode": "legacy",
-      "lastmod": "2026-06-09",
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "towing website design"
     },
     {
@@ -196,8 +196,8 @@
       "kind": "city",
       "parent": "locations",
       "label": "Adelaide",
-      "mode": "planned",
-      "lastmod": null,
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "website design adelaide"
     },
     {
@@ -206,8 +206,8 @@
       "kind": "city",
       "parent": "locations",
       "label": "Sydney",
-      "mode": "planned",
-      "lastmod": null,
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "small business website design sydney"
     },
     {
@@ -216,8 +216,8 @@
       "kind": "city",
       "parent": "locations",
       "label": "Melbourne",
-      "mode": "planned",
-      "lastmod": null,
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "small business website design melbourne"
     },
     {
@@ -226,8 +226,8 @@
       "kind": "city",
       "parent": "locations",
       "label": "Brisbane",
-      "mode": "planned",
-      "lastmod": null,
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "small business website design brisbane"
     },
     {
@@ -236,8 +236,8 @@
       "kind": "city",
       "parent": "locations",
       "label": "Perth",
-      "mode": "planned",
-      "lastmod": null,
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "small business website design perth"
     },
     {
@@ -246,8 +246,8 @@
       "kind": "services",
       "parent": null,
       "label": "Services",
-      "mode": "planned",
-      "lastmod": null,
+      "mode": "v2",
+      "lastmod": "2026-11-21",
       "primary_query": "web design branding and automation services"
     },
     {
@@ -256,10 +256,10 @@
       "kind": "service",
       "parent": "services",
       "label": "Web",
-      "mode": "planned",
+      "mode": "v2",
       "nav_active": "/services/web/",
       "primary_query": "small business website design",
-      "lastmod": null
+      "lastmod": "2026-11-21"
     },
     {
       "slug": "automation",
@@ -267,10 +267,10 @@
       "kind": "service",
       "parent": "services",
       "label": "Automation",
-      "mode": "planned",
+      "mode": "v2",
       "nav_active": "/services/automation/",
       "primary_query": "workflow automation for small business",
-      "lastmod": null
+      "lastmod": "2026-11-21"
     },
     {
       "slug": "brand",
@@ -278,10 +278,10 @@
       "kind": "service",
       "parent": "services",
       "label": "Brand",
-      "mode": "planned",
+      "mode": "v2",
       "nav_active": "/services/brand/",
       "primary_query": "brand identity design for small business",
-      "lastmod": null
+      "lastmod": "2026-11-21"
     },
     {
       "slug": "locations",
@@ -289,9 +289,9 @@
       "kind": "locations",
       "parent": null,
       "label": "Locations",
-      "mode": "planned",
+      "mode": "v2",
       "primary_query": "web design across australia",
-      "lastmod": null
+      "lastmod": "2026-11-21"
     },
     {
       "slug": "canberra",
@@ -301,7 +301,7 @@
       "label": "Canberra",
       "mode": "hand",
       "card_blurb": "Home base. Web design, local SEO and lead follow-up for ACT businesses, with in-person meetings when they help.",
-      "lastmod": null,
+      "lastmod": "2026-11-21",
       "demo": true,
       "demo_frosted": false
     },
@@ -313,7 +313,7 @@
       "label": "Home",
       "mode": "hand",
       "demo": true,
-      "lastmod": null,
+      "lastmod": "2026-11-21",
       "demo_frosted": false
     }
   ]

@@ -1,46 +1,51 @@
 # Nunik Co.
 
-> AI agency based in Australia, working with growth-focused businesses anywhere. We build custom automations, brand identity systems and high-performance websites for trades, hospitality, automotive, real estate, and food and beverage.
+> Web design, brand identity and automation studio based in Canberra, working with small businesses across Australia. Every industry and city page carries a worked example of the workflow it describes, and website prices are published.
 
-Nunik Co. is a South Asian heritage digital collective based in Canberra, Australia, delivering remotely worldwide. We work with anyone, anywhere, on one condition: you want execution like no one else. We operate under three principles: Yukti (automation), Rasa (brand), Artha (web and consulting). Contact: hello@nunik.co.
+Nunik Co. is a South Asian heritage digital collective based in Canberra, Australia, working remotely with businesses across Australia. We work with anyone, anywhere, on one condition: you want execution like no one else. We operate under three principles: Yukti (automation), Rasa (brand), Artha (web and consulting). Contact: hello@nunik.co.
 
 ## Services
-- [Automation (Yukti)](https://nunik.co/services/automation/): n8n workflow development, GoHighLevel (GHL) CRM setup and integration, Zapier and Make automation, API and webhook systems, Airtable and PostgreSQL databases.
-- [Brand (Rasa)](https://nunik.co/services/brand/): logo and brand mark systems, full Tech Pack delivery, marketing collateral, UX and UI design, social media templates.
-- [Web (Artha)](https://nunik.co/services/web/): custom websites in React, Next.js and WordPress, SEO and performance, marketing strategy consulting, staff training.
+- [Services: which one first](https://nunik.co/services/): Not sure whether you need a website, a brand or automation first? See what each fixes, what to have ready and who owns what afterwards.
+- [Web](https://nunik.co/services/web/): For Australian small business owners: count your pages, pick a site size and see the first-year cost line by line from published prices, with no GST.
+- [Automation](https://nunik.co/services/automation/): For small business owners: which handoffs to automate first, a six-stage enquiry pipeline you can copy, and questions to ask any automation builder.
+- [Brand](https://nunik.co/services/brand/): For small business owners: what a brand identity job should hand over, how your team uses it in week one, and questions to ask any designer.
 
 ## Industries
 
-- [Industries hub](https://nunik.co/industries/): all three branches in one place (trades, hospitality, automotive).
+- [Industries: find your page](https://nunik.co/industries/): Not sure where to start? Sort your business by how customers reach you, an urgent call, a reservation or a quote request, and find the matching page.
 
 ### Trades
-- [Trades hub](https://nunik.co/industries/trades/): all trade specialisations, problem-first.
-- [Pest Control](https://nunik.co/industries/trades/pest-control/): quarterly callbacks, recurring contracts, treatment selection, SMS reminders.
-- [Electrical](https://nunik.co/industries/trades/electrical/): COES compliance, after-hours intake, customer portal with photos and certificates.
-- [Plumbing](https://nunik.co/industries/trades/plumbing/): after-hours triage, geofenced routing, automated payment links.
-- [Cleaning](https://nunik.co/industries/trades/cleaning/): recurring bookings, route optimisation, instant invoicing.
-- [Landscaping](https://nunik.co/industries/trades/landscaping/): quote-to-job-to-invoice, seasonal contract renewals, crew dispatch.
+- [Trades hub](https://nunik.co/industries/trades/): For tradies: score eight yes or no checks to find the stage where enquiries go cold, then open the trade page whose worked example fixes it.
+- [Cleaning](https://nunik.co/industries/trades/cleaning/): For cleaning business owners: the details to collect so you can quote a recurring or end of lease clean without a visit, and questions for any provider.
+- [Electrical](https://nunik.co/industries/trades/electrical/): For electrical contractors: an intake rule that splits faults from planned work by time of day, certificates by state, and questions to ask any provider.
+- [Landscaping](https://nunik.co/industries/trades/landscaping/): For landscapers: a five-factor worksheet that sorts enquiries into site visit, photo quote or not yet, plus questions to ask any provider.
+- [Pest Control](https://nunik.co/industries/trades/pest-control/): For pest control owners: a rebooking workflow you can copy, what Queensland, NSW and Victoria expect on a treatment record, and questions for providers.
+- [Plumbing](https://nunik.co/industries/trades/plumbing/): For plumbing owners: what a plumber website should show first for a burst pipe, a blocked drain or a renovation, plus questions to ask any provider.
 
 ### Hospitality
-- [Hospitality hub](https://nunik.co/industries/hospitality/): brand-led venues and service businesses across Australia.
-- [Restaurants](https://nunik.co/industries/hospitality/restaurants/): reservation automation, menu management, review cycle CRM.
-- [Salons](https://nunik.co/industries/hospitality/salons/): stylist-specific bookings, colour formula records, loyalty stamps, SMS confirmations.
-- [Hotels](https://nunik.co/industries/hospitality/hotels/): direct booking that beats OTA margin, channel manager sync, guest journey CRM.
-- [Travel Agencies](https://nunik.co/industries/hospitality/travel-agencies/): quote-to-itinerary pipelines, supplier coordination, repeat-client trip automation.
-- [Massage and Wellness](https://nunik.co/industries/hospitality/massage-parlours/): online booking by therapist, intake automation, memberships, HICAPS receipting.
+- [Hospitality hub](https://nunik.co/industries/hospitality/): For restaurants, hotels, salons and massage businesses: pick the booking path that fits, see example step counts, and get questions to ask any provider.
+- [Hotels](https://nunik.co/industries/hospitality/hotels/): For hotel and motel owners: what a guest needs to see on a room page to book direct, a workflow you can copy, and questions for booking engine providers.
+- [Massage Therapy](https://nunik.co/industries/hospitality/massage-parlours/): For massage therapists: a treatment matcher you can copy, how to keep health details out of the booking form, and questions to ask any booking tool.
+- [Restaurants](https://nunik.co/industries/hospitality/restaurants/): For restaurant owners: count the taps from map listing to confirmed table, see where hours and allergen info sit, and get questions for any booking provider.
+- [Salons](https://nunik.co/industries/hospitality/salons/): For salon owners: how to offer only gaps long enough for the service, handle colour development time, and questions to ask any booking provider.
+- [Travel Agencies](https://nunik.co/industries/hospitality/travel-agencies/): For travel agency owners: a trip brief workflow you can copy, what to collect before you quote, and questions to ask any website or automation provider.
 
 ### Automotive
-- [Automotive hub](https://nunik.co/industries/automotive/): mechanic and vehicle-fleet operations.
-- [Auto Repair](https://nunik.co/industries/automotive/auto-repair/): online booking, SMS quote approvals, customer portal, service reminder automation.
-- [Mobile Scratch and Dent](https://nunik.co/industries/automotive/scratch-and-dent/): photo-based quoting, geo-dispatch to nearest tech, fleet and dealership flows.
-- [Towing](https://nunik.co/industries/automotive/towing/): 24/7 dispatch, pickup-to-yard tracking, multi-payer invoicing.
-- [Removalists](https://nunik.co/industries/automotive/removalists/): guided inventory quoting, crew job sheets, damage capture, repeat-move CRM.
-- [Car Washing and Detailing](https://nunik.co/industries/automotive/car-washing/): online booking, membership plans, up-sell automation, mobile route optimisation.
-
-Other sectors served: real estate, allied health, founder and product brands.
+- [Automotive hub](https://nunik.co/industries/automotive/): For workshops, detailers, tow operators and removalists: compare a booking form, a photo quote and a dispatch line, then open the page that fits.
+- [Mechanics](https://nunik.co/industries/automotive/auto-repair/): For mechanics and workshop owners: a request-to-reminder booking loop you can copy, what to collect up front, and questions to put to any booking provider.
+- [Car Detailing](https://nunik.co/industries/automotive/car-washing/): For car detailers: a booking flow that ranks packages by vehicle size, condition and time, checks mobile coverage, and questions to ask any provider.
+- [Removalists](https://nunik.co/industries/automotive/removalists/): For removalists: a move brief that captures rooms, bulky items, stairs, lifts and parking at both ends, plus what customers are told to ask you.
+- [Scratch and Dent Repair](https://nunik.co/industries/automotive/scratch-and-dent/): For scratch and dent repairers: a photo checklist that makes enquiries quotable, what to ask any form or quoting tool, and where Nunik Co. prices sit.
+- [Towing](https://nunik.co/industries/automotive/towing/): For towing owners: ask location and safety first, handle callers outside your area, and see what Queensland, NSW and Victoria say about towing forms.
 
 ## Locations
-- [Canberra (home base)](https://nunik.co/locations/canberra/): hospitality, trades, allied health, founder brands across the ACT. Remote delivery worldwide from this base.
+- [Where we work](https://nunik.co/locations/): Nunik Co. is a Canberra studio that works remotely with businesses anywhere in Australia. See how remote work runs and when your hours overlap a call.
+- [Canberra (home base)](https://nunik.co/locations/canberra/): Home base. Web design, local SEO and lead follow-up for ACT businesses, with in-person meetings when they help.
+- [Adelaide](https://nunik.co/locations/adelaide/): For Adelaide small businesses: how a Canberra studio works with you remotely, the 30 minute time difference, a WhatsApp booking flow to copy, and prices.
+- [Sydney](https://nunik.co/locations/sydney/): For Sydney small business owners: how a Canberra studio works with you remotely, how enquiries get routed by suburb, NSW checks and published prices.
+- [Melbourne](https://nunik.co/locations/melbourne/): For Melbourne venues: what your site should offer when you are booked out, how to set it against a Victorian licence capacity, and published prices.
+- [Brisbane](https://nunik.co/locations/brisbane/): For Brisbane field businesses: a plan for moving a day's jobs when weather stops work, Queensland facts, and what a Canberra studio builds remotely.
+- [Perth](https://nunik.co/locations/perth/): A Canberra studio with no Perth office: how remote work handles the 2 or 3 hour gap, a quote form that holds incomplete requests, and WA facts.
 
 ## Booking
 Book a fifteen-minute call: https://nunik.co/book/
@@ -56,8 +61,7 @@ Field reports from client work across Australian SMBs. Index: https://nunik.co/r
 - [Page Speed and Restaurant Booking Rates](https://nunik.co/research/page-speed-restaurant-booking-rates/): load time against reservation volume across forty Australian hospitality venues. Published June 2026.
 
 ## Other pages
-- [Services hub](https://nunik.co/services/)
-- [Locations hub](https://nunik.co/locations/)
+- [Contact](https://nunik.co/contact/): send a short brief.
 
 ## Products (free tools built by Nunik Co.)
 - ChromaMimic: a free LUT generator. Match any film look from two frames and export a .cube or .dng LUT for DaVinci Resolve, Premiere Pro and Final Cut. Runs in the browser, nothing uploaded. https://chromamimic.nunik.co/

@@ -24,3 +24,9 @@
 2026-11-21 | research articles and /locations/canberra/ | Client figures quoted with dates, Rams students figure worded as the owner's count, review-gating wording removed, Adelaide academy domain corrected, stale report counts removed | https://nunik.co/research/
 2026-11-21 | publisher workflow | Daily publisher now commits every file it changes (case study links it switches on in other pages were being dropped) | .github/workflows/publish-research.yml
 2026-11-21 | baseline | Search Console and index status of all 35 URLs recorded before the national rebuild | seo/reports/2026-11-21-baseline.md
+
+2026-11-21 | whole site (branch national-rebuild, not pushed) | National rebuild: 29 generated pages (19 industries, 4 services, locations hub, 5 new cities) plus home and Canberra, each with its own worked example; one search per page; 926 demo unit tests; harness 0 errors | automation/pages/
+2026-11-21 | / | Title, description, H1 and hero line moved from Canberra to Australia-wide; start-here chooser added | https://nunik.co/
+2026-11-21 | footer and mobile menu, every page | /services/ and /locations/ linked from every footer; Industries added to the mobile menu | https://nunik.co/services/
+2026-11-21 | sitemap.xml, llms.txt | Five city URLs added; lastmod updated on rebuilt pages; llms.txt lines regenerated from each page's own description | https://nunik.co/sitemap.xml
+2026-11-21 | research articles | Eight contextual links added from articles to industry, brand and Adelaide pages | https://nunik.co/research/

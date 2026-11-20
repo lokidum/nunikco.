@@ -1,68 +1,68 @@
 [
- {
-  "sentence": "In n8n an error workflow can alert a named person when a run fails.",
-  "where": "body",
-  "url": "https://docs.n8n.io/flow-logic/error-handling/",
-  "supports": "n8n docs: for each workflow you can set an error workflow in Workflow Settings; it must start with the Error Trigger, which receives details such as the execution ID and error message."
- },
- {
-  "sentence": "n8n can run a separate error workflow for this.",
-  "where": "faq",
-  "url": "https://docs.n8n.io/flow-logic/error-handling/",
-  "supports": "Same n8n error handling page."
- },
- {
-  "sentence": "GoHighLevel has a setting that decides whether a new form submission updates an existing contact or creates another one",
-  "where": "body",
-  "url": "https://help.gohighlevel.com/support/solutions/articles/48001181714-allow-duplicate-contacts",
-  "supports": "HighLevel help: with Allow Duplicate Contact off it 'updates the existing contact with the new information instead of creating a duplicate'; on, it allows new records even if an email or phone already exists. It controls how new submissions from Forms, Zapier, Facebook and Instagram Messenger create or merge contacts. Nunik Co. has no partnership with HighLevel."
- },
- {
-  "sentence": "Look for an existing customer by email, then by phone.",
-  "where": "workflow",
-  "url": "https://help.gohighlevel.com/support/solutions/articles/48001181714-allow-duplicate-contacts",
-  "supports": "HighLevel help: 'Find Existing Contacts Based On' offers Email (default) or Phone, with an optional secondary field checked when the first finds no match."
- },
- {
-  "sentence": "n8n has a node that drops items it has already processed.",
-  "where": "body",
-  "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.removeduplicates/",
-  "supports": "n8n docs: the Remove Duplicates node can 'remove items processed in previous executions' by comparing the current input with items from previous executions."
- },
- {
-  "sentence": "An n8n workflow can pause at a Wait node until a webhook call tells it to continue.",
-  "where": "body",
-  "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/",
-  "supports": "n8n docs: the Wait node pauses execution, and 'On Webhook Call' waits until it receives an HTTP call to a resume URL unique to each execution. Nunik Co. has no partnership with n8n."
- },
- {
-  "sentence": "The ACMA says you must be able to produce evidence of consent, and that your business stays liable when a provider sends for you.",
-  "where": "body",
-  "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
-  "supports": "Fact sheet: 'You must be able to produce the evidence of consent if asked by the ACMA.' and 'Your business is liable, and you cannot outsource your risk.'"
- },
- {
-  "sentence": "A text goes out only when consent was ticked and a mobile number was given. (Whether a text needs consent depends on what it says.)",
-  "where": "workflow",
-  "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
-  "supports": "Fact sheet: 'If your message offers, advertises or promotes a product or service, it must comply with spam laws.' The page and demo tell owners to check the ACMA guidance and do not state that an acknowledgement needs or does not need consent."
- },
- {
-  "sentence": "Most small businesses with turnover of $3 million or less are outside the Privacy Act, but some are covered, such as health service providers.",
-  "where": "body",
-  "url": "https://www.oaic.gov.au/privacy/privacy-for-organisations/small-business",
-  "supports": "OAIC small business guidance: a small business is one with annual turnover of $3 million or less; most are not covered by the Privacy Act 1988, but some are, including health service providers, businesses that trade in personal information, Commonwealth contractors and operators of residential tenancy databases."
- },
- {
-  "sentence": "The OAIC says most small businesses with an annual turnover of $3 million or less are outside the Privacy Act, but some are covered, such as health service providers.",
-  "where": "faq",
-  "url": "https://www.oaic.gov.au/privacy/privacy-for-organisations/small-business",
-  "supports": "Same OAIC small business guidance."
- },
- {
-  "sentence": "The names, emails and phone numbers are fictional (the phone numbers are from the list the ACMA publishes for use in fiction).",
-  "where": "demo",
-  "url": "https://www.acma.gov.au/phone-numbers-use-tv-shows-films-and-creative-works",
-  "supports": "ACMA 'Phone numbers for use in TV shows, films and creative works' lists individual mobile numbers for fiction, including 0491 570 006, 0491 570 156 and 0491 570 157, the three used in the example. ENQ-3's '0491 570 15' has only nine digits and is not a phone number at all; it is the invalid input the example flags."
- }
+  {
+    "sentence": "In n8n an error workflow can alert a named person when a run fails.",
+    "where": "body",
+    "url": "https://docs.n8n.io/flow-logic/error-handling/",
+    "supports": "n8n docs: for each workflow you can set an error workflow in Workflow Settings; it must start with the Error Trigger, which receives details such as the execution ID and error message."
+  },
+  {
+    "sentence": "n8n can run a separate error workflow for this.",
+    "where": "faq",
+    "url": "https://docs.n8n.io/flow-logic/error-handling/",
+    "supports": "Same n8n error handling page."
+  },
+  {
+    "sentence": "GoHighLevel has a setting that decides whether a new form submission updates an existing contact or creates another one",
+    "where": "body",
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001181714-allow-duplicate-contacts",
+    "supports": "HighLevel help: with Allow Duplicate Contact off it 'updates the existing contact with the new information instead of creating a duplicate'; on, it allows new records even if an email or phone already exists. It controls how new submissions from Forms, Zapier, Facebook and Instagram Messenger create or merge contacts. Nunik Co. has no partnership with HighLevel."
+  },
+  {
+    "sentence": "Look for an existing customer by email, then by phone.",
+    "where": "workflow",
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001181714-allow-duplicate-contacts",
+    "supports": "HighLevel help: 'Find Existing Contacts Based On' offers Email (default) or Phone, with an optional secondary field checked when the first finds no match."
+  },
+  {
+    "sentence": "n8n has a node that drops items it has already processed.",
+    "where": "body",
+    "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.removeduplicates/",
+    "supports": "n8n docs: the Remove Duplicates node can 'remove items processed in previous executions' by comparing the current input with items from previous executions."
+  },
+  {
+    "sentence": "An n8n workflow can pause at a Wait node until a webhook call tells it to continue.",
+    "where": "body",
+    "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/",
+    "supports": "n8n docs: the Wait node pauses execution, and 'On Webhook Call' waits until it receives an HTTP call to a resume URL unique to each execution. Nunik Co. has no partnership with n8n."
+  },
+  {
+    "sentence": "The ACMA says you must be able to produce evidence of consent, and that your business stays liable when a provider sends for you.",
+    "where": "body",
+    "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+    "supports": "Fact sheet: 'You must be able to produce the evidence of consent if asked by the ACMA.' and 'Your business is liable, and you cannot outsource your risk.'"
+  },
+  {
+    "sentence": "A text goes out only when consent was ticked and a mobile number was given. (Whether a text needs consent depends on what it says.)",
+    "where": "workflow",
+    "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+    "supports": "Fact sheet: 'If your message offers, advertises or promotes a product or service, it must comply with spam laws.' The page and demo tell owners to check the ACMA guidance and do not state that an acknowledgement needs or does not need consent."
+  },
+  {
+    "sentence": "Most small businesses with turnover of $3 million or less are outside the Privacy Act, but some are covered, such as health service providers.",
+    "where": "body",
+    "url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business",
+    "supports": "Read in a browser on 21 Nov 2026: 'Most small businesses are not covered by the Privacy Act 1988, but some are. A small business is one with an annual turnover of $3 million or less'; health service providers are covered regardless of turnover."
+  },
+  {
+    "sentence": "The OAIC says most small businesses with an annual turnover of $3 million or less are outside the Privacy Act, but some are covered, such as health service providers.",
+    "where": "faq",
+    "url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business",
+    "supports": "Read in a browser on 21 Nov 2026: 'Most small businesses are not covered by the Privacy Act 1988, but some are. A small business is one with an annual turnover of $3 million or less'; health service providers are covered regardless of turnover."
+  },
+  {
+    "sentence": "The names, emails and phone numbers are fictional (the phone numbers are from the list the ACMA publishes for use in fiction).",
+    "where": "demo",
+    "url": "https://www.acma.gov.au/phone-numbers-use-tv-shows-films-and-creative-works",
+    "supports": "ACMA 'Phone numbers for use in TV shows, films and creative works' lists individual mobile numbers for fiction, including 0491 570 006, 0491 570 156 and 0491 570 157, the three used in the example. ENQ-3's '0491 570 15' has only nine digits and is not a phone number at all; it is the invalid input the example flags."
+  }
 ]

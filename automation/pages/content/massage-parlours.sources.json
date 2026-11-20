@@ -44,8 +44,7 @@
   {
     "sentence": "The Office of the Australian Information Commissioner publishes a guide to health privacy for health service providers.",
     "where": "faq",
-    "url": "https://www.oaic.gov.au/privacy/guidance-and-advice/guide-to-health-privacy/introduction-and-key-concepts/",
-    "supports": "OAIC, Guide to health privacy, introduction and key concepts. The page was listed by search but could not be fetched (HTTP 403) when checked. The page only points to the guide and makes no claim about what it says.",
-    "needs_human_check": true
+    "url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/health-service-providers/guide-to-health-privacy/introduction-and-key-concepts",
+    "supports": "Opened in a browser on 21 Nov 2026: the OAIC's Guide to health privacy, 'Introduction and key concepts'."
   }
 ]
