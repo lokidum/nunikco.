@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -127,11 +128,11 @@
                     <span class="t-faint">/</span>
                     <span class="t-accent">Electrical</span>
                 </nav>
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">Electrician websites</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">Separate urgent call-outs from planned electrical jobs</h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">Good electrician website design gives a fault, a switchboard or EV charger job and a planned job three separate doors, then lets the time of day change what happens next. In hours, a fault rings the office. After hours, it becomes a callback with a stated time. Below: the rules, certificates by state, and questions for any provider.</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">Electrician websites</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">Separate urgent call-outs from planned electrical jobs</h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">Good electrician website design gives a fault, a switchboard or EV charger job and a planned job three separate doors, then lets the time of day change what happens next. In hours, a fault rings the office. After hours, it becomes a callback with a stated time. Below: the rules, certificates by state, and questions for any provider.</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="#book" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">Review your electrical intake <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
                         <a href="#demo" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">See the worked example</a>
                     </div>
@@ -147,7 +148,7 @@
                 </div>
 <div class="dm-root" id="dm-electrical" data-demo="electrical">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <p class="dm-el-danger">If anyone is in danger, call 000.</p>
     <div class="dm-cols">
       <div class="dm-el-col">
@@ -368,7 +369,7 @@
                         <li><a href="/industries/trades/plumbing/">Plumbers deciding what a page shows first for a burst pipe or a bathroom renovation</a> face the same urgent against planned split, solved by reordering the page rather than routing a form.</li>
                         <li><a href="/industries/trades/pest-control/">Pest control owners rebooking repeat treatments</a> start from a completed job, where electricians start from an incoming request.</li>
                         <li><a href="/industries/automotive/towing/">Towing operators asking a stranded driver the right questions in order</a> also have to stop an out-of-scope call becoming a job.</li>
-                        <li><span class="ra-xref" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</span> covers the stage before this form.</li>
+                        <li><a href="/research/trades-lose-clients-before-first-call/" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</a> covers the stage before this form.</li>
                         <li><span class="ra-xref" data-article="how-fast-should-you-reply-to-a-lead">How fast to reply to a lead</span> helps you decide the callback times you promise.</li>
                         <li>The <a href="/industries/trades/">trades hub</a> lists the other trades we have written pages for.</li>
                     </ul>

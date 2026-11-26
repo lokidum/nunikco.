@@ -1308,8 +1308,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const reveals = new Map();
     document.querySelectorAll(".reveal-container").forEach(container => {
         const items = container.querySelectorAll(".reveal-item");
-        const hide = () => gsap.set(items, { y: 60, opacity: 0 });
-        const play = () => gsap.to(items, { y: 0, opacity: 1, duration: 1.2, stagger: 0.1, ease: "power4.out" });
+        const hide = () => gsap.set(items, { y: 24, opacity: 0 });
+        const play = () => gsap.to(items, { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: "power3.out" });
         hide();
         const trigger = ScrollTrigger.create({
             trigger: container,
@@ -1358,7 +1358,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!contactExpansion) return;
         // Land on the "Start your transformation" heading, not the form, so
         // the heading's reveal plays in view once the scroll settles.
-        const section = contactExpansion.closest("footer");
+        const section = document.getElementById("book");
         const heading = section ? section.querySelector(".reveal-container") : null;
         const target = heading || contactExpansion;
         const play = holdReveal(heading);
@@ -1367,7 +1367,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (done) return;
             done = true;
             play();
-            if (leadFlow) leadFlow.focus();
         };
         if (lenis) {
             lenis.scrollTo(target, { duration: 1.4, offset: -96, onComplete: arrive });
@@ -1377,6 +1376,20 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(arrive, 700);
         }
     }
+
+    // One contact section on the home page: a toggle between the calendar and the brief.
+    const contactBtns = document.querySelectorAll("[data-contact-mode]");
+    function setContactMode(mode) {
+        contactBtns.forEach(b => {
+            const on = b.dataset.contactMode === mode;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", String(on));
+        });
+        document.querySelectorAll("[data-contact-panel]").forEach(p => { p.hidden = p.dataset.contactPanel !== mode; });
+        if (mode === "brief" && leadFlow) leadFlow.focus();
+    }
+    contactBtns.forEach(b => b.addEventListener("click", () => setContactMode(b.dataset.contactMode)));
+    if (contactExpansion && location.hash === "#connect") setTimeout(goToForm, 400);
 
     // Home page: the floating button and the Connect links go straight to
     // the first question. Subpages keep the button as a plain link to #book.

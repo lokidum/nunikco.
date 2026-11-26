@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -125,11 +126,11 @@
                     <span class="t-faint">/</span>
                     <span class="t-accent">Brisbane</span>
                 </nav>
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">Small business website design Brisbane</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">Small business website design for Brisbane<br><em>That keeps customers informed when plans change.</em></h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">Yes. Nunik Co. is a Canberra studio with no Brisbane office, and it designs small business websites for Brisbane owners remotely. For field businesses, the part worth copying is a plan for the day weather stops work: which jobs move, who has room, and what each customer is told. Try it below.</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">Small business website design Brisbane</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">Small business website design for Brisbane<br><em>That keeps customers informed when plans change.</em></h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">Yes. Nunik Co. is a Canberra studio with no Brisbane office, and it designs small business websites for Brisbane owners remotely. For field businesses, the part worth copying is a plan for the day weather stops work: which jobs move, who has room, and what each customer is told. Try it below.</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="#demo" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">Test one disrupted day <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
                         <a href="#book" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">Book a 15-minute call</a>
                     </div>
@@ -145,7 +146,7 @@
                 </div>
 <div class="dm-root" id="dm-brisbane" data-demo="brisbane">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <div class="dm-bz-head">
       <h3>Mon 25 Jan 2027, marked disrupted</h3>
       <p class="dm-bz-lede">Example Roof and Gutter Co. has three technicians and seven jobs on the board. The owner marks the day as disrupted by severe weather, and the rescheduler moves every outdoor job to a technician with spare hours. The business, customers and suburbs are made up.</p>
@@ -418,7 +419,7 @@
                         <li><a href="/locations/melbourne/">Melbourne&#x27;s fully-booked fallback</a> covers the same moment from the other side, what a customer sees when there is no room at all.</li>
                         <li><a href="/industries/trades/landscaping/">Landscapers deciding which projects are worth a site visit</a> also run outdoor work that weather can stop.</li>
                         <li><a href="/industries/trades/pest-control/">Pest control rebooking</a> shows how a completed job sets its own follow-up and the consent record behind the text.</li>
-                        <li><span class="ra-xref" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</span> covers the stage before a job is on the board.</li>
+                        <li><a href="/research/trades-lose-clients-before-first-call/" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</a> covers the stage before a job is on the board.</li>
                         <li><span class="ra-xref" data-article="how-fast-should-you-reply-to-a-lead">How fast to reply to a lead</span> goes with the same question for new enquiries.</li>
                         <li>The <a href="/locations/">locations hub</a> lists every city we have written for.</li>
                     </ul>

@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -127,11 +128,11 @@
                     <span class="t-faint">/</span>
                     <span class="t-accent">Plumbing</span>
                 </nav>
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">Plumber websites</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">Get plumbing call-outs to the right crew</h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">A good plumber website design puts the call button first for a burst pipe, booking times first for a blocked drain or hot water, and a short brief form first for a renovation. The visitor picks the job and the page puts that block on top. Below: the orders, what to publish, and questions for providers.</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">Plumber websites</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">Get plumbing call-outs to the right crew</h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">A good plumber website design puts the call button first for a burst pipe, booking times first for a blocked drain or hot water, and a short brief form first for a renovation. The visitor picks the job and the page puts that block on top. Below: the orders, what to publish, and questions for providers.</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="#book" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">Review your call-out page <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
                         <a href="#demo" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">See the worked example</a>
                     </div>
@@ -147,7 +148,7 @@
                 </div>
 <div class="dm-root" id="dm-plumbing" data-demo="plumbing">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <div class="dm-cols">
       <div class="dm-pl-col">
         <h3>A burst pipe in Exampleton, Tuesday morning</h3>
@@ -311,7 +312,7 @@
                         <li><a href="/industries/trades/electrical/">Electricians separating urgent faults from planned jobs</a> face the same split, but their problem is one form carrying both kinds of work.</li>
                         <li><a href="/industries/automotive/towing/">A towing business asking location first</a> shows what happens when the first question decides whether you can attend at all.</li>
                         <li><a href="/industries/trades/cleaning/">Cleaners scoping a recurring clean</a> sit at the planned end of this page, where the brief matters more than the call.</li>
-                        <li><span class="ra-xref" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</span> covers what happens before the visitor reaches this layout.</li>
+                        <li><a href="/research/trades-lose-clients-before-first-call/" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</a> covers what happens before the visitor reaches this layout.</li>
                         <li><span class="ra-xref" data-article="ai-receptionist-for-tradies">How an AI receptionist for tradies handles missed calls</span> looks at the after-hours call this page tries to avoid losing.</li>
                         <li>The <a href="/industries/trades/">trades hub</a> lists the other trades we have written pages for.</li>
                         <li>A storm can empty a plumber&#x27;s diary in an hour: the <a href="/locations/brisbane/">Brisbane page</a> shows a disrupted day being rescheduled crew by crew.</li>

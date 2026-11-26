@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -125,11 +126,11 @@
                     <span class="t-faint">/</span>
                     <span class="t-accent">Hospitality</span>
                 </nav>
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">Hospitality websites and booking flows</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">Make the next booking easy on mobile</h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">Which booking path you need depends on what the customer must settle first: a time for a diner, dates and a rate for an overnight guest, a slot long enough for the service for an appointment client. This hospitality website design guide shows each path step by step, and which page to read.</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">Hospitality websites and booking flows</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">Make the next booking easy on mobile</h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">Which booking path you need depends on what the customer must settle first: a time for a diner, dates and a rate for an overnight guest, a slot long enough for the service for an appointment client. This hospitality website design guide shows each path step by step, and which page to read.</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="#demo" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">Audit your booking path <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
                         <a href="#book" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">Book a 15-minute call</a>
                     </div>
@@ -145,7 +146,7 @@
                 </div>
 <div class="dm-root" id="dm-hospitality" data-demo="hospitality">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <div class="dm-cols">
       <div class="dm-hp-col">
         <h3>Example Hospitality Group picks one cell</h3>
@@ -322,7 +323,7 @@
 <p><strong>The listing.</strong> Google Business Profile lets you add booking links, up to 10 per category, so a customer can book or reserve from Maps or Search. Point the link at the booking page, not the home page. Some booking providers can add their own links to your profile automatically. You cannot delete a booking provider from your profile settings. You contact the provider, which is required to process an opt-out within five business days. Look at what your profile shows now.</p>
   <p><strong>Hotels in Google search.</strong> Google says a hotel's booking site can appear across Google when people search for hotels, and a reservation system provider may already connect you. Ask yours what it has set up.</p>
   <p><strong>The profile link.</strong> One link in your Instagram or Facebook bio, to one page that leads straight to a booking. A list of links adds a step.</p>
-  <p><strong>The repeat booking.</strong> The last confirmation carries a link that opens the booking page with details filled in. Keep that message to the facts of the booking. A message that promotes a service counts as a commercial message: you need the customer's consent to send it and must be able to produce evidence of that consent if the ACMA asks. See <a href="/research/page-speed-restaurant-booking-rates/">our research note on page speed and restaurant bookings</a> for the slow-page side of the diner path, and <span class="ra-xref" data-article="google-business-profile-checklist">the Google Business Profile checklist</span> for the listing.</p>
+  <p><strong>The repeat booking.</strong> The last confirmation carries a link that opens the booking page with details filled in. Keep that message to the facts of the booking. A message that promotes a service counts as a commercial message: you need the customer's consent to send it and must be able to produce evidence of that consent if the ACMA asks. See <a href="/research/page-speed-restaurant-booking-rates/">our research note on page speed and restaurant bookings</a> for the slow-page side of the diner path, and <a href="/research/google-business-profile-checklist/" data-article="google-business-profile-checklist">the Google Business Profile checklist</a> for the listing.</p>
                     </div>
                 </div>
             </div>

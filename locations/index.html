@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -123,11 +124,11 @@
                     <span class="t-faint">/</span>
                     <span class="t-accent">Locations</span>
                 </nav>
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">Where we work</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">Working with businesses across Australia</h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">Yes. Nunik Co. is based in Canberra and delivers web design across Australia remotely, so you can work with it from any state or territory. You deal with the founder, and you can book a 15 minute call on the booking page. Check your own state below.</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">Where we work</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">Working with businesses across Australia</h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">Yes. Nunik Co. is based in Canberra and delivers web design across Australia remotely, so you can work with it from any state or territory. You deal with the founder, and you can book a 15 minute call on the booking page. Check your own state below.</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="#book" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">Ask about your project <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
                         <a href="#demo" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">See the worked example</a>
                     </div>
@@ -143,7 +144,7 @@
                 </div>
 <div class="dm-root" id="dm-locations" data-demo="locations">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <div class="dm-lc-head">
       <h3>Example Owner in Perth looks for a call time</h3>
       <p class="dm-lc-lede">Example Owner runs a made-up business in Western Australia and wants a 15 minute call with the studio in Canberra. The planner reads both clocks for the date from the time zone database and lays the two working days side by side.</p>

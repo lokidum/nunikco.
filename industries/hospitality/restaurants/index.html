@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -127,11 +128,11 @@
                     <span class="t-faint">/</span>
                     <span class="t-accent">Restaurants</span>
                 </nav>
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">Restaurant websites</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">Let diners see the menu and book in seconds</h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">In the example, a Reserve button gets a party of 2 to a confirmed table in 3 taps; a menu-first route adds one. Restaurant website design is mostly the work of counting those taps. Below are the route from map listing to menu to time to confirmation, where hours and allergen information sit, and questions for any provider.</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">Restaurant websites</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">Let diners see the menu and book in seconds</h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">In the example, a Reserve button gets a party of 2 to a confirmed table in 3 taps; a menu-first route adds one. Restaurant website design is mostly the work of counting those taps. Below are the route from map listing to menu to time to confirmation, where hours and allergen information sit, and questions for any provider.</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="#book" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">Review your mobile menu <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
                         <a href="#demo" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">See the worked example</a>
                     </div>
@@ -147,7 +148,7 @@
                 </div>
 <div class="dm-root" id="dm-restaurants" data-demo="restaurants">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <div class="dm-rs-intro">
       <h3>Sam books a table for 4 at Example Bistro</h3>
       <p class="dm-rs-lede">Sam finds Example Bistro on a map listing, opens the menu, then books for tonight. The counter under each screen adds up every tap. Example Bistro and Sam are made up.</p>
@@ -361,7 +362,7 @@
                         <li><a href="/industries/hospitality/salons/">Salons fitting a two-hour colour into the right gap</a> also have a booking screen where the time offered must match what the business can do.</li>
                         <li><a href="/industries/hospitality/hotels/">Hotels deciding what a guest needs to see to book direct</a> face the same listing-to-booking handoff, with rooms in place of tables.</li>
                         <li><a href="/industries/automotive/auto-repair/">A workshop taking service bookings online</a> shows a request-to-confirmed path for a business that also gets phone calls.</li>
-                        <li><span class="ra-xref" data-article="page-speed-restaurant-booking-rates">Page speed and restaurant booking rates</span> covers the load time of the screens before the first tap.</li>
+                        <li><a href="/research/page-speed-restaurant-booking-rates/" data-article="page-speed-restaurant-booking-rates">Page speed and restaurant booking rates</a> covers the load time of the screens before the first tap.</li>
                         <li>The <a href="/industries/hospitality/">hospitality hub</a> compares booking paths for tables, rooms and appointments.</li>
                     </ul>
                 </div>

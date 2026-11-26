@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -125,11 +126,11 @@
                     <span class="t-faint">/</span>
                     <span class="t-accent">Brand</span>
                 </nav>
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">Brand identity design</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">A brand your team can actually use</h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">Brand identity design for small business should end with files and rules your team can use without calling the designer: logo versions, tested colour pairings, fonts, editable templates and a sign-off list. Below is a sample kit to inspect, the first week of using one, and questions to ask any designer.</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">Brand identity design</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">A brand your team can actually use</h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">Brand identity design for small business should end with files and rules your team can use without calling the designer: logo versions, tested colour pairings, fonts, editable templates and a sign-off list. Below is a sample kit to inspect, the first week of using one, and questions to ask any designer.</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="#book" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">Request a brand scope <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
                         <a href="#demo" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">See the worked example</a>
                     </div>
@@ -145,7 +146,7 @@
                 </div>
 <div class="dm-root" id="dm-brand" data-demo="brand">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <div class="dm-br-head">
       <h3>The Nunik Co. sample kit, part by part</h3>
       <p class="dm-br-lede">A kit has five parts a team member reaches for. Each one below shows the asset, the values chosen, the rule that applies and what happens when the rule is broken. The colours, typefaces and wordmark are our own. Every usage rule (versions, minimum sizes, clear space, limits, what is locked) is an example value written for this page, not a published Nunik Co. guideline.</p>
@@ -458,7 +459,7 @@
                         <li><a href="/services/">The services overview</a> puts brand work next to web and automation, so you can see what each one covers.</li>
                         <li><a href="/services/web/">Choosing the size of a website</a> is the next decision, because the site is where the logo, palette and type rules get used every day.</li>
                         <li><a href="/services/automation/">Choosing which repeated handoff to automate first</a> applies the same idea to follow-ups: one written rule replaces a habit.</li>
-                        <li><span class="ra-xref" data-article="case-study-adelaide-confident-driving-academy">The Adelaide Confident Driving Academy case study</span> covers the rebrand, domain move and WhatsApp booking site we have published.</li>
+                        <li><a href="/research/case-study-adelaide-confident-driving-academy/" data-article="case-study-adelaide-confident-driving-academy">The Adelaide Confident Driving Academy case study</a> covers the rebrand, domain move and WhatsApp booking site we have published.</li>
                         <li><a href="/research/how-much-does-a-website-cost-australia/" data-article="how-much-does-a-website-cost-australia">What a website costs in Australia</a> gives the published website prices, useful when you are budgeting a brand and a site together.</li>
                     </ul>
                 </div>

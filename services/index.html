@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -123,11 +124,11 @@
                     <span class="t-faint">/</span>
                     <span class="t-accent">Services</span>
                 </nav>
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">Services</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">Choose the service that fixes your bottleneck</h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">Start with the service that matches your biggest bottleneck: web design if people find you but do not enquire, automation if enquiries get lost or retyped, brand if you look less capable than your work. These web design, branding and automation services each need different things from you before they begin.</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">Services</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">Choose the service that fixes your bottleneck</h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">Start with the service that matches your biggest bottleneck: web design if people find you but do not enquire, automation if enquiries get lost or retyped, brand if you look less capable than your work. These web design, branding and automation services each need different things from you before they begin.</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="#demo" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">Choose a service <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
                         <a href="#book" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">Book a 15-minute call</a>
                     </div>
@@ -143,7 +144,7 @@
                 </div>
 <div class="dm-root" id="dm-services" data-demo="services">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <div class="dm-sv-head">
       <h3>Example Plumbing Co ticks three bottlenecks</h3>
       <p class="dm-sv-lede">The owner of Example Plumbing Co, a made-up business, reads the ten statements and ticks the three that sound like them. Each statement carries example points for web design, automation and brand identity. The picker adds them up and puts the three services in the order to tackle them.</p>
@@ -338,8 +339,8 @@
                 <div class="research-article">
                     <ul>
                         <li><a href="/research/how-much-does-a-website-cost-australia/" data-article="how-much-does-a-website-cost-australia">Website prices and what the first year costs</a> lays out the published figures that the web design side of this page points to.</li>
-                        <li><span class="ra-xref" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</span> helps if your bottleneck is the gap between a search and an enquiry.</li>
-                        <li><span class="ra-xref" data-article="real-estate-lead-automation-2026">Real estate lead automation</span> shows the retyping and slow reply problem from the agent&#x27;s side.</li>
+                        <li><a href="/research/trades-lose-clients-before-first-call/" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</a> helps if your bottleneck is the gap between a search and an enquiry.</li>
+                        <li><a href="/research/real-estate-lead-automation-2026/" data-article="real-estate-lead-automation-2026">Real estate lead automation</a> shows the retyping and slow reply problem from the agent&#x27;s side.</li>
                         <li>The <a href="/locations/canberra/">Canberra page</a> lists the published prices in one place.</li>
                     </ul>
                 </div>

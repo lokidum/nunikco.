@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -125,11 +126,11 @@
                     <span class="t-faint">/</span>
                     <span class="t-accent">Trades</span>
                 </nav>
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">Tradie websites and lead handling</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">Turn trade enquiries into jobs you can quote</h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">A job can be lost at any of four stages: being found, the first reply, the quote or the follow-up. Score eight yes or no checks below to find your weakest stage, then open the trade page whose example handles it. This guide to tradie websites and lead handling covers all four stages.</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">Tradie websites and lead handling</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">Turn trade enquiries into jobs you can quote</h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">A job can be lost at any of four stages: being found, the first reply, the quote or the follow-up. Score eight yes or no checks below to find your weakest stage, then open the trade page whose example handles it. This guide to tradie websites and lead handling covers all four stages.</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="#demo" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">Audit your enquiry flow <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
                         <a href="#book" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">Book a 15-minute call</a>
                     </div>
@@ -145,7 +146,7 @@
                 </div>
 <div class="dm-root" id="dm-trades" data-demo="trades">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <div class="dm-cols">
       <div class="dm-tr-col">
         <h3>Example Trade Services traces one lost enquiry</h3>
@@ -388,7 +389,7 @@
                 <div class="research-article">
                     <ul>
                         <li>The <a href="/industries/">industries guide</a> sorts businesses by how customers reach them, which helps if your work is not a trade.</li>
-                        <li><span class="ra-xref" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</span> looks at the first impression, the stage before this audit starts.</li>
+                        <li><a href="/research/trades-lose-clients-before-first-call/" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</a> looks at the first impression, the stage before this audit starts.</li>
                         <li><a href="/industries/trades/plumbing/">Plumbers deciding what a mobile page shows first</a> is the place to start if your weakest stage is being found.</li>
                         <li><a href="/industries/trades/electrical/">Electricians splitting urgent faults from planned jobs</a> shows the first-contact fix, and the same split suits any trade with emergencies.</li>
                         <li><a href="/industries/hospitality/">Restaurants, salons and hotels</a> and <a href="/industries/automotive/">workshops, towing and removalists</a> have their own hubs if your customers book rather than request quotes.</li>

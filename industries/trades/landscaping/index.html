@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -127,11 +128,11 @@
                     <span class="t-faint">/</span>
                     <span class="t-accent">Landscaping</span>
                 </nav>
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">Landscaping websites</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">Bring in landscaping briefs you can estimate</h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">Tell a real project from a tyre-kicker by scoring five answers before you drive out: project type, access, slope, timing and budget band. Good landscaping website design asks for all five up front and shows the reason behind the result. Below are the worksheet, what to have ready and questions to put to any provider.</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">Landscaping websites</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">Bring in landscaping briefs you can estimate</h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">Tell a real project from a tyre-kicker by scoring five answers before you drive out: project type, access, slope, timing and budget band. Good landscaping website design asks for all five up front and shows the reason behind the result. Below are the worksheet, what to have ready and questions to put to any provider.</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="#demo" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">Review your project brief <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
                         <a href="#book" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">Book a 15-minute call</a>
                     </div>
@@ -147,7 +148,7 @@
                 </div>
 <div class="dm-root" id="dm-landscaping" data-demo="landscaping">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <div class="dm-cols">
       <div class="dm-ls-col">
         <h3>Jordan's retaining wall enquiry</h3>
@@ -332,7 +333,7 @@
                         <li><a href="/industries/trades/cleaning/">Cleaners scoping a quote without a visit</a> face the same question for recurring work, so compare which details each of you asks for.</li>
                         <li><a href="/industries/automotive/scratch-and-dent/">Scratch and dent repairers asking for photo angles</a> have a checklist you can borrow for the photo-quote path.</li>
                         <li><a href="/industries/trades/electrical/">Electricians separating urgent faults from planned jobs</a> route different job types differently, much like your site-visit and photo-quote lanes.</li>
-                        <li>Read <span class="ra-xref" data-article="trades-lose-clients-before-first-call">why trades lose clients before the first call</span> for the reply-speed side of the same problem.</li>
+                        <li>Read <a href="/research/trades-lose-clients-before-first-call/" data-article="trades-lose-clients-before-first-call">why trades lose clients before the first call</a> for the reply-speed side of the same problem.</li>
                         <li>Our <a href="/services/web/">website design service</a> and <a href="/services/automation/">automation service</a> cover the form and the reply.</li>
                     </ul>
                 </div>

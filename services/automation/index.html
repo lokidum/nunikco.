@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -125,11 +126,11 @@
                     <span class="t-faint">/</span>
                     <span class="t-accent">Automation</span>
                 </nav>
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">Workflow automation</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">Automate the handoffs that cost you time</h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">Workflow automation for small business should start with the handoff that repeats every week, follows a rule you can write in one sentence, and can be undone if it goes wrong. For most that is the enquiry between the web form and the CRM. Below are the stages, what stays with a person, and questions for any builder.</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">Workflow automation</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">Automate the handoffs that cost you time</h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">Workflow automation for small business should start with the handoff that repeats every week, follows a rule you can write in one sentence, and can be undone if it goes wrong. For most that is the enquiry between the web form and the CRM. Below are the stages, what stays with a person, and questions for any builder.</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="#book" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">Map a workflow <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
                         <a href="#demo" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">See the worked example</a>
                     </div>
@@ -145,7 +146,7 @@
                 </div>
 <div class="dm-root" id="dm-automation" data-demo="automation">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <div class="dm-au-intro">
       <h3>Example Home Services: three enquiries, one pipeline</h3>
       <p class="dm-au-lede">Three made-up enquiries arrive through the web form of Example Home Services: one new customer, one existing customer writing from a different email, and one incomplete form. All three go through the same six stages and end in different places. The names, emails and phone numbers are fictional (the phone numbers are from the list the ACMA publishes for use in fiction).</p>
@@ -398,7 +399,7 @@
                         <li><a href="/industries/trades/pest-control/">Pest control rebooking</a> shows what runs after a job closes, where this page covers what runs when an enquiry arrives.</li>
                         <li><a href="/industries/trades/electrical/">Electricians separating urgent faults from planned jobs</a> face a routing choice at the very first stage of the pipeline.</li>
                         <li><a href="/services/web/">A website designed to capture clean enquiries</a> is where a pipeline gets its data, so the form decides how much cleaning is needed.</li>
-                        <li><span class="ra-xref" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</span> covers what happens before an enquiry is ever captured.</li>
+                        <li><a href="/research/trades-lose-clients-before-first-call/" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</a> covers what happens before an enquiry is ever captured.</li>
                         <li><span class="ra-xref" data-article="small-business-automations-to-set-up-first">Small business automations to set up first</span> is a longer list of candidates beyond enquiries.</li>
                     </ul>
                 </div>

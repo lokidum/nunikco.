@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -125,11 +126,11 @@
                     <span class="t-faint">/</span>
                     <span class="t-accent">Sydney</span>
                 </nav>
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">Small business website design Sydney</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">Small business website design for Sydney<br><em>That sends each enquiry to the right place.</em></h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">Yes, small business website design for Sydney can be done from Canberra. Nunik Co. has no Sydney office and works with you remotely, on the same clock all year. For a service area this spread out, the site should sort each enquiry by suburb, reply to out-of-area ones and catch the same job sent twice.</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">Small business website design Sydney</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">Small business website design for Sydney<br><em>That sends each enquiry to the right place.</em></h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">Yes, small business website design for Sydney can be done from Canberra. Nunik Co. has no Sydney office and works with you remotely, on the same clock all year. For a service area this spread out, the site should sort each enquiry by suburb, reply to out-of-area ones and catch the same job sent twice.</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="#demo" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">Test three service areas <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
                         <a href="#book" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">Book a 15-minute call</a>
                     </div>
@@ -145,7 +146,7 @@
                 </div>
 <div class="dm-root" id="dm-sydney" data-demo="sydney">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <div class="dm-sy-head">
       <h3>One week of enquiries for Example Property Services</h3>
       <p class="dm-sy-lede">Example Property Services has a West, a North and a South team. Seven made-up enquiries arrive in one week and each is checked against the routing table below. The people and references are made up; the suburbs are examples, not a suggestion of how to divide Sydney.</p>
@@ -352,7 +353,7 @@
                         <li><a href="/locations/adelaide/">Adelaide</a> has a worked example for a different local problem: a lesson package and a prefilled message.</li>
                         <li><a href="/locations/canberra/">The Canberra page</a> has the published price list this page points to.</li>
                         <li><a href="/industries/automotive/towing/">A towing dispatch that checks coverage first</a> applies the same suburb-or-out-of-area test to a stranded driver.</li>
-                        <li><span class="ra-xref" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</span> explains what happens before the enquiry even reaches a form.</li>
+                        <li><a href="/research/trades-lose-clients-before-first-call/" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</a> explains what happens before the enquiry even reaches a form.</li>
                         <li><span class="ra-xref" data-article="how-fast-should-you-reply-to-a-lead">How fast to reply to a new enquiry</span> covers the time between an enquiry arriving and a person answering it.</li>
                     </ul>
                 </div>

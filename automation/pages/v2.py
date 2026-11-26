@@ -148,11 +148,11 @@ def hero(c, items, has_demo=True):
     return f'''        <section class="page-hero relative px-6 md:px-12 lg:px-24">
             <div class="max-w-[1440px] mx-auto">
                 {breadcrumb_html(items)}
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">{esc(c["eyebrow"])}</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">{h1}</h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">{esc(c["intro"])}</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">{esc(c["eyebrow"])}</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">{h1}</h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">{esc(c["intro"])}</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="{first[1]}" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">{esc(first[0])} {ARROW}</a>
                         <a href="{second[1]}" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">{second[0]}</a>
                     </div>
@@ -182,6 +182,8 @@ def section(inner, frosted, sid=None, shared=False):
 
 def demo_section(c, demo_html, frosted):
     d = c["demo"]
+    # the example box scrolls on its own; tell the site's smooth scroller to leave the wheel alone there
+    demo_html = demo_html.replace('class="dm-stage"', 'class="dm-stage" data-lenis-prevent', 1)
     inner = heading_block("Worked example", d["heading"], d.get("lede")) + "\n" + demo_html.strip("\n")
     return section(inner, frosted, "demo")
 

@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -127,11 +128,11 @@
                     <span class="t-faint">/</span>
                     <span class="t-accent">Removalists</span>
                 </nav>
-                <div class="reveal-container max-w-5xl">
-                    <span class="font-mono text-xs t-accent block eyebrow-rule reveal-item" style="opacity:0.6;">Removalist websites</span>
-                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text reveal-item">Quote moves with access and inventory in hand</h1>
-                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10 reveal-item">Collect the rooms, the bulky items, the stairs or lift and truck parking at both ends, and how far the date can move, before anyone prices the job. That is what removalist website design should do. Below are the flow, what customers are told to ask you, and what to ask any provider.</p>
-                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12 reveal-item">
+                <div class="max-w-5xl">
+                    <span class="font-mono text-xs t-accent block eyebrow-rule" style="opacity:0.6;">Removalist websites</span>
+                    <h1 class="font-headline italic text-4xl sm:text-5xl md:text-7xl leading-[1.05] t-text">Quote moves with access and inventory in hand</h1>
+                    <p class="text-base md:text-xl leading-relaxed t-muted max-w-3xl mt-8 md:mt-10">Collect the rooms, the bulky items, the stairs or lift and truck parking at both ends, and how far the date can move, before anyone prices the job. That is what removalist website design should do. Below are the flow, what customers are told to ask you, and what to ask any provider.</p>
+                    <div class="flex flex-wrap items-center gap-4 mt-10 md:mt-12">
                         <a href="#demo" class="inline-flex items-center gap-2 t-accent uppercase tracking-[0.3em] text-xs md:text-sm font-semibold nav-link" style="border-bottom:1px solid var(--accent);padding-bottom:4px;">Try a move brief <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
                         <a href="#book" class="inline-flex items-center gap-2 t-muted uppercase tracking-[0.3em] text-xs md:text-sm font-medium nav-link" style="border-bottom:1px solid var(--divider);padding-bottom:4px;">Book a 15-minute call</a>
                     </div>
@@ -147,7 +148,7 @@
                 </div>
 <div class="dm-root" id="dm-removalists" data-demo="removalists">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <div class="dm-rm-head">
       <h3>Tanvi's move brief</h3>
       <p class="dm-rm-lede">Tanvi asks Example Removals to quote her move. She counts her rooms, ticks her bulky items, answers access and truck parking for each end, and gives a date. The brief turns that into the summary an estimator reads and the email she gets. Tanvi and the business are made up.</p>
@@ -357,7 +358,7 @@
                         <li><a href="/industries/trades/cleaning/">Cleaners quoting a clean without a site visit</a> work from the same kind of scope questions, often for the same customer after a move.</li>
                         <li><a href="/industries/automotive/towing/">Towing businesses asking a stranded driver where they are first</a> route an enquiry by one answer, where a move brief routes it by several flags.</li>
                         <li><a href="/locations/perth/">A studio working with a Perth business on a quote request that must be complete</a> shows the completeness check from step 1 for a different kind of business.</li>
-                        <li><span class="ra-xref" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</span> covers what happens to enquiries before anyone replies.</li>
+                        <li><a href="/research/trades-lose-clients-before-first-call/" data-article="trades-lose-clients-before-first-call">Why trades businesses lose clients before the first call</a> covers what happens to enquiries before anyone replies.</li>
                         <li>The <a href="/industries/automotive/">automotive hub</a> lists the other vehicle and logistics businesses we have written pages for.</li>
                     </ul>
                 </div>

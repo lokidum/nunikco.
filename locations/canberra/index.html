@@ -50,7 +50,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
     <link rel="preconnect" href="https://cdn.jsdelivr.net"/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
     <link href="/tailwind.min.css" rel="stylesheet"/>
     <link href="/style.min.css" rel="stylesheet"/>
     <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"/>
@@ -178,7 +179,7 @@
                         <p class="font-mono text-xs t-accent mb-3" style="opacity:0.6;">Rebrand, new domain, WhatsApp booking</p>
                         <h3 class="font-headline italic text-2xl md:text-3xl t-text mb-3">Adelaide Confident Driving Academy</h3>
                         <p class="t-muted text-sm leading-relaxed">A new name, a new domain and a thirteen page site built around a four-step WhatsApp booking. It had more than 150 clicks and 7,400 impressions from Google Search in the 28 days to 19 November 2026 (Search Console).</p>
-                        <p class="text-xs uppercase tracking-widest t-accent mt-5 flex flex-wrap gap-x-6 gap-y-2"><a class="nav-link" href="/#archive">See the before and after</a> <span class="ra-xref" data-article="case-study-adelaide-confident-driving-academy">Read the case study</span></p>
+                        <p class="text-xs uppercase tracking-widest t-accent mt-5 flex flex-wrap gap-x-6 gap-y-2"><a class="nav-link" href="/#archive">See the before and after</a> <a href="/research/case-study-adelaide-confident-driving-academy/" data-article="case-study-adelaide-confident-driving-academy">Read the case study</a></p>
                     </div>
                     <div class="glass-card rounded-xl p-6 md:p-8 reveal-item">
                         <p class="font-mono text-xs t-accent mb-3" style="opacity:0.6;">Website, brand and automation</p>
@@ -281,7 +282,7 @@
                 </div>
 <div class="dm-root" id="dm-canberra" data-demo="canberra">
   <p class="dm-tag">Example</p>
-  <div class="dm-stage">
+  <div class="dm-stage" data-lenis-prevent>
     <div class="dm-cb-intro">
       <p class="dm-label">Our own site, as it is live today</p>
       <p>This is a teardown of nunik.co's own path from a Google search to a booked call or a sent brief. It is our own site, so every quote below is what is on the pages today. Each stop says what the visitor sees, what that part of a page is for, and one check you can run on your own site in a minute.</p>
