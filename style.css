@@ -1843,3 +1843,10 @@ html.lenis, html.lenis body {
         scroll-behavior: auto !important;
     }
 }
+
+/* About page: founder card */
+.ra-founder { display: flex; align-items: center; gap: 1.25rem; margin: 0 0 1.75rem; }
+.ra-founder img { width: 128px; height: 160px; object-fit: cover; border-radius: 0.75rem; flex: none; }
+.ra-founder figcaption { font-size: 0.8125rem; line-height: 1.5; color: var(--text-muted, inherit); opacity: 0.85; }
+.ra-founder figcaption strong { display: block; font-size: 1.0625rem; opacity: 1; }
+.ra-stat { min-width: 0; }

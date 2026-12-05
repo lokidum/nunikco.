@@ -21,9 +21,9 @@ ORG = {"@type": "ProfessionalService", "@id": f"{SITE}/#organization", "name": "
 ARROW = ('<svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">'
          '<path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg>')
 
-BODY_TAGS = {"section", "p", "ul", "ol", "li", "h3", "h4", "strong", "em", "a", "table", "thead", "tbody",
+BODY_TAGS = {"figure", "img", "figcaption", "section", "p", "ul", "ol", "li", "h3", "h4", "strong", "em", "a", "table", "thead", "tbody",
              "tr", "th", "td", "div", "span", "code", "br"}
-BODY_CLASSES = {"ra-table", "ra-stats", "ra-stat", "ra-fig", "ra-lab", "ra-card", "ra-label", "ra-pull",
+BODY_CLASSES = {"ra-founder", "ra-table", "ra-stats", "ra-stat", "ra-fig", "ra-lab", "ra-card", "ra-label", "ra-pull",
                 "ra-takeaways", "ra-xref", "glass-card", "rounded-xl", "p-6", "md:p-8"}
 DEMO_BANNED = [
     (r"reveal-(item|container)", "must not use the scroll reveal classes (main.js would hide it)"),
@@ -109,7 +109,7 @@ def internal_ok(href):
 KNOWN_PATHS = set()
 FAQ_KINDS = ("niche", "city", "service")
 BUILD_KINDS = ("niche", "hub", "city", "service")  # pages that end with "what we build" and the standard terms
-LIST_KINDS = ("index", "locations", "services")  # pages that list other pages: no FAQ, CollectionPage schema
+LIST_KINDS = ("index", "locations", "services", "about")  # pages that list other pages: no FAQ, CollectionPage schema
 
 
 # ── pieces ──────────────────────────────────────────────────────────────
@@ -329,7 +329,7 @@ def jsonld(page, c, items, url):
     area = ({"@type": "City", "name": page["label"]} if page["kind"] == "city"
             else {"@type": "Country", "name": "Australia"})
     if page["kind"] in LIST_KINDS:
-        first = {"@type": "CollectionPage", "@id": f"{url}#page", "name": c["h1"], "description": c["description"],
+        first = {"@type": "AboutPage" if page["kind"] == "about" else "CollectionPage", "@id": f"{url}#page", "name": c["h1"], "description": c["description"],
                  "url": url, "inLanguage": "en-AU", "publisher": ORG}
     else:
         first = {"@type": "Service", "@id": f"{url}#service", "name": c["service_name"], "serviceType": c["service_type"],
@@ -357,7 +357,7 @@ def check_content(page, c, body, demo, check_fragment):
         need += ["faq", "faq_heading"]
     if page["kind"] in ("niche", "city", "hub", "service"):
         need += ["card_blurb"]
-    if page["kind"] in ("hub",) + LIST_KINDS:
+    if page["kind"] in ("hub",) + LIST_KINDS and page["kind"] != "about":
         need += ["children_heading"]
     if page["kind"] in BUILD_KINDS and c.get("terms_block", True):
         need += ["build_heading", "build_note"]

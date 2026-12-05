@@ -4,6 +4,9 @@
 
 Nunik Co. is a South Asian heritage digital collective based in Canberra, Australia, working remotely with businesses across Australia. We work with anyone, anywhere, on one condition: you want execution like no one else. We operate under three principles: Yukti (automation), Rasa (brand), Artha (web and consulting). Contact: hello@nunik.co.
 
+## About
+- [About Nunik Co.](https://nunik.co/about/): who runs the studio, how it works, what it has built and what it costs.
+
 ## Services
 - [Services: which one first](https://nunik.co/services/): Not sure whether you need a website, a brand or automation first? See what each fixes, what to have ready and who owns what afterwards.
 - [Web](https://nunik.co/services/web/): For Australian small business owners: count your pages, pick a site size and see the first-year cost line by line from published prices, with no GST.

@@ -39,6 +39,10 @@ EDITS = [
     ("footer: Australia-wide line", "footer",
      '<p class="t-faint text-[10px] tracking-widest mt-3">Delivered remotely worldwide.</p>',
      '<p class="t-faint text-[10px] tracking-widest mt-3">Working with businesses across Australia.</p>'),
+    ("footer: About link", "footer",
+     '<li><a class="nav-link hover:t-text" href="/locations/canberra/">Web design Canberra</a></li>',
+     '<li><a class="nav-link hover:t-text" href="/locations/canberra/">Web design Canberra</a></li>\n'
+     '                    <li><a class="nav-link hover:t-text" href="/about/">About Nunik Co.</a></li>'),
     ("mobile nav: Industries", "mobile",
      MOBILE.format("{WEB}", "Web") + "\n",
      MOBILE.format("{WEB}", "Web") + "\n            " + MOBILE.format("/industries/", "Industries") + "\n"),
@@ -46,7 +50,7 @@ EDITS = [
 
 
 # The booking page's footer has no Locations column on purpose.
-OPTIONAL = {"book/index.html": {"footer: Locations heading links to /locations/", "footer: Australia-wide line"}}
+OPTIONAL = {"book/index.html": {"footer: About link", "footer: Locations heading links to /locations/", "footer: Australia-wide line"}}
 
 
 def generated_paths():

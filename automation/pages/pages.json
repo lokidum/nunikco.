@@ -315,6 +315,16 @@
       "demo": true,
       "lastmod": "2026-11-21",
       "demo_frosted": false
+    },
+    {
+      "slug": "about",
+      "path": "about",
+      "kind": "about",
+      "parent": null,
+      "label": "About",
+      "mode": "v2",
+      "lastmod": "2026-12-05",
+      "primary_query": "about nunik co"
     }
   ]
 }

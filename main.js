@@ -1931,6 +1931,7 @@ document.addEventListener("DOMContentLoaded", () => {
         connect: [
             ["Book a 15-minute call", "/book/", "Pick a time"],
             ["Send a brief", "/contact/", "Write it down instead"],
+            ["About Nunik Co.", "/about/", "Who runs it and how we work"],
             ["Where we work", "/locations/", "Canberra and across Australia"],
             ["Adelaide", "/locations/adelaide/", ""], ["Sydney", "/locations/sydney/", ""],
             ["Melbourne", "/locations/melbourne/", ""], ["Brisbane", "/locations/brisbane/", ""], ["Perth", "/locations/perth/", ""],
