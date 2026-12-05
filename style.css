@@ -329,6 +329,30 @@ body {
 .contact-toggle-btn.is-active { background: var(--accent); color: #fff; }
 [data-contact-panel][hidden] { display: none !important; }
 
+/* Research articles: contents rail beside the text, answer call-outs, numbered tactics. */
+.research-article h2 { scroll-margin-top: 6rem; }
+.ra-num { padding-top: 2.5rem; border-top: 1px solid var(--divider); }
+.research-article > .ra-num:first-of-type { border-top: 0; padding-top: 0; }
+.research-article .ra-answer { padding: 1.1rem 1.35rem; border-left: 2px solid var(--accent); border-radius: 0 0.75rem 0.75rem 0; background: var(--glass-bg); color: var(--text); }
+.research-article h3.ra-tactic { display: flex; align-items: baseline; gap: 0.9rem; margin-top: 2.75rem; padding-top: 1.5rem; border-top: 1px dashed var(--divider); }
+.ra-tactic-n { flex: none; display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--accent); color: #fff; font: 600 0.85rem/1 'Inter', sans-serif; font-style: normal; transform: translateY(-0.15rem); }
+.ra-rail { margin-top: 2.5rem; padding: 1.5rem; border: 1px solid var(--glass-border); border-radius: 0.75rem; background: var(--glass-bg); font-size: 0.9rem; }
+.ra-rail-title { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 1.4rem; color: var(--text); margin: 0; }
+.ra-rail-time { margin: 0.25rem 0 1rem; font-size: 0.8rem; color: var(--text-muted); }
+.ra-rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; counter-reset: rail; }
+.ra-rail li { counter-increment: rail; }
+.ra-rail li a { display: flex; gap: 0.7rem; padding: 0.5rem 0.6rem; border-radius: 0.5rem; color: var(--text-muted); line-height: 1.35; }
+.ra-rail li a::before { content: counter(rail, decimal-leading-zero); flex: none; font: 0.75rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); }
+.ra-rail li a:hover, .ra-rail li a.is-current { color: var(--text); background: var(--glass-bg-hover); }
+.ra-rail-card { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--divider); }
+.ra-rail-card p { margin: 0 0 0.6rem; color: var(--text); }
+.ra-rail-card a { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.8rem; }
+@media (min-width: 1100px) {
+    .ra-layout { display: grid; grid-template-columns: minmax(0, 46rem) 19rem; justify-content: space-between; gap: 4rem; align-items: start; }
+    .ra-layout .research-article { max-width: none; }
+    .ra-rail { position: sticky; top: 7rem; margin-top: 0; }
+}
+
 /* FAQ: folded by default with native <details>, so the answers stay in the page for search engines and AI. */
 .faq-list { display: grid; gap: 0.75rem; max-width: 60rem; }
 .faq-item > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.5rem; cursor: pointer; list-style: none; }

@@ -1784,3 +1784,91 @@ function initChakraBackground(lenis) {
         renderFrame();
     });
 }
+
+// ── Research articles: contents rail, answer call-outs and numbered tactics ──
+// The article text is unchanged in the HTML. This only adds navigation beside it and
+// marks up what is already there, so a long guide reads as sections, not one column.
+document.addEventListener("DOMContentLoaded", () => {
+    if (!/^\/research\/[^/]+\//.test(location.pathname)) return;
+    const article = document.querySelector("main article.research-article");
+    if (!article) return;
+    const heads = [...article.querySelectorAll("h2")].filter(h => !h.closest(".ra-takeaways, .ra-card"));
+    if (heads.length < 2) return;
+
+    heads.forEach((h, i) => {
+        if (!h.id) h.id = "s" + (i + 1);
+        const p = h.nextElementSibling;
+        if (p && p.tagName === "P") p.classList.add("ra-answer");
+    });
+    article.querySelectorAll("h3").forEach(h => {
+        const m = h.textContent.match(/^(\d{1,2})\.\s+(.*)$/);
+        if (!m) return;
+        h.classList.add("ra-tactic");
+        h.textContent = "";
+        const n = document.createElement("span");
+        n.className = "ra-tactic-n";
+        n.textContent = m[1];
+        h.append(n, document.createTextNode(m[2]));
+    });
+
+    const words = article.textContent.trim().split(/\s+/).length;
+    const aside = document.createElement("aside");
+    aside.className = "ra-rail";
+    aside.setAttribute("aria-label", "In this guide");
+    const title = document.createElement("p");
+    title.className = "ra-rail-title";
+    title.textContent = "In this guide";
+    const time = document.createElement("p");
+    time.className = "ra-rail-time";
+    time.textContent = Math.max(1, Math.round(words / 220)) + " minute read";
+    const list = document.createElement("ol");
+    const links = heads.map(h => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.textContent = h.textContent.trim();
+        a.addEventListener("click", e => {
+            e.preventDefault();
+            h.scrollIntoView({ behavior: "smooth", block: "start" });
+            history.replaceState(null, "", "#" + h.id);
+        });
+        li.append(a);
+        list.append(li);
+        return a;
+    });
+    const card = document.createElement("div");
+    card.className = "ra-rail-card";
+    const cardText = document.createElement("p");
+    cardText.textContent = "Want this set up for your business?";
+    const cardLink = document.createElement("a");
+    cardLink.href = "/book/";
+    cardLink.textContent = "Book a 15-minute call";
+    card.append(cardText, cardLink);
+    aside.append(title, time, list, card);
+    article.parentElement.classList.add("ra-layout");
+    article.after(aside);
+
+    // The page body clips overflow, so CSS sticky does not hold: keep the rail beside the reader by hand.
+    const wide = window.matchMedia("(min-width: 1100px)");
+    const follow = () => {
+        if (!wide.matches) { aside.style.transform = ""; return; }
+        const box = article.getBoundingClientRect();
+        const max = Math.max(0, box.height - aside.offsetHeight);
+        aside.style.transform = "translateY(" + Math.min(max, Math.max(0, 112 - box.top)) + "px)";
+    };
+    let ticking = false;
+    const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; follow(); }); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    follow();
+
+    if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+                if (!en.isIntersecting) return;
+                links.forEach(a => a.classList.toggle("is-current", a.getAttribute("href") === "#" + en.target.id));
+            });
+        }, { rootMargin: "-20% 0px -70% 0px" });
+        heads.forEach(h => io.observe(h));
+    }
+});
