@@ -1,117 +1,36 @@
-<div class="dm-root" id="dm-towing" data-demo="towing">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage">
-    <div class="dm-cols">
-      <div class="dm-tw-col">
-        <h3>A ute stopped beside a live road in Mockvale</h3>
-        <p class="dm-tw-lede">Example Towing asks four questions in a fixed order, and an answer can end the flow early. This is one caller's run from the first question to the dispatch summary. The business, the suburbs and the job reference are made up.</p>
-        <ol class="dm-tw-flow" aria-label="The questions, in the order they are asked">
-          <li class="dm-tw-gate dm-tw-done">
-            <p class="dm-label">Question 1, always first</p>
-            <p class="dm-tw-q">Where are you?</p>
-            <p class="dm-tw-a">Mockvale <span class="dm-pill dm-pill-ok">In area, outer ring</span></p>
-            <figure class="dm-tw-map">
-              <svg class="dm-tw-svg" viewBox="12 -10 324 226" aria-hidden="true" focusable="false">
-                <circle class="dm-tw-ring dm-tw-ring-out" cx="120" cy="110" r="100"/>
-                <circle class="dm-tw-ring" cx="120" cy="110" r="58"/>
-                <text class="dm-tw-ringlabel" x="120" y="2">outer</text>
-                <text class="dm-tw-ringlabel" x="120" y="44">inner</text>
-                <rect class="dm-tw-yard" x="115" y="105" width="10" height="10"/>
-                <g class="dm-tw-sub dm-tw-in" data-sub="Exampleton"><circle cx="120" cy="72" r="5"/><text x="120" y="95">Exampleton</text></g>
-                <g class="dm-tw-sub dm-tw-in" data-sub="Sampleford"><circle cx="120" cy="150" r="5"/><text x="120" y="134">Sampleford</text></g>
-                <g class="dm-tw-sub dm-tw-in dm-tw-on" data-sub="Mockvale"><circle cx="80" cy="182" r="5"/><text class="dm-tw-start" x="92" y="188">Mockvale</text></g>
-                <g class="dm-tw-sub dm-tw-in" data-sub="Demoburg"><circle cx="178" cy="46" r="5"/><text class="dm-tw-start" x="196" y="30">Demoburg</text></g>
-                <g class="dm-tw-sub dm-tw-out" data-sub="Testville"><circle cx="270" cy="76" r="5"/><text x="270" y="62">Testville</text></g>
-                <g class="dm-tw-sub dm-tw-out" data-sub="Faraway Heights"><circle cx="270" cy="160" r="5"/><text x="268" y="186">Faraway Heights</text></g>
-              </svg>
-              <figcaption class="dm-tw-cap">
-                <dl class="dm-dl">
-                  <div class="dm-row"><dt>Inner ring</dt><dd>Exampleton, Sampleford: 20 to 40 minutes</dd></div>
-                  <div class="dm-row"><dt>Outer ring</dt><dd>Mockvale, Demoburg: 40 to 70 minutes</dd></div>
-                  <div class="dm-row"><dt>Outside the area</dt><dd>Testville, Faraway Heights</dd></div>
-                </dl>
-              </figcaption>
-            </figure>
-            <p class="dm-tw-exit">Coverage is checked now, but the area ending waits for the safety answer, so a caller in danger never reads an out-of-area message.</p>
-          </li>
-          <li class="dm-tw-gate dm-tw-done">
-            <p class="dm-label">Question 2</p>
-            <p class="dm-tw-q">Are you safe?</p>
-            <p class="dm-tw-a">Safe, but on or beside a live road <span class="dm-pill dm-pill-wait">Priority raised</span></p>
-            <p class="dm-tw-exit">Can end here: not safe or someone hurt, a suburb outside the area, or a suburb that is not listed.</p>
-          </li>
-          <li class="dm-tw-gate dm-tw-done">
-            <p class="dm-label">Question 3</p>
-            <p class="dm-tw-q">What needs towing?</p>
-            <p class="dm-tw-a">Ute or 4WD <span class="dm-pill dm-pill-ok">Tilt tray</span></p>
-            <p class="dm-tw-exit">Can end here: a truck or bus, which Example Towing does not tow.</p>
-          </li>
-          <li class="dm-tw-gate dm-tw-done">
-            <p class="dm-label">Question 4</p>
-            <p class="dm-tw-q">Where should it go?</p>
-            <p class="dm-tw-a">A workshop I name <span class="dm-pill dm-pill-ok">No office task</span></p>
-          </li>
-          <li class="dm-tw-end dm-tw-end-ok">
-            <p class="dm-label">Where the enquiry ended</p>
-            <p class="dm-tw-q">Dispatch summary</p>
-            <p>Job EX-1042 is created. The caller gets a text, the office gets the summary and the driver gets the note.</p>
-          </li>
-        </ol>
-      </div>
-      <div class="dm-tw-col">
-        <div class="dm-card dm-tw-board">
-          <h4 class="dm-card-title">Office screen</h4>
-          <dl class="dm-dl">
-            <div class="dm-row"><dt>Job reference</dt><dd>EX-1042</dd></div>
-            <div class="dm-row"><dt>Suburb</dt><dd>Mockvale, in area, outer ring</dd></div>
-            <div class="dm-row"><dt>Priority</dt><dd>High, vehicle on or beside a live road</dd></div>
-            <div class="dm-row"><dt>Equipment</dt><dd>Tilt tray</dd></div>
-            <div class="dm-row"><dt>Destination</dt><dd>Workshop name and full address, to be confirmed with the caller and written on the towing form before loading</dd></div>
-            <div class="dm-row"><dt>Arrival range</dt><dd>40 to 70 minutes (estimate, confirmed when a driver is assigned)</dd></div>
-            <div class="dm-row"><dt>Office tasks</dt><dd>None</dd></div>
-          </dl>
-          <p class="dm-label">The summary line</p>
-          <p class="dm-tw-line">EX-1042 | Mockvale, in area, outer ring | Priority: High, vehicle on or beside a live road | Tilt tray | Workshop name and full address, to be confirmed with the caller and written on the towing form before loading | Arrival range 40 to 70 minutes | Tasks: none</p>
-        </div>
-        <div class="dm-phone" role="group" aria-label="The caller's phone (example)">
-          <p class="dm-phone-bar">Example Towing</p>
-          <div class="dm-phone-screen">
-            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, would be sent straight away</p><p class="dm-msg-text">Example Towing: we have your request, ref EX-1042. Ute or 4WD at Mockvale, going to: a workshop (address to confirm). Estimated arrival 40 to 70 minutes, confirmed when a driver is assigned. The driver will show you a towing form to read before anything is loaded.</p></div>
-          </div>
-        </div>
-        <div class="dm-card dm-tw-driver">
-          <h4 class="dm-card-title">Driver screen</h4>
-          <p class="dm-label">Driver note</p>
-          <p>Show the towing form with the destination and the fees before the vehicle is loaded. Do not load until the destination is agreed.</p>
-          <p class="dm-note">This rests on the Queensland rule that the form includes the destination address and fees and is signed before the tow. Other states differ, check your regulator.</p>
+<div class="dm-root dm-s" id="dm-towing" data-demo="towing" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-towing-suburb">Where the driver is</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-towing-suburb" data-dm-key="suburb">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Mockvale">Mockvale</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Testville">Testville</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="My suburb is not listed">Other</button>
         </div>
       </div>
-    </div>
-    <div class="dm-card">
-      <h4 class="dm-card-title">Where the other answers end</h4>
-      <ul class="dm-tw-alts">
-        <li><p><span class="dm-pill dm-pill-fail">Danger: call 000</span></p><p>Testville, then "Not safe, or someone is hurt". Danger is checked before the area, so the screen shows only this line. No job is created and no vehicle or destination question is asked.</p><blockquote class="dm-tw-say">If you are in danger or someone is hurt, call 000 now.</blockquote></li>
-        <li><p><span class="dm-pill dm-pill-fail">Outside the area</span></p><p>Testville, then "Safe and off the road". Two questions asked, no job created. On screen and by SMS:</p><blockquote class="dm-tw-say">Thanks for telling us where you are. Testville is outside the area Example Towing covers, so we cannot send a truck there. Try your insurer, your roadside assistance provider or a towing operator that serves Testville. If you are in danger, call 000.</blockquote></li>
-        <li><p><span class="dm-pill dm-pill-wait">Location not confirmed</span></p><p>"My suburb is not listed", then "Safe and off the road". It is never treated as in area. Office task: Phone the caller to confirm the location. If the caller never answers, the enquiry stays flagged as incomplete for the morning review. On screen:</p><blockquote class="dm-tw-say">We could not match your suburb to the area Example Towing covers. The office will phone to confirm where you are. If you are in danger, call 000.</blockquote></li>
-        <li><p><span class="dm-pill dm-pill-fail">Vehicle not towed</span></p><p>Sampleford, "Safe and off the road", then "Truck or bus". Three questions asked, no destination question, no job created. On screen:</p><blockquote class="dm-tw-say">Example Towing does not tow trucks or buses, so we cannot send a truck for this vehicle. Your insurer, your roadside assistance provider or a heavy vehicle towing operator can help. If you are in danger, call 000.</blockquote></li>
-        <li><p><span class="dm-pill dm-pill-wait">Dispatch summary, with a task</span></p><p>Demoburg, "Safe, but on or beside a live road", "Caravan or trailer", then "Not sure yet". Equipment: Hook-up tow truck, office confirms hitch type. Destination: Not chosen yet. The office phones the caller to confirm before the driver loads. Office task: Phone the caller to confirm the destination before loading.</p></li>
-        <li><p><span class="dm-pill">Stops part way</span></p><p>A caller who stops before the last question leaves the office an incomplete enquiry.</p></li>
-      </ul>
-    </div>
-    <div class="dm-card">
-      <h4 class="dm-card-title">After the dispatch summary</h4>
-      <ol class="dm-steps">
-        <li class="dm-step"><p class="dm-step-title">Driver assigned</p><p class="dm-step-text">The arrival range is confirmed. If no driver is available for the range, the office phones the caller and says so, rather than leaving the text stale.</p></li>
-        <li class="dm-step"><p class="dm-step-title">At the roadside</p><p class="dm-step-text">The caller reads a towing form with the destination and fees before signing, where the state requires it. If they disagree with the form or do not want the tow, the driver does not load and the office records why.</p></li>
-        <li class="dm-step"><p class="dm-step-title">Vehicle delivered</p><p class="dm-step-text">A receipt or invoice matching the form. The job closes with the destination actually used and a copy of the form attached. If the destination differs from the form, the job is flagged for the owner before invoicing.</p></li>
-      </ol>
-      <p class="dm-label">The job record keeps</p>
-      <p class="dm-tw-rec">The job reference; the suburb and whether it is inside the service area; the safety answer and the priority it set; the vehicle type and its equipment; the destination, with the full address once confirmed; the caller's name and mobile number (not collected in this example); whether it was a crash or a breakdown, because crash tows carry state paperwork; a copy of the towing form with destination and fees; and which ending the enquiry reached.</p>
-    </div>
-    <p class="dm-note">Example values the business sets, not industry rules: the suburbs and rings, the arrival ranges and the priority rule. An arrival range is always an estimate. Nothing in this example is sent: "SMS" shows what would be sent.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-towing-safety">Are they safe?</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-towing-safety" data-dm-key="safety">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Safe and off the road">Safe</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Safe, but on or beside a live road">Near traffic</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Not safe, or someone is hurt">Not safe</button>
+        </div>
+      </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p>Example Towing asks where the driver is first, then if they are safe.</p>
+      <p data-dm-out="lead">Mockvale is in your area, so after the vehicle and destination questions they get this text:</p>
+      <p class="dm-s-msg" data-dm-out="msg">Example Towing: we have your request, ref EX-1042. Ute or 4WD at Mockvale, going to: a workshop (address to confirm). Estimated arrival 40 to 70 minutes, confirmed when a driver is assigned. The driver will show you a towing form to read before anything is loaded.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Job EX-1042, high priority</p>
+      <p data-dm-out="detail">Priority is raised because the ute is beside a live road. Arrival is 40 to 70 minutes, an example range you set.</p>
+      <p class="dm-s-office">Your office has to do: <strong data-dm-out="office">Assign a driver. The summary is already on your screen.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>

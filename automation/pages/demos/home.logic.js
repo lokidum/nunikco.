@@ -1,105 +1,69 @@
-// Start-here chooser: pure rules for the home page worked example (content/home.workflow.json).
-// No page access here. The path text itself lives in the static markup, which the live view reuses.
+// Home page worked example, simple pattern: pick where the business is now and whether
+// you want the price or a real example; see what the work involves and what to do next.
+// Pure functions only. Every fact comes from content/home.workflow.json (the three paths,
+// the published prices, the two named clients and our own enquiry form). Nothing is made up.
 
-// The three paths, in the order the spec fixes (build, fix, automate).
-export const TABS = ['build', 'fix', 'automate'];
+// The two questions. Values are what the logic uses; labels are what the buttons say.
+export const WHERE = [
+  { value: 'build', label: 'No website yet' },
+  { value: 'fix', label: 'My site needs work' },
+  { value: 'automate', label: 'Too much done by hand' },
+  { value: 'unsure', label: 'Not sure yet' },
+];
+export const SHOW = [
+  { value: 'price', label: 'The price' },
+  { value: 'example', label: 'A real example' },
+];
+export const DEFAULTS = { where: 'build', show: 'price' };
 
-export const LABELS = {
-  build: 'Build something new',
-  fix: 'Fix what you have',
-  automate: 'Automate the busywork',
+// Path names, as the spec labels them.
+export const PATHS = { build: 'Build something new', fix: 'Fix what you have', automate: 'Automate the busywork' };
+
+// What happens on each path: the spec's steps, shortened to two sentences.
+export const HAPPENS = {
+  build: 'You start with a 15 minute call to work out the right first move, then get a fixed price in writing. We build the site with weekly walk-throughs and launch it with Google Search Console set up.',
+  fix: 'We look at where your enquiries come from today and what a visitor can do in one tap, then decide whether to tidy the site or rebuild it. If the web address changes, every old page is redirected before launch.',
+  automate: 'We find the job someone repeats by hand and join your tools so nothing is retyped: the form, the calendar, the inbox and the customer list. We run one real enquiry through it before you rely on it.',
+  unsure: 'Choose "Not sure yet" on our enquiry form: "Tell us what is going on and we will work out the fit." We then point you to one of three paths: build something new, fix what you have or automate the busywork.',
 };
 
-// Sign ids per path, three each (spec input "signs").
-export const SIGNS = {
-  build: ['build_1', 'build_2', 'build_3'],
-  fix: ['fix_1', 'fix_2', 'fix_3'],
-  automate: ['automate_1', 'automate_2', 'automate_3'],
+// What you get: a bold line and one sentence, for each path and each choice of "Show me".
+export const GET = {
+  build: {
+    price: ['From $1,250 for a small business website', 'A business website of 6 to 15 pages is $2,400, and hosting and support is $45 a month. Nothing is added for GST, and you own the site and the domain once it is paid for.'],
+    example: ['Rams Driving Academy: more than 100 Google reviews', 'We built the website and set up and manage its Google Business Profile. The owner reports about 5 new paying students a month from the website.'],
+  },
+  fix: {
+    price: ['From $1,250 for the website and $650 for a logo', 'A business website of 6 to 15 pages is $2,400. There is no separate published price for a full rebrand beyond logo design.'],
+    example: ['Adelaide Confident Driving Academy: a new name and a new web address', 'Every old page was redirected to a new thirteen page site with WhatsApp booking. It had more than 150 clicks from Google Search in the 28 days to 19 November 2026.'],
+  },
+  automate: {
+    price: ['A fixed price within one working day', 'There is no published automation price. After a 15 minute call or a short brief you get a scoped plan and a fixed price. Take it or leave it.'],
+    example: ['Our own enquiry form, six screens long', 'Answers stay on the visitor\'s own device for 30 days. If someone leaves part-way after giving a valid email address, we get one notice saying where they stopped.'],
+  },
+  unsure: {
+    price: ['From $1,250 for a small business website', 'Logo design is $650 and hosting and support is $45 a month. Automation has no published price: you get a fixed price within one working day of a call or brief.'],
+    example: ['Two driving schools and our own site', 'Rams Driving Academy has more than 100 Google reviews. Adelaide Confident Driving Academy moved to a new name and web address. Our own enquiry form shows the automation work.'],
+  },
 };
 
-export const DEFAULT_TAB = 'build';
-export const NONE_SUMMARY = 'Tick the signs that sound like you. The closest path will show here.';
+// The one thing the visitor has to do next, per path (the spec's next steps).
+export const TODO = {
+  build: 'Book a 15 minute call.',
+  fix: 'Book a 15 minute call.',
+  automate: 'Send a short brief or book a 15 minute call.',
+  unsure: 'Send a short brief.',
+};
 
-// L3: which tab a key selects. Returns null for any key the tablist ignores
-// (Enter and Space are left to the button's own click).
-export function nextTab(current, key) {
-  const i = TABS.indexOf(current);
-  if (i < 0) return null;
-  const n = TABS.length;
-  switch (key) {
-    case 'ArrowRight':
-    case 'ArrowDown':
-      return TABS[(i + 1) % n];
-    case 'ArrowLeft':
-    case 'ArrowUp':
-      return TABS[(i + n - 1) % n];
-    case 'Home':
-      return TABS[0];
-    case 'End':
-      return TABS[n - 1];
-    default:
-      return null;
-  }
-}
-
-// Which path a sign id belongs to, or null for an unknown id.
-export function pathOf(sign) {
-  for (const t of TABS) if (SIGNS[t].includes(sign)) return t;
-  return null;
-}
-
-// Ticked sign ids (any iterable) to a count per path. Unknown ids and repeats are ignored.
-export function countTicks(ticked) {
-  const counts = { build: 0, fix: 0, automate: 0 };
-  const seen = new Set();
-  for (const s of ticked || []) {
-    const t = pathOf(s);
-    if (t && !seen.has(s)) {
-      seen.add(s);
-      counts[t] += 1;
-    }
-  }
-  return counts;
-}
-
-// A count as a whole number from 0 to 3; anything else (missing, negative, text) is 0 or clamped.
-function clean(n) {
-  const v = Math.floor(Number(n));
-  if (!Number.isFinite(v) || v < 0) return 0;
-  return Math.min(v, 3);
-}
-
-// 'A', 'A and B', 'A, B and C' (no comma before 'and').
-export function joinLabels(labels) {
-  if (labels.length < 2) return labels.join('');
-  return labels.slice(0, -1).join(', ') + ' and ' + labels[labels.length - 1];
-}
-
-// L5 and L6: the closest path and the summary line.
-export function closest(counts) {
-  const c = {};
-  for (const t of TABS) c[t] = clean(counts && counts[t]);
-  const top = Math.max(...TABS.map((t) => c[t]));
-  if (top === 0) return { kind: 'none', closest: null, count: 0, summary: NONE_SUMMARY };
-  const best = TABS.filter((t) => c[t] === top);
-  if (best.length === 1) {
-    return {
-      kind: 'clear',
-      closest: best[0],
-      count: top,
-      summary: 'Closest path: ' + LABELS[best[0]] + '. ' + top + ' of 3 signs ticked.',
-    };
-  }
-  return {
-    kind: 'tie',
-    closest: null,
-    count: top,
-    summary: 'More than one path fits: ' + joinLabels(best.map((t) => LABELS[t]))
-      + '. Start with the one that is costing you enquiries today.',
-  };
-}
-
-// L7: what is announced when the selected tab changes.
-export function showing(tab) {
-  return 'Showing: ' + LABELS[tab];
+/**
+ * The whole result for one choice of inputs (the DEFAULTS shape), as plain sentences.
+ * Each key except `say` fills the element with the same data-dm-out name in the demo.
+ */
+export function result(input) {
+  const where = WHERE.some((x) => x.value == input.where) ? input.where : DEFAULTS.where;
+  const show = SHOW.some((x) => x.value == input.show) ? input.show : DEFAULTS.show;
+  const [outcome, detail] = GET[where][show];
+  const r = { happens: HAPPENS[where], outcome, detail, todo: TODO[where] };
+  r.say = (PATHS[where] ? PATHS[where] + '. ' : '') + outcome + '. You do: ' + r.todo;
+  return r;
 }

@@ -11,8 +11,8 @@
   "card_blurb": "A Canberra studio working remotely, with a routing table that sorts enquiries by suburb.",
   "demo": {
     "name": "Multi-area enquiry routing",
-    "heading": "Edit three service areas and watch seven enquiries find their team",
-    "lede": "Change which suburbs belong to the West, North and South teams, then see where each sample enquiry goes, which get an out-of-area reply and which are caught as repeats. The business, people and contact references are made up."
+    "heading": "Send each Sydney enquiry to the right team",
+    "lede": "Choose where the job is and whether the customer sends it once or twice. You see which team hears about it, the reply the customer gets and what is left for your office."
   },
   "faq_heading": "What Sydney owners ask before hiring a studio in Canberra",
   "faq": [

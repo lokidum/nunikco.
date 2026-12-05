@@ -141,127 +141,51 @@
             <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
                 <div class="mb-10 md:mb-14 reveal-container">
                     <span class="t-accent text-xs font-bold tracking-[0.3em] uppercase reveal-item eyebrow-rule">Worked example</span>
-                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">Pick a package, a car type and a suburb, then read the WhatsApp message before it goes</h2>
-                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">A simplified version of the booking pattern used on one of our Adelaide driving school sites. Choose a lesson package, car type, suburb and availability, and see the message that would be prefilled in WhatsApp. The school, packages and prices are made up. Nothing is sent.</p>
+                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">The WhatsApp message that books a driving lesson</h2>
+                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">Choose a lesson package, a car type and a pick-up suburb. You see the message your learner sends and what is left for your office.</p>
                 </div>
-<div class="dm-root" id="dm-adelaide" data-demo="adelaide">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage" data-lenis-prevent>
-    <div class="dm-cols">
-      <div class="dm-ad-col">
-        <h3>Sam asks Example Driving School for a five-lesson pack</h3>
-        <p class="dm-ad-lede">Sam is a learner looking at the booking page of Example Driving School in Adelaide. Every choice becomes part of the WhatsApp message shown with it. The ticked option in each list is what Sam chose; to change the choices yourself, press Try it yourself at the end of the example. The school, packages, prices, suburbs and the name Sam are made up.</p>
-
-        <div class="dm-field">
-          <p class="dm-label">1. Lesson package</p>
-          <ul class="dm-ad-opts dm-ad-pk">
-            <li class="dm-ad-opt"><span class="dm-choice-label">Single lesson</span> <span class="dm-choice-hint">1 lesson, $75</span></li>
-            <li class="dm-ad-opt dm-ad-on"><span class="dm-choice-label">Five-lesson pack</span> <span class="dm-choice-hint">5 lessons, $350</span> <span class="dm-sr">(chosen)</span></li>
-            <li class="dm-ad-opt"><span class="dm-choice-label">Ten-lesson pack</span> <span class="dm-choice-hint">10 lessons, $650</span></li>
-          </ul>
-          <p class="dm-hint">Example prices the school sets. The price sits beside the package and is never put in the message.</p>
-        </div>
-
-        <div class="dm-field">
-          <p class="dm-label">2. Car type</p>
-          <ul class="dm-ad-opts">
-            <li class="dm-ad-opt dm-ad-on"><span class="dm-choice-label">Automatic</span> <span class="dm-sr">(chosen)</span></li>
-            <li class="dm-ad-opt"><span class="dm-choice-label">Manual</span></li>
-          </ul>
-          <p class="dm-hint">Why the school asks: in South Australia, an instructor who passes the regulator assessment in an automatic vehicle is licensed to teach in automatic vehicles only.</p>
-        </div>
-
-        <div class="dm-field">
-          <p class="dm-label">3. Pick-up suburb</p>
-          <ul class="dm-ad-opts">
-            <li class="dm-ad-opt"><span class="dm-choice-label">Salisbury</span></li>
-            <li class="dm-ad-opt"><span class="dm-choice-label">Glenelg</span></li>
-            <li class="dm-ad-opt"><span class="dm-choice-label">Norwood</span></li>
-            <li class="dm-ad-opt dm-ad-on"><span class="dm-choice-label">Marion</span> <span class="dm-sr">(chosen)</span></li>
-            <li class="dm-ad-opt"><span class="dm-choice-label">Modbury</span></li>
-            <li class="dm-ad-opt"><span class="dm-choice-label">Prospect</span></li>
-            <li class="dm-ad-opt"><span class="dm-choice-label">Somewhere else</span></li>
-          </ul>
-          <p class="dm-hint">An example service area, chosen only to show a list.</p>
-        </div>
-
-        <div class="dm-field">
-          <p class="dm-label">4. When are you free?</p>
-          <ul class="dm-ad-opts">
-            <li class="dm-ad-opt"><span class="dm-choice-label">Weekday mornings</span></li>
-            <li class="dm-ad-opt dm-ad-on"><span class="dm-choice-label">Weekdays after 4 pm</span> <span class="dm-sr">(chosen)</span></li>
-            <li class="dm-ad-opt"><span class="dm-choice-label">Saturday mornings</span></li>
-            <li class="dm-ad-opt"><span class="dm-choice-label">Any day</span></li>
-          </ul>
-        </div>
-
-        <dl class="dm-dl">
-          <div class="dm-row"><dt>First name (optional)</dt><dd>Sam</dd></div>
-        </dl>
-      </div>
-
-      <div class="dm-ad-col">
-        <div class="dm-card dm-ad-box">
-          <p class="dm-label">5. Read, then send: the message in the WhatsApp text box</p>
-          <p class="dm-ad-msg"><span class="dm-ad-part" data-part="1">Hi, it's Sam.</span> <span class="dm-ad-part" data-part="2">I'd like to book the five-lesson pack in an automatic car, picking up in Marion.</span> <span class="dm-ad-part" data-part="3">I'm free on weekdays after 4 pm.</span> <span class="dm-ad-part" data-part="4">What is your first available time?</span></p>
-          <p class="dm-ad-len">162 characters</p>
-          <ul class="dm-ad-key">
-            <li data-part="1"><strong>Greeting</strong> (solid line), from the first name</li>
-            <li data-part="2"><strong>Request</strong> (double line), from package, car type and suburb</li>
-            <li data-part="3"><strong>Availability</strong> (dashed line), from when you are free</li>
-            <li data-part="4"><strong>Question</strong> (dotted line), always the same</li>
-          </ul>
-        </div>
-
-        <div class="dm-ad-link">
-          <p class="dm-label">The link the button would use</p>
-          <code class="dm-ad-code">https://wa.me/&lt;number&gt;?text=&lt;encoded message&gt;</code>
-          <p class="dm-label">Encoded message</p>
-          <code class="dm-ad-code">Hi%2C%20it's%20Sam.%20I'd%20like%20to%20book%20the%20five-lesson%20pack%20in%20an%20automatic%20car%2C%20picking%20up%20in%20Marion.%20I'm%20free%20on%20weekdays%20after%204%20pm.%20What%20is%20your%20first%20available%20time%3F</code>
-          <p class="dm-hint">No number is shown, and nothing here opens WhatsApp.</p>
-        </div>
-
-        <div class="dm-phone" role="group" aria-label="Sam's phone (example)">
-          <p class="dm-phone-bar">WhatsApp, Example Driving School</p>
-          <div class="dm-phone-screen">
-            <p class="dm-msg-sys">Sam presses Open WhatsApp: the message waits in the text box, where Sam can still edit it.</p>
-            <div class="dm-msg dm-msg-out"><p class="dm-msg-meta">Sam presses Send (simulated)</p><p class="dm-msg-text">Hi, it's Sam. I'd like to book the five-lesson pack in an automatic car, picking up in Marion. I'm free on weekdays after 4 pm. What is your first available time?</p></div>
-            <p class="dm-msg-sys">Sent in this example only. Nothing was sent.</p>
-            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">The school replies (example times)</p><p class="dm-msg-text">Thanks for getting in touch. We can offer Tuesday 4:30 pm or Thursday 5:00 pm. Which suits you?</p></div>
-          </div>
-        </div>
-
-        <div class="dm-card dm-ad-school">
-          <h4 class="dm-card-title">6. Reply with two times: what the school sees</h4>
-          <p class="dm-ad-state">State: <span class="dm-pill dm-pill-ok">Sent (simulated)</span></p>
-          <p class="dm-note">The first message already says package, car type, suburb and availability. The office checklist:</p>
-          <ul class="dm-ad-check">
-            <li>Reply with two times.</li>
-            <li>Offer an instructor who teaches automatic lessons.</li>
-            <li>Suburb Marion is in the example service area.</li>
-            <li>Pack of 5 lessons. Confirm how payment works before the first lesson.</li>
-          </ul>
+<div class="dm-root dm-s" id="dm-adelaide" data-demo="adelaide" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-adelaide-pkg">How many lessons</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-adelaide-pkg" data-dm-key="pkg">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="single">One</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="five">Five</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="ten">Ten</button>
         </div>
       </div>
-    </div>
-
-    <div class="dm-card">
-      <h4 class="dm-card-title">If something else happens</h4>
-      <ul class="dm-ad-alt">
-        <li><strong>The suburb is not on the list.</strong> A learner with no name typed picks a single lesson, a manual car, Somewhere else and Saturday mornings. The message asks instead of naming a suburb: <q>Hi there. I'd like to book a single lesson in a manual car. My suburb isn't on your list, do you cover it? I'm free on Saturday mornings. What is your first available time?</q> The checklist says <q>Check the suburb against your service area before offering times.</q> and the school replies: <q>Thanks for asking. I will check whether we cover your suburb and come back to you with two times or an honest no.</q></li>
-        <li><strong>The chat is closed without sending.</strong> The example shows <q>Nothing was sent, so the school sees nothing.</q> and the state is <span class="dm-pill dm-pill-fail">Closed without sending</span>. That is why the real page keeps a call button or a short enquiry form beside the WhatsApp one.</li>
-        <li><strong>The name box holds digits or symbols.</strong> They are removed, so <q>Sam 1234</q> becomes Sam and a phone number or link never ends up in the message. A name of only digits or spaces gives <q>Hi there.</q> Names are cut at 20 characters.</li>
-        <li><strong>No instructor is free for that car type.</strong> The office offers the nearest time in the other car type only if the learner agrees, never by switching silently.</li>
-        <li><strong>The learner does not answer the school's reply.</strong> The office follows up once, in the same chat, and then leaves it.</li>
-        <li><strong>The learner is not sure which pack to choose.</strong> The example has no "Not sure" option, so the real page needs a one line guide or a way to ask a question.</li>
-      </ul>
-    </div>
-    <p class="dm-note">Example values the school sets, not industry facts: the three packages, their lesson counts and prices ($75, $350 and $650), the six suburbs, the four availability options, the 20 character name limit and the reply times. Changing any choice composes the message again.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-adelaide-trans">Car type</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-adelaide-trans" data-dm-key="trans">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Automatic">Automatic</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Manual">Manual</button>
+        </div>
+      </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-adelaide-suburb">Pick-up suburb</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-adelaide-suburb" data-dm-key="suburb">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Marion">Marion</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Glenelg">Glenelg</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Somewhere else">Other</button>
+        </div>
+      </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p>Sam picks <strong data-dm-out="pick">the five-lesson pack ($350, an example price)</strong> on your booking page and taps the WhatsApp button.</p>
+      <p>WhatsApp opens with this already typed. Nothing goes until Sam presses send.</p>
+      <p class="dm-s-msg" data-dm-out="text">Hi, it's Sam. I'd like to book the five-lesson pack in an automatic car, picking up in Marion. I'm free on weekdays after 4 pm. What is your first available time?</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">A booking request from Marion, ready to answer</p>
+      <p data-dm-out="detail">You reply with two times, such as Tuesday 4:30 pm or Thursday 5:00 pm, and Sam picks one.</p>
+      <p class="dm-s-office">Your office has to do: <strong data-dm-out="office">Offer two times with an automatic instructor and confirm how the pack is paid.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>
             </div>
         </section>

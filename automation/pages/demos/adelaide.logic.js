@@ -1,117 +1,60 @@
-// Adelaide worked example: lesson package and WhatsApp hand-off.
-// Pure functions only. Implements rules R1 to R15 of content/adelaide.workflow.json.
-// Packages, prices, suburbs, availability options and the name limit are example
-// values that the made-up school sets, not industry facts (R1).
+// Adelaide worked example, simple pattern: pick a lesson package, a car type and a pick-up
+// suburb; see the WhatsApp message the learner sends and what the school office has to do.
+// Pure functions only. Follows rules R1 to R6, R11 and R12 of content/adelaide.workflow.json.
+// Packages, prices and suburbs are example values the school sets, not industry facts.
 
-export const SCHOOL = 'Example Driving School';
-
-// Input options, word for word from the spec.
-export const PACKAGES = [
-  { value: 'single', label: 'Single lesson', phrase: 'a single lesson', lessons: 1, price: 75 },
-  { value: 'five', label: 'Five-lesson pack', phrase: 'the five-lesson pack', lessons: 5, price: 350 },
-  { value: 'ten', label: 'Ten-lesson pack', phrase: 'the ten-lesson pack', lessons: 10, price: 650 },
-];
-export const CARS = ['Automatic', 'Manual'];
-export const SUBURBS = ['Salisbury', 'Glenelg', 'Norwood', 'Marion', 'Modbury', 'Prospect', 'Somewhere else'];
-export const OTHER = 'Somewhere else';
-export const DAYS = ['Weekday mornings', 'Weekdays after 4 pm', 'Saturday mornings', 'Any day'];
-export const NAME_MAX = 20;
-
-export const DEFAULTS = { pkg: 'five', trans: 'Automatic', suburb: 'Marion', day: 'Weekdays after 4 pm', name: 'Sam' };
-
-// Phrase tables, word for word.
-export const TRANS_PHRASE = { Automatic: 'in an automatic car', Manual: 'in a manual car' };
-export const DAY_PHRASE = {
-  'Weekday mornings': "I'm free on weekday mornings.",
-  'Weekdays after 4 pm': "I'm free on weekdays after 4 pm.",
-  'Saturday mornings': "I'm free on Saturday mornings.",
-  'Any day': 'Any day suits me.',
-};
+export const NAME = 'Sam';
+export const DAY = "I'm free on weekdays after 4 pm."; // the spec's default availability (R6)
 export const CLOSE = 'What is your first available time?';
 
-// School reply drafts (R12). Times are example text, not real availability.
-export const REPLY_LISTED = 'Thanks for getting in touch. We can offer Tuesday 4:30 pm or Thursday 5:00 pm. Which suits you?';
-export const REPLY_OTHER = 'Thanks for asking. I will check whether we cover your suburb and come back to you with two times or an honest no.';
+// The three questions. Values are what the logic uses; labels are what the buttons say.
+export const PACKAGES = [
+  { value: 'single', button: 'One', label: 'Single lesson', phrase: 'a single lesson', lessons: 1, price: 75 },
+  { value: 'five', button: 'Five', label: 'Five-lesson pack', phrase: 'the five-lesson pack', lessons: 5, price: 350 },
+  { value: 'ten', button: 'Ten', label: 'Ten-lesson pack', phrase: 'the ten-lesson pack', lessons: 10, price: 650 },
+];
+export const CARS = ['Automatic', 'Manual'];
+export const TRANS_PHRASE = { Automatic: 'in an automatic car', Manual: 'in a manual car' };
+export const OTHER = 'Somewhere else';
+export const SUBURBS = ['Marion', 'Glenelg', OTHER];
+export const SUBURB_BUTTON = { Marion: 'Marion', Glenelg: 'Glenelg', [OTHER]: 'Other' };
+export const DEFAULTS = { pkg: 'five', trans: 'Automatic', suburb: 'Marion' };
 
-// Plain words for the four states (R13). Never shown as the raw key.
-export const STATE_LABEL = { composing: 'Composing', opened: 'Open in WhatsApp, not sent', sent: 'Sent (simulated)', not_sent: 'Closed without sending' };
-
-export const SENT_NOTE = 'Sent in this example only. Nothing was sent.';
-export const CLOSED_NOTE = 'Nothing was sent, so the school sees nothing.';
-
-export const packageFor = (key) => PACKAGES.find((p) => p.value === key) || null;
-
-/** R7: clean the optional first name. */
-export function cleanName(raw) {
-  let s = String(raw == null ? '' : raw)
-    .replace(/[^\p{L}\s'-]/gu, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  const chars = Array.from(s);
-  if (chars.length > NAME_MAX) s = chars.slice(0, NAME_MAX).join('').trimEnd();
-  return s;
+/** R2 to R6: the message exactly as it sits in the WhatsApp text box. */
+export function message(pkg, trans, suburb) {
+  const p = PACKAGES.find((x) => x.value == pkg);
+  const ask = "I'd like to book " + p.phrase + ' ' + TRANS_PHRASE[trans];
+  const request = suburb == OTHER
+    ? ask + ". My suburb isn't on your list, do you cover it?"
+    : ask + ', picking up in ' + suburb + '.';
+  return ["Hi, it's " + NAME + '.', request, DAY, CLOSE].join(' ');
 }
 
-/** R2 to R6: the message as its four parts, in order. */
-export function parts(input) {
-  const p = packageFor(input.pkg);
-  if (!p) throw new RangeError('Unknown package: ' + input.pkg);
-  if (!(input.trans in TRANS_PHRASE)) throw new RangeError('Unknown car type: ' + input.trans);
-  if (!SUBURBS.includes(input.suburb)) throw new RangeError('Unknown suburb: ' + input.suburb);
-  if (!(input.day in DAY_PHRASE)) throw new RangeError('Unknown availability: ' + input.day);
-  const name = cleanName(input.name);
-  const base = "I'd like to book " + p.phrase + ' ' + TRANS_PHRASE[input.trans];
-  return [
-    { key: 'greeting', label: 'Greeting', text: name ? "Hi, it's " + name + '.' : 'Hi there.' },
-    { key: 'request', label: 'Request', text: input.suburb === OTHER
-      ? base + ". My suburb isn't on your list, do you cover it?"
-      : base + ', picking up in ' + input.suburb + '.' },
-    { key: 'availability', label: 'Availability', text: DAY_PHRASE[input.day] },
-    { key: 'close', label: 'Question', text: CLOSE },
-  ];
-}
-
-/** R11: the school's checklist after a simulated send. */
-export function checklist(input) {
-  const p = packageFor(input.pkg);
-  return [
-    'Reply with two times.',
-    'Offer an instructor who teaches ' + (input.trans === 'Manual' ? 'manual' : 'automatic') + ' lessons.',
-    input.suburb === OTHER
-      ? 'Check the suburb against your service area before offering times.'
-      : 'Suburb ' + input.suburb + ' is in the example service area.',
-    p.lessons === 1
-      ? 'One lesson. Offer a time and mention the packs.'
-      : 'Pack of ' + p.lessons + ' lessons. Confirm how payment works before the first lesson.',
-  ];
-}
-
-/** R13: the state after a list of actions ('open', 'send', 'close'). Any input change clears the actions. */
-export function stateAfter(actions) {
-  let st = 'composing';
-  for (const a of actions || []) {
-    if (a === 'open' && st === 'composing') st = 'opened';
-    else if (a === 'send' && st === 'opened') st = 'sent';
-    else if (a === 'close' && st === 'opened') st = 'not_sent';
-  }
-  return st;
-}
-
-/** Everything the example shows for one set of inputs. */
-export function compose(input, actions) {
-  const ps = parts(input);
-  const message = ps.map((x) => x.text).join(' ');
-  const state = stateAfter(actions);
-  const p = packageFor(input.pkg);
-  return {
-    name: cleanName(input.name),
-    parts: ps,
-    message,
-    length: Array.from(message).length,
-    encoded: encodeURIComponent(message),
-    price: '$' + p.price,
-    state,
-    checklist: state === 'sent' ? checklist(input) : [],
-    reply: state === 'sent' ? (input.suburb === OTHER ? REPLY_OTHER : REPLY_LISTED) : '',
+/**
+ * The whole result for one choice of inputs (the DEFAULTS shape), as plain sentences.
+ * Each key except `say` fills the element with the same data-dm-out name in the demo.
+ */
+export function result(input) {
+  const p = PACKAGES.find((x) => x.value == input.pkg) || PACKAGES.find((x) => x.value == DEFAULTS.pkg);
+  const trans = CARS.includes(input.trans) ? input.trans : DEFAULTS.trans;
+  const suburb = SUBURBS.includes(input.suburb) ? input.suburb : DEFAULTS.suburb;
+  const car = trans.toLowerCase();
+  const who = (trans == 'Automatic' ? 'an' : 'a') + ' ' + car + ' instructor'; // R11: one who teaches that car type
+  const r = {
+    pick: p.phrase + ' ($' + p.price + ', an example price)',
+    text: message(p.value, trans, suburb),
   };
+  if (suburb == OTHER) {
+    // R5, R11 and R12: the suburb is not on the list, so the office checks first.
+    r.outcome = 'A question first: do you cover Sam\'s suburb?';
+    r.detail = 'You reply that you will check, then come back with two times or an honest no.';
+    r.office = 'Check you cover the suburb, then offer two times with ' + who + ' or say no.';
+  } else {
+    // R4, R11 and R12: everything the office needs is already in the message.
+    r.outcome = 'A booking request from ' + suburb + ', ready to answer';
+    r.detail = 'You reply with two times, such as Tuesday 4:30 pm or Thursday 5:00 pm, and Sam picks one.';
+    r.office = 'Offer two times with ' + who + (p.lessons == 1 ? ' and mention the packs.' : ' and confirm how the pack is paid.');
+  }
+  r.say = p.label + ', ' + car + ', ' + suburb + '. ' + r.outcome + '. Office: ' + r.office;
+  return r;
 }

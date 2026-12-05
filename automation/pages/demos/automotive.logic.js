@@ -1,152 +1,112 @@
-// Automotive worked example: three-lane intake comparison.
-// Pure functions only. Implements rules R1 to R12 of content/automotive.workflow.json.
-// The lanes, fields and response targets are example values a business sets, not industry rules.
+// Automotive worked example, simple pattern: pick the job and where the customer is;
+// see which form the site opens, the one text Jordan gets, and what the office has to do.
+// Pure functions only. Follows rules R2, R4, R9 and R10 of content/automotive.workflow.json.
+// The forms and response targets are example values a business sets, not industry rules.
 
 export const BUSINESS = 'Example Motor Services';
-export const FIRST_NAME = 'Jordan';
+export const NAME = 'Jordan';
 
-// Input options, word for word from the spec.
-export const JOBS = [
-  'Service, repair or warning light',
-  'Wash, polish or detailing',
-  'Dent, scratch or paint damage',
-  'Home or office move',
-  'Broken down, flat battery or crashed',
-];
-export const LOCATIONS = ['Safe at home or at the workshop', 'Stuck on the road or in a car park'];
-export const DEFAULTS = { job: 'Dent, scratch or paint damage', location: 'Safe at home or at the workshop' };
-
-export const LANE_KEYS = ['booked', 'photo', 'dispatch'];
-export const LANE_NAMES = { booked: 'Booked service', photo: 'Photo quote', dispatch: 'Urgent dispatch' };
-export const MOVE_LANE = 'Photo quote (move variant)';
-
-// R10: example response targets, set by the business.
-export const TARGETS = {
-  booked: 'Booking confirmation at once',
-  photo: 'Written quote by the next business day',
-  dispatch: 'Dispatcher phone call within 10 minutes',
+// The jobs, word for word from the spec, with the routing of R2 and R3.
+export const JOBS = {
+  'Service, repair or warning light': { lane: 'booked', page: '/industries/automotive/auto-repair/', label: 'service or repair' },
+  'Wash, polish or detailing': { lane: 'booked', page: '/industries/automotive/car-washing/', label: 'wash or detail' },
+  'Dent, scratch or paint damage': { lane: 'photo', page: '/industries/automotive/scratch-and-dent/', label: 'dent or paint repair' },
+  'Home or office move': { lane: 'move', page: '/industries/automotive/removalists/', label: 'move' },
+  'Broken down, flat battery or crashed': { lane: 'dispatch', page: '/industries/automotive/towing/', label: 'breakdown' },
 };
+export const LANE_NAMES = { booked: 'Booked service', photo: 'Photo quote', move: 'Photo quote (move variant)', dispatch: 'Urgent dispatch' };
+export const MESSAGE_IDS = { booked: 'acknowledge_booked', photo: 'acknowledge_photo', move: 'acknowledge_move', dispatch: 'acknowledge_dispatch' };
+export const TOWING = '/industries/automotive/towing/';
 
-// Fields in the spec's order. "move" is the R6 label for the move variant.
-export const FIELDS = [
-  { id: 'name_mobile', label: 'Name and mobile number' },
-  { id: 'vehicle', label: 'Make, model and year' },
-  { id: 'rego', label: 'Registration' },
-  { id: 'job_detail', label: 'What the job is', move: 'Size of the move and big items' },
-  { id: 'preferred_day', label: 'Preferred day and drop-off time', move: 'Moving date and flexibility' },
-  { id: 'photos', label: 'Photos from set angles', move: 'Photos of bulky items and access' },
-  { id: 'location', label: 'Where the vehicle is now', move: 'Pick-up address, floor, lift or stairs' },
-  { id: 'safe_to_wait', label: 'Is the customer somewhere safe to wait? (yes or no)' },
-  { id: 'destination', label: 'Where the vehicle should go', move: 'Delivery address, floor, lift or stairs' },
+// The two questions. Values are what the logic uses; labels are what the buttons say.
+export const JOB_CHOICES = [
+  { value: 'Service, repair or warning light', label: 'Service' },
+  { value: 'Dent, scratch or paint damage', label: 'Dent or scratch' },
+  { value: 'Broken down, flat battery or crashed', label: 'Breakdown' },
+  { value: 'Home or office move', label: 'Removal' },
 ];
+export const SAFE = 'Safe at home or at the workshop';
+export const STUCK = 'Stuck on the road or in a car park';
+export const WHERE_CHOICES = [
+  { value: SAFE, label: 'Safe at home' },
+  { value: STUCK, label: 'Stuck on the road' },
+];
+export const DEFAULTS = { job: 'Dent, scratch or paint damage', where: SAFE };
 
-// R5 and R6, one letter per field in FIELDS order: r required, o optional, n not asked.
-export const TABLES = {
-  booked: 'rrrrrnnnn',
-  photo: 'rrornrnnn',
-  dispatch: 'rrnrnnrrr',
-  move: 'rnnrrrrnr',
+// Messages from the spec, word for word, without the trailing "(Example)" tag:
+// the demo's note line already says every detail is made up.
+export const MESSAGES = {
+  acknowledge_booked: 'Hi {first_name}, thanks for booking a {job_label} with Example Motor Services. We have you down for Thursday, 8:30 am drop-off. Reply 1 to confirm or 2 to see other times.',
+  acknowledge_photo: 'Hi {first_name}, thanks for your {job_label} enquiry. To give you a written quote we need 4 photos: the whole car from the front left, the whole car from the rear right, the damaged panel straight on, and a close-up of the worst spot. Reply here with them.',
+  acknowledge_move: 'Hi {first_name}, thanks for your move enquiry. To quote it we need photos of the bulky or fragile items and of the access at both ends, plus the pick-up and delivery addresses. Reply here with them.',
+  acknowledge_dispatch: 'Hi {first_name}, we have your location. A dispatcher will phone you within 10 minutes (example target, the business sets its own). If you cannot take calls, reply with a better number.',
 };
-export const STATUS = { r: 'Required', o: 'Optional', n: 'Not asked' };
-
-// R2 and R3, by index of JOBS.
-const JOB_LANE = ['booked', 'booked', 'photo', 'photo', 'dispatch'];
-export const JOB_LABELS = ['service or repair', 'wash or detail', 'dent or paint repair', 'move', 'breakdown'];
-export const PAGES = [
-  '/industries/automotive/auto-repair/',
-  '/industries/automotive/car-washing/',
-  '/industries/automotive/scratch-and-dent/',
-  '/industries/automotive/removalists/',
-  '/industries/automotive/towing/',
-];
-export const PAGE_NAMES = [
-  'Mechanics: workshop service booking',
-  'Car detailing: package recommender',
-  'Scratch and dent: photo-angle checklist',
-  'Removalists: move brief',
-  'Towing: location-first dispatch',
-];
-
-// Messages, word for word from the spec's "messages".
-export const TEMPLATES = {
-  acknowledge_booked: 'Hi {first_name}, thanks for booking a {job_label} with Example Motor Services. We have you down for Thursday, 8:30 am drop-off. Reply 1 to confirm or 2 to see other times. (Example)',
-  acknowledge_photo: 'Hi {first_name}, thanks for your {job_label} enquiry. To give you a written quote we need 4 photos: the whole car from the front left, the whole car from the rear right, the damaged panel straight on, and a close-up of the worst spot. Reply here with them. (Example)',
-  acknowledge_move: 'Hi {first_name}, thanks for your move enquiry. To quote it we need photos of the bulky or fragile items and of the access at both ends, plus the pick-up and delivery addresses. Reply here with them. (Example)',
-  acknowledge_dispatch: 'Hi {first_name}, we have your location. A dispatcher will phone you within 10 minutes (example target, the business sets its own). If you cannot take calls, reply with a better number. (Example)',
-  dispatch_out_of_area: 'Hi {first_name}, that location is outside the area Example Motor Services covers, so we cannot send a truck. Please contact a tow operator closer to you. (Example)',
-  override_note: 'You said the customer is stuck, so this goes to Urgent dispatch instead of {original_lane}.',
-};
-export const PROMPT = 'Choose a job type to see which lane it needs.';
+// R4 in plain words: the form a stuck customer skips.
+export const SKIPPED = { booked: 'booking form', photo: 'photo quote form' };
 
 export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
 
-// The field table of one lane: [{ id, label, status }] with status 'r', 'o' or 'n'.
-export function laneTable(key, move) {
-  const code = TABLES[move && key === 'photo' ? 'move' : key];
-  if (!code) return [];
-  return FIELDS.map((f, i) => ({ id: f.id, label: (move && key === 'photo' && f.move) || f.label, status: code[i] }));
+/**
+ * R2 to R4 and R7: the lane, page and first message for any job and location.
+ * An unknown job gets no lane. Stuck on the road moves a vehicle job to dispatch;
+ * a move ignores the location and a breakdown is dispatch already.
+ */
+export function route(job, where) {
+  const j = JOBS[job];
+  if (!j) return { lane: null, page: null, override: false, message: null };
+  const override = where == STUCK && (j.lane == 'booked' || j.lane == 'photo');
+  const lane = override ? 'dispatch' : j.lane;
+  return { lane, page: override ? TOWING : j.page, override, message: MESSAGE_IDS[lane], from: j.lane };
 }
 
-// How one field compares across the three lanes.
-export function compareField(id, move) {
-  const i = FIELDS.findIndex((f) => f.id === id);
-  if (i < 0) return null;
-  return LANE_KEYS.map((key) => ({ lane: key, ...laneTable(key, move)[i] }));
-}
-
-// The whole result for one pair of inputs.
-export function run(input) {
-  const job = input && typeof input.job === 'string' ? input.job : '';
-  const location = input && input.location;
-  const j = JOBS.indexOf(job);
-  const none = {
-    lane: null, laneKey: null, move: false, niche_page: null, page_name: null, override: false, original_lane: null,
-    required: [], optional: [], not_asked: [], counts: { required: 0, optional: 0, not_asked: 0 },
-    message_id: null, message: null, note: null, target: null, prompt: PROMPT, job_label: null,
-  };
-  if (j < 0) return none; // R7
-
-  const move = j === 3;
-  let laneKey = JOB_LANE[j];
-  let page = j;
-  // R4: a vehicle job with a customer stuck on the road goes to dispatch. A move ignores location.
-  const override = j < 3 && location === LOCATIONS[1];
-  const original = LANE_NAMES[laneKey];
-  if (override) { laneKey = 'dispatch'; page = 4; }
-
-  const table = laneTable(laneKey, move);
-  const pickIds = (s) => table.filter((f) => f.status === s).map((f) => f.id);
-  const required = pickIds('r');
-  const optional = pickIds('o');
-  const not_asked = pickIds('n');
-  const message_id = laneKey === 'booked' ? 'acknowledge_booked'
-    : laneKey === 'dispatch' ? 'acknowledge_dispatch'
-      : move ? 'acknowledge_move' : 'acknowledge_photo';
-  const vals = { first_name: FIRST_NAME, job_label: JOB_LABELS[j], original_lane: original };
-  return {
-    lane: move ? MOVE_LANE : LANE_NAMES[laneKey],
-    laneKey,
-    move,
-    niche_page: PAGES[page],
-    page_name: PAGE_NAMES[page],
-    override,
-    original_lane: override ? original : null,
-    original_key: override ? JOB_LANE[j] : null,
-    required,
-    optional,
-    not_asked,
-    counts: { required: required.length, optional: optional.length, not_asked: not_asked.length },
-    message_id,
-    message: fill(TEMPLATES[message_id], vals),
-    note: override ? fill(TEMPLATES.override_note, vals) : null,
-    target: TARGETS[laneKey],
-    prompt: null,
-    job_label: JOB_LABELS[j],
-  };
-}
-
-// Plain-words names for field ids, for the reading sentence.
-export const labelOf = (id, move) => {
-  const f = FIELDS.find((x) => x.id === id);
-  return f ? (move && f.move) || f.label : '';
+// What each lane's form asks for, in plain words (R5, R6), and what it leaves the business.
+const LANES = {
+  booked: {
+    form: 'booking form. It asks for name and mobile, the car, the rego, the job and a drop-off day.',
+    outcome: 'A booking with everything the workshop needs',
+    detail: 'It goes straight into your diary with the job and the car. Jordan can reply 2 for another time.',
+    office: 'Nothing.',
+  },
+  photo: {
+    form: 'photo quote form. It asks for name and mobile, the car, the damage and photos.',
+    outcome: 'A dent job you can price without seeing the car',
+    detail: 'Your estimator gets the car details with the photos in order, ready to price.',
+    office: 'Send a written quote by the next business day (an example target).',
+  },
+  move: {
+    form: 'moving quote form. It asks for name and mobile, the size of the move, the date, photos and both addresses.',
+    outcome: 'A move you can quote without a visit',
+    detail: 'Your estimator gets both addresses, the access and the big items in one place.',
+    office: 'Send a written quote by the next business day (an example target).',
+  },
+  dispatch: {
+    form: 'urgent dispatch form. It asks for name and mobile, the car, what happened, where it is, where it should go and if Jordan is safe.',
+    outcome: 'An urgent job that skips the queue',
+    detail: 'Your dispatcher sees first where the car is, where it should go and whether Jordan is safe to wait.',
+    office: 'Phone Jordan back within the 10 minutes the text promises.',
+  },
 };
+
+/**
+ * The whole result for one choice of inputs (the DEFAULTS shape), as plain sentences.
+ * Each key except `say` fills the element with the same data-dm-out name in the demo.
+ */
+export function result(input) {
+  const job = JOB_CHOICES.some((c) => c.value == input.job) ? input.job : DEFAULTS.job;
+  const where = WHERE_CHOICES.some((c) => c.value == input.where) ? input.where : DEFAULTS.where;
+  const rt = route(job, where);
+  const lane = LANES[rt.lane];
+  let how = 'Your site opens the ' + lane.form;
+  if (rt.override) how = NAME + ' is stuck, so your site skips the ' + SKIPPED[rt.from] + ' and opens the ' + lane.form;
+  else if (rt.lane == 'move' && where == STUCK) how = 'A removal is not a car job, so where Jordan is changes nothing. ' + how;
+  const r = {
+    how,
+    text: fill(MESSAGES[rt.message], { first_name: NAME, job_label: JOBS[job].label }),
+    outcome: lane.outcome,
+    detail: lane.detail,
+    office: lane.office,
+  };
+  if (rt.override) r.outcome = 'A stuck car that skips the queue';
+  r.say = r.outcome + '. Office: ' + r.office;
+  return r;
+}

@@ -1,67 +1,46 @@
-// Mechanic worked example: a workshop booking moving from request to confirmed to reminded.
-// Pure functions only. Implements rules R1 to R14 of content/auto-repair.workflow.json.
-// Every time and cut-off here is an example value the workshop sets, not an industry fact.
+// Mechanic worked example, simple pattern: pick the job, whether the diary has room on the
+// day asked for, and what the customer does; see the one text they get and what the office has to do.
+// Pure functions only. Follows rules R5 to R12 of content/auto-repair.workflow.json.
+// Every time here is an example value the workshop sets, not an industry fact (R1).
 
-import { addDays, formatDate, parseISODate, weekday } from './kit.js';
+import { addDays, formatDate, weekday } from './kit.js';
 
-export const BUSINESS = 'Example Auto Workshop';
 export const NAME = 'Jordan';
-export const REQUEST_DAY = '2027-03-08';
-export const MIN_DAY = '2027-03-10';
-export const MAX_DAY = '2027-12-31';
+export const VEHICLE = '2016 Example Make Example Model'; // R4, from the spec's default inputs
+export const DAY = '2027-03-17'; // the day Jordan asks for, the spec default (a Wednesday)
 
-// Input options, word for word from the spec.
-export const ISSUES = ['Routine service', 'New tyres fitted', 'Brakes', 'Warning light on', 'Noise or vibration'];
-export const HANDOVERS = ['Drop off', 'Wait at the workshop'];
-export const DIARY = ['Room', 'Full'];
-export const REPLIES = ['Replies C', 'Replies R', 'No reply'];
-export const DEFAULTS = { make: 'Example Make', model: 'Example Model', year: '2016', issue: 'Routine service', preferred_day: '2027-03-17', handover: 'Drop off', diary: 'Room', reply: 'Replies C' };
-
-// issue_types, by the same index as ISSUES: [kind, booked hours, service label, booked as].
-export const JOBS = [
-  ['fixed', 2, 'routine service', 'Routine service, about 2 hours'],
-  ['fixed', 1, 'tyre fitting', 'Tyre fitting, about 1 hour'],
-  ['diagnose', 1, 'brake check', 'Brake inspection, about 1 hour, quote by phone before any work'],
-  ['diagnose', 1, 'warning light check', 'Warning light check, about 1 hour, quote by phone before any work'],
-  ['diagnose', 1, 'noise check', 'Noise or vibration check, about 1 hour, quote by phone before any work'],
+// The three questions. Values are what the logic uses; labels are what the buttons say.
+export const ISSUES = [
+  { value: 'Routine service', label: 'Routine service' },
+  { value: 'Brakes', label: 'Brakes' },
+  { value: 'Warning light on', label: 'Warning light' },
 ];
-
-// The spec's six states, in the order the track draws them.
-export const STATES = ['requested', 'offered_alternative', 'confirmed', 'reminded', 'customer_confirmed', 'rebook_requested'];
-export const STATE_NOTES = {
-  requested: 'Request received, nothing in the diary',
-  offered_alternative: 'Workshop could not take the preferred day and offered another, nothing held',
-  confirmed: 'Day agreed and in the diary',
-  reminded: 'Day-before text sent',
-  customer_confirmed: 'Customer replied C',
-  rebook_requested: 'Customer replied R, time held until the office calls',
+// issue_types: service label and whether it is booked as an inspection first.
+export const JOBS = {
+  'Routine service': { service: 'routine service', diagnose: false },
+  Brakes: { service: 'brake check', diagnose: true },
+  'Warning light on': { service: 'warning light check', diagnose: true },
 };
+export const DIARY = [
+  { value: 'Room', label: 'Has room' },
+  { value: 'Full', label: 'Is full' },
+];
+export const ACTIONS = ['Says yes', 'Asks to change', 'Does not reply'];
+export const DEFAULTS = { issue: 'Routine service', diary: 'Room', action: 'Says yes' };
 
-// Message templates, word for word from the spec's "messages".
-export const TEMPLATES = {
-  request_received: 'Hi {first_name}, Example Auto Workshop here. We have your request for a {service} on {day} for your {vehicle}. This is a request, not a booking yet. We will reply by 4 pm the next working day. Reply STOP to opt out.',
-  confirmed_fixed: 'Hi {first_name}, you are booked in. {service} for your {vehicle} on {day}. {handover_line} We will phone you before doing anything that is not on this booking. Reply STOP to opt out.',
-  confirmed_diagnose: 'Hi {first_name}, you are booked in. {service} for your {vehicle} on {day}. {handover_line} This is an inspection first. We will phone you with the cost before any repair starts. Reply STOP to opt out.',
-  offer_full: 'Hi {first_name}, Example Auto Workshop here. We cannot fit the {service} on {day}. We can take your {vehicle} on {alt}. Reply Y to take it or N to pick another day. Nothing is booked until you reply Y. Reply STOP to opt out.',
-  offer_closed: 'Hi {first_name}, Example Auto Workshop here. We are not open on {day}. We can take your {vehicle} for the {service} on {alt}. Reply Y to take it or N to pick another day. Nothing is booked until you reply Y. Reply STOP to opt out.',
-  day_before: 'Hi {first_name}, reminder: your {vehicle} is booked for the {service} on {day}. {handover_line} Reply C to confirm or R if you need a new time. Reply STOP to opt out.',
-  ack_confirm: 'Thanks, {first_name}. See you on {day}.',
-  ack_rebook: 'No problem, {first_name}. The office will phone you to find a new time. Your {day} time stays held until we speak.',
-};
+// Message texts, word for word from the spec's "messages".
+export const CONFIRMED_FIXED = 'Hi {first_name}, you are booked in. {service} for your {vehicle} on {day}. {handover_line} We will phone you before doing anything that is not on this booking. Reply STOP to opt out.';
+export const CONFIRMED_DIAGNOSE = 'Hi {first_name}, you are booked in. {service} for your {vehicle} on {day}. {handover_line} This is an inspection first. We will phone you with the cost before any repair starts. Reply STOP to opt out.';
+export const OFFER_FULL = 'Hi {first_name}, Example Auto Workshop here. We cannot fit the {service} on {day}. We can take your {vehicle} on {alt}. Reply Y to take it or N to pick another day. Nothing is booked until you reply Y. Reply STOP to opt out.';
 export const DROP_LINE = 'Drop it off between 7:30 am and 8:30 am.';
-export const WAIT_LINE = 'Please arrive at 8:00 am and wait.';
-export const NOT_SCHEDULED = 'Not scheduled yet';
-export const NOT_YET = 'Day-before text and reminder state start once the customer accepts';
-export const TASK_REBOOK = 'Phone the customer to find a new time';
-export const TASK_OFFER = 'Phone the customer next working day if no answer';
 
-export const fill = (text, v) => text.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** R14: "Wed 17 Mar 2027" for results. */
-export const day = (iso) => formatDate(iso, { short: true });
-/** R14: "Wed 17 Mar" for messages and the timeline. */
+/** "Wed 17 Mar" (R14, messages and steps). */
 export const dayShort = (iso) => formatDate(iso, { short: true, year: false });
+/** The same date held together on one line, for the result lines (not the texts). */
+export const dayNb = (iso) => dayShort(iso).replace(/ /g, '\u00a0');
 
 const isWeekend = (iso) => weekday(iso) % 6 == 0;
 
@@ -77,148 +56,59 @@ export function weekdayBefore(iso) {
   return iso;
 }
 
-export const jobFor = (issue) => {
-  const j = JOBS[ISSUES.indexOf(issue)];
-  return j && { kind: j[0], hours: j[1], service: j[2], bookedAs: j[3] };
-};
-
-/** R3: the first failure as its message, or ''. */
-export function validate(input) {
-  const make = String(input.make ?? '').trim();
-  const model = String(input.model ?? '').trim();
-  if (!make) return 'Enter the make.';
-  if (!model) return 'Enter the model.';
-  if (make.length > 24 || model.length > 24) return 'Keep the make and model to 24 characters each.';
-  const y = String(input.year ?? '').trim();
-  if (!/^\d+$/.test(y) || +y < 1980 || +y > 2027) return 'Enter a year from 1980 to 2027.';
-  const d = String(input.preferred_day ?? '');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !parseISODate(d)) return 'Enter the day as YYYY-MM-DD.';
-  if (d < MIN_DAY || d > MAX_DAY) return 'Choose a day from 10 Mar 2027 to 31 Dec 2027.';
-  return '';
-}
-
-/** Which input fields an error belongs to, for the live view. The length error names only the field or fields over 24. */
-export function errorFields(error, input) {
-  if (!error) return [];
-  if (/24 characters/.test(error)) return ['make', 'model'].filter((k) => String(input[k] ?? '').trim().length > 24);
-  return [/make/.test(error) ? 'make' : /model/.test(error) ? 'model' : /year/.test(error) ? 'year' : 'preferred_day'];
-}
-
 /**
- * Work one booking through. Returns { valid: false, error } or:
- *   valid, vehicle, kind, service, bookedAs, handover, waitConverted, handoverText,
- *   state       the final state
- *   path        states passed through, in order
- *   preferred   'Wed 17 Mar 2027', the day asked for
- *   booked      'Wed 17 Mar 2027' or null;  dayBefore likewise;  alternative likewise
- *   message     'offer_full' | 'offer_closed' | null
- *   replyApplies  whether the reply input changed anything
- *   messagesSent  message ids in order
- *   officeTask  the office task text, or null
- *   events      [{ when, state, title, text, staff, msgs: [{ side, meta, text }], task }]
- *               one per step of the track, each with what the customer gets at that moment
+ * The whole result for one choice of inputs (the DEFAULTS shape), as plain sentences.
+ * Each key except `say` fills the element with the same data-dm-out name in the demo.
  */
-export function run(input) {
-  const error = validate(input);
-  if (error) return { valid: false, error };
-  const job = jobFor(input.issue) || jobFor(ISSUES[0]);
-  const vehicle = String(input.year).trim() + ' ' + input.make.trim() + ' ' + input.model.trim();
-  const pref = input.preferred_day;
-  // R6: only jobs of 1 hour or less can be waited for.
-  const waitConverted = input.handover == HANDOVERS[1] && job.hours > 1;
-  const handover = waitConverted ? HANDOVERS[0] : input.handover == HANDOVERS[1] ? HANDOVERS[1] : HANDOVERS[0];
-  const why = 'A ' + job.service + ' takes about ' + job.hours + ' hours, so it is a drop-off, not a wait. ';
-  const handoverLine = (waitConverted ? why : '') + (handover == HANDOVERS[0] ? DROP_LINE : WAIT_LINE);
-  const v = { first_name: NAME, service: job.service, vehicle, day: dayShort(pref), handover_line: handoverLine };
-  const r = {
-    valid: true, vehicle, kind: job.kind, service: job.service, bookedAs: job.bookedAs, handover, waitConverted,
-    handoverText: waitConverted ? 'Drop off (a wait was asked for, but the job is over an hour)' : handover,
-    preferred: day(pref), state: 'requested', path: ['requested'], booked: null, dayBefore: null, alternative: null, message: null,
-    replyApplies: false, messagesSent: [], officeTask: null, events: [],
-  };
-  const sms = (id, when, vals) => {
-    r.messagesSent.push(id);
-    return { side: 'in', meta: 'SMS to ' + NAME + ', ' + when, text: fill(TEMPLATES[id], { ...v, ...vals }) };
-  };
-  const go = (state, e) => {
-    if (r.path[r.path.length - 1] != state) r.path.push(state);
-    r.state = state;
-    r.events.push({ state, task: null, ...e });
-  };
-  const req = dayShort(REQUEST_DAY);
+export function result(input) {
+  const issue = input.issue in JOBS ? input.issue : DEFAULTS.issue;
+  const full = DIARY.some((d) => d.value == input.diary) ? input.diary == 'Full' : DEFAULTS.diary == 'Full';
+  const action = ACTIONS.includes(input.action) ? input.action : DEFAULTS.action;
+  const job = JOBS[issue];
+  const asked = dayShort(DAY);
+  const askedNb = dayNb(DAY);
+  const r = { service: job.service };
+  const costCall = 'Phone ' + NAME + ' with the cost after the inspection.';
 
-  // R5: every submission starts as a request.
-  go('requested', {
-    when: req, title: 'Request received',
-    text: 'Request for ' + dayShort(pref) + '. Nothing is in the diary yet.',
-    staff: 'Request card: ' + vehicle + ', ' + job.bookedAs + ', preferred ' + day(pref) + '. Reply due by 4 pm ' + day(nextWeekday(REQUEST_DAY)) + '.',
-    msgs: [sms('request_received', req)],
-  });
-
-  const closed = isWeekend(pref);
-  if (closed || input.diary == DIARY[1]) {
-    // R7, R9: offer the next weekday; nothing is held and no reminder yet.
-    const alt = nextWeekday(pref);
-    r.alternative = day(alt);
-    r.message = closed ? 'offer_closed' : 'offer_full';
-    r.officeTask = TASK_OFFER;
-    go('offered_alternative', {
-      when: req, title: 'Offered ' + dayShort(alt) + ' instead',
-      text: (closed ? 'The workshop is closed on ' : 'The diary is full on ') + dayShort(pref) + '. Nothing is held.',
-      staff: 'Offer sent for ' + day(alt) + '. Nothing is in the diary. ' + NOT_YET + '.',
-      msgs: [sms(r.message, req, { alt: dayShort(alt) })],
-    });
-    go('offered_alternative', {
-      when: 'Next working day', title: 'If no one answers the offer',
-      text: 'The office phones the customer. The day is not held.',
-      staff: NOT_YET + '.', task: TASK_OFFER, msgs: [],
-    });
-    return r;
-  }
-
-  // R8, R12: confirmed on the preferred day.
-  const before = weekdayBefore(pref);
-  r.booked = day(pref);
-  r.dayBefore = day(before);
-  r.replyApplies = true;
-  const capVals = { service: cap(job.service) };
-  go('confirmed', {
-    when: req, title: 'Confirmed for ' + day(pref),
-    text: handover == HANDOVERS[0] ? 'Drop-off 7:30 am to 8:30 am.' : 'Customer waits, arriving 8:00 am.',
-    staff: 'In the diary: ' + job.bookedAs + '. ' + r.handoverText + '.',
-    msgs: [sms(job.kind == 'fixed' ? 'confirmed_fixed' : 'confirmed_diagnose', req, capVals)],
-  });
-  // R10, R11: the day-before text at 9 am.
-  const bd = dayShort(before);
-  go('reminded', {
-    when: bd + ', 9 am', title: 'Day-before text sent',
-    text: 'Asks for C to confirm or R for a new time.',
-    staff: 'Waiting for the reply.', msgs: [sms('day_before', bd + ', 9:00 am')],
-  });
-  const replyMeta = NAME + ' replies';
-  if (input.reply == REPLIES[1]) {
-    r.officeTask = TASK_REBOOK;
-    go('rebook_requested', {
-      when: bd, title: 'Customer replied R',
-      text: 'The ' + dayShort(pref) + ' time stays held until the office has spoken to the customer.',
-      staff: 'Time held until the office has spoken to the customer.', task: TASK_REBOOK,
-      msgs: [{ side: 'out', meta: replyMeta, text: 'R' }, sms('ack_rebook', 'straight after the reply')],
-    });
-  } else if (input.reply == REPLIES[2]) {
-    r.officeTask = 'Phone the customer to confirm, ' + day(before) + ', 3 pm';
-    go('reminded', {
-      when: bd + ', 3 pm', title: 'No reply',
-      text: 'The state stays reminded. The office phones to confirm.',
-      staff: 'Technician sheet: Unconfirmed.', task: r.officeTask,
-      msgs: [{ side: 'system', meta: '', text: 'No reply by 3 pm' }],
-    });
+  if (full) {
+    // R7 and R9: the next weekday is offered and nothing is held until Jordan replies Y.
+    const alt = nextWeekday(DAY);
+    r.then = 'Your diary is full that day, so he gets this:';
+    r.text = fill(OFFER_FULL, { first_name: NAME, service: job.service, day: asked, vehicle: VEHICLE, alt: dayShort(alt) });
+    if (action == ACTIONS[0]) {
+      r.outcome = 'Booked for ' + dayNb(alt);
+      r.detail = NAME + ' replies Y. Nothing was held until then, and the day-before reminder goes on ' + dayNb(weekdayBefore(alt)) + '.';
+      r.office = job.diagnose ? costCall : 'Nothing.';
+    } else if (action == ACTIONS[1]) {
+      r.outcome = 'Not booked yet';
+      r.detail = NAME + ' replies N to pick another day. Nothing is held in your diary.';
+      r.office = 'Phone ' + NAME + ' to find a day that suits.';
+    } else {
+      r.outcome = 'Not booked yet';
+      r.detail = NAME + ' does not answer the offer, so ' + dayNb(alt) + ' is not held.';
+      r.office = 'Phone ' + NAME + ' the next working day.';
+    }
   } else {
-    go('customer_confirmed', {
-      when: bd, title: 'Customer replied C',
-      text: 'Booking confirmed by the customer for ' + day(pref) + '.',
-      staff: 'State customer_confirmed. Nothing for the office to do.',
-      msgs: [{ side: 'out', meta: replyMeta, text: 'C' }, sms('ack_confirm', 'straight after the reply')],
+    // R8 and R12: confirmed on the day asked for. R10 and R11: the reminder the weekday before.
+    const before = dayNb(weekdayBefore(DAY));
+    r.then = 'Once you have checked your diary, he gets this (the times are examples you set):';
+    r.text = fill(job.diagnose ? CONFIRMED_DIAGNOSE : CONFIRMED_FIXED, {
+      first_name: NAME, service: cap(job.service), vehicle: VEHICLE, day: asked, handover_line: DROP_LINE,
     });
+    if (action == ACTIONS[0]) {
+      r.outcome = 'Booked and confirmed for ' + askedNb;
+      r.detail = NAME + ' gets a reminder at 9\u00a0am on ' + before + ' and replies C to confirm.';
+      r.office = job.diagnose ? costCall : 'Nothing.';
+    } else if (action == ACTIONS[1]) {
+      r.outcome = NAME + ' asks for a new time';
+      r.detail = NAME + ' replies R to the reminder on ' + before + '. His ' + askedNb + ' time stays held until you speak.';
+      r.office = 'Phone ' + NAME + ' to find a new time.';
+    } else {
+      r.outcome = 'Booked for ' + askedNb + ', not confirmed';
+      r.detail = NAME + ' does not answer the reminder on ' + before + ', so the technician\'s sheet shows Unconfirmed.';
+      r.office = 'Phone ' + NAME + ' at 3\u00a0pm on ' + before + '.';
+    }
   }
+  r.say = r.outcome + '. Office: ' + r.office;
   return r;
 }

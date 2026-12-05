@@ -1,106 +1,37 @@
-<div class="dm-root" id="dm-trades" data-demo="trades">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage">
-    <div class="dm-cols">
-      <div class="dm-tr-col">
-        <h3>Example Trade Services traces one lost enquiry</h3>
-        <p class="dm-tr-lede">The owner of Example Trade Services, a made-up business, takes one enquiry that did not become a job and answers eight checks. Yes: the business already does it. No: it does not, or only when someone remembers. Every No is a leak.</p>
-        <p class="dm-tr-sum"><span class="dm-label">Running total</span> 3 of 8 checks in place. Weakest stage: Quote.</p>
-        <div class="dm-tr-pipe" role="group" aria-label="The four stages and eight checks, with the example answers">
-          <p class="dm-tr-end">First search</p>
-          <div class="dm-tr-stage">
-            <div class="dm-tr-head"><h4>Found</h4> <span class="dm-pill dm-pill-wait">1 of 2</span></div>
-            <ul class="dm-tr-checks">
-              <li class="dm-tr-check dm-tr-yes"><p class="dm-tr-q">On a phone, does the top of your page show your trade, the area you cover and a way to contact you without scrolling?</p><p class="dm-tr-a">Answer: Yes</p></li>
-              <li class="dm-tr-check dm-tr-no"><p class="dm-tr-q">Does each job type you want more of have its own page or section that says what you do and where you do it?</p><p class="dm-tr-a">Answer: No, a leak</p></li>
-            </ul>
-          </div>
-          <div class="dm-tr-stage">
-            <div class="dm-tr-head"><h4>First contact</h4> <span class="dm-pill dm-pill-wait">1 of 2</span></div>
-            <ul class="dm-tr-checks">
-              <li class="dm-tr-check dm-tr-yes"><p class="dm-tr-q">Do urgent enquiries and planned jobs go down different paths, such as a different number, form or reply?</p><p class="dm-tr-a">Answer: Yes</p></li>
-              <li class="dm-tr-check dm-tr-no"><p class="dm-tr-q">Does every enquiry get a reply or an acknowledgement within a time you have set, including while you are on a job?</p><p class="dm-tr-a">Answer: No, a leak</p></li>
-            </ul>
-          </div>
-          <div class="dm-tr-stage dm-tr-weak">
-            <div class="dm-tr-head"><h4>Quote</h4> <span class="dm-pill dm-pill-fail">0 of 2</span> <span class="dm-pill dm-pill-fail">Weakest stage</span></div>
-            <ul class="dm-tr-checks">
-              <li class="dm-tr-check dm-tr-no"><p class="dm-tr-q">Before you offer a price or a visit, do you ask for the details the job needs, such as size, access and photos?</p><p class="dm-tr-a">Answer: No, a leak</p></li>
-              <li class="dm-tr-check dm-tr-no"><p class="dm-tr-q">Do you have a way to decline or defer jobs that do not fit, such as too small, too far or wrong timing, before you drive out?</p><p class="dm-tr-a">Answer: No, a leak</p></li>
-            </ul>
-          </div>
-          <div class="dm-tr-stage">
-            <div class="dm-tr-head"><h4>Follow-up</h4> <span class="dm-pill dm-pill-wait">1 of 2</span></div>
-            <ul class="dm-tr-checks">
-              <li class="dm-tr-check dm-tr-yes"><p class="dm-tr-q">Does a quote that gets no reply get a follow-up on a day you decided in advance?</p><p class="dm-tr-a">Answer: Yes</p></li>
-              <li class="dm-tr-check dm-tr-no"><p class="dm-tr-q">When a job finishes, does something prompt the next visit or the next service, instead of relying on memory?</p><p class="dm-tr-a">Answer: No, a leak</p></li>
-            </ul>
-          </div>
-          <p class="dm-tr-end">Invoice</p>
+<div class="dm-root dm-s" id="dm-trades" data-demo="trades" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-trades-stage">Where your last lost job went quiet</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-trades-stage" data-dm-key="stage">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="found">First search</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="first_contact">First contact</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="quote">The quote</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="follow_up">Follow-up</button>
         </div>
       </div>
-      <div class="dm-tr-col">
-        <div class="dm-card dm-tr-result">
-          <p class="dm-label">Result for Example Trade Services</p>
-          <p class="dm-tr-big">3 of 8 checks in place</p>
-          <dl class="dm-dl">
-            <div class="dm-row"><dt>Answered</dt><dd>8 of 8</dd></div>
-            <div class="dm-row"><dt>Weakest stage</dt><dd>Quote, 0 of 2</dd></div>
-            <div class="dm-row"><dt>Status</dt><dd><span class="dm-pill dm-pill-fail">Gap found</span></dd></div>
-          </dl>
-          <p class="dm-tr-msg">Your weakest stage is Quote, with 0 of 2 checks in place. Read the Recurring-clean scope builder example first, then the Project-fit worksheet.</p>
-          <ol class="dm-tr-go">
-            <li><a class="dm-tr-link" href="/industries/trades/cleaning/"><span class="dm-tr-trade">Read first: Cleaning</span> Recurring-clean scope builder</a></li>
-            <li><a class="dm-tr-link" href="/industries/trades/landscaping/"><span class="dm-tr-trade">Then: Landscaping</span> Project-fit worksheet</a></li>
-          </ol>
-          <p class="dm-note">Both pages are named because both quote checks are No: cleaning shows collecting the job details, landscaping shows screening a project before a visit.</p>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-trades-handled">Handled the same way every time?</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-trades-handled" data-dm-key="handled">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Yes">Yes</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Sometimes">Sometimes</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="No">No</button>
         </div>
-        <div class="dm-card">
-          <h4 class="dm-card-title">To-do list: every check answered No</h4>
-          <ul class="dm-tr-todo">
-            <li><span class="dm-tr-st">Found:</span> Each job type has its own page or section</li>
-            <li><span class="dm-tr-st">First contact:</span> Every enquiry acknowledged within a set time</li>
-            <li><span class="dm-tr-st">Quote:</span> Job details collected before a price or visit</li>
-            <li><span class="dm-tr-st">Quote:</span> Poor-fit jobs declined or deferred before a visit</li>
-            <li><span class="dm-tr-st">Follow-up:</span> Finished jobs prompt the next visit</li>
-          </ul>
-        </div>
-        <p class="dm-note">This counts what you already do. It is not a benchmark and says nothing about how many jobs you lose.</p>
       </div>
-    </div>
-    <div class="dm-cols">
-      <div class="dm-card">
-        <h4 class="dm-card-title">When an answer is hard to give</h4>
-        <ol class="dm-steps">
-          <li class="dm-step dm-step-fail"><p class="dm-step-title">No recent lost enquiry to hand</p><p class="dm-step-text">Use the last quote that went quiet.</p></li>
-          <li class="dm-step dm-step-fail"><p class="dm-step-title">Unsure what the top of the page shows</p><p class="dm-step-text">Open your own page on a phone and look, then answer No if you had to scroll or guess.</p></li>
-          <li class="dm-step dm-step-fail"><p class="dm-step-title">Enquiries arrive in several places</p><p class="dm-step-text">Answer No to the acknowledgement check until one list shows them all.</p></li>
-          <li class="dm-step dm-step-fail"><p class="dm-step-title">It depends on the job type</p><p class="dm-step-text">Answer for the job type you most want more of.</p></li>
-          <li class="dm-step dm-step-fail"><p class="dm-step-title">Follow-up happens only when you remember</p><p class="dm-step-text">Answer No.</p></li>
-        </ol>
-      </div>
-      <div class="dm-card">
-        <h4 class="dm-card-title">If the answers were different</h4>
-        <ul class="dm-tr-alt">
-          <li><strong>One check left blank.</strong> No result is shown, only: <span class="dm-tr-quote">7 of 8 answered. Answer the last check to see your result.</span> <span class="dm-pill">Not finished</span></li>
-          <li><strong>A tie.</strong> First contact and quote both score 1 of 2 and every other stage scores 2. First contact comes earlier, so: <span class="dm-tr-quote">Your weakest stage is First contact, with 1 of 2 checks in place. Read the Electrical job intake router example next.</span></li>
-          <li><strong>Only the poor-fit check is No.</strong> The details check is Yes, so quote points to the Project-fit worksheet alone, with no second page.</li>
-          <li><strong>Every check is Yes.</strong> No stage is named and there is no recommendation: <span class="dm-tr-quote">All eight checks are in place. The audit found no gap, so pick the trade page whose example you want to compare with yours.</span> <span class="dm-pill dm-pill-ok">No gap found</span>
-            <ul class="dm-tr-all">
-              <li><a href="/industries/trades/plumbing/">Plumbing: Call-first page layout</a></li>
-              <li><a href="/industries/trades/electrical/">Electrical: Electrical job intake router</a></li>
-              <li><a href="/industries/trades/cleaning/">Cleaning: Recurring-clean scope builder</a></li>
-              <li><a href="/industries/trades/landscaping/">Landscaping: Project-fit worksheet</a></li>
-              <li><a href="/industries/trades/pest-control/">Pest control: Treatment reminder and rebooking</a></li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </div>
-    <p class="dm-note">Each page is chosen because its worked example shows that stage handled: plumbing shows what a page leads with, electrical shows separating urgent from planned, cleaning shows collecting quote details, landscaping shows screening a project before a visit, and pest control shows reminders and a chase schedule. These are examples of a workflow, not results for any client.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p>The two checks for that stage:</p>
+      <p data-dm-out="checks">Before a price or a visit, do you ask for size, access and photos, and can you turn down a job that does not fit before you drive out?</p>
+      <p data-dm-out="rule">With no set way, nothing catches the job here, so this is a leak.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Your leak is the quote</p>
+      <p data-dm-out="detail">Read the cleaning example first for collecting the job details, then the landscaping one for screening a job before a visit.</p>
+      <p class="dm-s-office">You have to do: <strong data-dm-out="todo">Set one step for the quote that happens every time.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>

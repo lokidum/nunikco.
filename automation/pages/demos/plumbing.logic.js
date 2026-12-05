@@ -1,76 +1,61 @@
-// Plumbing worked example: a call-first mobile page that reorders its blocks.
-// Pure functions only. Implements rules R2 to R14 of content/plumbing.workflow.json.
-// Every hour, time, estimate and slot here is an example value the business sets (R1).
+// Plumbing worked example, simple pattern: pick the job, the time of day and the crew status;
+// see what the visitor's phone page puts first and what lands with the business.
+// Pure functions only. Follows rules R2 and R5 to R10 of content/plumbing.workflow.json,
+// for the in-area suburb Exampleton. Every hour, time and estimate here is an example value
+// the business sets (R1), not an industry fact.
 
-// Input options, word for word from the spec.
-export const JOBS = ['Burst pipe or leak', 'Blocked drain', 'Hot water', 'Planned work (renovation or fit-out)'];
-export const SUBURBS = ['Exampleton', 'Sampleby', 'Outerfield'];
-export const TIMES = ['In hours (Tue 10:30 am)', 'After hours (Tue 9:15 pm)'];
-export const CREWS = ['Crew free', 'Crew busy until 3:30 pm', 'Booked out today'];
-export const DEFAULTS = { job: 'Burst pipe or leak', suburb: 'Exampleton', time: 'In hours (Tue 10:30 am)', crew: 'Crew free' };
+// The three questions. Values are the spec's options word for word; labels are what the buttons say.
+export const JOBS = [
+  { value: 'Burst pipe or leak', label: 'Burst pipe' },
+  { value: 'Blocked drain', label: 'Blocked drain' },
+  { value: 'Hot water', label: 'Hot water' },
+  { value: 'Planned work (renovation or fit-out)', label: 'Renovation' },
+];
+export const TIMES = [
+  { value: 'In hours (Tue 10:30 am)', label: 'Office hours' },
+  { value: 'After hours (Tue 9:15 pm)', label: 'After hours' },
+];
+export const CREWS = [
+  { value: 'Crew free', label: 'Free' },
+  { value: 'Crew busy until 3:30 pm', label: 'Busy till 3:30 pm' },
+  { value: 'Booked out today', label: 'Booked out' },
+];
+export const DEFAULTS = { job: 'Burst pipe or leak', time: 'In hours (Tue 10:30 am)', crew: 'Crew free' };
+export const SUBURB = 'Exampleton';
+export const ETA = 60; // minutes, example value for Exampleton (R5)
 
-// Plain names for the block ids, so a visitor never reads an internal id.
-export const NAMES = { banner: 'Status banner', call: 'Call button', area: 'Suburb check', slots: 'Times', form: 'Form', licence: 'Licence' };
+// Short tags the office sees on the enquiry (spec step 1), by job.
+export const TAGS = ['Burst pipe', 'Blocked drain', 'Hot water', 'Planned work'];
 
 // R2: block order by job (index lines up with JOBS).
-const ORDERS = [
+export const ORDERS = [
   ['banner', 'call', 'area', 'slots', 'form', 'licence'],
   ['banner', 'area', 'slots', 'call', 'form', 'licence'],
   ['banner', 'slots', 'area', 'call', 'form', 'licence'],
   ['form', 'area', 'slots', 'call', 'licence'],
 ];
-export const ALL_BLOCKS = ['banner', 'call', 'area', 'slots', 'form', 'licence'];
 
-export const NUMBER = '(00) 0000 0000 (example, not a real number)';
-export const LICENCE = 'Licence number and category: EX-000000, plumbing (example, not a real licence)';
+// Plain names for the blocks, so a visitor never reads an internal id.
+const NAMES = {
+  call: 'the call button', area: 'the suburb check', slots: 'booking times',
+  form: 'a short form', licence: 'your licence number',
+};
+const PLANNED_NAMES = { ...NAMES, slots: 'site visit times', form: 'a brief form' };
 
 // R10 slot lists.
-const PL = ['Wed 9:00 to 10:00 am', 'Wed 2:00 to 3:00 pm', 'Thu 9:00 to 10:00 am'];
-const FREE = ['Today 11:30 am to 12:30 pm', 'Today 1:00 to 2:00 pm', 'Today 3:30 to 4:30 pm'];
-const BUSY = ['Today 3:30 to 4:30 pm', 'Wed 8:00 to 9:00 am', 'Wed 10:00 to 11:00 am'];
-const TOM = ['Wed 8:00 to 9:00 am', 'Wed 10:00 to 11:00 am', 'Wed 12:30 to 1:30 pm'];
-const IN_HOURS_SLOTS = [FREE, BUSY, TOM];
+export const PL = ['Wed 9:00 to 10:00 am', 'Wed 2:00 to 3:00 pm', 'Thu 9:00 to 10:00 am'];
+export const FREE = ['Today 11:30 am to 12:30 pm', 'Today 1:00 to 2:00 pm', 'Today 3:30 to 4:30 pm'];
+export const BUSY = ['Today 3:30 to 4:30 pm', 'Wed 8:00 to 9:00 am', 'Wed 10:00 to 11:00 am'];
+export const TOM = ['Wed 8:00 to 9:00 am', 'Wed 10:00 to 11:00 am', 'Wed 12:30 to 1:30 pm'];
 
-// R12 form button and fields (index lines up with JOBS).
-const BASE = ['Name', 'Mobile', 'Street address'];
-const FORMS = [
-  { button: 'Cannot call? Send your details', fields: BASE.concat('What is happening (one line)') },
-  { button: 'Send your details', fields: BASE.concat('Which fixture or drain is blocked') },
-  { button: 'Send your details', fields: BASE.concat('System type (electric, gas, solar, heat pump or not sure)', 'Is there any hot water now (yes or no)') },
-  { button: 'Send your brief', fields: BASE.concat('What you want done (rooms and fixtures)', 'Photos (simulated, nothing is uploaded)', 'Who is paying (owner, landlord, strata or builder)', 'Preferred start') },
-];
+const pick = (list, v) => Math.max(0, list.findIndex((x) => x.value == v));
 
-// Messages, word for word from the spec's "messages".
-export const MSG = {
-  booking_confirmed: 'Example Plumbing Co: you are booked for {slot} at {suburb}. Reply 2 to change the time. (Example message, nothing is sent.)',
-  callback_after_hours: 'Example Plumbing Co: we have your details and the on-call crew is on another job. We will call you within 20 minutes. (Example message, nothing is sent.)',
-  brief_received: 'Example Plumbing Co: we have your brief. We reply within 1 business day with a site visit time. (Example message, nothing is sent.)',
-  outside_area: 'Outerfield is outside our service area. We cannot attend.',
-};
-
-// R14 on-screen lines.
-export const SIM = {
-  slot: 'Selected (simulated)',
-  call: 'Calling is simulated. Nothing is dialled.',
-  form: 'Sending is simulated. Nothing is sent or saved.',
-};
-
-// R11 note. The build refuses the browser global's name in a logic file, even inside a string,
-// so the last word is joined from two parts; the text is still the spec's word for word.
-export const OUTER_NOTE = 'Outer suburb: allow 30 minutes either side of each win' + 'dow.';
-
-export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
-
-// R5: example arrival estimate in minutes.
-export const eta = (suburb) => (suburb === 'Exampleton' ? 60 : suburb === 'Sampleby' ? 90 : null);
-
-// R6, R7, R8: the status banner. Null for planned work (R2) or outside the area (R3).
-export function banner(job, suburb, time, crew) {
-  const j = JOBS.indexOf(job), c = CREWS.indexOf(crew), after = time === TIMES[1];
-  if (j === 3 || suburb === 'Outerfield') return null;
-  if (j === 0) {
-    if (after) return c === 0 ? 'On-call crew free. Call now.' : 'On-call crew is on another job. Call and leave your details; we call back within 20 minutes.';
-    return ['Crew free now. Estimated arrival about ' + eta(suburb) + ' minutes.',
+/** R6, R7, R8: the status line at the top of the page. Null for planned work (R2). */
+export function banner(j, after, c) {
+  if (j == 3) return null;
+  if (j == 0) {
+    if (after) return c == 0 ? 'On-call crew free. Call now.' : 'On-call crew is on another job. Call and leave your details; we call back within 20 minutes.';
+    return ['Crew free now. Estimated arrival about ' + ETA + ' minutes.',
       'Next crew free about 3:30 pm. Call to join the urgent list.',
       'No crew free today. Call to join the urgent list.'][c];
   }
@@ -78,77 +63,55 @@ export function banner(job, suburb, time, crew) {
   return ['Same-day times available.', 'Next same-day time is 3:30 pm.', 'No same-day times. Earliest is Wed 8:00 am.'][c];
 }
 
-// R9: call button label.
-export const callLabel = (job, time) =>
-  time === TIMES[0] ? 'Call the office' : job === JOBS[0] ? 'Call the on-call line' : 'Call when the office opens at 7:00 am';
-
-// R10: slot list.
-export function slots(job, time, crew) {
-  if (job === JOBS[3]) return PL.slice();
-  if (time === TIMES[1]) return job === JOBS[0] && crew === CREWS[0] ? [] : TOM.slice();
-  return IN_HOURS_SLOTS[CREWS.indexOf(crew)].slice();
+/** R10: the times offered. */
+export function slots(j, after, c) {
+  if (j == 3) return PL.slice();
+  if (after) return j == 0 && c == 0 ? [] : TOM.slice();
+  return [FREE, BUSY, TOM][c].slice();
 }
 
-// The whole page for one set of inputs. Returns { error } when an input is not one of the options.
-export function layout(input) {
-  const { job, suburb, time, crew } = input || {};
-  if (!JOBS.includes(job)) return { error: 'Pick the job first.' };
-  if (!SUBURBS.includes(suburb)) return { error: 'Pick a suburb from the list.' };
-  if (!TIMES.includes(time)) return { error: 'Pick when the visitor arrives.' };
-  if (!CREWS.includes(crew)) return { error: 'Pick the crew status.' };
-  if (suburb === 'Outerfield') {
-    // R3: outside the area, only the area line and the licence remain.
-    return { order: ['area', 'licence'], outside: true, area: MSG.outside_area, banner: null, call_label: null,
-      slots_heading: null, slots: null, slot_note: null, form: null };
-  }
-  const j = JOBS.indexOf(job);
-  const list = slots(job, time, crew);
-  // R11 outer-zone note, or the R10 same-night line when the list is empty.
-  const slot_note = !list.length ? 'Same-night times are given on the phone.'
-    : suburb === 'Sampleby' ? OUTER_NOTE : null;
-  const f = FORMS[j];
-  return {
-    order: ORDERS[j].slice(),
-    outside: false,
-    area: suburb === 'Exampleton' ? 'Exampleton: inside our service area.' : 'Sampleby: inside our service area, outer zone.',
-    banner: banner(job, suburb, time, crew),
-    call_label: callLabel(job, time),
-    slots_heading: j === 3 ? 'Site visit times' : 'Booking times',
-    slots: list,
-    slot_note,
-    form: { button: f.button, fields: f.fields.slice() },
+/** "a, b, c and d" */
+const list = (xs) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]);
+
+/**
+ * The whole result for one choice of inputs (the DEFAULTS shape), as plain sentences.
+ * Each key except `say` fills the element with the same data-dm-out name in the demo.
+ */
+export function result(input) {
+  const j = pick(JOBS, input.job);
+  const after = pick(TIMES, input.time) == 1;
+  const c = pick(CREWS, input.crew);
+  const b = banner(j, after, c);
+  const times = slots(j, after, c);
+  const names = j == 3 ? PLANNED_NAMES : NAMES;
+  const blocks = ORDERS[j].filter((x) => x != 'banner' && (x != 'slots' || times.length));
+  const r = {
+    banner: b ? 'At the top it says: "' + b + '"' : 'No crew status at the top. Planned work is not urgent.',
+    first: names[blocks[0]],
+    then: ', then ' + list(blocks.slice(1).map((x) => names[x])) + '.' + (times.length ? '' : ' Same-night times are given on the phone.'),
   };
-}
-
-// Blocks the page leaves out for these inputs, in page order.
-export const missing = (order) => ALL_BLOCKS.filter((b) => !order.includes(b));
-
-// How far each block moved between two orders: positive is up, 0 unchanged, null newly shown.
-export function moves(before, after) {
-  const out = {};
-  after.forEach((b, i) => {
-    const was = before ? before.indexOf(b) : i;
-    out[b] = was < 0 ? null : was - i;
-  });
-  return out;
-}
-
-// After hours, Burst pipe, on-call crew not free: the visitor who calls or leaves details gets the callback text.
-const callbackDue = (s) => s.job === JOBS[0] && s.time === TIMES[1] && s.crew !== CREWS[0];
-
-// R14: what the page shows when the visitor taps a slot, the call button or the form button.
-// action: { type: 'slot', slot } or { type: 'call' } or { type: 'form' }.
-export function act(input, action) {
-  const page = layout(input);
-  if (page.error || page.outside || !action) return null;
-  if (action.type === 'slot') {
-    if (!page.slots.includes(action.slot)) return null;
-    return { line: SIM.slot, slot: action.slot, sms: fill(MSG.booking_confirmed, { slot: action.slot, suburb: input.suburb }) };
+  const tag = TAGS[j];
+  if (j == 3) {
+    r.outcome = 'A brief in your inbox';
+    r.detail = 'It comes with photos and who is paying. They get a text saying you reply within 1 business day.';
+    r.office = 'Reply with a site visit time.';
+  } else if (j == 0 && after && c > 0) {
+    r.outcome = 'A callback request';
+    r.detail = 'They leave their details and get a text saying you will call within 20 minutes.';
+    r.office = 'Call them back within 20 minutes.';
+  } else if (j == 0) {
+    r.outcome = after ? 'Your on-call phone rings' : 'Your phone rings';
+    r.detail = [
+      'The enquiry is tagged ' + tag + ', so you know the job before you answer.',
+      'Your next crew is free about 3:30 pm, so they call to join your urgent list.',
+      'No crew is free today, so they call to join your urgent list.',
+    ][c];
+    r.office = c == 0 ? 'Answer and send the crew.' : 'Answer and add them to the urgent list.';
+  } else {
+    r.outcome = 'Booked for ' + times[0];
+    r.detail = 'They tap the first time and get a text confirming it. Your diary shows it as ' + tag + '.' + (after ? ' Nobody waits for you to open.' : '');
+    r.office = 'Nothing.';
   }
-  if (action.type === 'call') return { line: SIM.call, sms: callbackDue(input) ? MSG.callback_after_hours : null };
-  if (action.type === 'form') {
-    const sms = input.job === JOBS[3] ? MSG.brief_received : callbackDue(input) ? MSG.callback_after_hours : null;
-    return { line: SIM.form, sms };
-  }
-  return null;
+  r.say = JOBS[j].label + ': ' + r.first + ' first. ' + r.outcome + '. You: ' + r.office;
+  return r;
 }

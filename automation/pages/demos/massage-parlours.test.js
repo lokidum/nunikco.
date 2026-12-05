@@ -7,215 +7,159 @@ import * as L from './massage-parlours.logic.js';
 
 const spec = JSON.parse(readFileSync(fileURLToPath(new URL('../content/massage-parlours.workflow.json', import.meta.url)), 'utf8'));
 const staticHtml = readFileSync(fileURLToPath(new URL('../content/massage-parlours.demo.html', import.meta.url)), 'utf8');
-const textOf = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
-const staticText = textOf(staticHtml);
-const msg = (id) => spec.messages.find((m) => m.id === id).text;
-// The vectors spell some filter names differently from the input ids.
-const KEY = { goal: 'goal', duration: 'duration', stepfree: 'step_free', clothed: 'fully_clothed', lowsensory: 'low_sensory' };
-const ids = (r) => r.rows.filter((x) => x.stays).map((x) => x.id);
-const removed = (r) => r.rows.filter((x) => !x.stays).map((x) => ({ id: x.id, failed: x.failed }));
+const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+const textOf = (html) => unescape(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const ALL = L.GOALS.flatMap((g) => L.LENGTHS.flatMap((l) => L.NEEDS.map((n) => ({ goal: g.value, length: l.value, need: n.value }))));
+const ids = (s) => L.fits(s).map((t) => t.id);
+// Spec test vector inputs in this demo's shape (only those this demo can express).
+const asSpec = (s) => ({ goal: s.goal, duration: s.length, step_free: s.need == 'step_free', fully_clothed: false, low_sensory: false });
 
-// ── the spec, word for word ───────────────────────────────────────────
+// ── spec agreement ──────────────────────────────────────────────────────
 
-test('inputs match the spec: labels, options, ids and defaults', () => {
-  const [goal, duration, ...toggles] = spec.inputs;
-  assert.deepEqual(L.GOALS, goal.options);
-  assert.deepEqual(L.GOAL_IDS, goal.option_ids);
-  assert.deepEqual(L.DURATIONS, duration.options);
-  assert.deepEqual(L.DURATION_IDS, duration.option_ids);
-  assert.equal(L.LABELS.goal, goal.label);
-  assert.equal(L.LABELS.duration, duration.label);
-  assert.equal(L.GOAL_IDS[L.GOALS.indexOf(goal.default)], L.DEFAULTS.goal);
-  assert.equal(L.DURATION_IDS[L.DURATIONS.indexOf(duration.default)], L.DEFAULTS.duration);
-  assert.deepEqual(L.TOGGLES, toggles.map((t) => [t.id, t.label]));
-  for (const t of toggles) assert.equal(L.DEFAULTS[t.id], t.default);
-});
-
-test('R1: the example menu matches the spec, in menu order', () => {
+test('the menu is the spec example menu, in menu order', () => {
   assert.deepEqual(L.MENU.map((t) => t.id), spec.menu_order);
   for (const t of L.MENU) {
-    const s = spec.treatments.find((x) => x.id === t.id);
+    const s = spec.treatments.find((x) => x.id == t.id);
     assert.equal(t.name, s.name);
     assert.deepEqual(t.lengths, s.lengths_min);
     assert.deepEqual(t.tags, s.tags);
-    assert.equal(t.summary, s.summary);
     for (const k of ['step_free', 'fully_clothed', 'low_sensory']) assert.equal(t[k], s[k], t.id + ' ' + k);
   }
 });
 
-test('messages and reason lines equal the spec', () => {
-  for (const id of Object.keys(L.MSG)) assert.equal(L.MSG[id], msg(id), id);
-  for (const g of ['relax', 'firm', 'area']) {
-    assert.equal(L.STAYS[g], spec.reason_stays.goal[g]);
-    assert.equal(L.REMOVED[g], spec.reason_removed.goal[g]);
-  }
-  for (const k of ['duration', 'step_free', 'fully_clothed', 'low_sensory']) {
-    assert.equal(L.STAYS[k], spec.reason_stays[k]);
-    assert.equal(L.REMOVED[k], spec.reason_removed[k]);
-  }
-  assert.equal(L.STAYS.none, spec.reason_stays.none);
-  assert.deepEqual(L.LOOSEN, spec.loosen_labels);
+test('choices are a subset of the spec options, with its defaults', () => {
+  const byId = Object.fromEntries(spec.inputs.map((i) => [i.id, i]));
+  for (const g of L.GOALS) assert.ok(byId.goal.option_ids.includes(g.value));
+  for (const l of L.LENGTHS) assert.ok(byId.duration.option_ids.includes(l.value));
+  assert.deepEqual(L.NEEDS.map((n) => n.value), ['none', 'step_free']);
+  assert.equal(byId.step_free.default, false);
+  assert.equal(byId.goal.options[byId.goal.option_ids.indexOf(L.DEFAULTS.goal)], byId.goal.default);
+  assert.equal(L.DEFAULTS.length + ' minutes', byId.duration.default);
+  assert.equal(L.DEFAULTS.need, 'none');
 });
 
-// ── every test vector ───────────────────────────────────────────────────
+// ── the rules (R2 to R5, R12) ───────────────────────────────────────────
 
-for (const v of spec.test_vectors) {
-  test('vector ' + v.id, () => {
-    const r = L.match(v.inputs);
-    assert.deepEqual(ids(r), v.stay);
-    assert.deepEqual(removed(r), v.removed.map((x) => ({ id: x.id, failed: KEY[x.first_failed_filter] })));
-    assert.equal(r.rows.length, 7, 'R7: every treatment accounted for');
-    assert.equal(r.summary, v.stay.length + ' of 7 example treatments stay.');
-    if (v.loosen_suggestions) {
-      assert.deepEqual(r.suggestions.map((x) => ({ drop: x.key, n: x.n })),
-        v.loosen_suggestions.map((x) => ({ drop: KEY[x.drop], n: x.would_stay })));
+test('R3: the goal keeps only treatments with that tag', () => {
+  assert.deepEqual(ids({ goal: 'relax', length: null, need: 'none' }), ['relax', 'stone', 'foot']);
+  assert.deepEqual(ids({ goal: 'firm', length: null, need: 'none' }), ['seated', 'deep', 'neck', 'remedial']);
+  assert.deepEqual(ids({ goal: 'area', length: null, need: 'none' }), ['seated', 'neck', 'remedial', 'foot']);
+});
+
+test('R4: the length must be offered exactly, no rounding', () => {
+  assert.deepEqual(ids({ goal: null, length: '45', need: 'none' }), ['deep', 'neck', 'foot']);
+  assert.deepEqual(ids({ goal: null, length: '75', need: 'none' }), []);
+});
+
+test('R5: an access need keeps only treatments that meet it', () => {
+  assert.deepEqual(ids({ goal: null, length: null, need: 'step_free' }), ['seated', 'relax', 'deep', 'neck', 'foot']);
+});
+
+test('spec test vectors this demo can express give the same treatments', () => {
+  assert.deepEqual(ids({ goal: 'relax', length: '20', need: 'none' }), [], 'relax_20_zero');
+  assert.deepEqual(ids({ goal: 'area', length: '90', need: 'none' }), ['remedial'], 'one_area_90');
+  let n = 0;
+  for (const s of ALL) {
+    const v = spec.test_vectors.find((x) => JSON.stringify(x.inputs) == JSON.stringify(asSpec(s)));
+    if (!v) continue;
+    n++;
+    assert.deepEqual(ids(s), v.stay, v.id);
+  }
+  assert.ok(n >= 1);
+});
+
+test('sample run: firm pressure, 45 minutes keeps Deep tissue and Neck and shoulder', () => {
+  assert.deepEqual(ids(L.DEFAULTS), spec.sample_run.stays.map((x) => x.id));
+});
+
+test('R12: with nothing left, the single change that brings back the most', () => {
+  assert.deepEqual(L.bestChange({ goal: 'area', length: '60', need: 'step_free' }), { key: 'length', n: 3 });
+  assert.deepEqual(L.bestChange({ goal: 'relax', length: '20', need: 'none' }), { key: 'length', n: 3 }, 'spec relax_20_zero: drop length, 3 stay');
+  const zero = ALL.filter((s) => !ids(s).length);
+  assert.deepEqual(zero, [{ goal: 'area', length: '60', need: 'step_free' }], 'the one awkward path');
+});
+
+// ── the result ──────────────────────────────────────────────────────────
+
+test('default: two fit, the client books online, the front desk does nothing', () => {
+  const r = L.result(L.DEFAULTS);
+  assert.equal(r.kept, 'two: Deep tissue massage, and Neck and shoulder focus');
+  assert.equal(r.why, 'Each one is listed as firm pressure and is offered at 45 minutes. The other five drop out, each with a one-line reason.');
+  assert.equal(r.outcome, 'Booked online: Deep tissue massage, 45 minutes');
+  assert.match(r.office, /^Nothing\./);
+});
+
+test('one fit: firm, 60 minutes, step-free leaves only Deep tissue massage', () => {
+  const r = L.result({ goal: 'firm', length: '60', need: 'step_free' });
+  assert.equal(r.kept, 'one: Deep tissue massage');
+  assert.equal(r.why, 'It is listed as firm pressure, is offered at 60 minutes and has a step-free room. The other six drop out, each with a one-line reason.');
+  assert.equal(r.outcome, 'Booked online: Deep tissue massage, 60 minutes');
+  assert.match(r.detail, /^The client presses Book this/);
+});
+
+test('nothing fits: the page names the change to make, the desk only replies', () => {
+  const r = L.result({ goal: 'area', length: '60', need: 'step_free' });
+  assert.equal(r.kept, 'none of them');
+  assert.equal(r.why, 'No example treatment fits all of these. Changing the length would bring back three.');
+  assert.equal(r.outcome, 'No dead end: they change the length');
+  assert.match(r.detail, /contact the studio/);
+  assert.equal(r.office, 'Reply if they get in touch. Nothing else.');
+});
+
+test('unknown input falls back to the defaults', () => {
+  assert.deepEqual(L.result({}), L.result(L.DEFAULTS));
+  assert.deepEqual(L.result({ goal: 'xyz', length: '75', need: 'fully_clothed' }), L.result(L.DEFAULTS));
+});
+
+test('every combination gives a specific, complete result with no dashes or health claims', () => {
+  for (const input of ALL) {
+    const r = L.result(input);
+    const n = ids(input).length;
+    for (const k of ['kept', 'why', 'outcome', 'detail', 'office', 'say']) {
+      assert.ok(r[k] && !/[{}]|undefined|null/.test(r[k]), `${k} for ${JSON.stringify(input)}`);
+      assert.ok(!/[–—]/.test(r[k]));
+      assert.ok(!/cure|heal|relieve|detox|guarantee|rebate|therapeutic/i.test(r[k]));
     }
-  });
+    assert.ok(r.detail.split(/\s+/).length <= 25, r.detail);
+    for (const t of L.fits(normalised(input))) assert.ok(r.kept.includes(t.name));
+    if (n) assert.ok(r.outcome.includes(input.length + ' minutes'));
+    else assert.match(r.outcome, /^No dead end/);
+  }
+});
+
+function normalised(input) {
+  return L.normalise(input);
 }
 
-// ── the sample run, and the static example agrees with it ──────────────
+// ── the static example ──────────────────────────────────────────────────
 
-test('sample run: firm pressure, 45 minutes', () => {
-  const sr = spec.sample_run;
-  const r = L.match(L.DEFAULTS);
-  assert.equal(r.summary, sr.summary);
-  for (const st of sr.stays) {
-    const row = r.rows.find((x) => x.id === st.id);
-    assert.equal(row.name, st.name);
-    assert.equal(row.lengthsLine, st.lengths_line);
-    assert.deepEqual(row.reasons, st.reasons);
-  }
-  for (const rm of sr.removed) assert.equal(r.rows.find((x) => x.id === rm.id).reason, rm.reason);
-  assert.equal(r.rows.find((x) => x.id === 'neck').handoff, sr.handoff_if_neck_pressed);
-  assert.equal(r.state, 'narrowed');
+test('the static example is the default result, word for word', () => {
+  const r = L.result(L.DEFAULTS);
+  const outs = [...staticHtml.matchAll(/data-dm-out="(\w+)">([^<]*)</g)];
+  assert.deepEqual(outs.map((m) => m[1]).sort(), ['detail', 'kept', 'office', 'outcome', 'why']);
+  for (const [, k, v] of outs) assert.equal(unescape(v), r[k], k);
 });
 
-test('sample run alternates: fully clothed, and Unwind with 20 minutes', () => {
-  const c = L.match({ ...L.DEFAULTS, fully_clothed: true });
-  assert.deepEqual(ids(c), spec.sample_run.alternates.tick_fully_clothed.stays);
-  assert.equal(c.rows.find((x) => x.id === 'deep').reason, spec.sample_run.alternates.tick_fully_clothed.deep_removed_reason);
-  const z = L.match({ ...L.DEFAULTS, goal: 'relax', duration: '20' });
-  assert.equal(z.n, 0);
-  assert.equal(z.state, 'no_match');
-  assert.equal(z.message, msg('no_match'));
-  assert.deepEqual(z.suggestions.map((x) => x.text), ['Change the length: 3 would stay.', 'Change the pressure or focus choice: 1 would stay.']);
-});
-
-test('static example shows every line of the sample run and its failure path', () => {
-  const sr = spec.sample_run;
-  const r = L.match(L.DEFAULTS);
-  const must = [
-    sr.business, sr.suburb, sr.summary, sr.handoff_if_neck_pressed, msg('health_notice'), msg('no_match'), msg('no_single_fix'),
-    'Firm pressure', '45 minutes', 'Change the length: 3 would stay.', 'Change the pressure or focus choice: 1 would stay.',
-    'Not done fully clothed.', L.STAYS.none, spec.treatment_menu_note,
-  ];
-  for (const row of r.rows) {
-    must.push(row.name, row.summary);
-    if (row.stays) must.push(row.lengthsLine, ...row.reasons);
-    else must.push(row.reason);
-  }
-  for (const m of must) assert.ok(staticText.includes(m), 'static is missing: ' + m);
-});
-
-test('static fragment follows the contract', () => {
-  assert.ok(!/<(form|script|template|noscript)\b/i.test(staticHtml));
-  assert.ok(!/\shidden\b|style=|\son[a-z]+=|href="#/i.test(staticHtml));
-  assert.ok(!/[–—]/.test(staticHtml));
-  for (const c of staticHtml.matchAll(/class="([^"]+)"/g)) for (const k of c[1].split(/\s+/)) assert.ok(k.startsWith('dm-'), k);
-  for (const i of staticHtml.matchAll(/id="([^"]+)"/g)) assert.ok(i[1].startsWith('dm-massage-parlours'), i[1]);
-  assert.ok(staticText.split(' ').length > 180);
-});
-
-// ── rules one by one ───────────────────────────────────────────────────
-
-test('R2, R8: no filters set keeps all seven with the single line', () => {
-  const r = L.match({ goal: 'any', duration: 'any' });
-  assert.equal(r.n, 7);
-  assert.equal(r.state, 'browsing');
-  for (const row of r.rows) {
-    assert.deepEqual(row.reasons, ['No filters set, so every treatment stays.']);
-    assert.deepEqual(row.gates, ['off', 'off', 'off', 'off', 'off']);
+test('the static buttons are the logic choices, defaults checked', () => {
+  const groups = Object.fromEntries([...staticHtml.matchAll(/data-dm-key="(\w+)">([\s\S]*?)<\/div>/g)].map((m) => [m[1], m[2]]));
+  const want = { goal: L.GOALS, length: L.LENGTHS, need: L.NEEDS };
+  assert.deepEqual(Object.keys(groups).sort(), Object.keys(want).sort());
+  for (const [k, opts] of Object.entries(want)) {
+    const btns = [...groups[k].matchAll(/aria-checked="(true|false)" tabindex="(0|-1)" data-dm-value="([^"]+)">([^<]+)</g)];
+    assert.deepEqual(btns.map((b) => [b[3], b[4]]), opts.map((o) => [o.value, o.label]), k);
+    assert.deepEqual(btns.filter((b) => b[1] == 'true').map((b) => b[3]), [L.DEFAULTS[k]], k);
+    for (const b of btns) assert.equal(b[2], b[1] == 'true' ? '0' : '-1');
   }
 });
 
-test('R8: one reason per active filter, in filter order', () => {
-  const r = L.match({ goal: 'area', duration: '30', step_free: true, fully_clothed: true, low_sensory: true });
-  assert.deepEqual(ids(r), ['neck', 'foot']);
-  assert.deepEqual(r.rows.find((x) => x.id === 'foot').reasons,
-    ['Works on one area.', 'Offered at 30 minutes.', 'Step-free room.', 'Done fully clothed.', 'Low-sensory room available.']);
-  assert.deepEqual(r.rows.find((x) => x.id === 'neck').gates, ['pass', 'pass', 'pass', 'pass', 'pass']);
-});
-
-test('R9: only the first failed filter is shown, with lengths for duration', () => {
-  const r = L.match({ goal: 'relax', duration: '20', step_free: true, fully_clothed: true, low_sensory: true });
-  const stone = r.rows.find((x) => x.id === 'stone');
-  assert.equal(stone.reason, 'Not offered at 20 minutes (offered at 60, 90 minutes).');
-  assert.deepEqual(stone.gates, ['pass', 'fail', 'skip', 'skip', 'skip']);
-  assert.deepEqual(L.match({ goal: 'relax', fully_clothed: true }).rows[1].gates, ['pass', 'off', 'off', 'fail', 'off']);
-  assert.equal(r.rows.find((x) => x.id === 'seated').reason, 'Not listed as light to medium pressure.');
-  const a = L.match({ goal: 'area' });
-  assert.equal(a.rows.find((x) => x.id === 'deep').reason, 'Not listed as one-area work.');
-  assert.equal(L.match({ low_sensory: true }).rows[0].reason, 'No low-sensory room for this one.');
-  assert.equal(L.match({ step_free: true }).rows.find((x) => x.id === 'remedial').reason, 'Room has a step.');
-});
-
-test('R4: exact lengths only, no rounding', () => {
-  assert.deepEqual(ids(L.match({ duration: '90' })), ['relax', 'deep', 'remedial', 'stone']);
-  assert.deepEqual(ids(L.match({ duration: '20' })), ['seated']);
-  assert.deepEqual(ids(L.match({ duration: '60' })), ['relax', 'deep', 'remedial', 'stone']);
-});
-
-test('R10: lengths line, ascending when no length is chosen', () => {
-  const r = L.match({ goal: 'relax' });
-  assert.equal(r.rows.find((x) => x.id === 'relax').lengthsLine, 'Lengths: 30, 60, 90 minutes');
-  assert.equal(L.match({ duration: '60' }).rows.find((x) => x.id === 'deep').lengthsLine, 'Length: 60 minutes');
-});
-
-test('R11: summary wording is the same for every count', () => {
-  assert.equal(L.match({ duration: '20' }).summary, '1 of 7 example treatments stay.');
-  assert.equal(L.match({ goal: 'relax', duration: '20' }).summary, '0 of 7 example treatments stay.');
-});
-
-test('R12: ties keep filter order; counts above zero only', () => {
-  const r = L.match({ goal: 'firm', duration: '60', step_free: true, fully_clothed: true, low_sensory: true });
-  assert.deepEqual(r.suggestions.map((x) => x.text), ['Change the length: 1 would stay.', 'Change fully clothed: 1 would stay.']);
-  // every reachable empty list has at least one single fix with this example menu
-  for (const g of L.GOAL_IDS) for (const d of L.DURATION_IDS) for (let m = 0; m < 8; m++) {
-    const z = L.match({ goal: g, duration: d, step_free: !!(m & 1), fully_clothed: !!(m & 2), low_sensory: !!(m & 4) });
-    if (z.n === 0) assert.ok(z.suggestions.length > 0 && z.message === L.MSG.no_match);
-    else assert.equal(z.suggestions, undefined);
-  }
-});
-
-test('R13: hand-off with and without a chosen length', () => {
-  const r = L.match({ goal: 'relax' });
-  assert.equal(r.rows.find((x) => x.id === 'stone').handoff,
-    'Hand-off (simulated): the booking page opens with Hot stone massage chosen. You pick a length there: 60, 90 minutes. Nothing was sent or saved.');
-  assert.equal(r.rows.find((x) => x.id === 'relax').removed, undefined);
-  assert.equal(r.rows.find((x) => x.id === 'seated').handoff, undefined, 'removed rows have no Book this');
-});
-
-// ── edges: empty, invalid, extreme ─────────────────────────────────────
-
-test('R6: empty, missing and invalid inputs fall back to any or off', () => {
-  for (const bad of [undefined, null, {}, { goal: '', duration: '' }, { goal: 'FIRM', duration: 45 }, { goal: 'xyz', duration: '75' },
-    { step_free: 'true', fully_clothed: 1, low_sensory: 'yes' }, { duration: '-30' }, { duration: '45.0' }, { goal: '__proto__' }]) {
-    const r = L.match(bad);
-    assert.equal(r.n, 7, JSON.stringify(bad));
-    assert.deepEqual(r.active, []);
-  }
-});
-
-test('extreme: every filter on at once', () => {
-  const r = L.match({ goal: 'area', duration: '45', step_free: true, fully_clothed: true, low_sensory: true });
-  assert.deepEqual(ids(r), ['neck', 'foot']);
-  assert.equal(r.rows.find((x) => x.id === 'neck').handoff,
-    'Hand-off (simulated): the booking page opens with Neck and shoulder focus, 45 minutes, already chosen. Nothing was sent or saved.');
-});
-
-test('no output contains an em or en dash or an internal id', () => {
-  const runs = spec.test_vectors.map((v) => L.match(v.inputs));
-  const all = JSON.stringify([L.MSG, L.STAYS, L.REMOVED, runs.map((r) => r.rows.map((x) => [x.reason, x.reasons, x.handoff, x.lengthsLine]))]);
-  assert.ok(!/[–—]/.test(all));
-  assert.ok(!/step_free|fully_clothed|low_sensory|no_match/.test(JSON.stringify(runs.map((r) => r.rows.map((x) => [x.reason, x.reasons])))));
+test('static example keeps to the simple pattern', () => {
+  const words = textOf(staticHtml).split(' ').length;
+  assert.ok(words >= 90 && words <= 160, words + ' words');
+  assert.match(staticHtml, /^<div class="dm-root dm-s" id="dm-massage-parlours" data-demo="massage-parlours" data-pattern="simple">/);
+  assert.equal((staticHtml.match(/class="dm-s-step"/g) || []).length, 3);
+  assert.ok(textOf(staticHtml).includes('Example with made-up details. Nothing is sent or saved.'));
+  assert.ok(textOf(staticHtml).includes('asks no health questions and stores nothing'), 'R14 health notice');
+  assert.ok(!/data-dm-run|<form|<input|<select|\shidden|style=|[–—]/.test(staticHtml));
+  for (const cl of staticHtml.matchAll(/class="([^"]+)"/g)) for (const c of cl[1].split(' ')) assert.match(c, /^dm/);
+  for (const id of staticHtml.matchAll(/\sid="([^"]+)"/g)) assert.match(id[1], /^dm-massage-parlours/);
 });

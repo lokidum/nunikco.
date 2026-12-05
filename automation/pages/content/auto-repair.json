@@ -11,8 +11,8 @@
   "card_blurb": "A request, confirm and remind booking loop that collects the vehicle details before the phone rings.",
   "demo": {
     "name": "Workshop service booking",
-    "heading": "Watch a booking move from request to confirmed to reminded",
-    "lede": "Enter a vehicle, a job and a preferred day. The example shows each state the booking passes through, the texts the customer gets, and what happens when the workshop cannot fit the day. The workshop and customer are made up."
+    "heading": "Online requests that turn into booked jobs",
+    "lede": "Choose the job, whether your diary has room and what the customer does. You see the text they get and what is left for your office."
   },
   "faq_heading": "Questions workshop owners ask before taking bookings online",
   "faq": [

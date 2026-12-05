@@ -11,8 +11,8 @@
   "card_blurb": "A Canberra studio working remotely with Adelaide businesses, with a WhatsApp booking flow to copy.",
   "demo": {
     "name": "Lesson package and WhatsApp handoff",
-    "heading": "Pick a package, a car type and a suburb, then read the WhatsApp message before it goes",
-    "lede": "A simplified version of the booking pattern used on one of our Adelaide driving school sites. Choose a lesson package, car type, suburb and availability, and see the message that would be prefilled in WhatsApp. The school, packages and prices are made up. Nothing is sent."
+    "heading": "The WhatsApp message that books a driving lesson",
+    "lede": "Choose a lesson package, a car type and a pick-up suburb. You see the message your learner sends and what is left for your office."
   },
   "faq_heading": "Questions Adelaide owners ask about hiring a Canberra studio",
   "faq": [

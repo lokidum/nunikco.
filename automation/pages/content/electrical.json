@@ -11,8 +11,8 @@
   "card_blurb": "Three doors for faults, switchboard work and planned jobs, with an after-hours rule you set.",
   "demo": {
     "name": "Electrical job intake router",
-    "heading": "Change the time and watch the same fault take a different route",
-    "lede": "Pick a branch, answer its questions, then change the day and time the request arrives. The example shows the route, the text the customer gets and the job card the office sees. The business, hours and details are made up and nothing is sent."
+    "heading": "Faults to the phone, planned jobs to the list",
+    "lede": "Choose what the customer asks for and when it arrives. You see where it goes, what they are told and what is left for your office."
   },
   "faq_heading": "Questions electrical contractors ask about intake and certificates",
   "faq": [

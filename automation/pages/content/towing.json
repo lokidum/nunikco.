@@ -11,8 +11,8 @@
   "card_blurb": "A suburb-first dispatch flow that handles out-of-area callers, plus what state towing forms expect.",
   "demo": {
     "name": "Location-first dispatch",
-    "heading": "Pick a suburb and see where the enquiry ends up",
-    "lede": "Choose where the driver is, whether they are safe, the vehicle and the destination. The example shows the dispatch summary, or the handover message if they are outside the area. The business, suburbs and reference are made up."
+    "heading": "Ask where they are before anything else",
+    "lede": "Choose where the stranded driver is and whether they are safe. You see what they are shown, what you get and what is left for your office."
   },
   "faq_heading": "Questions towing owners ask about enquiries and paperwork",
   "faq": [

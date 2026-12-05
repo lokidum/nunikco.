@@ -141,88 +141,53 @@
             <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
                 <div class="mb-10 md:mb-14 reveal-container">
                     <span class="t-accent text-xs font-bold tracking-[0.3em] uppercase reveal-item eyebrow-rule">Worked example</span>
-                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">Pick who is booking and how they find you, then read the shortest path to a confirmed booking</h2>
-                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">Choose a customer type and a way in. The example shows the steps that customer takes, what your staff see, what goes wrong, and which page to read next. The step counts are drawn for this example, and the business is made up.</p>
+                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">Count every step from finding you to a booking</h2>
+                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">Choose what the customer books, how they find you and whether their first pick is free. You see the steps they take, the confirmation they get and what you set up once.</p>
                 </div>
-<div class="dm-root" id="dm-hospitality" data-demo="hospitality">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage" data-lenis-prevent>
-    <div class="dm-cols">
-      <div class="dm-hp-col">
-        <h3>Example Hospitality Group picks one cell</h3>
-        <p class="dm-hp-lede">The owner of Example Hospitality Group, a made-up business, picks a row for who is booking and a column for how they arrive. Here the pick is a diner who finds the restaurant on a map listing.</p>
-        <dl class="dm-dl">
-          <div class="dm-row"><dt>Who is booking</dt><dd>Diner</dd></div>
-          <div class="dm-row"><dt>How they arrive</dt><dd>Map listing</dd></div>
-          <div class="dm-row"><dt>What the appointment client is booking</dt><dd>Timed service, length varies (hair, colour, beauty). Ignored for a diner.</dd></div>
-        </dl>
-        <table class="dm-hp-matrix">
-          <caption class="dm-hp-cap">Steps to a confirmed booking. Rows: who is booking. Columns: how they arrive.</caption>
-          <thead><tr><td class="dm-hp-corner"></td><th scope="col" class="dm-hp-head dm-hp-on">Map listing</th><th scope="col" class="dm-hp-head">Social profile</th><th scope="col" class="dm-hp-head">Repeat customer</th></tr></thead>
-          <tbody>
-            <tr><th scope="row" class="dm-hp-head dm-hp-on">Diner</th><td class="dm-hp-cell dm-hp-pick" data-cell="diner|map"><span class="dm-hp-box"><span class="dm-hp-n">5 steps</span><span class="dm-hp-pips"><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip dm-hp-pip-x"></span></span><span class="dm-hp-mark">Chosen</span></span></td><td class="dm-hp-cell" data-cell="diner|social"><span class="dm-hp-box"><span class="dm-hp-n">6 steps</span><span class="dm-hp-pips"><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip dm-hp-pip-x"></span><span class="dm-hp-pip dm-hp-pip-x"></span></span></span></td><td class="dm-hp-cell" data-cell="diner|repeat"><span class="dm-hp-box"><span class="dm-hp-n">4 steps</span><span class="dm-hp-pips"><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span></span><span class="dm-hp-mark">Shortest</span></span></td></tr>
-            <tr><th scope="row" class="dm-hp-head">Overnight guest</th><td class="dm-hp-cell" data-cell="overnight|map"><span class="dm-hp-box"><span class="dm-hp-n">6 steps</span><span class="dm-hp-pips"><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span></span><span class="dm-hp-mark">Shortest</span></span></td><td class="dm-hp-cell" data-cell="overnight|social"><span class="dm-hp-box"><span class="dm-hp-n">7 steps</span><span class="dm-hp-pips"><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip dm-hp-pip-x"></span></span></span></td><td class="dm-hp-cell" data-cell="overnight|repeat"><span class="dm-hp-box"><span class="dm-hp-n">6 steps</span><span class="dm-hp-pips"><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span></span><span class="dm-hp-mark">Shortest</span></span></td></tr>
-            <tr><th scope="row" class="dm-hp-head">Appointment client</th><td class="dm-hp-cell" data-cell="appointment|map"><span class="dm-hp-box"><span class="dm-hp-n">5 steps</span><span class="dm-hp-pips"><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip dm-hp-pip-x"></span><span class="dm-hp-pip dm-hp-pip-x"></span></span></span></td><td class="dm-hp-cell" data-cell="appointment|social"><span class="dm-hp-box"><span class="dm-hp-n">5 steps</span><span class="dm-hp-pips"><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip dm-hp-pip-x"></span><span class="dm-hp-pip dm-hp-pip-x"></span></span></span></td><td class="dm-hp-cell" data-cell="appointment|repeat"><span class="dm-hp-box"><span class="dm-hp-n">3 steps</span><span class="dm-hp-pips"><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span><span class="dm-hp-pip"></span></span><span class="dm-hp-mark">Shortest</span></span></td></tr>
-          </tbody>
-        </table>
-        <p class="dm-note">Each dot is one thing the customer does. Hollow dots are steps beyond the shortest route in that row.</p>
-      </div>
-      <div class="dm-hp-col">
-        <div class="dm-card dm-hp-result">
-          <p class="dm-label">Chosen cell</p>
-          <h4>Diner from a map listing</h4>
-          <dl class="dm-hp-facts">
-            <div><dt>Entry point</dt><dd>The Book or Reserve button on the Google listing</dd></div>
-          </dl>
-          <ol class="dm-steps">
-            <li class="dm-step"><p class="dm-step-title">Tap the Reserve button on the listing</p></li>
-            <li class="dm-step"><p class="dm-step-title">Choose party size and date</p></li>
-            <li class="dm-step"><p class="dm-step-title">Choose a time from the times left</p></li>
-            <li class="dm-step"><p class="dm-step-title">Enter name and mobile number</p></li>
-            <li class="dm-step"><p class="dm-step-title">Tap Confirm</p></li>
-          </ol>
-          <p class="dm-hp-count"><strong>5 steps</strong> <span class="dm-hp-cmp">1 more step than the shortest route in this row.</span></p>
-          <dl class="dm-hp-facts">
-            <div><dt>What staff see</dt><dd>A new booking with party size, time and a mobile number, marked as arriving from the listing.</dd></div>
-            <div><dt>When it goes wrong</dt><dd>No table at that time: show the nearest times either side and offer to join a waiting list. The listing link opens the home page instead of the booking page: fix the link, not the customer.</dd></div>
-            <div><dt>What the owner sets up</dt><dd>The booking link on the Business Profile points straight at the table booking page, not the home page.</dd></div>
-            <div><dt>Page to read next</dt><dd><a class="dm-hp-link" href="/industries/hospitality/restaurants/">Menu-to-table walkthrough</a> (Restaurants)</dd></div>
-          </dl>
-          <p class="dm-label">The confirmation Mia gets</p>
-          <div class="dm-thread">
-            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, straight after a table booking is confirmed</p><p class="dm-msg-text">Example Hospitality Group: table for 2 on Fri 17 Sep at 7:00 pm is confirmed under Mia. Reply to this message to change it.</p></div>
-          </div>
+<div class="dm-root dm-s" id="dm-hospitality" data-demo="hospitality" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-hospitality-kind">What they book</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-hospitality-kind" data-dm-key="kind">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="table">A table</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="room">A room</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="hair">Hair or beauty</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="massage">A massage</button>
         </div>
       </div>
-    </div>
-    <p class="dm-hp-fixed">If the customer needs a quote before any booking, a travel brief is the path: read the travel agencies page. <a class="dm-hp-link" href="/industries/hospitality/travel-agencies/">Multi-stop trip brief</a> (Travel agencies)</p>
-    <div class="dm-card">
-      <h4 class="dm-card-title">Two other cells in the same matrix</h4>
-      <div class="dm-hp-alts">
-        <div class="dm-hp-alt">
-          <p class="dm-label">Overnight guest from a map listing</p>
-          <p>Entry point: the booking link shown with rates in Google hotel search. <strong>6 steps.</strong> This is the shortest route in this row. Page to read next: <a class="dm-hp-link" href="/industries/hospitality/hotels/">Room comparison and direct-booking handoff</a> (Hotels).</p>
-          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Email, straight after a room booking is confirmed</p><p class="dm-msg-text">Subject: Booking confirmed, Fri 17 Sep to Sun 19 Sep. Hi Theo, your Example Garden Room is booked from Fri 17 Sep to Sun 19 Sep for 2 adults. The booking number is EXAMPLE-0042.</p></div>
-        </div>
-        <div class="dm-hp-alt">
-          <p class="dm-label">Appointment client booking again, treatment chosen by need</p>
-          <p>Entry point: the Rebook link in the last appointment message. <strong>3 steps.</strong> This is the shortest route in this row. Page to read next: <a class="dm-hp-link" href="/industries/hospitality/massage-parlours/">Treatment matcher</a> (Massage therapy).</p>
-          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, straight after an appointment is confirmed</p><p class="dm-msg-text">Example Hospitality Group: Example back and shoulder massage on Fri 17 Sep at 10:00 am, about 60 minutes, is confirmed for Ana. Reply to this message to change it.</p></div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-hospitality-arrival">How they find you</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-hospitality-arrival" data-dm-key="arrival">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="map">Google listing</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="social">Link in bio</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="repeat">Booked before</button>
         </div>
       </div>
-      <p class="dm-note">The confirmations carry only the facts of the booking: no offers, no menu or promotion links and no review request, because a message that promotes a service is a commercial message.</p>
-    </div>
-    <div class="dm-card">
-      <h4 class="dm-card-title">If nothing is picked</h4>
-      <p>With no row or no column chosen, the result area shows only this line, and no path or page:</p>
-      <p class="dm-hp-empty">Pick who is booking and how they arrive.</p>
-    </div>
-    <p class="dm-note">Every path and step count here is an example drawn for this page. They are not measured, not industry averages and not a promise about any real booking system: a real count depends on the provider. The names, times, room and booking number are made up.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-hospitality-first">Their first pick</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-hospitality-first" data-dm-key="first">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="free">Is free</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="taken">Is taken</button>
+        </div>
+      </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p data-dm-out="path">Mia taps Reserve on your Google listing. That is 5 steps in this example, 1 more than the shortest route for a table.</p>
+      <p data-dm-out="pick">7:00 pm is free, so she books it straight away.</p>
+      <p data-dm-out="gets">Mia gets this text:</p>
+      <p class="dm-s-msg" data-dm-out="text">Example Hospitality Group: table for 2 on Fri 17 Sep at 7:00 pm is confirmed under Mia. Reply to this message to change it.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Table for 2 booked at 7:00 pm</p>
+      <p data-dm-out="detail">Your team sees a new booking with every detail, marked as arriving from Google.</p>
+      <p class="dm-s-office">Set up once: <strong data-dm-out="office">Point the booking link on your Google profile at the table booking page, not the home page.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>
             </div>
         </section>

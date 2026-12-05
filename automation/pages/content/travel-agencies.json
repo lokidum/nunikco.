@@ -10,8 +10,8 @@
   "card_blurb": "A multi-stop trip brief and lead tracker, plus what to ask before you quote.",
   "demo": {
     "name": "Multi-stop trip brief",
-    "heading": "Build a trip stop by stop and watch the lead move through its statuses",
-    "lede": "Add, remove and reorder stops, set travellers, flexibility and a budget band, then see the brief your consultant would receive and the status tracker. It is a brief only, not a booking, and every name and date is made up."
+    "heading": "What a traveller tells you before you quote",
+    "lede": "Choose how many children are going, a budget and whether a date was given. See the email the traveller gets and whether the brief is ready for your consultant to quote."
   },
   "faq_heading": "Questions travel agency owners ask about enquiry forms",
   "faq": [

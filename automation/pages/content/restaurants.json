@@ -11,8 +11,8 @@
   "card_blurb": "Count the taps from map listing to confirmed table, and see where hours and allergen info sit.",
   "demo": {
     "name": "Menu-to-table walkthrough",
-    "heading": "Walk a made-up diner from map listing to confirmed table and count the taps",
-    "lede": "Choose the route, party size and details, and watch a phone move through each screen with a running tap counter. Example Bistro and its diner are made up. Nothing is sent or saved."
+    "heading": "Count the taps from your map listing to a table",
+    "lede": "Choose where the diner starts, how many are coming and whether they ask about allergens. You see every tap it takes to book and what is left for your front of house."
   },
   "faq_heading": "Questions restaurant owners ask about online reservations",
   "faq": [

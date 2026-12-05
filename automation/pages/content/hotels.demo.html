@@ -1,82 +1,44 @@
-<div class="dm-root" id="dm-hotels" data-demo="hotels">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage">
-    <div class="dm-ho-head">
-      <h3>Jordan compares three rooms at Example Hotel</h3>
-      <p class="dm-ho-lede">Jordan is looking for two nights for two people and has no access need. Every room answers the same questions in the same row, and each total already includes the $15 compulsory fee. The hotel, the guest and every price are made up.</p>
-    </div>
-    <dl class="dm-dl dm-ho-search">
-      <div class="dm-row"><dt>Check-in</dt><dd>Fri 5 Mar 2027</dd></div>
-      <div class="dm-row"><dt>Nights</dt><dd>2, checking out Sun 7 Mar 2027</dd></div>
-      <div class="dm-row"><dt>Guests</dt><dd>2</dd></div>
-      <div class="dm-row"><dt>Step-free access</dt><dd>Not needed</dd></div>
-      <div class="dm-row"><dt>Room Jordan books</dt><dd>Queen Room</dd></div>
-    </dl>
-    <div class="dm-ho-wrap">
-      <table class="dm-ho-table">
-        <caption class="dm-label">Example Hotel, Fri 5 Mar 2027 to Sun 7 Mar 2027, 2 guests</caption>
-        <thead>
-          <tr><td class="dm-ho-corner">Room</td><th scope="col" class="dm-ho-pick">Queen Room</th><th scope="col">Twin Room</th><th scope="col">Accessible King Room</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Beds</th><td class="dm-ho-pick">1 queen bed</td><td>2 single beds</td><td>1 king bed plus a sofa bed</td></tr>
-          <tr><th scope="row">Sleeps</th><td class="dm-ho-pick">2</td><td>2</td><td>3</td></tr>
-          <tr><th scope="row">Access</th><td class="dm-ho-pick">Lift to the room. Shower over bath, so not step-free.</td><td>Lift to the room. Shower over bath, so not step-free.</td><td>Ground floor, step-free entry, step-free shower with a fold-down seat.</td></tr>
-          <tr><th scope="row">Cancellation and payment</th><td class="dm-ho-pick">Free cancellation until 3 days before check-in. Pay at the hotel.</td><td>Non-refundable. Pay when booking.</td><td>Free cancellation until 3 days before check-in. Pay at the hotel.</td></tr>
-          <tr><th scope="row">Check-in and check-out</th><td class="dm-ho-pick">In from 2 pm, out by 10 am</td><td>In from 2 pm, out by 10 am</td><td>In from 2 pm, out by 10 am</td></tr>
-          <tr class="dm-ho-money"><th scope="row">Total for 2 nights, fee included</th><td class="dm-ho-pick"><p class="dm-ho-total">$393</p><p class="dm-ho-break">2 nights x $189 = $378, plus $15 compulsory fee</p></td><td><p class="dm-ho-total">$353</p><p class="dm-ho-break">2 nights x $169 = $338, plus $15 compulsory fee</p></td><td><p class="dm-ho-total">$453</p><p class="dm-ho-break">2 nights x $219 = $438, plus $15 compulsory fee</p></td></tr>
-          <tr><th scope="row">For these dates</th><td class="dm-ho-pick"><span class="dm-pill dm-pill-ok">Available</span></td><td><span class="dm-pill dm-pill-ok">Available</span></td><td><span class="dm-pill dm-pill-ok">Available</span></td></tr>
-          <tr><th scope="row">Book</th><td class="dm-ho-pick"><strong>Jordan presses Book this room</strong></td><td>Not chosen</td><td>Not chosen</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="dm-cols">
-      <div class="dm-card dm-ho-engine">
-        <h4 class="dm-card-title">Handoff to the booking engine (simulated)</h4>
-        <p class="dm-label">The link the booking engine would receive</p>
-        <p class="dm-ho-url"><code>https://book.example.invalid/example-hotel?checkin=2027-03-05&amp;checkout=2027-03-07&amp;adults=2&amp;room=queen</code></p>
-        <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">On screen, after Jordan presses Book this room</p><p class="dm-msg-text">You are going to the booking engine to finish. We have passed on: Queen Room, Fri 5 Mar 2027 to Sun 7 Mar 2027, 2 guests. Total $393, including the $15 fee. Nothing has been booked yet.</p></div>
-        <p class="dm-note">The link is shown as text and nothing is sent. Whether your booking engine accepts dates, guests and a room in the link depends on the product: test it before you publish it.</p>
-      </div>
-      <div class="dm-ho-col">
-        <h4>After the handoff</h4>
-        <ol class="dm-steps">
-          <li class="dm-step dm-step-done"><p class="dm-step-title">Jordan completes the booking in the engine</p><p class="dm-step-text">The front desk sees a booking in the property management system or engine, with Jordan's access note if the engine collects one.</p></li>
-          <li class="dm-step dm-step-done"><p class="dm-step-when">Tue 2 Mar 2027</p><p class="dm-step-title">Pre-arrival email, 3 days before check-in</p><p class="dm-step-text">Arrival time and access needs go on the booking.</p></li>
-        </ol>
-        <div class="dm-thread">
-          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Email from the booking engine</p><p class="dm-msg-text">Hi Jordan, your stay at Example Hotel is confirmed. Queen Room, Fri 5 Mar 2027 to Sun 7 Mar 2027, total $393. Free cancellation until 3 days before check-in. Pay at the hotel.</p></div>
-          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Email, Tue 2 Mar 2027</p><p class="dm-msg-text">Hi Jordan, check-in at Example Hotel is from 2 pm on Fri 5 Mar 2027. Your room: Lift to the room. Shower over bath, so not step-free. Reply with your arrival time and anything we should know about access.</p></div>
+<div class="dm-root dm-s" id="dm-hotels" data-demo="hotels" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-hotels-arrive">Arriving for 2 nights (2027)</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-hotels-arrive" data-dm-key="arrive">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="2027-03-05">Fri 5 Mar</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="2027-03-11">Thu 11 Mar</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="2027-03-13">Sat 13 Mar</button>
         </div>
       </div>
-    </div>
-    <div class="dm-card">
-      <h4 class="dm-card-title">When the dates or the party do not fit</h4>
-      <div class="dm-ho-wrap">
-        <table class="dm-ho-alt">
-          <thead><tr><th scope="col">If Jordan picks</th><th scope="col">The page shows</th></tr></thead>
-          <tbody>
-            <tr><td>Check-in Sat 6 Mar 2027, 1 night</td><td>No room can be booked. "Saturday arrivals need 2 nights or more. Choose 2 nights to see rooms."</td></tr>
-            <tr><td>Check-in Thu 11 Mar 2027, 2 nights, Queen Room</td><td>The Queen Room is sold out for the night of 12 Mar, so Jordan's choice is not available. The Twin Room is still available and offered instead. The Accessible King Room is sold out.</td></tr>
-            <tr><td>Check-in Sat 13 Mar 2027, 2 nights</td><td>Every room is sold out. The page shows the next date with a room, Sun 14 Mar 2027, Queen Room, and a Send enquiry button (below).</td></tr>
-            <tr><td>Same dates, step-free needed</td><td>The Queen and Twin Rooms are not step-free and the Accessible King Room is sold out. "The next date we have a room for you is Tue 16 Mar 2027, the Accessible King Room."</td></tr>
-            <tr><td>4 guests, any date</td><td>No example room sleeps four. "We found no date in the next 14 days that fits." The enquiry asks for flexible dates and a person replies.</td></tr>
-            <tr><td>A check-in of 30 Feb 2027, or outside 1 Mar to 30 Apr 2027</td><td>"Check the dates and numbers", and no results.</td></tr>
-            <tr><td>The engine drops the details in the link</td><td>Jordan has to type them again. Ask your provider whether the link can carry them.</td></tr>
-            <tr><td>Jordan leaves the engine page part-way</td><td>The front desk sees nothing unless the engine sends abandoned-booking alerts.</td></tr>
-          </tbody>
-        </table>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-hotels-access">Step-free room</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-hotels-access" data-dm-key="access">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Not needed">Not needed</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Needed">Needed</button>
+        </div>
       </div>
-      <p class="dm-label">The sold-out enquiry for Sat 13 Mar 2027</p>
-      <div class="dm-thread">
-        <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">On screen and email, after Jordan presses Send enquiry</p><p class="dm-msg-text">Thanks Jordan. We are full for Sat 13 Mar 2027 to Mon 15 Mar 2027 for 2 guests. The next date we have a room for you is Sun 14 Mar 2027, the Queen Room. A person at Example Hotel will reply by 5 pm on the next business day.</p></div>
-        <div class="dm-msg dm-msg-out"><p class="dm-msg-meta">Front desk task, at the same moment</p><p class="dm-msg-text">Enquiry: Jordan, Sat 13 Mar 2027 to Mon 15 Mar 2027, 2 guests, step-free Not needed. Next available found: Sun 14 Mar 2027, Queen Room. Reply by 5 pm next business day.</p></div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-hotels-room">Jordan picks</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-hotels-room" data-dm-key="room">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Queen Room">Queen Room</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Twin Room">Twin Room</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Accessible King Room">Accessible King</button>
+        </div>
       </div>
-    </div>
-    <p class="dm-note">Example values the hotel sets itself, not industry facts: the three rooms, their beds, access features, rates and policies, the $15 per stay compulsory fee, check-in from 2 pm and check-out by 10 am, the two-night minimum for Saturday arrivals, the sold-out nights, the 14 day search for the next free date and the reply by 5 pm on the next business day.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p>Jordan compares three rooms for <strong data-dm-out="stay">Fri 5 Mar to Sun 7 Mar</strong>, 2 guests. Each total already includes the $15 fee (example rooms and prices).</p>
+      <p data-dm-out="seen">The Queen Room: 1 queen bed, not step-free, free cancellation. $393 for both nights.</p>
+      <p data-dm-out="lead">Jordan presses Book this room and sees:</p>
+      <p class="dm-s-msg" data-dm-out="msg">You are going to the booking engine to finish. We have passed on: Queen Room, Fri 5 Mar 2027 to Sun 7 Mar 2027, 2 guests. Total $393, including the $15 fee. Nothing has been booked yet.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Queen Room booked direct, $393</p>
+      <p data-dm-out="detail">Your booking engine opens with the room, dates and guests filled in, so Jordan just confirms.</p>
+      <p class="dm-s-office">Your front desk has to do: <strong data-dm-out="office">Nothing.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>

@@ -7,234 +7,131 @@ import * as L from './home.logic.js';
 
 const spec = JSON.parse(readFileSync(fileURLToPath(new URL('../content/home.workflow.json', import.meta.url)), 'utf8'));
 const staticHtml = readFileSync(fileURLToPath(new URL('../content/home.demo.html', import.meta.url)), 'utf8');
-const unescape = (s) => s.replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const textOf = (html) => unescape(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
-const staticText = textOf(staticHtml);
-const sr = spec.sample_run;
+const unescape = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const textOf = (html) => unescape(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const ALL = L.WHERE.flatMap((w) => L.SHOW.map((s) => ({ where: w.value, show: s.value })));
+const path = (id) => spec.paths.find((p) => p.id == id);
 
-// ── spec and logic agree ────────────────────────────────────────────────
+// ── spec agreement ──────────────────────────────────────────────────────
 
-test('tabs, labels and signs match the spec', () => {
-  const tab = spec.inputs.find((i) => i.id === 'tab');
-  assert.deepEqual(L.TABS, tab.options);
-  assert.equal(L.DEFAULT_TAB, tab.default);
-  const signs = spec.inputs.find((i) => i.id === 'signs');
-  assert.deepEqual(L.TABS.flatMap((t) => L.SIGNS[t]), signs.items);
-  for (const p of spec.paths) {
-    assert.equal(L.LABELS[p.id], p.tab_label);
-    assert.deepEqual(L.SIGNS[p.id], p.signs.map((s) => s.id));
+test('the three paths are the spec paths, in its order, plus "Not sure yet"', () => {
+  assert.deepEqual(L.WHERE.map((w) => w.value), [...spec.inputs[0].options, 'unsure']);
+  for (const id of spec.inputs[0].options) assert.equal(L.PATHS[id], path(id).tab_label);
+  assert.match(spec.closing.text, /"Not sure yet"/);
+  assert.ok(L.HAPPENS.unsure.includes('"Tell us what is going on and we will work out the fit."'));
+  assert.equal(L.DEFAULTS.where, spec.inputs[0].default);
+});
+
+test('every price shown is a published price from the spec', () => {
+  const published = new Set(spec.paths.flatMap((p) => p.cost.lines.map((l) => l.price.replace(/^From /, '').replace(/ a month$/, ''))));
+  for (const input of ALL) {
+    const r = L.result(input);
+    for (const m of (r.outcome + ' ' + r.detail).matchAll(/\$\d{1,3}(?:,\d{3})*/g)) assert.ok(published.has(m[0]), m[0] + ' for ' + JSON.stringify(input));
   }
-  assert.deepEqual(spec.paths, sr.paths, 'sample_run paths equal the spec paths');
+  assert.ok(!/\$/.test(L.result({ where: 'automate', show: 'price' }).detail), 'no automation figure (L11)');
 });
 
-// ── L3: keys ────────────────────────────────────────────────────────────
-
-test('L3: every key vector from the spec', () => {
-  for (const v of spec.test_vectors.filter((x) => x.key)) {
-    const got = L.nextTab(v.selected, v.key);
-    assert.equal(got === null ? v.selected : got, v.expect.selected, v.name);
-  }
-  const he = spec.test_vectors.find((x) => x.name === 'home and end');
-  let sel = he.selected;
-  sel = L.nextTab(sel, 'Home');
-  assert.equal(sel, he.expect.after_Home);
-  sel = L.nextTab(sel, 'End');
-  assert.equal(sel, he.expect.after_End);
+test('the client facts match the spec lines', () => {
+  const rams = path('build').example.lines.join(' ');
+  const acda = path('fix').example.lines.join(' ');
+  const form = path('automate').example.lines.join(' ');
+  assert.match(rams, /More than 100 Google reviews/);
+  assert.match(rams, /about 5 new paying students a month/);
+  assert.match(acda, /More than 150 clicks .* in the 28 days to 19 November 2026/);
+  assert.match(acda, /thirteen page site/);
+  assert.match(form, /six screens/);
+  assert.match(form, /30 days/);
+  assert.match(path('automate').cost.note, /Within one working day you have a scoped plan and a fixed price\. Take it or leave it\./);
+  assert.match(L.GET.build.example[0], /Rams Driving Academy/);
+  assert.match(L.GET.fix.example[0], /Adelaide Confident Driving Academy/);
+  assert.match(L.GET.fix.example[1], /in the 28 days to 19 November 2026/, 'a total for those days, not a monthly rate');
 });
 
-test('L3: full cycles and wrapping both ways', () => {
-  assert.equal(L.nextTab('build', 'ArrowRight'), 'fix');
-  assert.equal(L.nextTab('fix', 'ArrowRight'), 'automate');
-  assert.equal(L.nextTab('automate', 'ArrowDown'), 'build');
-  assert.equal(L.nextTab('build', 'ArrowUp'), 'automate');
-  assert.equal(L.nextTab('automate', 'ArrowLeft'), 'fix');
-  assert.equal(L.nextTab('fix', 'ArrowUp'), 'build');
-  assert.equal(L.nextTab('automate', 'Home'), 'build');
-  assert.equal(L.nextTab('build', 'End'), 'automate');
-  let t = 'build';
-  for (let i = 0; i < 300; i++) t = L.nextTab(t, 'ArrowRight');
-  assert.equal(t, 'build', '300 presses is a whole number of cycles');
-});
-
-test('L3: other keys and bad input do nothing', () => {
-  for (const k of ['a', 'Enter', ' ', 'Tab', 'Escape', 'PageDown', '', undefined, 'arrowright']) {
-    assert.equal(L.nextTab('fix', k), null, String(k));
-  }
-  assert.equal(L.nextTab('nope', 'ArrowRight'), null);
-  assert.equal(L.nextTab(undefined, 'Home'), null);
-});
-
-// ── L5 and L6: closest path and summary ─────────────────────────────────
-
-test('L5, L6: every count vector from the spec', () => {
-  for (const v of spec.test_vectors.filter((x) => x.counts && x.expect.kind)) {
-    const r = L.closest(v.counts);
-    assert.equal(r.kind, v.expect.kind, v.name);
-    assert.equal(r.closest, v.expect.closest, v.name);
-    assert.equal(r.summary, v.expect.summary, v.name);
+test('no avoided words, no invented clients', () => {
+  for (const input of ALL) {
+    const r = L.result(input);
+    const all = Object.values(r).join(' ').toLowerCase();
+    for (const w of spec.terminology.avoid) assert.ok(!all.includes(w.toLowerCase()), w);
   }
 });
 
-test('default vector: nothing ticked on start', () => {
-  const v = spec.test_vectors.find((x) => x.name === 'default tab');
-  assert.equal(L.DEFAULT_TAB, v.expect.selected);
-  assert.deepEqual(L.TABS, v.expect.tab_order);
-  const r = L.closest(L.countTicks([]));
-  assert.equal(r.summary, v.expect.summary);
-  assert.equal(r.closest, v.expect.closest);
+// ── the result ──────────────────────────────────────────────────────────
+
+test('default: no website yet, the price', () => {
+  const r = L.result(L.DEFAULTS);
+  assert.equal(r.outcome, 'From $1,250 for a small business website');
+  assert.match(r.detail, /\$2,400/);
+  assert.match(r.detail, /\$45 a month/);
+  assert.equal(r.todo, 'Book a 15 minute call.');
 });
 
-test('ticking does not move the tab, and counts the right path', () => {
-  const v = spec.test_vectors.find((x) => x.name === 'ticking does not move the tab');
-  const r = L.closest(L.countTicks(['build_1', 'build_2']));
-  assert.equal(r.closest, v.expect.closest);
-  assert.equal(r.summary, v.expect.summary);
-  // Logic has no notion of the selected tab, so ticking cannot change it.
-  assert.equal(L.closest.length, 1);
+test('each path gives its own steps and next step', () => {
+  assert.match(L.result({ where: 'fix', show: 'price' }).happens, /redirected before launch/);
+  assert.match(L.result({ where: 'fix', show: 'price' }).outcome, /\$650 for a logo/);
+  assert.match(L.result({ where: 'automate', show: 'price' }).outcome, /fixed price within one working day/);
+  assert.equal(L.result({ where: 'automate', show: 'example' }).todo, 'Send a short brief or book a 15 minute call.');
+  assert.equal(L.result({ where: 'unsure', show: 'example' }).todo, 'Send a short brief.');
 });
 
-test('reset vector: an empty tick set counts zero everywhere', () => {
-  const v = spec.test_vectors.find((x) => x.name === 'reset');
-  assert.deepEqual(L.countTicks(new Set()), v.expect.counts);
-});
-
-test('countTicks: repeats and unknown ids are ignored, any iterable works', () => {
-  assert.deepEqual(L.countTicks(['fix_1', 'fix_1', 'fix_1']), { build: 0, fix: 1, automate: 0 });
-  assert.deepEqual(L.countTicks(['build_4', 'fix_0', 'automate', '', null, 'x']), { build: 0, fix: 0, automate: 0 });
-  assert.deepEqual(L.countTicks(new Set(['automate_1', 'automate_3', 'fix_2'])), { build: 0, fix: 1, automate: 2 });
-  assert.deepEqual(L.countTicks(null), { build: 0, fix: 0, automate: 0 });
-  assert.deepEqual(L.countTicks(undefined), { build: 0, fix: 0, automate: 0 });
-  const all = L.TABS.flatMap((t) => L.SIGNS[t]);
-  assert.deepEqual(L.countTicks(all), { build: 3, fix: 3, automate: 3 });
-});
-
-test('closest: every tick ticked is a three-way tie at 3', () => {
-  const r = L.closest({ build: 3, fix: 3, automate: 3 });
-  assert.equal(r.kind, 'tie');
-  assert.equal(r.summary, 'More than one path fits: Build something new, Fix what you have and Automate the busywork. Start with the one that is costing you enquiries today.');
-});
-
-test('closest: build and automate tie, fix lower, keeps the fixed order', () => {
-  const r = L.closest({ automate: 2, fix: 1, build: 2 });
-  assert.equal(r.summary, 'More than one path fits: Build something new and Automate the busywork. Start with the one that is costing you enquiries today.');
-});
-
-test('closest: one tick, every path in turn', () => {
-  for (const t of L.TABS) {
-    const r = L.closest({ [t]: 1 });
-    assert.equal(r.kind, 'clear');
-    assert.equal(r.closest, t);
-    assert.equal(r.summary, 'Closest path: ' + L.LABELS[t] + '. 1 of 3 signs ticked.');
+test('"Show me" switches between the price and a real example', () => {
+  for (const w of L.WHERE) {
+    const p = L.result({ where: w.value, show: 'price' });
+    const e = L.result({ where: w.value, show: 'example' });
+    assert.notEqual(p.outcome, e.outcome, w.value);
+    assert.equal(p.happens, e.happens, 'the steps do not depend on what you see');
+    assert.equal(p.todo, e.todo);
   }
 });
 
-test('closest: empty, missing and invalid counts are read as 0, extremes are clamped to 3', () => {
-  for (const c of [{}, null, undefined, { build: -2 }, { build: 'x', fix: NaN, automate: Infinity * 0 }]) {
-    assert.equal(L.closest(c).kind, 'none', JSON.stringify(c));
-    assert.equal(L.closest(c).summary, L.NONE_SUMMARY);
-  }
-  assert.equal(L.closest({ fix: 99 }).summary, 'Closest path: Fix what you have. 3 of 3 signs ticked.');
-  assert.equal(L.closest({ fix: 2.7 }).summary, 'Closest path: Fix what you have. 2 of 3 signs ticked.');
-  assert.equal(L.closest({ fix: '2' }).closest, 'fix');
-  assert.equal(L.closest({ build: 50, fix: 3 }).kind, 'tie', '50 is clamped to 3, so it ties with 3');
+test('unknown input falls back to the defaults', () => {
+  assert.deepEqual(L.result({}), L.result(L.DEFAULTS));
+  assert.deepEqual(L.result({ where: 'rebrand', show: 'quote' }), L.result(L.DEFAULTS));
 });
 
-test('joinLabels', () => {
-  assert.equal(L.joinLabels([]), '');
-  assert.equal(L.joinLabels(['A']), 'A');
-  assert.equal(L.joinLabels(['A', 'B']), 'A and B');
-  assert.equal(L.joinLabels(['A', 'B', 'C']), 'A, B and C');
-});
-
-test('L7: tab announcement', () => {
-  assert.equal(L.showing('fix'), 'Showing: Fix what you have');
-  assert.equal(L.showing('automate'), 'Showing: Automate the busywork');
-});
-
-test('pathOf', () => {
-  assert.equal(L.pathOf('automate_2'), 'automate');
-  assert.equal(L.pathOf('build_1'), 'build');
-  assert.equal(L.pathOf('Build_1'), null);
-});
-
-// ── S1: the static example is exactly sample_run ────────────────────────
-
-test('S1: static example has the intro, closing and note word for word', () => {
-  assert.ok(staticText.includes(sr.intro));
-  assert.ok(staticText.includes(sr.closing.text));
-  assert.ok(staticText.includes(sr.note));
-  assert.ok(staticHtml.includes(`<p class="dm-tag">${sr.tag}</p>`));
-  assert.ok(staticHtml.includes(`href="${sr.closing.link.href}">${sr.closing.link.label}</a>`));
-});
-
-test('S1: three paths in order, each an h3 then five blocks in order', () => {
-  const articles = staticHtml.split('<article').slice(1);
-  assert.equal(articles.length, 3);
-  sr.paths.forEach((p, i) => {
-    const a = articles[i];
-    assert.ok(a.includes(`id="dm-home-${p.id}"`), p.id);
-    assert.match(a, new RegExp(`<h3[^>]*>${p.tab_label}</h3>`));
-    const heads = [...a.matchAll(/<h4>([^<]+)<\/h4>/g)].map((m) => m[1]);
-    assert.deepEqual(heads, ['signs', 'steps', 'example', 'cost', 'next'].map((k) => sr.headings[k]));
-    const t = textOf(a);
-    const want = [p.tab_label, p.summary, ...p.signs.map((s) => s.text), ...p.steps, p.example.label, ...p.example.lines,
-      ...(p.example.link ? [p.example.link.label] : []),
-      ...p.cost.lines.flatMap((l) => [l.item, l.price]), p.cost.note,
-      p.next.primary.label, ...p.next.secondary.map((s) => s.label)];
-    let at = 0;
-    for (const w of want) {
-      const j = t.indexOf(w, at);
-      assert.ok(j >= 0, `${p.id}: missing or out of order: ${w}`);
-      at = j + w.length;
+test('every combination gives short, complete, different sentences with no dashes', () => {
+  const seen = new Set();
+  for (const input of ALL) {
+    const r = L.result(input);
+    for (const k of ['happens', 'outcome', 'detail', 'todo', 'say']) {
+      assert.ok(r[k] && r[k].length > 5, `${k} for ${JSON.stringify(input)}`);
+      assert.ok(!/[–—{}]/.test(r[k]));
     }
-  });
+    assert.ok(r.outcome.split(/\s+/).length <= 12, r.outcome);
+    assert.ok(r.detail.split(/\s+/).length <= 40, r.detail);
+    assert.ok(r.happens.split(/\s+/).length <= 45, r.happens);
+    seen.add(r.outcome + r.detail);
+  }
+  assert.equal(seen.size, ALL.length);
 });
 
-test('S1 and L8: links are plain, external ones carry noopener noreferrer', () => {
-  for (const p of sr.paths) {
-    const all = [p.next.primary, ...p.next.secondary, ...(p.example.link ? [p.example.link] : [])];
-    for (const l of all) {
-      const rx = new RegExp(`<a [^>]*href="${l.href.replace(/[.?]/g, '\\$&')}"[^>]*>${l.label}</a>`);
-      assert.match(staticHtml, rx, l.href);
-    }
-    if (p.example.link) {
-      assert.match(staticHtml, new RegExp(`href="${p.example.link.href.replace(/\./g, '\\.')}" rel="noopener noreferrer"`));
-    }
-  }
-  assert.doesNotMatch(staticHtml, /href="#/);
-  assert.doesNotMatch(staticHtml, /target=/);
+// ── the static example ──────────────────────────────────────────────────
+
+test('the static example is the default result, word for word', () => {
+  const r = L.result(L.DEFAULTS);
+  const outs = [...staticHtml.matchAll(/data-dm-out="(\w+)">([^<]*)</g)];
+  assert.deepEqual(outs.map((m) => m[1]).sort(), ['detail', 'happens', 'outcome', 'todo']);
+  for (const [, k, v] of outs) assert.equal(unescape(v), r[k], k);
 });
 
-test('static fragment follows the kit contract', () => {
-  assert.doesNotMatch(staticHtml, /[\u2013\u2014]/, 'no en or em dashes');
-  assert.doesNotMatch(staticHtml, /\shidden[\s>=]|<form|<script|\sstyle=|\son[a-z]+=|<template|<noscript/i);
-  for (const m of staticHtml.matchAll(/class="([^"]+)"/g)) {
-    for (const c of m[1].split(/\s+/)) assert.ok(c.startsWith('dm-'), c);
-  }
-  for (const m of staticHtml.matchAll(/\sid="([^"]+)"/g)) assert.ok(m[1].startsWith('dm-home'), m[1]);
-  assert.ok(staticHtml.includes('data-dm-run'));
-  for (const w of spec.terminology.avoid) {
-    assert.ok(!staticText.toLowerCase().includes(w.toLowerCase()), 'avoided word: ' + w);
+test('the static buttons are the logic choices, defaults checked', () => {
+  const groups = Object.fromEntries([...staticHtml.matchAll(/data-dm-key="(\w+)">([\s\S]*?)<\/div>/g)].map((m) => [m[1], m[2]]));
+  const want = { where: L.WHERE, show: L.SHOW };
+  assert.deepEqual(Object.keys(groups).sort(), Object.keys(want).sort());
+  for (const [k, opts] of Object.entries(want)) {
+    const btns = [...groups[k].matchAll(/aria-checked="(true|false)" tabindex="(0|-1)" data-dm-value="([^"]+)">([^<]+)</g)];
+    assert.deepEqual(btns.map((b) => [b[3], unescape(b[4])]), opts.map((o) => [o.value, o.label]), k);
+    assert.deepEqual(btns.filter((b) => b[1] == 'true').map((b) => b[3]), [L.DEFAULTS[k]], k);
+    for (const b of btns) assert.equal(b[2], b[1] == 'true' ? '0' : '-1');
   }
 });
 
-test('L11: only the published prices appear', () => {
-  const allowed = new Set(['$1,250', '$2,400', '$600', '$650', '$45']);
-  for (const m of staticText.matchAll(/\$[\d,]+/g)) assert.ok(allowed.has(m[0]), m[0]);
-});
-
-test('static failure path: the summary lines for no ticks, a tie and a clear path come from the logic', () => {
-  const block = staticHtml.slice(staticHtml.indexOf('dm-hm-rule"'));
-  assert.ok(block.length > 0);
-  const rows = [...block.matchAll(/build (\d), fix (\d), automate (\d)<\/p><p class="dm-hm-said">([^<]+)<\/p>/g)];
-  assert.equal(rows.length, 3);
-  const kinds = rows.map(([, b, f, a, said]) => {
-    const r = L.closest({ build: +b, fix: +f, automate: +a });
-    assert.equal(said, r.summary);
-    return r.kind;
-  });
-  assert.deepEqual(kinds, ['none', 'tie', 'clear']);
-  for (const [, , , , said] of rows) {
-    assert.ok(spec.test_vectors.some((v) => v.expect && v.expect.summary === said), 'summary is one of the spec vectors: ' + said);
-  }
+test('static example keeps to the simple pattern', () => {
+  const words = textOf(staticHtml).split(' ').length;
+  assert.ok(words >= 90 && words <= 160, words + ' words');
+  assert.match(staticHtml, /^<div class="dm-root dm-s" id="dm-home" data-demo="home" data-pattern="simple">/);
+  assert.equal((staticHtml.match(/class="dm-s-step"/g) || []).length, 3);
+  assert.ok(textOf(staticHtml).includes('Real details from our own site. Nothing is sent or saved.'));
+  assert.ok(!/data-dm-run|<form|<input|<select|<a\s|\shidden|style=|[–—]/.test(staticHtml));
+  for (const cl of staticHtml.matchAll(/class="([^"]+)"/g)) for (const c of cl[1].split(' ')) assert.match(c, /^dm/);
+  for (const id of staticHtml.matchAll(/\sid="([^"]+)"/g)) assert.match(id[1], /^dm-home/);
 });

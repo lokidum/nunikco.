@@ -11,8 +11,8 @@
   "card_blurb": "Moving a day's jobs when weather stops work, and telling customers fast. We work from Canberra.",
   "demo": {
     "name": "Disrupted-day rescheduler",
-    "heading": "Mark a day as disrupted and watch the jobs move",
-    "lede": "A made-up schedule for three technicians. Mark the day disrupted and the example reassigns outdoor jobs by spare hours, skips weekends and Brisbane-area holidays, and drafts each customer's message. Nothing is sent or saved."
+    "heading": "When bad weather wipes out a day of jobs",
+    "lede": "Choose the day, how long work stops and how busy the next days are. You see where the jobs go, the text a customer gets and what is left for your office."
   },
   "faq_heading": "Questions Brisbane owners ask before hiring a Canberra studio",
   "faq": [

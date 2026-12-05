@@ -799,6 +799,17 @@ const CAL_PALETTE = {
     }
 };
 let bookingMounted = false;
+let bookingEl = null;
+let bookingWired = false;
+
+// Rebuild the calendar in the current theme (called when the visitor switches theme).
+function remountBooking() {
+    if (!bookingMounted || !bookingEl) return;
+    bookingEl.innerHTML = "";
+    bookingEl.setAttribute("aria-busy", "true");
+    bookingMounted = false;
+    mountBooking(bookingEl);
+}
 
 function calTheme() { return isDark() ? "dark" : "light"; }
 
@@ -852,12 +863,16 @@ function mountBooking(el) {
     cal("inline", {
         elementOrSelector: el,
         calLink: CAL_LINK,
-        // No theme here: a theme in the iframe URL is fixed for the life of the
-        // embed. The "ui" instruction below sets it and can change it live.
-        config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" }
+        // The theme goes in the iframe config so the calendar follows the site's theme, not the
+        // visitor's system setting (the "ui" instruction alone lost that race when the two differ).
+        // A theme set here is fixed for the life of the iframe, so toggleTheme() remounts it.
+        config: { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: calTheme() }
     });
     bookingMounted = true;
+    bookingEl = el;
     applyBookingUi();
+    if (bookingWired) return;
+    bookingWired = true;
 
     cal("on", { action: "linkReady", callback: () => el.setAttribute("aria-busy", "false") });
 
@@ -961,7 +976,7 @@ function toggleTheme() {
     applyThemeIcons();
     setWebGLTheme(true);
     setChakraTheme(true);
-    applyBookingUi();
+    remountBooking();
 }
 
 /* ================================================
@@ -1699,9 +1714,11 @@ function initChakraBackground(lenis) {
     let tgtX = curX, tgtY = curY, tgtS = curS, tgtRx = curRx;
     let spinTarget = 0, spinCurrent = 0;
 
-    if (lenis) {
-        lenis.on("scroll", (e) => {
-            const sp = e.animatedScroll / Math.max(1, document.body.scrollHeight - window.innerHeight);
+    // Driven by the window's own scroll position, so the chakra still rolls when the smooth
+    // scroller did not load (it comes from a CDN) or is not running.
+    {
+        const onChakraScroll = () => {
+            const sp = Math.min(1, Math.max(0, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)));
             spinTarget = sp * Math.PI * 4; // 720° total
 
             // Find and interpolate between waypoints
@@ -1719,7 +1736,9 @@ function initChakraBackground(lenis) {
             tgtY  = from.y  + (to.y  - from.y)  * t;
             tgtS  = from.s  + (to.s  - from.s)  * t;
             tgtRx = from.rx + (to.rx - from.rx) * t;
-        });
+        };
+        window.addEventListener("scroll", onChakraScroll, { passive: true });
+        onChakraScroll();
     }
 
     const applyTransform = () => {
@@ -1744,14 +1763,14 @@ function initChakraBackground(lenis) {
 
     if (REDUCED_MOTION) {
         // No spin, no lerp: snap to the scroll waypoint and render once per scroll event.
-        if (lenis) {
+        {
             let pending = false;
-            lenis.on("scroll", () => {
-                curX = tgtX; curY = tgtY; curS = tgtS; curRx = tgtRx;
+            window.addEventListener("scroll", () => {
+                curX = tgtX; curY = tgtY; curS = tgtS; curRx = tgtRx; spinCurrent = spinTarget;
                 if (pending) return;
                 pending = true;
                 requestAnimationFrame(() => { pending = false; renderFrame(); });
-            });
+            }, { passive: true });
         }
     } else {
         // Render loop with lerp. Skips the GPU when nothing is moving; the
@@ -1871,4 +1890,108 @@ document.addEventListener("DOMContentLoaded", () => {
         }, { rootMargin: "-20% 0px -70% 0px" });
         heads.forEach(h => io.observe(h));
     }
+});
+
+// ── Desktop nav: hover (or focus) a top item to see the main pages under it ──
+document.addEventListener("DOMContentLoaded", () => {
+    const pill = document.querySelector("#site-header nav.glass-nav-pill");
+    if (!pill) return;
+    const MENUS = {
+        automation: [
+            ["Workflow automation", "/services/automation/", "Which handoffs to automate first"],
+            ["See an enquiry pipeline", "/services/automation/#demo", "A worked example"],
+            ["For trades", "/industries/trades/", "Missed calls, quotes, follow-up"],
+            ["For workshops and vehicles", "/industries/automotive/", "Bookings, photo quotes, dispatch"],
+            ["Which service first?", "/services/", "Web, brand or automation"],
+        ],
+        brand: [
+            ["Brand identity", "/services/brand/", "What a brand job hands over"],
+            ["See a brand kit", "/services/brand/#demo", "A worked example"],
+            ["Prices", "/locations/canberra/#pricing", "Logo design and websites"],
+        ],
+        web: [
+            ["Small business websites", "/services/web/", "Sizes, scope and what you get"],
+            ["Work out the first-year cost", "/services/web/#demo", "From published prices"],
+            ["By industry", "/industries/", "Trades, hospitality, automotive"],
+            ["Hospitality", "/industries/hospitality/", "Tables, rooms, appointments"],
+            ["What a website costs", "/research/how-much-does-a-website-cost-australia/", "The guide"],
+        ],
+        archive: [
+            ["Client work", "/#archive", "Sites and brands we have built"],
+            ["Adelaide Confident Driving Academy", "/research/case-study-adelaide-confident-driving-academy/", "Case study"],
+            ["Rams Driving Academy", "/research/case-study-rams-driving-academy/", "Case study"],
+        ],
+        research: [
+            ["All guides and reports", "/research/", "The full list"],
+            ["How much a website costs", "/research/how-much-does-a-website-cost-australia/", "Guide"],
+            ["10 ways to stand out", "/research/how-to-make-your-business-stand-out-2027/", "Guide"],
+            ["Google Business Profile checklist", "/research/google-business-profile-checklist/", "Checklist"],
+            ["Get more Google reviews", "/research/how-to-get-more-google-reviews/", "Guide"],
+        ],
+        connect: [
+            ["Book a 15-minute call", "/book/", "Pick a time"],
+            ["Send a brief", "/contact/", "Write it down instead"],
+            ["Where we work", "/locations/", "Canberra and across Australia"],
+            ["Adelaide", "/locations/adelaide/", ""], ["Sydney", "/locations/sydney/", ""],
+            ["Melbourne", "/locations/melbourne/", ""], ["Brisbane", "/locations/brisbane/", ""], ["Perth", "/locations/perth/", ""],
+        ],
+    };
+    [...pill.querySelectorAll(":scope > a")].forEach((link, i) => {
+        const items = MENUS[link.textContent.trim().toLowerCase()];
+        if (!items) return;
+        const wrap = document.createElement("span");
+        wrap.className = "nav-item";
+        link.replaceWith(wrap);
+        const id = "nav-menu-" + i;
+        link.setAttribute("aria-haspopup", "true");
+        link.setAttribute("aria-controls", id);
+        const panel = document.createElement("div");
+        panel.className = "nav-menu";
+        panel.id = id;
+        items.forEach(([label, href, note]) => {
+            const a = document.createElement("a");
+            a.href = href;
+            a.className = "nav-menu-link" + (note ? "" : " is-small");
+            const b = document.createElement("span");
+            b.className = "nav-menu-label";
+            b.textContent = label;
+            a.append(b);
+            if (note) {
+                const n = document.createElement("span");
+                n.className = "nav-menu-note";
+                n.textContent = note;
+                a.append(n);
+            }
+            panel.append(a);
+        });
+        wrap.append(link, panel);
+        wrap.addEventListener("keydown", e => { if (e.key === "Escape") { link.focus(); wrap.classList.add("is-closed"); } });
+        wrap.addEventListener("mouseleave", () => wrap.classList.remove("is-closed"));
+        wrap.addEventListener("focusout", () => wrap.classList.remove("is-closed"));
+    });
+});
+
+// ── Every booking calendar gets the "Book a call / Send a brief instead" switch under it ──
+// On the home page the brief form is in the same section, so the switch swaps panels there.
+// Everywhere else the brief lives on the contact page, so the second button goes to it.
+document.addEventListener("DOMContentLoaded", () => {
+    const widget = document.getElementById("booking-widget");
+    if (!widget || document.querySelector(".contact-toggle")) return;
+    const formHere = document.getElementById("inquiry");
+    const card = widget.closest(".glass-card") || widget;
+    const bar = document.createElement("div");
+    bar.className = "contact-toggle";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "How would you like to get in touch?");
+    const call = document.createElement("span");
+    call.className = "contact-toggle-btn is-active";
+    call.setAttribute("aria-current", "true");
+    call.textContent = "Book a call";
+    const brief = document.createElement("a");
+    brief.className = "contact-toggle-btn";
+    brief.href = formHere ? "#inquiry" : "/contact/#inquiry";
+    if (formHere) brief.addEventListener("click", e => { e.preventDefault(); formHere.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    brief.textContent = "Send a brief instead";
+    bar.append(call, brief);
+    card.after(bar);
 });

@@ -141,173 +141,51 @@
             <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
                 <div class="mb-10 md:mb-14 reveal-container">
                     <span class="t-accent text-xs font-bold tracking-[0.3em] uppercase reveal-item eyebrow-rule">Worked example</span>
-                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">Mark a day as disrupted and watch the jobs move</h2>
-                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">A made-up schedule for three technicians. Mark the day disrupted and the example reassigns outdoor jobs by spare hours, skips weekends and Brisbane-area holidays, and drafts each customer&#x27;s message. Nothing is sent or saved.</p>
+                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">When bad weather wipes out a day of jobs</h2>
+                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">Choose the day, how long work stops and how busy the next days are. You see where the jobs go, the text a customer gets and what is left for your office.</p>
                 </div>
-<div class="dm-root" id="dm-brisbane" data-demo="brisbane">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage" data-lenis-prevent>
-    <div class="dm-bz-head">
-      <h3>Mon 25 Jan 2027, marked disrupted</h3>
-      <p class="dm-bz-lede">Example Roof and Gutter Co. has three technicians and seven jobs on the board. The owner marks the day as disrupted by severe weather, and the rescheduler moves every outdoor job to a technician with spare hours. The business, customers and suburbs are made up.</p>
-      <dl class="dm-dl">
-        <div class="dm-row"><dt>Day status</dt><dd>Disrupted</dd></div>
-        <div class="dm-row"><dt>Day (example dates)</dt><dd>Mon 25 Jan 2027</dd></div>
-        <div class="dm-row"><dt>How long it lasts</dt><dd>Whole day</dd></div>
-        <div class="dm-row"><dt>Technician B</dt><dd>Working</dd></div>
-        <div class="dm-row"><dt>Reason used in the message</dt><dd>Severe weather</dd></div>
-        <div class="dm-row"><dt>How full the next three working days already are (example)</dt><dd>Usual</dd></div>
-      </dl>
-      <p class="dm-bz-line">The decision to stop work is yours. Weather warnings come from the Bureau of Meteorology and flood information from Brisbane City Council.</p>
-    </div>
-    <div class="dm-bz-board">
-      <div class="dm-bz-dayhead"><h4>Mon 25 Jan 2027: the day marked</h4><span class="dm-pill dm-pill-fail">Disrupted</span></div>
-      <div class="dm-bz-lanes">
-        <div class="dm-bz-lane">
-          <p class="dm-label">Technician A</p>
-          <ul class="dm-bz-jobs">
-            <li class="dm-bz-job dm-bz-gone"><p class="dm-bz-time">8:00 am, 2 h, outdoor</p><p class="dm-bz-name">Priya, Exampleton</p><p class="dm-bz-svc">gutter clean</p><p class="dm-bz-fate"><span class="dm-pill dm-pill-ok">Moved</span> to Wed 27 Jan, technician A</p></li>
-            <li class="dm-bz-job"><p class="dm-bz-time">10:30 am, 1 h, indoor</p><p class="dm-bz-name">Marcus, Sampleby</p><p class="dm-bz-svc">ceiling leak inspection</p><p class="dm-bz-fate"><span class="dm-pill">Kept</span></p></li>
-            <li class="dm-bz-job dm-bz-gone"><p class="dm-bz-time">1:00 pm, 3 h, outdoor</p><p class="dm-bz-name">Dana, Testville</p><p class="dm-bz-svc">gutter repair</p><p class="dm-bz-fate"><span class="dm-pill dm-pill-ok">Moved</span> to Thu 28 Jan, technician A</p></li>
-          </ul>
-        </div>
-        <div class="dm-bz-lane">
-          <p class="dm-label">Technician B</p>
-          <ul class="dm-bz-jobs">
-            <li class="dm-bz-job dm-bz-gone"><p class="dm-bz-time">8:00 am, 3 h, outdoor</p><p class="dm-bz-name">Kerry, Demoford</p><p class="dm-bz-svc">pressure wash</p><p class="dm-bz-fate"><span class="dm-pill dm-pill-wait">Moved, office phones</span> to Wed 27 Jan, technician B. No text consent recorded</p></li>
-            <li class="dm-bz-job"><p class="dm-bz-time">12:00 pm, 2 h, indoor</p><p class="dm-bz-name">Wen, Exampleton</p><p class="dm-bz-svc">internal damp check</p><p class="dm-bz-fate"><span class="dm-pill">Kept</span></p></li>
-          </ul>
-        </div>
-        <div class="dm-bz-lane">
-          <p class="dm-label">Technician C</p>
-          <ul class="dm-bz-jobs">
-            <li class="dm-bz-job dm-bz-gone"><p class="dm-bz-time">8:30 am, 2 h, outdoor</p><p class="dm-bz-name">Tomas, Sampleby</p><p class="dm-bz-svc">gutter guard fit</p><p class="dm-bz-fate"><span class="dm-pill dm-pill-ok">Moved</span> to Thu 28 Jan, technician C</p></li>
-            <li class="dm-bz-job dm-bz-gone"><p class="dm-bz-time">1:00 pm, 2 h, outdoor</p><p class="dm-bz-name">Hana, Testville</p><p class="dm-bz-svc">pressure wash</p><p class="dm-bz-fate"><span class="dm-pill dm-pill-ok">Moved</span> to Thu 28 Jan, technician B</p></li>
-          </ul>
+<div class="dm-root dm-s" id="dm-brisbane" data-demo="brisbane" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-brisbane-day">Bad weather day (2027)</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-brisbane-day" data-dm-key="day">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="2027-01-25">25 Jan</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="2027-01-28">28 Jan</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="2027-08-10">10 Aug</button>
         </div>
       </div>
-    </div>
-    <div class="dm-bz-next">
-      <h4>The next three working days</h4>
-      <p class="dm-note">Tue 26 Jan is skipped: Australia Day (Queensland), an example public holiday.</p>
-      <p class="dm-bz-legend"><span class="dm-bz-key"><i class="dm-bz-seg dm-bz-seg-b"></i>already booked</span><span class="dm-bz-key"><i class="dm-bz-seg dm-bz-seg-m"></i>moved in</span><span class="dm-bz-key"><i class="dm-bz-seg dm-bz-seg-s"></i>spare</span></p>
-      <ol class="dm-bz-days">
-        <li class="dm-bz-day">
-          <p class="dm-label">Working day 1: Wed 27 Jan</p>
-          <div class="dm-bz-cells">
-            <div class="dm-bz-cell">
-              <p class="dm-bz-tech">Tech A</p>
-              <span class="dm-bz-bar" role="img" aria-label="4 hours already booked, 2 moved in, 0 spare, of 6"><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-m"></i><i class="dm-bz-seg dm-bz-seg-m"></i></span>
-              <p class="dm-bz-spare">0&nbsp;h spare, 2&nbsp;h moved in</p>
-              <p class="dm-bz-chip">Priya, 2&nbsp;h, morning</p>
-            </div>
-            <div class="dm-bz-cell">
-              <p class="dm-bz-tech">Tech B</p>
-              <span class="dm-bz-bar" role="img" aria-label="2 hours already booked, 3 moved in, 1 spare, of 6"><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-m"></i><i class="dm-bz-seg dm-bz-seg-m"></i><i class="dm-bz-seg dm-bz-seg-m"></i><i class="dm-bz-seg dm-bz-seg-s"></i></span>
-              <p class="dm-bz-spare">1&nbsp;h spare, 3&nbsp;h moved in</p>
-              <p class="dm-bz-chip dm-bz-chip-call">Kerry, 3&nbsp;h, morning (office phones)</p>
-            </div>
-            <div class="dm-bz-cell">
-              <p class="dm-bz-tech">Tech C</p>
-              <span class="dm-bz-bar" role="img" aria-label="5 hours already booked, 0 moved in, 1 spare, of 6"><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-s"></i></span>
-              <p class="dm-bz-spare">1&nbsp;h spare</p>
-            </div>
-          </div>
-        </li>
-        <li class="dm-bz-day">
-          <p class="dm-label">Working day 2: Thu 28 Jan</p>
-          <div class="dm-bz-cells">
-            <div class="dm-bz-cell">
-              <p class="dm-bz-tech">Tech A</p>
-              <span class="dm-bz-bar" role="img" aria-label="3 hours already booked, 3 moved in, 0 spare, of 6"><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-m"></i><i class="dm-bz-seg dm-bz-seg-m"></i><i class="dm-bz-seg dm-bz-seg-m"></i></span>
-              <p class="dm-bz-spare">0&nbsp;h spare, 3&nbsp;h moved in</p>
-              <p class="dm-bz-chip">Dana, 3&nbsp;h, afternoon</p>
-            </div>
-            <div class="dm-bz-cell">
-              <p class="dm-bz-tech">Tech B</p>
-              <span class="dm-bz-bar" role="img" aria-label="3 hours already booked, 2 moved in, 1 spare, of 6"><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-m"></i><i class="dm-bz-seg dm-bz-seg-m"></i><i class="dm-bz-seg dm-bz-seg-s"></i></span>
-              <p class="dm-bz-spare">1&nbsp;h spare, 2&nbsp;h moved in</p>
-              <p class="dm-bz-chip">Hana, 2&nbsp;h, afternoon</p>
-            </div>
-            <div class="dm-bz-cell">
-              <p class="dm-bz-tech">Tech C</p>
-              <span class="dm-bz-bar" role="img" aria-label="3 hours already booked, 2 moved in, 1 spare, of 6"><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-m"></i><i class="dm-bz-seg dm-bz-seg-m"></i><i class="dm-bz-seg dm-bz-seg-s"></i></span>
-              <p class="dm-bz-spare">1&nbsp;h spare, 2&nbsp;h moved in</p>
-              <p class="dm-bz-chip">Tomas, 2&nbsp;h, morning</p>
-            </div>
-          </div>
-        </li>
-        <li class="dm-bz-day">
-          <p class="dm-label">Working day 3: Fri 29 Jan</p>
-          <div class="dm-bz-cells">
-            <div class="dm-bz-cell">
-              <p class="dm-bz-tech">Tech A</p>
-              <span class="dm-bz-bar" role="img" aria-label="5 hours already booked, 0 moved in, 1 spare, of 6"><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-s"></i></span>
-              <p class="dm-bz-spare">1&nbsp;h spare</p>
-            </div>
-            <div class="dm-bz-cell">
-              <p class="dm-bz-tech">Tech B</p>
-              <span class="dm-bz-bar" role="img" aria-label="4 hours already booked, 0 moved in, 2 spare, of 6"><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-s"></i><i class="dm-bz-seg dm-bz-seg-s"></i></span>
-              <p class="dm-bz-spare">2&nbsp;h spare</p>
-            </div>
-            <div class="dm-bz-cell">
-              <p class="dm-bz-tech">Tech C</p>
-              <span class="dm-bz-bar" role="img" aria-label="6 hours already booked, 0 moved in, 0 spare, of 6"><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i><i class="dm-bz-seg dm-bz-seg-b"></i></span>
-              <p class="dm-bz-spare">0&nbsp;h spare</p>
-            </div>
-          </div>
-        </li>
-      </ol>
-    </div>
-    <div class="dm-bz-tray"><p class="dm-label">Needs a phone call</p><p class="dm-note">Empty: every affected job found a day.</p></div>
-    <div class="dm-cols">
-      <div class="dm-bz-msgs">
-        <h4>Drafted messages (4), one per customer with text consent</h4>
-        <ol class="dm-thread">
-          <li class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS to Priya, would be sent</p><p class="dm-msg-text">Hi Priya, Example Roof and Gutter Co. here. Because of severe weather, we have moved your gutter clean at Exampleton from Mon 25 Jan to Wed 27 Jan, morning. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out.</p></li>
-          <li class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS to Tomas, would be sent</p><p class="dm-msg-text">Hi Tomas, Example Roof and Gutter Co. here. Because of severe weather, we have moved your gutter guard fit at Sampleby from Mon 25 Jan to Thu 28 Jan, morning. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out.</p></li>
-          <li class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS to Dana, would be sent</p><p class="dm-msg-text">Hi Dana, Example Roof and Gutter Co. here. Because of severe weather, we have moved your gutter repair at Testville from Mon 25 Jan to Thu 28 Jan, afternoon. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out.</p></li>
-          <li class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS to Hana, would be sent</p><p class="dm-msg-text">Hi Hana, Example Roof and Gutter Co. here. Because of severe weather, we have moved your pressure wash at Testville from Mon 25 Jan to Thu 28 Jan, afternoon. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out.</p></li>
-        </ol>
-      </div>
-      <div class="dm-bz-side">
-        <div class="dm-card">
-          <h4 class="dm-card-title">Office tasks</h4>
-          <ul class="dm-bz-tasks">
-            <li>Phone Kerry: offer Wed 27 Jan, morning. Kerry has no text consent recorded, so no text is drafted.</li>
-          </ul>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-brisbane-extent">Work stops for</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-brisbane-extent" data-dm-key="extent">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Whole day">Whole day</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Morning only">Morning only</button>
         </div>
-        <p class="dm-note">Replies are not simulated. Reply 1 keeps the new day. Reply 2 from Priya would create the office task "Phone Priya to find a new day". STOP would mark the customer do not text. With no reply, the new day stands and the technician confirms on the way.</p>
       </div>
-    </div>
-    <div class="dm-card">
-      <h4 class="dm-card-title">What happened, step by step</h4>
-      <ol class="dm-steps">
-        <li class="dm-step dm-step-done"><p class="dm-step-when">Mon 25 Jan 2027</p><p class="dm-step-title">The owner marks the day</p><p class="dm-step-text">Whole day, severe weather. The example never decides that work is unsafe: it starts only when a person marks the day.</p></li>
-        <li class="dm-step dm-step-done"><p class="dm-step-title">Five outdoor jobs are affected</p><p class="dm-step-text">In start order: Priya 8:00 am (A), Kerry 8:00 am (B), Tomas 8:30 am (C), Dana 1:00 pm (A), Hana 1:00 pm (C). Marcus and Wen have indoor jobs, so they are kept.</p></li>
-        <li class="dm-step dm-step-done"><p class="dm-step-title">Spare hours are counted</p><p class="dm-step-text">Tue 26 Jan 2027 is Australia Day, so working day 1 is Wed 27 Jan. Spare hours out of 6 before anything moves: Wed 27 Jan A 2, B 4, C 1. Thu 28 Jan A 3, B 3, C 3. Fri 29 Jan A 1, B 2, C 0.</p></li>
-        <li class="dm-step dm-step-done"><p class="dm-step-title">Each job is placed, own technician first</p><p class="dm-step-text">Priya and Kerry fit on Wed 27 Jan with their own technicians. C has 1 spare hour on Wednesday, so Tomas moves to Thu 28 Jan. Dana goes to A on Thursday. C then has 1 hour left on Thursday, so Hana goes to B, who has the most spare.</p></li>
-        <li class="dm-step dm-step-done"><p class="dm-step-title">Four texts drafted, one call task</p><p class="dm-step-text">Each customer with text consent gets one message with the new day and morning or afternoon. Kerry gets a phone call instead.</p></li>
-        <li class="dm-step"><p class="dm-step-title">Customers reply</p><p class="dm-step-text">1 keeps the day, 2 asks for a different one and becomes a phone task.</p></li>
-      </ol>
-    </div>
-    <div class="dm-card">
-      <h4 class="dm-card-title">If the day goes differently</h4>
-      <ul class="dm-bz-alt">
-        <li><strong>The next days are already heavy</strong> (Thu 28 Jan 2027, load Heavy). Only Priya fits: Fri 29 Jan, morning, with technician B. Kerry, Tomas, Dana and Hana go to the <span class="dm-pill dm-pill-fail">Needs a phone call</span> tray, and the office gets "Phone Kerry to find a new day", "Phone Tomas to find a new day", "Phone Dana to find a new day" and "Phone Hana to find a new day". Tomas gets: "Hi Tomas, Example Roof and Gutter Co. here. Because of severe weather, we cannot do your gutter guard fit at Sampleby on Thu 28 Jan. We will phone you to find a new day. Reply STOP to opt out." Dana and Hana get the same wording for their jobs. No day is promised that could not be placed.</li>
-        <li><strong>Technician B cannot get to work</strong> (Thu 28 Jan 2027). Wen's indoor internal damp check moves too: to Mon 1 Feb, afternoon, still with B, who is available on the next working days. The working days are Fri 29 Jan, Mon 1 Feb and Tue 2 Feb.</li>
-        <li><strong>Morning only</strong>, flooded roads. Only Priya, Kerry and Tomas move. Dana and Hana keep their afternoon jobs, and the texts say "Because of flooded roads".</li>
-        <li><strong>The Royal Queensland Show day</strong> (Tue 10 Aug 2027). Wed 11 Aug is a Brisbane-area public holiday, so it is skipped like a weekend: the working days are Thu 12 Aug, Fri 13 Aug and Mon 16 Aug.</li>
-        <li><strong>Nobody marks the day.</strong> Nothing moves and customers hear nothing until a technician calls. The workflow cannot start itself, by design.</li>
-      </ul>
-    </div>
-    <p class="dm-bz-line">Check the Queensland public holidays page each year: some, like the Royal Queensland Show day, apply to the Brisbane area only.</p>
-    <p class="dm-note">Example values the business sets, not industry facts: 6 bookable hours per technician per day, three technicians, the job list, the hours already booked, outdoor jobs being the ones weather stops, a morning being a start before 12:00, looking ahead three working days, and the message wording. Tue 26 Jan 2027 (Australia Day) and Wed 11 Aug 2027 (Royal Queensland Show, Brisbane area only) are real 2027 Queensland public holidays.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-brisbane-load">Next few days</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-brisbane-load" data-dm-key="load">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Usual">Usual</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Heavy">Busy</button>
+        </div>
+      </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p>You stop work on <strong data-dm-out="day">Mon 25 Jan</strong> for severe weather.</p>
+      <p data-dm-out="moves">The five outdoor jobs move to whoever has spare hours (an example 6 a day) within three working days. Tue 26 Jan, Australia Day, is skipped.</p>
+      <p>Priya gets this text:</p>
+      <p class="dm-s-msg" data-dm-out="text">Hi Priya, Example Roof and Gutter Co. here. Because of severe weather, we have moved your gutter clean at Exampleton from Mon 25 Jan to Wed 27 Jan, morning. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">All five jobs have a new day</p>
+      <p data-dm-out="detail">Three other customers get a text like it. Indoor jobs stay as booked.</p>
+      <p class="dm-s-office">Your office has to do: <strong data-dm-out="office">Phone Kerry, who gets no texts, about Wed 27 Jan, morning.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>
             </div>
         </section>

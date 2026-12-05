@@ -1,115 +1,43 @@
-<div class="dm-root" id="dm-cleaning" data-demo="cleaning">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage">
-    <div class="dm-cl-head">
-      <h3>Sam's fortnightly home clean, scoped in four parts</h3>
-      <p class="dm-cl-lede">Sam asks Example Cleaning Co. to clean a three bedroom house every fortnight. The scope builder takes the answers one part at a time and writes the brief beside them. The business, Sam and every value here are made up.</p>
-    </div>
-    <div class="dm-cols">
-      <div class="dm-cl-col">
-        <ol class="dm-cl-parts" aria-label="Sam's answers, part by part">
-          <li class="dm-cl-part">
-            <h4><span class="dm-cl-num">1</span> Job</h4>
-            <dl class="dm-dl">
-              <div class="dm-row"><dt>Type of clean</dt><dd>Regular home clean</dd></div>
-              <div class="dm-row"><dt>Bedrooms</dt><dd>3</dd></div>
-              <div class="dm-row"><dt>Bathrooms</dt><dd>2</dd></div>
-              <div class="dm-row"><dt>Storeys</dt><dd>Two storeys</dd></div>
-            </dl>
-            <p class="dm-cl-raises">Raises nothing: the size is under the example limit.</p>
-          </li>
-          <li class="dm-cl-part">
-            <h4><span class="dm-cl-num">2</span> Frequency</h4>
-            <dl class="dm-dl">
-              <div class="dm-row"><dt>How often</dt><dd>Fortnightly</dd></div>
-            </dl>
-            <p class="dm-cl-raises">A regular clean adds the two notes for the quote.</p>
-          </li>
-          <li class="dm-cl-part">
-            <h4><span class="dm-cl-num">3</span> Access</h4>
-            <dl class="dm-dl">
-              <div class="dm-row"><dt>How the team gets in</dt><dd>Lockbox or hidden key</dd></div>
-              <div class="dm-row"><dt>Alarm</dt><dd>Alarm, code supplied to us</dd></div>
-              <div class="dm-row"><dt>Pets</dt><dd>Dog</dd></div>
-              <div class="dm-row"><dt>Parking</dt><dd>Street, time-limited or permit</dd></div>
-            </dl>
-            <p class="dm-cl-raises">Raises questions 1 to 4.</p>
-          </li>
-          <li class="dm-cl-part">
-            <h4><span class="dm-cl-num">4</span> Add-ons</h4>
-            <dl class="dm-dl">
-              <div class="dm-row"><dt>Add-ons</dt><dd>Inside oven, Inside fridge</dd></div>
-            </dl>
-            <p class="dm-cl-raises">Raises question 5.</p>
-          </li>
-          <li class="dm-cl-part dm-cl-off">
-            <h4><span class="dm-cl-num">5</span> State</h4>
-            <p class="dm-cl-raises">Not asked: the state of the rental is a fifth part for an end of lease clean only. Rules differ by state and territory. Check the tenancy authority for the property's state.</p>
-          </li>
-        </ol>
-      </div>
-      <div class="dm-cl-col">
-        <div class="dm-card dm-cl-out">
-          <h4 class="dm-card-title">The brief the office quotes from</h4>
-          <ol class="dm-cl-meter" aria-label="Status">
-            <li class="dm-cl-seg">Ready to quote</li>
-            <li class="dm-cl-seg dm-cl-on" aria-current="true">Quote after answers</li>
-            <li class="dm-cl-seg">Photos or visit first</li>
-          </ol>
-          <pre class="dm-cl-brief">Quote brief (example, nothing sent)
-Service: Regular home clean
-Size: 3 bedrooms, 2 bathrooms, two storeys
-Frequency: Fortnightly
-Key: Lockbox or hidden key
-Alarm: Alarm, code supplied to us
-Pets: Dog
-Parking: Street, time-limited or permit
-Add-ons: Inside oven, Inside fridge
-Status: Quote after answers
-Ask before quoting:
-1. Ask for the lockbox code or key location, and who else has access to it.
-2. Ask how the code will be passed on and what to do if the alarm trips.
-3. Ask where the dog will be during the visit and whether it is safe around strangers.
-4. Ask about the time limit or permit rules on the street and who arranges a permit.
-5. Ask whether each add-on is wanted every visit or once only.
-Notes for the quote:
-- Ask whether the first visit needs extra attention before the regular rhythm starts.
-- Agree the preferred day and arrival window.</pre>
-          <p class="dm-note">In the live version a Copy button copies exactly this text. The brief carries no price, no time estimate and no promised quote date.</p>
-        </div>
-        <div class="dm-thread" role="group" aria-label="What Sam is sent (example)">
-          <p class="dm-label">What Sam is sent</p>
-          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Email, as soon as the form is finished</p><p class="dm-msg-text">Hi Sam, thanks for the details. Example Cleaning Co. will confirm 5 things before quoting. We will not guess at the rest.</p></div>
-          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Email, because the status is Quote after answers</p><p class="dm-msg-text">Hi Sam, to quote your regular home clean we need to confirm: Ask for the lockbox code or key location, and who else has access to it. Ask how the code will be passed on and what to do if the alarm trips. Ask where the dog will be during the visit and whether it is safe around strangers. Ask about the time limit or permit rules on the street and who arranges a permit. Ask whether each add-on is wanted every visit or once only. Reply to this message with the answers.</p></div>
+<div class="dm-root dm-s" id="dm-cleaning" data-demo="cleaning" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-cleaning-service">Type of clean</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-cleaning-service" data-dm-key="service">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Regular home clean">Regular home</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="End of lease clean">End of lease</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Commercial clean">Commercial</button>
         </div>
       </div>
-    </div>
-    <ol class="dm-steps">
-      <li class="dm-step dm-step-done"><p class="dm-step-title">Enquiry starts</p><p class="dm-step-text">Sam picks the type of clean first: Regular home clean. Nothing asks for a budget before the job is described.</p></li>
-      <li class="dm-step dm-step-done"><p class="dm-step-title">Size, by type</p><p class="dm-step-text">Only the home fields appear: bedrooms, bathrooms and storeys. Floor area and toilets are for a commercial site.</p></li>
-      <li class="dm-step dm-step-done"><p class="dm-step-title">Frequency and access</p><p class="dm-step-text">Fortnightly, then key, alarm, pets and parking as short fixed choices. The office sees them as separate fields, not a free-text note.</p></li>
-      <li class="dm-step dm-step-done"><p class="dm-step-title">Add-ons</p><p class="dm-step-text">Only the add-ons offered for a regular home clean appear. Sam ticks two.</p></li>
-      <li class="dm-step dm-step-done"><p class="dm-step-title">One written brief</p><p class="dm-step-text">Status Quote after answers, with five numbered questions. Sam gets the first email straight away.</p></li>
-      <li class="dm-step dm-step-now" aria-current="step"><p class="dm-step-title">Questions, then the quote</p><p class="dm-step-text">The office sends the second email. Sam's replies go into the brief and the quote is written from it, outside this example.</p></li>
-    </ol>
-    <div class="dm-card">
-      <h4 class="dm-card-title">If the answers are different</h4>
-      <ul class="dm-cl-alt">
-        <li><strong>A studio, 1 bathroom, one storey, weekly.</strong> Someone is on site to let the team in and disarm the alarm, no pets, a driveway and no add-ons. The status is <span class="dm-pill dm-pill-ok">Ready to quote</span> and the brief reads "Ask before quoting: Nothing outstanding."</li>
-        <li><strong>5 or more bedrooms, 3 bathrooms, three or more storeys, a cat.</strong> The status is <span class="dm-pill dm-pill-fail">Photos or visit first</span>. The questions: "Ask where the cat will be and whether doors can stay closed." "Ask for photos or a floor plan, because this size is above the example limit for quoting from the brief." "Ask what is at height (high windows, light fittings) and whether the customer wants it included." Sam gets this SMS: "Hi Sam, Example Cleaning Co. here. To quote a place this size we need photos or a floor plan, or a short visit. Reply with photos or tell us a day that suits."</li>
-        <li><strong>An end of lease clean in Victoria.</strong> Frequency is One-off, and the key is with the agent. The questions are the key holder's name and hours, then "Ask for the entry condition report and any cleaning checklist from the agent or landlord." "Ask for the move-out date and the date the keys go back." "Ask whether the lease has a professional cleaning clause. In Victoria, for agreements entered into after 29 March 2021, professional cleaning can only be required under the prescribed clause." The note is "Agree what happens if the final inspection finds missed items."</li>
-        <li><strong>The same rental in another state.</strong> Queensland: "Ask what the agent has asked for. In Queensland the owner or manager cannot require a specific carpet cleaning service or a set carpet cleaning fee." NSW: "Ask when the exit condition report will be completed. In NSW it should be done by the agent and tenant in each other's presence." Anywhere else: "Ask the state or territory tenancy authority what cleaning the tenant must do."</li>
-        <li><strong>A commercial clean over 1000 square metres.</strong> Pets are not asked. The status is <span class="dm-pill dm-pill-fail">Photos or visit first</span>, and the questions include "Ask for a floor plan and arrange a site visit." and "Ask when the premises are empty and whether the building has induction, security or insurance requirements for cleaners."</li>
-        <li><strong>The alarm is for the customer to disarm, but nobody is on site.</strong> That cannot work, so the brief adds: "Ask who will disarm the alarm when nobody is on site, or how the code can be passed on safely."</li>
-        <li><strong>An add-on the type does not offer.</strong> Carpet steam clean on a regular home clean is dropped, so the brief never lists something the business does not do.</li>
-        <li><strong>Sam leaves part-way.</strong> Only the type of clean and any contact details already given are kept, and the office decides whether to follow up.</li>
-        <li><strong>No reply to the questions.</strong> After the follow-up the business sets, the job is parked as <span class="dm-pill dm-pill-wait">unquoted</span> and Sam is told what is missing.</li>
-      </ul>
-    </div>
-    <p class="dm-note">Example values that the business sets, not industry rules: the size limits for Photos or visit first (5 or more bedrooms, 4 or more bathrooms, over 1000 square metres), the frequency choices, the add-on lists and every note.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-cleaning-size">Size</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-cleaning-size" data-dm-key="size">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Typical">Typical size</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Very large">Very large</button>
+        </div>
+      </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-cleaning-key">Getting in</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-cleaning-key" data-dm-key="key">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Someone on site">Someone is there</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Lockbox">Lockbox</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Agent">Agent or manager</button>
+        </div>
+      </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p>Sam answers a few quick questions on your website, so most jobs need no site visit.</p>
+      <p>Your office gets this brief: <strong data-dm-out="brief">Regular home clean, fortnightly. 3 bedrooms, 2 bathrooms, two storeys. Key in a lockbox.</strong></p>
+      <p>Very large means 5 or more bedrooms or over 1000 square metres, an example limit you set.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Quote after one answer</p>
+      <p data-dm-out="detail">The brief lists the one thing still missing: the lockbox code.</p>
+      <p class="dm-s-office">Your office has to do: <strong data-dm-out="office">Ask Sam, then write the quote.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>

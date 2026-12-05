@@ -1,167 +1,130 @@
-// Hotels worked example: room comparison and direct-booking handoff.
-// Pure functions only. Implements rules R1 to R11 of content/hotels.workflow.json.
-// Every rate, fee, rule and sold-out night here is an example value the hotel sets itself.
+// Hotels worked example, simple pattern: pick an arrival date, whether a step-free room
+// is needed and the room the guest picks; see what the guest sees, the one on-screen
+// message, and what the front desk has to do. Pure functions only.
+// Follows rules R2, R4, R5, R6, R7, R8 and R10 of content/hotels.workflow.json.
+// Rooms, prices, the $15 fee, sold-out nights and the reply target are example values.
 
-import { addDays, formatDate, parseISODate, weekday } from './kit.js';
+import { addDays, formatDate, weekday } from './kit.js';
 
-export const MIN_DATE = '2027-03-01';
-export const MAX_DATE = '2027-04-30';
-export const FEE = 15;
-export const FIRST_NAME = 'Jordan';
+export const NAME = 'Jordan';
+export const NIGHTS = 2;
+export const GUESTS = 2;
+export const FEE = 15; // compulsory fee per stay, example value (R5)
+export const SEARCH_DAYS = 14; // next-available search, example value (R8)
 
-// Input options, word for word from the spec.
-export const NIGHTS = ['1', '2', '3', '4', '5', '6', '7'];
-export const GUESTS = ['1', '2', '3', '4'];
-export const STEP_FREE = ['Not needed', 'Needed'];
-export const PICKS = ['None yet', 'Queen Room', 'Twin Room', 'Accessible King Room'];
-export const DEFAULTS = { check_in: '2027-03-05', nights: '2', guests: '2', step_free: 'Not needed', room_pick: 'Queen Room' };
-
-// The three example rooms, in the spec's order (also the R8 preference order).
+// The rooms, as in the spec (R1, R9). `short` is how the comparison sums each one up.
 export const ROOMS = [
-  {
-    name: 'Queen Room', code: 'queen', beds: '1 queen bed', sleeps: 2, stepFree: false, rate: 189,
-    access: 'Lift to the room. Shower over bath, so not step-free.',
-    policy: 'Free cancellation until 3 days before check-in. Pay at the hotel.',
-    soldOut: ['2027-03-12', '2027-03-13'],
-  },
-  {
-    name: 'Twin Room', code: 'twin', beds: '2 single beds', sleeps: 2, stepFree: false, rate: 169,
-    access: 'Lift to the room. Shower over bath, so not step-free.',
-    policy: 'Non-refundable. Pay when booking.',
-    soldOut: ['2027-03-13', '2027-03-14'],
-  },
-  {
-    name: 'Accessible King Room', code: 'king-access', beds: '1 king bed plus a sofa bed', sleeps: 3, stepFree: true, rate: 219,
-    access: 'Ground floor, step-free entry, step-free shower with a fold-down seat.',
-    policy: 'Free cancellation until 3 days before check-in. Pay at the hotel.',
-    soldOut: ['2027-03-11', '2027-03-12', '2027-03-13', '2027-03-14', '2027-03-15'],
-  },
+  { name: 'Queen Room', beds: '1 queen bed', sleeps: 2, stepFree: false, rate: 189,
+    short: 'not step-free, free cancellation',
+    sold: ['2027-03-12', '2027-03-13'] },
+  { name: 'Twin Room', beds: '2 single beds', sleeps: 2, stepFree: false, rate: 169,
+    short: 'not step-free, non-refundable',
+    sold: ['2027-03-13', '2027-03-14'] },
+  { name: 'Accessible King Room', beds: '1 king bed plus a sofa bed', sleeps: 3, stepFree: true, rate: 219,
+    short: 'step-free shower, free cancellation',
+    sold: ['2027-03-11', '2027-03-12', '2027-03-13', '2027-03-14', '2027-03-15'] },
 ];
 
-// Plain words for every status and state (never show the internal names).
-export const STATUS_TEXT = { available: 'Available', sold_out: 'Sold out', too_small: 'Too small', not_step_free: 'Not step-free' };
-export const STATUS_WHY = { sold_out: 'is sold out for these dates', too_small: 'does not sleep that many guests', not_step_free: 'is not step-free' };
+// The three questions. Values are what the logic uses; labels are what the buttons say.
+export const ARRIVALS = [
+  { value: '2027-03-05', label: 'Fri 5 Mar' },
+  { value: '2027-03-11', label: 'Thu 11 Mar' },
+  { value: '2027-03-13', label: 'Sat 13 Mar' },
+];
+export const STEP_FREE = ['Not needed', 'Needed'];
+export const PICKS = [
+  { value: 'Queen Room', label: 'Queen Room' },
+  { value: 'Twin Room', label: 'Twin Room' },
+  { value: 'Accessible King Room', label: 'Accessible King' },
+];
+export const DEFAULTS = { arrive: '2027-03-05', access: 'Not needed', room: 'Queen Room' };
 
-// Messages, word for word from the spec's "messages".
-export const T = {
-  handoff: 'You are going to the booking engine to finish. We have passed on: {room}, {checkin} to {checkout}, {guests} guests. Total {total}, including the $15 fee. Nothing has been booked yet.',
-  engine: 'Hi {first_name}, your stay at Example Hotel is confirmed. {room}, {checkin} to {checkout}, total {total}. {policy}',
-  enquiry: 'Thanks {first_name}. We are full for {checkin} to {checkout} for {guests} guests{step_free_note}. {next_line} A person at Example Hotel will reply by 5 pm on the next business day.',
-  staff: 'Enquiry: {first_name}, {checkin} to {checkout}, {guests} guests, step-free {step_free}. Next available found: {next_available}. Reply by 5 pm next business day.',
-  arrival: 'Hi {first_name}, check-in at Example Hotel is from 2 pm on {checkin}. Your room: {room_access}. Reply with your arrival time and anything we should know about access.',
-  next: 'The next date we have a room for you is {date}, the {room}.',
-  none: 'We found no date in the next 14 days that fits.',
-  min: 'Saturday arrivals need 2 nights or more. Choose 2 nights to see rooms.',
-  invalid: 'Check the dates and numbers',
-};
+// Messages handoff_notice and enquiry_confirmation, word for word from the spec.
+export const HANDOFF = 'You are going to the booking engine to finish. We have passed on: {room}, {checkin} to {checkout}, {guests} guests. Total {total}, including the $15 fee. Nothing has been booked yet.';
+export const ENQUIRY = 'Thanks {first_name}. We are full for {checkin} to {checkout} for {guests} guests{step_free_note}. {next_line} A person at Example Hotel will reply by 5 pm on the next business day.';
 
-export const fill = (text, v) => text.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
-// "1 guests" reads wrongly; the spec's templates assume more than one.
-const guestWord = (text, n) => (n == 1 ? text.replace('1 guests', '1 guest') : text);
+export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
 
 /** "Fri 5 Mar 2027" */
 export const day = (iso) => formatDate(iso, { short: true });
-export const money = (n) => '$' + n;
-
-/** Whole number in [lo, hi] from a string or number, else null. */
-function whole(v, lo, hi) {
-  const n = typeof v == 'number' ? v : /^\d+$/.test(String(v).trim()) ? Number(v) : NaN;
-  return Number.isInteger(n) && n >= lo && n <= hi ? n : null;
-}
 
 /** R2: the nights slept. The checkout date is not one of them. */
-export function stayNights(checkIn, n) {
-  const out = [];
-  for (let i = 0; i < n; i++) out.push(addDays(checkIn, i));
-  return out;
-}
+export const nightsOf = (checkIn, n = NIGHTS) => Array.from({ length: n }, (_, i) => addDays(checkIn, i));
 
-/** R4: one room's status, first match wins. */
-export function roomStatus(room, checkIn, n, guests, stepFree) {
+/** R4: first match wins. */
+export function status(room, checkIn, stepFree, n = NIGHTS, guests = GUESTS) {
   if (guests > room.sleeps) return 'too_small';
-  if (stepFree == 'Needed' && !room.stepFree) return 'not_step_free';
-  if (stayNights(checkIn, n).some((d) => room.soldOut.includes(d))) return 'sold_out';
+  if (stepFree && !room.stepFree) return 'not_step_free';
+  if (nightsOf(checkIn, n).some((d) => room.sold.includes(d))) return 'sold_out';
   return 'available';
 }
 
-/** R5: one total for the stay. */
-export const total = (room, n) => room.rate * n + FEE;
-export const breakdown = (room, n) => n + (n == 1 ? ' night' : ' nights') + ' x ' + money(room.rate) + ' = ' + money(room.rate * n) + ', plus $15 compulsory fee';
+/** R5: one total, fee included. */
+export const total = (room, n = NIGHTS) => '$' + (n * room.rate + FEE);
 
-/** R3: a Saturday arrival needs 2 nights or more. */
-export const breaksMinStay = (checkIn, n) => weekday(checkIn) == 6 && n < 2;
-
-/** R8: first day from check_in + 1 to + 14 with a room, in the order Queen, Twin, Accessible King. */
-export function nextAvailable(checkIn, n, guests, stepFree) {
-  for (let i = 1; i <= 14; i++) {
+/** R8: the first later arrival with a room that fits, Queen then Twin then King. */
+export function nextAvailable(checkIn, stepFree, n = NIGHTS, guests = GUESTS) {
+  for (let i = 1; i <= SEARCH_DAYS; i++) {
     const d = addDays(checkIn, i);
-    if (breaksMinStay(d, n)) continue;
-    const room = ROOMS.find((r) => roomStatus(r, d, n, guests, stepFree) == 'available');
-    if (room) return { date: d, room: room.name };
+    if (n == 1 && weekday(d) == 6) continue; // R3: Saturday needs 2 nights
+    const room = ROOMS.find((r) => status(r, d, stepFree, n, guests) == 'available');
+    if (room) return { date: d, room };
   }
   return null;
 }
 
-/** R11: check the inputs. Returns numbers, or null when anything is out of range. */
-export function check(input) {
-  const ok = parseISODate(input.check_in) && input.check_in >= MIN_DATE && input.check_in <= MAX_DATE;
-  const n = whole(input.nights, 1, 7);
-  const g = whole(input.guests, 1, 4);
-  return ok && n && g ? { n, g } : null;
-}
-
-/** R7: the address the booking engine would receive. Shown as text, never opened. */
-export const handoffUrl = (checkIn, checkout, guests, code) =>
-  'https:/' + '/book.example.invalid/example-hotel?checkin=' + checkIn + '&checkout=' + checkout + '&adults=' + guests + '&room=' + code;
-
 /**
- * The whole workflow for one set of inputs (R2 to R11).
- * Returns plain data: state, rooms with status and totals, and the messages for that state.
+ * The whole result for one choice of inputs (the DEFAULTS shape), as plain sentences.
+ * Each key except `say` fills the element with the same data-dm-out name in the demo.
  */
-export function run(input) {
-  const c = check(input);
-  if (!c) return { state: 'invalid', error: T.invalid };
-  const { n, g } = c;
-  const sf = input.step_free == 'Needed' ? 'Needed' : 'Not needed';
-  const checkIn = input.check_in;
-  const checkout = addDays(checkIn, n);
-  const base = { first_name: FIRST_NAME, checkin: day(checkIn), checkout: day(checkout), guests: g };
-  const minStay = breaksMinStay(checkIn, n);
-  const rooms = ROOMS.map((r) => ({
-    room: r,
-    status: minStay ? null : roomStatus(r, checkIn, n, g, sf),
-    total: money(total(r, n)),
-    breakdown: breakdown(r, n),
-  }));
-  const r = { nights: n, guests: g, stepFree: sf, checkIn, checkout, rooms, base, available: rooms.filter((x) => x.status == 'available').map((x) => x.room.name) };
-  if (minStay) return { ...r, state: 'min_stay', minNights: 2, message: T.min };
-  if (!r.available.length) {
-    const next = nextAvailable(checkIn, n, g, sf);
-    const nextText = next ? day(next.date) + ', ' + next.room : 'none';
-    const v = {
-      ...base,
-      step_free: sf,
-      step_free_note: sf == 'Needed' ? ' (step-free needed)' : '',
-      next_line: next ? fill(T.next, { date: day(next.date), room: next.room }) : T.none,
-      next_available: nextText,
-    };
-    return {
-      ...r, state: 'enquiry', next, nextText, nextLine: v.next_line,
-      confirmation: guestWord(fill(T.enquiry, v), g),
-      staffTask: guestWord(fill(T.staff, v), g),
-    };
+export function result(input) {
+  const arrive = ARRIVALS.some((x) => x.value == input.arrive) ? input.arrive : DEFAULTS.arrive;
+  const needed = (STEP_FREE.includes(input.access) ? input.access : DEFAULTS.access) == 'Needed';
+  const picked = ROOMS.find((x) => x.name == input.room) || ROOMS.find((x) => x.name == DEFAULTS.room);
+  const checkin = day(arrive);
+  const checkout = day(addDays(arrive, NIGHTS));
+  const open = ROOMS.filter((x) => status(x, arrive, needed) == 'available');
+  const why = status(picked, arrive, needed);
+  const r = { stay: formatDate(arrive, { short: true, year: false }) + ' to ' + formatDate(addDays(arrive, NIGHTS), { short: true, year: false }) };
+
+  if (!open.length) {
+    // R6 enquiry, R8 and R10.
+    const next = nextAvailable(arrive, needed);
+    r.seen = needed
+      ? 'The one step-free room, the Accessible King, shows sold out for these nights.'
+      : 'Every room shows sold out for these nights.';
+    r.lead = 'Instead of an empty page, ' + NAME + ' sees the next free date and sends an enquiry:';
+    r.msg = fill(ENQUIRY, {
+      first_name: NAME, checkin, checkout, guests: GUESTS,
+      step_free_note: needed ? ' (step-free needed)' : '',
+      next_line: next
+        ? 'The next date we have a room for you is ' + day(next.date) + ', the ' + next.room.name + '.'
+        : 'We found no date in the next 14 days that fits.',
+    });
+    r.outcome = 'An enquiry, not a lost guest';
+    r.detail = NAME + ' asks you directly, with ' + (next ? day(next.date) + ' as the next free date' : 'flexible dates') + ', instead of searching a booking site.';
+    r.office = 'Reply to ' + NAME + ' by 5 pm the next business day (an example target).';
+  } else {
+    // R6 handoff, or pick_unavailable where the guest takes the first room still open.
+    const room = why == 'available' ? picked : open[0];
+    const price = total(room);
+    if (why == 'available') {
+      r.seen = 'The ' + room.name + ': ' + room.beds + ', ' + room.short + '. ' + price + ' for both nights.';
+      r.lead = NAME + ' presses Book this room and sees:';
+      r.outcome = room.name + ' booked direct, ' + price;
+      r.detail = 'Your booking engine opens with the room, dates and guests filled in, so ' + NAME + ' just confirms.';
+    } else {
+      const sold = nightsOf(arrive).find((d) => picked.sold.includes(d));
+      r.seen = why == 'not_step_free'
+        ? 'The ' + picked.name + ' says plainly it is not step-free. The ' + room.name + ' is step-free: ' + price + ' for both nights.'
+        : 'The ' + picked.name + ' shows sold out on ' + day(sold) + '. The ' + room.name + ' is free: ' + price + ' for both nights.';
+      r.lead = NAME + ' books the ' + room.name + ' instead and sees:';
+      r.outcome = room.name + ' booked direct instead, ' + price;
+      r.detail = 'The page answered ' + NAME + ', so there was no need to phone you or check a booking site.';
+    }
+    r.msg = fill(HANDOFF, { room: room.name, checkin, checkout, guests: GUESTS, total: price });
+    r.office = 'Nothing.';
   }
-  const picked = rooms.find((x) => x.room.name == input.room_pick);
-  if (!picked) return { ...r, state: 'choose' };
-  if (picked.status != 'available') return { ...r, state: 'pick_unavailable', picked, reason: picked.status };
-  const p = picked.room;
-  const v = { ...base, room: p.name, total: picked.total, policy: p.policy, room_access: p.access.replace(/\.$/, '') };
-  return {
-    ...r, state: 'handoff', picked,
-    url: handoffUrl(checkIn, checkout, g, p.code),
-    notice: guestWord(fill(T.handoff, v), g),
-    engine: fill(T.engine, v),
-    arrivalDate: addDays(checkIn, -3),
-    arrival: fill(T.arrival, v),
-  };
+  r.say = r.seen + ' ' + r.outcome + '. Front desk: ' + r.office;
+  return r;
 }

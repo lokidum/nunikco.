@@ -134,6 +134,22 @@ def word_count(fragment):
     return len(re.findall(r"[A-Za-z0-9$%']+", html.unescape(text)))
 
 
+def fold_faq(body):
+    """Fold the questions under the "Frequently asked questions" heading into native <details>.
+
+    The answers stay in the HTML, so search engines and AI assistants still read and quote them."""
+    m = re.search(r"<h2[^>]*>\s*(?:Frequently asked questions|FAQ)[^<]*</h2>", body, re.I)
+    if not m:
+        return body
+    rest = body[m.end():]
+    stop = re.search(r"<(?:h2|span class=\"ra-num\"|div class=\"(?:glass-card|ra-takeaways)|p class=\"ra-endnote\")", rest)
+    end = stop.start() if stop else len(rest)
+    block = re.sub(r"<h3>(.*?)</h3>\s*((?:<p>.*?</p>\s*)+)",
+                   lambda x: f'<details class="faq-item"><summary><h3>{x.group(1)}</h3></summary>{x.group(2).strip()}</details>\n',
+                   rest[:end], flags=re.S)
+    return body[:m.end()] + block + rest[end:]
+
+
 def render(template, item, meta, body, previous):
     url = f"{SITE}/research/{item['slug']}/"
     d = date.fromisoformat(item["publish"])
@@ -184,7 +200,7 @@ def render(template, item, meta, body, previous):
     out = template
     for key, val in {
         "{{JSONLD}}": jsonld,
-        "{{BODY}}": body.strip(),
+        "{{BODY}}": fold_faq(body.strip()),
         "{{RELATED}}": related,
         "{{H1}}": h1,
         "{{DEK}}": html.escape(meta["dek"]),

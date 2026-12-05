@@ -7,145 +7,125 @@ import * as L from './services.logic.js';
 
 const spec = JSON.parse(readFileSync(fileURLToPath(new URL('../content/services.workflow.json', import.meta.url)), 'utf8'));
 const staticHtml = readFileSync(fileURLToPath(new URL('../content/services.demo.html', import.meta.url)), 'utf8');
-const textOf = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
-const staticText = textOf(staticHtml);
+const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+const textOf = (html) => unescape(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const ALL = L.MAIN.flatMap((m) => L.ALSO.map((a) => ({ main: m.value, also: a.value })));
+const name = (k) => spec.services[k].name.toLowerCase();
 
-test('statements, weights, services and defaults match the spec word for word', () => {
-  const opts = spec.inputs[0].options;
-  assert.equal(L.LABEL, spec.inputs[0].label);
-  assert.deepEqual(L.STATEMENTS.map((s) => [s.id, s.text]), opts.map((o) => [o.id, o.statement]));
-  assert.deepEqual(L.STATEMENTS.map((s) => [s.id, s.text, s.w]), spec.statements.map((s) => [s.id, s.text, s.weights]));
-  for (const k of L.ORDER) assert.deepEqual(L.SERVICES[k], spec.services[k]);
-  assert.deepEqual(L.DEFAULT_TICKED, spec.inputs[0].default);
-  assert.deepEqual(L.SAMPLE_TICKED, spec.sample_run.ticked);
+// ── spec agreement ──────────────────────────────────────────────────────
+
+test('the points are the spec weights for the statements used', () => {
+  const byId = Object.fromEntries(spec.statements.map((s) => [s.id, s.weights]));
+  for (const [id, w] of Object.entries(L.STATEMENTS)) assert.deepEqual(w, byId[id], id);
+  for (const o of [...L.MAIN, ...L.ALSO]) assert.ok(o.value == 'none' || L.STATEMENTS[o.value], o.value);
+  for (const k of L.ORDER) assert.equal(L.NAMES[k], name(k));
 });
 
-test('R1: every weight is a whole number from 0 to 3', () => {
-  for (const s of L.STATEMENTS) for (const k of L.ORDER) {
-    assert.ok(Number.isInteger(s.w[k]) && s.w[k] >= 0 && s.w[k] <= 3, s.id + ' ' + k);
+test('the defaults are the spec default ticks', () => {
+  assert.deepEqual([L.DEFAULTS.main, L.DEFAULTS.also], spec.inputs[0].default);
+});
+
+// ── the rules ───────────────────────────────────────────────────────────
+
+test('R2: scores add up, unknown ids are ignored, a repeated id counts once', () => {
+  assert.deepEqual(L.scores(['S1', 'S3']), { web: 3, automation: 3, brand: 1 });
+  assert.deepEqual(L.scores(['S99', 'S2', 'S2']), { web: 3, automation: 0, brand: 0 });
+  assert.deepEqual(L.scores([]), { web: 0, automation: 0, brand: 0 });
+});
+
+for (const v of spec.test_vectors.filter((x) => x.result == 'ranked' && x.ticked.every((id) => id == 'S99' || L.STATEMENTS[id]))) {
+  test(`spec test vector: ${v.note}`, () => {
+    const sc = L.scores(v.ticked);
+    assert.deepEqual(sc, v.scores);
+    assert.deepEqual(L.order(sc), v.order);
+  });
+}
+
+test('R3 and R4: highest first, ties go web, then automation, then brand', () => {
+  assert.deepEqual(L.order({ web: 3, automation: 3, brand: 4 }), ['brand', 'web', 'automation']);
+  assert.deepEqual(L.order({ web: 1, automation: 3, brand: 3 }), ['automation', 'brand', 'web']);
+  assert.deepEqual(L.order({ web: 0, automation: 0, brand: 0 }), ['web', 'automation', 'brand']);
+});
+
+// ── the result ──────────────────────────────────────────────────────────
+
+test('default: a tie between web design and automation, the website goes first', () => {
+  const r = L.result(L.DEFAULTS);
+  assert.equal(r.points, 'Web design 3, automation 3, brand identity 1.');
+  assert.equal(r.outcome, 'Start with web design');
+  assert.match(r.detail, /^It ties with automation on 3, and the website comes first because that is where enquiries arrive\./);
+  assert.equal(r.office, 'read the Web design page.');
+});
+
+test('a tie without web design says the usual order decides', () => {
+  const r = L.result({ main: 'S4', also: 'S6' });
+  assert.equal(r.outcome, 'Start with automation');
+  assert.equal(r.detail, 'It ties with brand identity on 3, and the usual order puts automation first. Then brand identity, then web design. Web design scores nothing.');
+});
+
+test('brand overtakes web, and a clear winner gives its score', () => {
+  const r = L.result({ main: 'S1', also: 'S6' });
+  assert.equal(r.outcome, 'Start with brand identity');
+  assert.equal(r.detail, 'It scores 4, the most of the three. Then web design, then automation. Automation scores nothing.');
+  assert.equal(r.office, 'read the Brand identity page.');
+});
+
+test('R5: services that score nothing are still listed and named', () => {
+  const r = L.result({ main: 'S4', also: 'none' });
+  assert.equal(r.points, 'Web design 0, automation 3, brand identity 0.');
+  assert.equal(r.detail, 'It scores 3, the most of the three. Then web design, then brand identity. The other two score nothing.');
+  assert.equal(L.result({ main: 'S10', also: 'S6' }).detail, 'It scores 3, the most of the three. Then automation, then web design.');
+});
+
+test('unknown input falls back to the defaults', () => {
+  assert.deepEqual(L.result({}), L.result(L.DEFAULTS));
+  assert.deepEqual(L.result({ main: 'S99', also: 'S5' }), L.result(L.DEFAULTS));
+});
+
+test('every combination names all three services once, in order, in short sentences with no dashes', () => {
+  for (const input of ALL) {
+    const r = L.result(input);
+    const sc = L.scores([input.main, input.also]);
+    const ord = L.order(sc);
+    assert.equal(r.outcome, 'Start with ' + name(ord[0]));
+    assert.ok(r.detail.includes('Then ' + name(ord[1]) + ', then ' + name(ord[2]) + '.'), JSON.stringify(input));
+    assert.equal(r.points.toLowerCase(), L.ORDER.map((k) => name(k) + ' ' + sc[k]).join(', ') + '.');
+    for (const k of ['points', 'outcome', 'detail', 'office', 'say']) {
+      assert.ok(r[k] && !/[{}]|undefined|NaN/.test(r[k]), `${k} for ${JSON.stringify(input)}`);
+      assert.ok(!/[–—]/.test(r[k]));
+    }
+    assert.ok(r.detail.split(/\s+/).length <= 30, r.detail);
   }
 });
 
-test('every test vector in the spec', () => {
-  for (const v of spec.test_vectors) {
-    const r = L.run(v.ticked);
-    assert.equal(r.result, v.result, v.note);
-    assert.deepEqual(r.scores, v.scores, v.note);
-    assert.deepEqual(r.order, v.order, v.note);
+// ── the static example ──────────────────────────────────────────────────
+
+test('the static example is the default result, word for word', () => {
+  const r = L.result(L.DEFAULTS);
+  const outs = [...staticHtml.matchAll(/data-dm-out="(\w+)">([^<]*)</g)];
+  assert.deepEqual(outs.map((m) => m[1]).sort(), ['detail', 'office', 'outcome', 'points']);
+  for (const [, k, v] of outs) assert.equal(unescape(v), r[k], k);
+});
+
+test('the static buttons are the logic choices, defaults checked', () => {
+  const groups = Object.fromEntries([...staticHtml.matchAll(/data-dm-key="(\w+)">([\s\S]*?)<\/div>/g)].map((m) => [m[1], m[2]]));
+  const want = { main: L.MAIN.map((o) => [o.value, o.label]), also: L.ALSO.map((o) => [o.value, o.label]) };
+  assert.deepEqual(Object.keys(groups).sort(), Object.keys(want).sort());
+  for (const [k, opts] of Object.entries(want)) {
+    const btns = [...groups[k].matchAll(/aria-checked="(true|false)" tabindex="(0|-1)" data-dm-value="([^"]+)">([^<]+)</g)];
+    assert.deepEqual(btns.map((b) => [b[3], b[4]]), opts, k);
+    assert.deepEqual(btns.filter((b) => b[1] == 'true').map((b) => b[3]), [L.DEFAULTS[k]], k);
+    for (const b of btns) assert.equal(b[2], b[1] == 'true' ? '0' : '-1');
   }
 });
 
-test('sample run: scores and order', () => {
-  const r = L.run(spec.sample_run.ticked);
-  assert.deepEqual(r.scores, spec.sample_run.scores);
-  assert.deepEqual(r.order, spec.sample_run.order);
-});
-
-test('R2: repeated ids count once, unknown ids are ignored, input order does not matter', () => {
-  assert.deepEqual(L.normalise(['S9', 'S99', 'S9', 'S1']), ['S1', 'S9']);
-  assert.deepEqual(L.run(['S3', 'S1', 'S3', 'S6', 'S6']).scores, { web: 3, automation: 3, brand: 4 });
-  assert.deepEqual(L.run(['S6', 'S3', 'S1']), L.run(['S1', 'S3', 'S6']));
-});
-
-test('edge: empty, missing and invalid input give the empty state', () => {
-  for (const bad of [[], undefined, null, 'S1', 42, {}, ['S0', 's1', '', null, 3, 'S11']]) {
-    const r = L.run(bad);
-    assert.equal(r.result, 'empty', JSON.stringify(bad));
-    assert.deepEqual(r.order, []);
-    assert.deepEqual(r.items, []);
-    assert.deepEqual(r.scores, { web: 0, automation: 0, brand: 0 });
-    assert.equal(r.prompt, 'Tick at least one statement to see an order.');
-  }
-});
-
-test('R7: the empty prompt is the spec wording and carries no links or scores', () => {
-  assert.ok(spec.rules.some((x) => x.includes("'" + L.PROMPT + "'")));
-  const r = L.run([]);
-  assert.equal(L.announceText(r), L.PROMPT);
-});
-
-test('R5: all three services are always listed with a link once anything is ticked', () => {
-  for (const s of L.STATEMENTS) {
-    const r = L.run([s.id]);
-    assert.equal(r.items.length, 3);
-    assert.deepEqual(r.items.map((i) => i.rank), [1, 2, 3]);
-    assert.deepEqual(new Set(r.items.map((i) => i.key)), new Set(L.ORDER));
-    for (const it of r.items) assert.equal(it.link, spec.services[it.key].link);
-  }
-});
-
-test('R6: the example reason in the spec is reproduced exactly', () => {
-  const r = L.run(['S1', 'S9']);
-  assert.equal(r.items[0].key, 'web');
-  assert.equal(r.items[0].reason,
-    'Ranked 1: you ticked "People find us but do not enquire" (3 points) and "We do not show up when people search for what we do" (3 points). Total 6.');
-  assert.ok(spec.rules.find((x) => x.startsWith('R6')).includes(r.items[0].reason));
-});
-
-test('R5: a service that scores 0 says nothing ticked points to it', () => {
-  const r = L.run(['S1']);
-  assert.equal(r.items[2].key, 'automation');
-  assert.equal(r.items[2].reason, 'Ranked 3: nothing you ticked points to it. Total 0.');
-  assert.equal(r.items[1].reason, 'Ranked 2: you ticked "People find us but do not enquire" (1 point). Total 1.');
-});
-
-test('ties: the reason shows the equal totals', () => {
-  const r = L.run(['S2', 'S6']);
-  assert.equal(r.items[0].reason, 'Ranked 1: you ticked "Our website is out of date, or we cannot change it ourselves" (3 points). Total 3. Tied on 3 with Brand identity. ' + L.TIE_NOTE);
-  assert.equal(r.items[1].reason, 'Ranked 2: you ticked "Our logo, colours and fonts look different on the van, the invoice and the site" (3 points). Total 3. Tied on 3 with Web design. ' + L.TIE_NOTE);
-  assert.deepEqual(r.items[2].tiedWith, []);
-  const z = L.run(['S3', 'S5']);
-  assert.deepEqual(z.items[1].tiedWith, ['brand']);
-  assert.match(z.items[1].reason, /^Ranked 2: nothing you ticked points to it\. Total 0\. Tied on 0 with Brand identity\./);
-});
-
-test('extreme: everything ticked lists three statements with commas and "and"', () => {
-  const r = L.run(L.STATEMENTS.map((s) => s.id));
-  assert.deepEqual(r.scores, { web: 11, automation: 11, brand: 10 });
-  const web = r.items[0];
-  assert.equal(web.lines.length, 5);
-  assert.match(web.reason, /\(3 points\), "Our website/);
-  assert.match(web.reason, /\(3 points\) and "Quotes and bookings/);
-  assert.match(web.reason, /Total 11\. Tied on 11 with Automation\./);
-});
-
-test('points and weight text', () => {
-  assert.equal(L.points(1), '1 point');
-  assert.equal(L.points(0), '0 points');
-  assert.equal(L.points(3), '3 points');
-  assert.equal(L.weightText(L.STATEMENTS[0]), 'Web design 3, Brand identity 1');
-  assert.equal(L.weightText(L.STATEMENTS[9]), 'Web design 1, Automation 2');
-});
-
-test('announce text', () => {
-  assert.equal(L.announceText(L.run(L.SAMPLE_TICKED)), 'Order: Brand identity 4, then Web design 3, then Automation 3.');
-});
-
-test('static example shows the sample run: every statement, reason and link, and the failure paths', () => {
-  const r = L.run(spec.sample_run.ticked);
-  for (const s of L.STATEMENTS) assert.ok(staticText.includes(s.text), s.id);
-  for (const it of r.items) {
-    assert.ok(staticText.includes(it.reason), it.key + ': ' + it.reason);
-    assert.ok(staticHtml.includes('href="' + it.link + '"'), it.link);
-  }
-  assert.ok(staticText.includes('Example Plumbing Co'));
-  assert.ok(staticText.includes(L.PROMPT));
-  const tie = L.run(['S2', 'S6']);
-  assert.ok(staticText.includes(tie.items[0].reason));
-  const order = r.items.map((it) => staticHtml.indexOf('href="' + it.link + '"'));
-  assert.deepEqual(order.slice().sort((a, b) => a - b), order, 'static result is in ranked order');
-});
-
-test('no dashes the site bans, in logic or static markup', () => {
-  const logic = readFileSync(fileURLToPath(new URL('./services.logic.js', import.meta.url)), 'utf8');
-  for (const src of [logic, staticHtml]) assert.ok(!/[–—]/.test(src));
-});
-
-test('static copy: a zero-score service is not always last (S3 and S5 put web 0 second)', () => {
-  const z = L.run(['S3', 'S5']);
-  assert.deepEqual(z.items.map((i) => i.key), ['automation', 'web', 'brand']);
-  assert.equal(z.scores.web, 0);
-  const text = textOf(staticHtml);
-  assert.doesNotMatch(text, /still listed, last/);
-  assert.match(text, /still listed, below every service that scored, with its link/);
+test('static example keeps to the simple pattern', () => {
+  const words = textOf(staticHtml).split(' ').length;
+  assert.ok(words >= 90 && words <= 160, words + ' words');
+  assert.match(staticHtml, /^<div class="dm-root dm-s" id="dm-services" data-demo="services" data-pattern="simple">/);
+  assert.equal((staticHtml.match(/class="dm-s-step"/g) || []).length, 3);
+  assert.ok(textOf(staticHtml).includes('Example with made-up details. Nothing is sent or saved.'));
+  assert.ok(!/data-dm-run|<form|<input|<select|\shidden|style=|[–—]/.test(staticHtml));
+  for (const cl of staticHtml.matchAll(/class="([^"]+)"/g)) for (const c of cl[1].split(' ')) assert.match(c, /^dm/);
+  for (const id of staticHtml.matchAll(/\sid="([^"]+)"/g)) assert.match(id[1], /^dm-services/);
 });

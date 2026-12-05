@@ -1,33 +1,3 @@
 @import "./kit.css";
-/* Mechanic worked example: a vertical state track with side branches. Everything else comes from kit.css. */
-#dm-auto-repair .dm-ar-col{display:grid;gap:1.25rem;align-content:start;min-width:0}
-#dm-auto-repair .dm-ar-lede{color:var(--text-muted)}
-#dm-auto-repair .dm-ar-result{gap:.4rem}
-#dm-auto-repair .dm-ar-result:focus{outline:none}
-#dm-auto-repair .dm-ar-big{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:2rem;line-height:1.15}
-#dm-auto-repair .dm-ar-pills{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
-#dm-auto-repair .dm-ar-pair{display:grid;gap:1.25rem;align-items:start}
-@media (min-width:480px){#dm-auto-repair .dm-ar-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-#dm-auto-repair .dm-ar-clock{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.5rem;padding:.6rem;border:1px solid var(--glass-border-hover);border-radius:.75rem}
-#dm-auto-repair .dm-ar-clock .dm-btn{padding-inline:.9rem}
-#dm-auto-repair .dm-ar-where{text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;color:var(--text-muted)}
-#dm-auto-repair .dm-ar-trackwrap{display:grid;min-width:0}
-#dm-auto-repair .dm-ar-track{position:relative;display:grid;margin:0;padding:0;list-style:none}
-#dm-auto-repair .dm-ar-track::before{content:"";position:absolute;left:calc(.625rem - 1px);top:.7rem;bottom:1.6rem;width:2px;background:var(--divider)}
-#dm-auto-repair .dm-ar-stop{position:relative;display:grid;gap:.45rem;min-width:0;padding:0 0 1.4rem 2.1rem}
-#dm-auto-repair .dm-ar-stop:last-child{padding-bottom:0}
-#dm-auto-repair .dm-ar-stop::before{content:"";position:absolute;left:0;top:0;width:1.25rem;height:1.25rem;box-sizing:border-box;border:2px solid var(--dm-line);border-radius:50%;background:var(--bg)}
-#dm-auto-repair .dm-ar-on::before{border-color:var(--accent);background:var(--accent)}
-#dm-auto-repair .dm-ar-now::before{box-shadow:0 0 0 5px var(--accent-glow)}
-#dm-auto-repair .dm-ar-next::before{border-style:dashed;border-color:var(--accent)}
-#dm-auto-repair .dm-ar-off::before{border-style:dashed}
-#dm-auto-repair .dm-ar-spur{margin-left:1.75rem}
-#dm-auto-repair .dm-ar-spur::after{content:"";position:absolute;left:-1.125rem;top:.55rem;width:1.125rem;border-top:2px dashed var(--dm-line)}
-#dm-auto-repair .dm-ar-state{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;font-weight:600;letter-spacing:.04em;line-height:1.25rem}
-#dm-auto-repair .dm-ar-off .dm-ar-state{font-weight:400;color:var(--text-muted)}
-#dm-auto-repair .dm-ar-track .dm-msg{max-width:100%}
-#dm-auto-repair .dm-ar-staff{font-size:.88rem}
-#dm-auto-repair .dm-ar-token{display:grid;gap:.6rem;padding:.8rem;border:1px solid var(--accent);border-radius:.75rem;background:var(--glass-bg-hover);animation:dm-ar-in .3s ease-out}
-@keyframes dm-ar-in{from{transform:translateY(-.5rem);opacity:.4}to{transform:none;opacity:1}}
-#dm-auto-repair .dm-ar-alt{display:grid;gap:.8rem;margin:0;padding-left:1.1rem;list-style:disc}
-#dm-auto-repair .dm-ar-alt li::marker{color:var(--accent)}
+@import "./kit-simple.css";
+/* Mechanic worked example (simple pattern). Everything comes from kit.css and kit-simple.css. */

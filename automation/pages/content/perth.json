@@ -11,8 +11,8 @@
   "card_blurb": "Remote from Canberra: the 2 or 3 hour gap, and a quote form that holds incomplete requests.",
   "demo": {
     "name": "Quote-request completeness gate",
-    "heading": "Hold an incomplete quote request and see who picks up the complete one",
-    "lede": "Tick off the details a buyer gave and choose where they are and when they send it. The example holds an incomplete request with a list of what is missing, or shows who picks up a complete one in Perth and Canberra time. The business and people are made up."
+    "heading": "Quote requests that arrive ready to price",
+    "lede": "Choose what the buyer left out, where they are and when they send it. You see what the form does, when your Perth estimator picks it up and what is left for your office."
   },
   "faq_heading": "Questions Perth owners ask about hiring a Canberra studio",
   "faq": [

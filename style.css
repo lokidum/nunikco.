@@ -327,6 +327,9 @@ body {
 .contact-toggle { display: inline-flex; gap: 0.25rem; padding: 0.25rem; margin-top: 1.5rem; border: 1px solid var(--glass-border-hover); border-radius: 999px; background: var(--glass-bg); }
 .contact-toggle-btn { min-height: 44px; padding: 0.5rem 1.25rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 .contact-toggle-btn.is-active { background: var(--accent); color: #fff; }
+.contact-toggle-btn { display: inline-flex; align-items: center; }
+.contact-toggle-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
+a.contact-toggle-btn:hover, button.contact-toggle-btn:not(.is-active):hover { color: var(--text); }
 [data-contact-panel][hidden] { display: none !important; }
 
 /* Research articles: contents rail beside the text, answer call-outs, numbered tactics. */
@@ -352,6 +355,19 @@ body {
     .ra-layout .research-article { max-width: none; }
     .ra-rail { position: sticky; top: 7rem; margin-top: 0; }
 }
+
+/* Desktop nav menus: shown on hover or keyboard focus. */
+.nav-item { position: relative; display: inline-flex; align-items: center; }
+.nav-menu { position: absolute; top: 100%; left: 50%; transform: translate(-50%, 0.35rem); min-width: 17rem; padding: 0.5rem; margin-top: 0.9rem; border: 1px solid var(--glass-border-hover); border-radius: 0.9rem; background: var(--bg); box-shadow: 0 18px 40px var(--glass-shadow-hover); opacity: 0; visibility: hidden; transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s; z-index: 60; }
+.nav-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -1.2rem; height: 1.2rem; }
+.nav-item:hover > .nav-menu, .nav-item:focus-within > .nav-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nav-item.is-closed > .nav-menu { opacity: 0; visibility: hidden; }
+.nav-menu-link { display: block; padding: 0.6rem 0.8rem; border-radius: 0.6rem; text-align: left; }
+.nav-menu-link:hover, .nav-menu-link:focus-visible { background: var(--glass-bg-hover); outline: none; }
+.nav-menu-label { display: block; font-size: 0.9rem; font-weight: 500; color: var(--text); letter-spacing: 0; text-transform: none; }
+.nav-menu-note { display: block; margin-top: 0.1rem; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0; text-transform: none; }
+.nav-menu-link.is-small { display: inline-block; padding: 0.35rem 0.8rem; }
+@media (prefers-reduced-motion: reduce) { .nav-menu { transition: none; } }
 
 /* FAQ: folded by default with native <details>, so the answers stay in the page for search engines and AI. */
 .faq-list { display: grid; gap: 0.75rem; max-width: 60rem; }

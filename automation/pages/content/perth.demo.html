@@ -1,118 +1,43 @@
-<div class="dm-root" id="dm-perth" data-demo="perth">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage">
-    <div class="dm-pe-head">
-      <h3>Jordan's quote request meets the gate</h3>
-      <p class="dm-pe-lede">Jordan, a buyer at Example Buyer Pty Ltd in Canberra, asks Example Perth Fabrication for a quote through its web form on Thursday 18 February 2027 at 8:15 pm. The form checks eight items before it lets the request through to Sam, the estimator in Perth. Every name here is made up.</p>
-    </div>
-    <div class="dm-cols">
-      <div class="dm-pe-col">
-        <div class="dm-card dm-pe-form">
-          <h4 class="dm-card-title">The form's checklist</h4>
-          <ol class="dm-pe-check">
-            <li class="dm-pe-item"><p class="dm-pe-q">Company name <span class="dm-pill dm-pill-ok">In</span></p><p class="dm-pe-a">Filled in</p></li>
-            <li class="dm-pe-item"><p class="dm-pe-q">Contact name <span class="dm-pill dm-pill-ok">In</span></p><p class="dm-pe-a">Filled in</p></li>
-            <li class="dm-pe-item"><p class="dm-pe-q">How to reach the buyer <span class="dm-pill dm-pill-ok">In</span></p><p class="dm-pe-a">Email</p></li>
-            <li class="dm-pe-item"><p class="dm-pe-q">Type of job <span class="dm-pill dm-pill-ok">In</span></p><p class="dm-pe-a">Made to a drawing or spec</p></li>
-            <li class="dm-pe-item"><p class="dm-pe-q">Size or quantity <span class="dm-pill dm-pill-ok">In</span></p><p class="dm-pe-a">Filled in</p></li>
-            <li class="dm-pe-item"><p class="dm-pe-q">Delivery or site location <span class="dm-pill dm-pill-ok">In</span></p><p class="dm-pe-a">Perth metro</p></li>
-            <li class="dm-pe-item"><p class="dm-pe-q">Date the buyer needs it by <span class="dm-pill dm-pill-ok">In</span></p><p class="dm-pe-a">Filled in</p></li>
-            <li class="dm-pe-item"><p class="dm-pe-q">Drawing or specification <span class="dm-pill dm-pill-ok">In</span></p><p class="dm-pe-a">Attached (simulated, no file is read)</p></li>
-          </ol>
-          <dl class="dm-dl">
-            <div class="dm-row"><dt>Where the buyer is</dt><dd>Canberra</dd></div>
-            <div class="dm-row"><dt>Sent</dt><dd>Thu 18 Feb 2027, 8:15 pm, Canberra time</dd></div>
-          </dl>
-        </div>
-        <div class="dm-pe-gate dm-pe-pass" role="group" aria-label="Where the request goes">
-          <p class="dm-pe-lane dm-pe-lane-held">Held list</p>
-          <p class="dm-pe-bar">Gate</p>
-          <p class="dm-pe-lane dm-pe-lane-work">Sam's work list</p>
-          <p class="dm-pe-token">Jordan's request</p>
-        </div>
-        <p class="dm-pe-verdict"><span class="dm-pill dm-pill-ok">Complete</span> Nothing is missing, so the request passes the gate to Sam's work list.</p>
-      </div>
-      <div class="dm-pe-col">
-        <div class="dm-card dm-pe-clock">
-          <h4 class="dm-card-title">Who picks it up, and when</h4>
-          <svg class="dm-pe-dial" viewBox="0 0 220 220" role="img" aria-label="24 hour dial. Outer ring Perth time, inner ring Canberra time, 3 hours ahead. Sent at 5:15 pm Perth time, after the desk shuts; picked up at 8:00 am Perth time.">
-            <circle class="dm-pe-ring" cx="110" cy="110" r="100"/>
-            <circle class="dm-pe-ring dm-pe-ring-in" cx="110" cy="110" r="61"/>
-            <path class="dm-pe-desk" d="M189.7 156 A92 92 0 0 1 25 145.2"/>
-            <g class="dm-pe-hours">
-              <text x="110" y="32">12am</text><text x="188" y="110">6am</text><text x="110" y="188">12pm</text><text x="32" y="110">6pm</text>
-            </g>
-            <g class="dm-pe-hours dm-pe-hours-in">
-              <text x="77.5" y="77.5">12am</text><text x="142.5" y="77.5">6am</text><text x="142.5" y="142.5">12pm</text><text x="77.5" y="142.5">6pm</text>
-            </g>
-            <line class="dm-pe-hand" x1="110" y1="110" x2="47.2" y2="122.5"/>
-            <circle class="dm-pe-pick" cx="189.7" cy="156" r="7"/>
-            <circle class="dm-pe-hub" cx="110" cy="110" r="4"/>
-          </svg>
-          <ul class="dm-pe-key">
-            <li class="dm-pe-key-desk">Desk open, 8:00 am to 4:30 pm Perth time, Monday to Friday (example hours)</li>
-            <li class="dm-pe-key-hand">Sent</li>
-            <li class="dm-pe-key-pick">Picked up</li>
-            <li>Outer ring Perth, inner ring Canberra</li>
-          </ul>
-          <dl class="dm-dl">
-            <div class="dm-row"><dt>Sent, Canberra</dt><dd>Thu 18 Feb, 8:15 pm AEDT</dd></div>
-            <div class="dm-row"><dt>Sent, Perth</dt><dd>Thu 18 Feb, 5:15 pm AWST</dd></div>
-            <div class="dm-row"><dt>Estimator desk</dt><dd>closed (Perth time is after 4:30 pm)</dd></div>
-            <div class="dm-row"><dt>Pickup, Perth</dt><dd>Fri 19 Feb, 8:00 am AWST</dd></div>
-            <div class="dm-row"><dt>Pickup, Canberra</dt><dd>Fri 19 Feb, 11:00 am AEDT</dd></div>
-          </dl>
-          <p>Canberra is 3 hours ahead of Perth at this time of year.</p>
-          <p class="dm-pe-sentence">Sam, the estimator in Perth, picks this up on Fri 19 Feb, 8:00 am Perth time, which is Fri 19 Feb, 11:00 am in Canberra.</p>
-          <p class="dm-note">Public holidays are not modelled in this example.</p>
-        </div>
-        <div class="dm-thread">
-          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Email to Jordan, straight after sending</p><p class="dm-msg-text">Hi Jordan, thanks for your request for a job made to a drawing or spec. It has everything we need to quote. Sam, the estimator in Perth, picks this up on Fri 19 Feb, 8:00 am Perth time, which is Fri 19 Feb, 11:00 am in Canberra. We will reply by email.</p></div>
-        </div>
-        <div class="dm-card">
-          <h4 class="dm-card-title">Sam's task list</h4>
-          <p>Quote request from Example Buyer Pty Ltd: a job made to a drawing or spec, size or quantity as given, site Perth metro, needed by date given.</p>
+<div class="dm-root dm-s" id="dm-perth" data-demo="perth" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-perth-request">The request</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-perth-request" data-dm-key="request">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Has everything">Has everything</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="No size given">No size given</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="No drawing">No drawing</button>
         </div>
       </div>
-    </div>
-    <ol class="dm-steps">
-      <li class="dm-step dm-step-done"><p class="dm-step-when">Thu 18 Feb, 8:15 pm AEDT</p><p class="dm-step-title">Jordan fills in the form</p><p class="dm-step-text">Eight labelled items. Size or quantity, location and the needed-by date are marked as needed to quote, because they are the ones most often skipped. The drawing item only appears for a job made to a drawing or spec.</p></li>
-      <li class="dm-step dm-step-done"><p class="dm-step-when">Thu 18 Feb, 5:15 pm AWST</p><p class="dm-step-title">Jordan presses send: the gate passes it</p><p class="dm-step-text">All eight items are in, so the request is complete. Sam only ever sees complete requests.</p></li>
-      <li class="dm-step dm-step-done"><p class="dm-step-when">Straight away</p><p class="dm-step-title">The confirmation names the next opening</p><p class="dm-step-text">The desk shut at 4:30 pm Perth time, so instead of "soon" Jordan is told Fri 19 Feb, 8:00 am Perth time, 11:00 am in Canberra.</p></li>
-      <li class="dm-step dm-step-done"><p class="dm-step-when">Fri 19 Feb, 8:00 am AWST</p><p class="dm-step-title">Picked up</p><p class="dm-step-text">The task is at the top of Sam's list, oldest first. Sam replies by email, as Jordan chose. If something still cannot be priced, Sam asks one specific question.</p></li>
-    </ol>
-    <div class="dm-card dm-pe-fail">
-      <h4 class="dm-card-title">If Jordan leaves things out</h4>
-      <p>Say Jordan leaves the company name and the size or quantity blank, does not choose a type of job and attaches no drawing. The gate shows <span class="dm-pill dm-pill-fail">Held</span> and lists what is missing, in the form's order:</p>
-      <ul class="dm-pe-miss">
-        <li>company name</li>
-        <li>the type of job</li>
-        <li>the size or quantity</li>
-      </ul>
-      <p class="dm-note">The drawing is not listed: with no type of job chosen, the form cannot tell whether one is needed.</p>
-      <div class="dm-thread">
-        <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">On screen, after pressing send</p><p class="dm-msg-text">Not sent yet. Example Perth Fabrication needs these before it can quote: company name, the type of job and the size or quantity. Everything you entered is kept. Add the missing items and send again.</p></div>
-        <p class="dm-msg-sys">Clock: Held at the gate. The clock starts when the request is complete.</p>
-        <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Email, Fri 19 Feb, 8:00 am Perth time</p><p class="dm-msg-text">Hi Jordan, your quote request is still on hold at Example Perth Fabrication. We still need: company name, the type of job and the size or quantity. Reply with these and we will pick it up.</p></div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-perth-zone">The buyer is in</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-perth-zone" data-dm-key="zone">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Canberra">Canberra</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Perth">Perth</button>
+        </div>
       </div>
-      <p>The request never reaches Sam's work list. If it is still held after 5 weekdays it is closed and goes on a closed list, not a work list.</p>
-    </div>
-    <div class="dm-card">
-      <h4 class="dm-card-title">Other ways it can go</h4>
-      <ul class="dm-pe-alt">
-        <li><strong>No phone or email.</strong> "How to reach the buyer" set to Neither holds the request for "a phone number or an email address".</li>
-        <li><strong>Phone instead of email.</strong> The confirmation ends "We will call you on the number you gave." The call is described, not placed.</li>
-        <li><strong>Supply only, supply and install, or repair.</strong> The drawing is optional and never listed as missing.</li>
-        <li><strong>Site elsewhere in WA or outside WA.</strong> Never blocks. Sam's task gains a note: "Check travel or freight to the site before pricing." or "Check interstate freight before pricing."</li>
-        <li><strong>Sent while the desk is open.</strong> "Sam, the estimator in Perth, picks this up now: the desk is open."</li>
-        <li><strong>Daylight saving ends before pickup.</strong> Sent Fri 2 Apr, 7:45 pm AEDT (4:45 pm AWST), picked up Mon 5 Apr, 8:00 am AWST, which is 10:00 am AEST in Canberra. From April to October the gap is 2 hours.</li>
-        <li><strong>No date or time.</strong> The gate still works, the clock shows "Enter a date and time" and the confirmation leaves out the pickup line.</li>
-      </ul>
-    </div>
-    <p class="dm-note">Example values the business sets, not industry rules: the eight checklist items, the job types, desk hours of 8:00 am to 4:30 pm Perth time on weekdays, one reminder the next weekday at 8:00 am and closing after 5 weekdays. Every Monday to Friday counts as a working day: Western Australian and ACT public holidays fall on different days, and this example does not model them. Times use the real Perth and Canberra time zone rules.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-perth-time">They send it (their time)</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-perth-time" data-dm-key="time">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="2027-02-18 10:00">Thu 10:00 am</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="2027-02-18 20:15">Thu 8:15 pm</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="2027-02-20 11:00">Sat 11:00 am</button>
+        </div>
+      </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p>Jordan sends it <strong data-dm-out="sent">Thu 18 Feb, 8:15 pm in Canberra</strong>, <span data-dm-out="other">which is 5:15 pm in Perth</span>.</p>
+      <p data-dm-out="check">Nothing is missing, so Jordan sees:</p>
+      <p class="dm-s-msg" data-dm-out="msg">Hi Jordan, thanks for your request for a job made to a drawing or spec. It has everything we need to quote. Sam, the estimator in Perth, picks this up on Fri 19 Feb, 8:00 am Perth time, which is Fri 19 Feb, 11:00 am in Canberra. We will reply by email.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Sam picks it up Fri 19 Feb, 8:00 am Perth time</p>
+      <p data-dm-out="detail">It lands after your desk shuts at 4:30 pm Perth time (example hours), so it waits for morning.</p>
+      <p class="dm-s-office">Your office has to do: <strong data-dm-out="office">Price the job.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>

@@ -141,117 +141,43 @@
             <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
                 <div class="mb-10 md:mb-14 reveal-container">
                     <span class="t-accent text-xs font-bold tracking-[0.3em] uppercase reveal-item eyebrow-rule">Worked example</span>
-                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">Edit three service areas and watch seven enquiries find their team</h2>
-                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">Change which suburbs belong to the West, North and South teams, then see where each sample enquiry goes, which get an out-of-area reply and which are caught as repeats. The business, people and contact references are made up.</p>
+                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">Send each Sydney enquiry to the right team</h2>
+                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">Choose where the job is and whether the customer sends it once or twice. You see which team hears about it, the reply the customer gets and what is left for your office.</p>
                 </div>
-<div class="dm-root" id="dm-sydney" data-demo="sydney">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage" data-lenis-prevent>
-    <div class="dm-sy-head">
-      <h3>One week of enquiries for Example Property Services</h3>
-      <p class="dm-sy-lede">Example Property Services has a West, a North and a South team. Seven made-up enquiries arrive in one week and each is checked against the routing table below. The people and references are made up; the suburbs are examples, not a suggestion of how to divide Sydney.</p>
-    </div>
-    <div class="dm-cols">
-      <div class="dm-sy-col">
-        <table class="dm-sy-table">
-          <caption class="dm-label">Routing table, checked from the top row down (example values)</caption>
-          <tbody>
-            <tr class="dm-sy-tr">
-              <th scope="row" class="dm-sy-area"><span class="dm-sy-order">1</span> West <span class="dm-sy-team">West team</span></th>
-              <td><ul class="dm-sy-chips"><li class="dm-sy-chip">Parramatta</li><li class="dm-sy-chip">Blacktown</li><li class="dm-sy-chip">Penrith</li><li class="dm-sy-chip">Castle Hill</li></ul></td>
-            </tr>
-            <tr class="dm-sy-tr">
-              <th scope="row" class="dm-sy-area"><span class="dm-sy-order">2</span> North <span class="dm-sy-team">North team</span></th>
-              <td><ul class="dm-sy-chips"><li class="dm-sy-chip">Chatswood</li><li class="dm-sy-chip">Manly</li><li class="dm-sy-chip">Mosman</li><li class="dm-sy-chip">Hornsby</li></ul></td>
-            </tr>
-            <tr class="dm-sy-tr">
-              <th scope="row" class="dm-sy-area"><span class="dm-sy-order">3</span> South <span class="dm-sy-team">South team</span></th>
-              <td><ul class="dm-sy-chips"><li class="dm-sy-chip">Cronulla</li><li class="dm-sy-chip">Sutherland</li><li class="dm-sy-chip">Miranda</li><li class="dm-sy-chip">Kogarah</li></ul></td>
-            </tr>
-          </tbody>
-        </table>
-        <dl class="dm-dl">
-          <div class="dm-row"><dt>Duplicate window (example)</dt><dd>48 hours</dd></div>
-          <div class="dm-row"><dt>Table warnings</dt><dd>None: no suburb is in two rows and no row is empty</dd></div>
-        </dl>
-      </div>
-      <div class="dm-sy-col">
-        <p class="dm-label">Where the seven enquiries went</p>
-        <div class="dm-sy-board">
-          <div class="dm-sy-lane"><p class="dm-sy-lane-head">West team <span class="dm-sy-count">1</span></p><ul class="dm-sy-tokens"><li class="dm-sy-token"><span class="dm-sy-n">1</span> Priya, Parramatta</li></ul></div>
-          <div class="dm-sy-lane"><p class="dm-sy-lane-head">North team <span class="dm-sy-count">3</span></p><ul class="dm-sy-tokens"><li class="dm-sy-token"><span class="dm-sy-n">2</span> Tom, Chatswood</li><li class="dm-sy-token"><span class="dm-sy-n">6</span> Dana, Mosman</li><li class="dm-sy-token"><span class="dm-sy-n">7</span> Tom, Chatswood</li></ul></div>
-          <div class="dm-sy-lane"><p class="dm-sy-lane-head">South team <span class="dm-sy-count">1</span></p><ul class="dm-sy-tokens"><li class="dm-sy-token"><span class="dm-sy-n">5</span> Sam, Cronulla</li></ul></div>
-          <div class="dm-sy-lane dm-sy-lane-office"><p class="dm-sy-lane-head">Out of area list <span class="dm-sy-count">1</span></p><ul class="dm-sy-tokens"><li class="dm-sy-token"><span class="dm-sy-n">3</span> Mei, Newcastle</li></ul></div>
-          <div class="dm-sy-lane dm-sy-lane-office"><p class="dm-sy-lane-head">Office: repeats and checks <span class="dm-sy-count">1</span></p><ul class="dm-sy-tokens"><li class="dm-sy-token"><span class="dm-sy-n">4</span> Priya, repeat of 1</li></ul></div>
-        </div>
-        <div class="dm-card">
-          <p class="dm-label">Summary</p>
-          <p class="dm-sy-total">West team 1, North team 3, South team 1, out of area 1, duplicate 1, needs review 0 (total 7)</p>
+<div class="dm-root dm-s" id="dm-sydney" data-demo="sydney" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-sydney-place">Where the job is</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-sydney-place" data-dm-key="place">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Parramatta">Parramatta</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Mosman">Mosman</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Cronulla">Cronulla</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Newcastle">Newcastle</button>
         </div>
       </div>
-    </div>
-
-    <h4>Each enquiry, in the order it arrived</h4>
-    <ol class="dm-sy-log">
-      <li class="dm-sy-enq">
-        <p class="dm-sy-enq-head"><span class="dm-sy-n">1</span> Mon 08:10, Priya (ref C-101), Parramatta, Gutter clean <span class="dm-pill dm-pill-ok">Routed</span></p>
-        <p class="dm-sy-why">Parramatta is in row 1, so it goes to the West team.</p>
-        <div class="dm-thread">
-          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Customer confirmation to Priya, would be sent</p><p class="dm-msg-text">Hi Priya, thanks for your enquiry about Gutter clean in Parramatta. Our West team will be in touch. This is an example message from Example Property Services.</p></div>
-          <div class="dm-msg dm-msg-out"><p class="dm-msg-meta">Team notification to West team, would be sent</p><p class="dm-msg-text">New enquiry for West team: Gutter clean in Parramatta. Customer: Priya, ref C-101. Received Mon 08:10.</p></div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-sydney-sends">The customer</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-sydney-sends" data-dm-key="sends">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Sends it once">Sends it once</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Sends it twice">Sends it twice</button>
         </div>
-      </li>
-      <li class="dm-sy-enq dm-sy-enq-short">
-        <p class="dm-sy-enq-head"><span class="dm-sy-n">2</span> Mon 09:45, Tom (ref C-102), Chatswood, Pressure wash <span class="dm-pill dm-pill-ok">Routed</span> <span class="dm-sy-why">Chatswood is in row 2, so it goes to the North team. Tom and the North team get the same two messages as enquiry 1.</span></p>
-      </li>
-      <li class="dm-sy-enq">
-        <p class="dm-sy-enq-head"><span class="dm-sy-n">3</span> Mon 11:30, Mei (ref C-103), Newcastle, Fence repair <span class="dm-pill dm-pill-fail">Out of area</span></p>
-        <p class="dm-sy-why">No row lists Newcastle. No team is told, the reply would go to Mei and the enquiry goes on the out-of-area list for the office.</p>
-        <div class="dm-thread">
-          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Customer reply, out of area, to Mei, would be sent</p><p class="dm-msg-text">Hi Mei, thanks for getting in touch. We do not cover Newcastle at the moment, so we cannot take this job. If you have another address in one of our areas, please send it through. This is an example message from Example Property Services.</p></div>
-        </div>
-      </li>
-      <li class="dm-sy-enq">
-        <p class="dm-sy-enq-head"><span class="dm-sy-n">4</span> Tue 08:00, Priya (ref C-101), Parramatta, Gutter clean <span class="dm-pill dm-pill-wait">Duplicate</span></p>
-        <p class="dm-sy-why">Same contact and same job as enquiry 1, 23 h 50 min later, inside the 48 hour window, so it is not routed and gets no customer reply. Enquiry 1 keeps its route.</p>
-        <div class="dm-thread">
-          <p class="dm-msg-sys">Office note, duplicate: Enquiry 4 looks like a repeat of enquiry 1 (same contact, same job, 23 h 50 min later). Not routed again.</p>
-        </div>
-      </li>
-      <li class="dm-sy-enq dm-sy-enq-short">
-        <p class="dm-sy-enq-head"><span class="dm-sy-n">5</span> Tue 10:15, Sam (ref C-104), Cronulla, Gutter clean <span class="dm-pill dm-pill-ok">Routed</span> <span class="dm-sy-why">Cronulla is in row 3, so it goes to the South team. Sam and the South team get the same two messages.</span></p>
-      </li>
-      <li class="dm-sy-enq">
-        <p class="dm-sy-enq-head"><span class="dm-sy-n">6</span> Wed 12:00, Dana (ref C-105), typed as "&nbsp;mosman&nbsp;", Fence repair <span class="dm-pill dm-pill-ok">Routed</span></p>
-        <p class="dm-sy-why">The stray spaces and the small m are tidied first, so " mosman " is Mosman. Mosman is in row 2, so it goes to the North team.</p>
-        <div class="dm-thread">
-          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Customer confirmation to Dana, would be sent</p><p class="dm-msg-text">Hi Dana, thanks for your enquiry about Fence repair in Mosman. Our North team will be in touch. This is an example message from Example Property Services.</p></div>
-          <div class="dm-msg dm-msg-out"><p class="dm-msg-meta">Team notification to North team, would be sent</p><p class="dm-msg-text">New enquiry for North team: Fence repair in Mosman. Customer: Dana, ref C-105. Received Wed 12:00.</p></div>
-        </div>
-      </li>
-      <li class="dm-sy-enq dm-sy-enq-short">
-        <p class="dm-sy-enq-head"><span class="dm-sy-n">7</span> Thu 09:00, Tom (ref C-102), Chatswood, Pressure wash <span class="dm-pill dm-pill-ok">Routed</span> <span class="dm-sy-why">Same contact and job as enquiry 2, but 71 h 15 min later, outside the 48 hour window: a new enquiry for the North team, with the same two messages.</span></p>
-      </li>
-    </ol>
-
-    <div class="dm-card">
-      <h4 class="dm-card-title">If something were different</h4>
-      <ul class="dm-sy-alt">
-        <li><strong>Dana leaves the suburb blank.</strong> Enquiry 6 is held <span class="dm-pill dm-pill-wait">Needs review</span>: not routed, no out-of-area reply, and it can never be the original in a repeat check. The office sees: "Enquiry 6 from Dana has no suburb. Held for a person to check."</li>
-        <li><strong>North also lists Parramatta.</strong> The table shows "Parramatta is in West and North. The first row in the table wins." Enquiry 1 still goes to the West team, because West is row 1.</li>
-        <li><strong>South has no suburbs.</strong> The table shows "South has no suburbs, so nothing will reach South team." Sam's enquiry 5 would get the out-of-area reply instead.</li>
-        <li><strong>The window is 72 hours.</strong> Enquiry 7 is 71 h 15 min after enquiry 2, so it becomes a duplicate: "Enquiry 7 looks like a repeat of enquiry 2 (same contact, same job, 71 h 15 min later). Not routed again." The North team gets 2 instead of 3.</li>
-        <li><strong>Someone types "Cronulla Beach".</strong> It is not an exact match for Cronulla, so it counts as not listed and gets the out-of-area reply. If the business would take that job, the office adds it to a row and the next one from there is routed.</li>
-        <li><strong>Mosman moves from North to South.</strong> Dana's enquiry 6 goes to the South team; every other enquiry stays where it was.</li>
-      </ul>
-    </div>
-
-    <p class="dm-note">Example values the business sets, not industry facts: the area and team names, the suburbs in each row, the 48 hour duplicate window (24, 48 or 72 in this example) and the wording of every message. The table decides where an enquiry goes; a person decides everything else. Out-of-area replies and duplicate lines are listed for the office to review.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+      </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p data-dm-out="happens">The site checks Parramatta against your three service areas (example areas, you set your own). It is on the West list, so the West team gets the job details and Priya gets this reply:</p>
+      <p class="dm-s-msg" data-dm-out="msg">Hi Priya, thanks for your enquiry about gutter clean in Parramatta. Our West team will be in touch. This is an example message from Example Property Services.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Sent to the West team</p>
+      <p data-dm-out="detail">One enquiry, one team, one reply. Nobody in the office had to read it and pass it on.</p>
+      <p class="dm-s-office">Your office has to do: <strong data-dm-out="office">Nothing.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>
             </div>
         </section>

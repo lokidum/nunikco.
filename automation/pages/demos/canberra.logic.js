@@ -1,55 +1,54 @@
-// Canberra worked example: pure logic. No DOM here.
-// The quoted text of every stop lives once, in content/canberra.demo.html. The live view
-// moves those same nodes into its panel, so the panel text is the static text by construction.
+// Canberra worked example, simple pattern: our own site. Pick what a visitor looks for first,
+// where they are and how they get in touch; see what they find on the page and what they get.
+// Pure functions only. Every fact is quoted from sample_run in content/canberra.workflow.json
+// (the live pages), so nothing here is made up and nothing here is an example value.
 
-// Stop names, word for word from sample_run.stops, with the region each sits in (region_order)
-// and the short region name the phone outline shows in small text.
-export const STOPS = [
-  { n: 1, name: 'The search result', region: 'search-result', short: 'Search result' },
-  { n: 2, name: 'The first screen of the page', region: 'hero', short: 'First screen' },
-  { n: 3, name: 'The prices', region: 'price-table', short: 'Prices' },
-  { n: 4, name: 'The proof', region: 'proof-cards', short: 'Proof' },
-  { n: 5, name: 'The booking calendar', region: 'calendar', short: 'Booking calendar' },
-  { n: 6, name: 'The brief, for people who would rather write', region: 'form', short: 'Brief' },
-];
+// The three questions. Values are what the logic uses and what the buttons say.
+export const LOOKS = ['The price', 'Past results'];
+export const PLACES = ['In the ACT', 'Outside the ACT'];
+export const CONTACTS = ['Book a call', 'Write a brief', 'Calendar will not load'];
+export const DEFAULTS = { look: 'The price', place: 'In the ACT', contact: 'Book a call' };
 
-export const FIRST = 1;
-export const LAST = 6;
+// Facts from the live pages, as the spec quotes them.
+export const PRICE_FROM = '$1,250';
+export const EMAIL = 'hello@nunik.co';
+export const CALL_GIVES = 'Within one working day you have a scoped plan and a fixed price.';
+export const BRIEF_REPLY = 'We will be back within one working day with the right questions and a clear next move.';
 
-// Any value to a stop number from 1 to 6. Not a number gives stop 1; fractions drop; ends clamp.
-export function clamp(n) {
-  const x = typeof n == 'number' ? n : typeof n == 'string' && n.trim() !== '' ? Number(n) : NaN;
-  if (!Number.isFinite(x)) return FIRST;
-  return Math.min(LAST, Math.max(FIRST, Math.trunc(x)));
-}
+const FIND = {
+  'The price': 'The prices are on the page: small business sites from ' + PRICE_FROM + ', with no GST on top and no lock-in contract.',
+  'Past results': 'The results are on the page: two driving schools run by their owners, and it says they are in Adelaide, not Canberra.',
+};
+const WHERE = {
+  'In the ACT': 'You are in the ACT, so we will come to you for a coffee.',
+  'Outside the ACT': 'You are outside the ACT, so you pick a fifteen minute window to talk instead.',
+};
 
-export const next = (n) => clamp(clamp(n) + 1);
-export const prev = (n) => clamp(clamp(n) - 1);
-export const nameOf = (n) => STOPS[clamp(n) - 1].name;
+const pick = (list, v) => (list.includes(v) ? v : null);
 
-// L5: the stop after a key press. Keys the demo does not use, and any key held with
-// Ctrl, Alt or Cmd, return null so the browser keeps its own behaviour.
-export function stopForKey(n, key, mods) {
-  if (mods && (mods.ctrlKey || mods.altKey || mods.metaKey)) return null;
-  const s = clamp(n);
-  if (key == 'ArrowRight' || key == 'ArrowDown') return next(s);
-  if (key == 'ArrowLeft' || key == 'ArrowUp') return prev(s);
-  if (key == 'Home') return FIRST;
-  if (key == 'End') return LAST;
-  if (/^[1-6]$/.test(key)) return Number(key);
-  return null;
-}
-
-// What the live view shows for a stop (L3, L4, L6).
-export function view(n) {
-  const s = clamp(n);
-  const line = 'Stop ' + s + ' of ' + LAST + ': ' + nameOf(s);
-  return {
-    stop: s,
-    line,
-    announce: line + '.',
-    previousDisabled: s == FIRST,
-    nextDisabled: s == LAST,
-    markers: STOPS.map((x) => ({ n: x.n, label: 'Stop ' + x.n + ': ' + x.name, short: x.short, current: x.n == s })),
-  };
+/**
+ * The whole result for one choice of inputs (the DEFAULTS shape), as plain sentences.
+ * Each key except `say` fills the element with the same data-dm-out name in the demo.
+ */
+export function result(input) {
+  const look = pick(LOOKS, input.look) || DEFAULTS.look;
+  const place = pick(PLACES, input.place) || DEFAULTS.place;
+  const contact = pick(CONTACTS, input.contact) || DEFAULTS.contact;
+  const r = { find: FIND[look], where: WHERE[place] };
+  if (contact == CONTACTS[2]) {
+    // The awkward path: the calendar embed fails, so the plain email fallback beside it is used.
+    r.outcome = 'An email instead of the calendar';
+    r.detail = 'The page says: email ' + EMAIL + ' with two times that suit and we will confirm one.';
+    r.you = 'Send two times that suit.';
+  } else if (contact == CONTACTS[1]) {
+    r.outcome = 'A brief sent in about a minute';
+    r.detail = 'Six short screens. ' + BRIEF_REPLY;
+    r.you = 'Say the one thing you want fixed, in ten words or more.';
+  } else {
+    r.outcome = place == PLACES[0] ? 'Coffee in Canberra, or a fifteen minute call' : 'A fifteen minute call, in your own timezone';
+    r.detail = 'No pitch deck, no obligation. ' + CALL_GIVES;
+    r.you = 'Pick a time that suits.';
+  }
+  r.say = r.outcome + '. You have to: ' + r.you;
+  return r;
 }

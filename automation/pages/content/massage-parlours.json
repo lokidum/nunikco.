@@ -11,8 +11,8 @@
   "card_blurb": "A treatment matcher that narrows the menu by pressure, length and access, then hands off to booking.",
   "demo": {
     "name": "Treatment matcher",
-    "heading": "Narrow a treatment list and see why each one stays or goes",
-    "lede": "Choose the pressure, the length and any access needs. The example keeps the treatments that fit, says why, and hands the choice to booking. The studio and menu are made up, and the example asks no health questions."
+    "heading": "The right massage, picked without a phone call",
+    "lede": "Choose the pressure, the time the client has and whether they need a step-free room. You see which treatments fit, why, and what is left for your front desk."
   },
   "faq_heading": "Questions massage therapists ask about online treatment booking",
   "faq": [

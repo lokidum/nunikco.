@@ -1,92 +1,44 @@
-<div class="dm-root" id="dm-travel-agencies" data-demo="travel-agencies">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage">
-    <div class="dm-cols">
-      <div class="dm-ta-col">
-        <h3>Sam's trip brief</h3>
-        <p class="dm-ta-lede">Sam built this brief for Example Travel Co one stop at a time. The arrival dates, the date window and the open items are worked out from the list. The agency, Sam and the trip are made up, and this is a brief only, not a booking.</p>
-        <div class="dm-ta-block">
-          <p class="dm-label">Trip stops, in order</p>
-          <ol class="dm-ta-route">
-            <li class="dm-ta-stop"><span class="dm-ta-num">1</span><span class="dm-ta-what"><span class="dm-ta-place">Tokyo</span><span class="dm-ta-sub">5 nights, arrive Sat 18 Sep</span></span></li>
-            <li class="dm-ta-stop"><span class="dm-ta-num">2</span><span class="dm-ta-what"><span class="dm-ta-place">Kyoto</span><span class="dm-ta-sub">3 nights, arrive Thu 23 Sep</span></span></li>
-            <li class="dm-ta-stop"><span class="dm-ta-num">3</span><span class="dm-ta-what"><span class="dm-ta-place">Osaka</span><span class="dm-ta-sub">2 nights, arrive Sun 26 Sep</span></span></li>
-          </ol>
-        </div>
-        <dl class="dm-dl">
-          <div class="dm-row"><dt>Adults</dt><dd>2</dd></div>
-          <div class="dm-row"><dt>Children</dt><dd>1</dd></div>
-          <div class="dm-row"><dt>Preferred departure date</dt><dd>Sat 18 Sep 2027</dd></div>
-          <div class="dm-row"><dt>Date flexibility</dt><dd>Plus or minus 3 days</dd></div>
-          <div class="dm-row"><dt>Budget band for the whole group (example)</dt><dd>$6,000 to $10,000</dd></div>
-          <div class="dm-row"><dt>Total nights</dt><dd>10</dd></div>
-          <div class="dm-row"><dt>Back, if leaving on the given date</dt><dd>Tue 28 Sep 2027</dd></div>
-        </dl>
-      </div>
-      <div class="dm-ta-col">
-        <div class="dm-card">
-          <h4 class="dm-card-title">Lead status: Researching</h4>
-          <ol class="dm-ta-track" aria-label="Lead status tracker">
-            <li class="dm-ta-node" data-mark="done"><span class="dm-ta-nlabel">Received</span><span class="dm-ta-mark">Done</span></li>
-            <li class="dm-ta-node" data-mark="current"><span class="dm-ta-nlabel">Researching</span><span class="dm-ta-mark">Current</span></li>
-            <li class="dm-ta-node" data-mark="pending"><span class="dm-ta-nlabel">Options sent</span><span class="dm-ta-mark">Not yet</span></li>
-            <li class="dm-ta-node" data-mark="pending"><span class="dm-ta-nlabel">Booked</span><span class="dm-ta-mark">Not yet</span></li>
-          </ol>
-          <p class="dm-note">The consultant sets the status. Booked is a label they set after booking in their own booking system: this brief holds, prices, tickets and reserves nothing.</p>
-        </div>
-        <div class="dm-card">
-          <h4 class="dm-card-title">Gaps and open items</h4>
-          <p><span class="dm-pill dm-pill-ok">Brief ready: no gaps</span></p>
-          <ul class="dm-ta-items">
-            <li>Children's ages are needed before options can be priced</li>
-          </ul>
-          <p class="dm-note">Office task: none.</p>
-        </div>
-        <div class="dm-card">
-          <h4 class="dm-card-title">The brief the consultant gets</h4>
-          <pre class="dm-ta-brief">Trip brief (example)
-Travellers: 2 adults, 1 child
-Leave between Wed 15 Sep 2027 and Tue 21 Sep 2027
-Stops:
-1. Tokyo, 5 nights, arrive Sat 18 Sep
-2. Kyoto, 3 nights, arrive Thu 23 Sep
-3. Osaka, 2 nights, arrive Sun 26 Sep
-Total: 10 nights, back Tue 28 Sep 2027 if leaving on the given date
-Budget: $6,000 to $10,000 for the group
-Status: Researching
-Open items:
-- Children's ages are needed before options can be priced</pre>
+<div class="dm-root dm-s" id="dm-travel-agencies" data-demo="travel-agencies" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-travel-agencies-who">Children travelling with two adults</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-travel-agencies-who" data-dm-key="who">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="2 adults">None</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="2 adults, 1 child">1 child</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="2 adults, 2 children">2 children</button>
         </div>
       </div>
-    </div>
-    <div class="dm-ta-block">
-      <h4>What happens, step by step</h4>
-      <ol class="dm-steps">
-        <li class="dm-step dm-step-done"><p class="dm-step-when">Step 1</p><p class="dm-step-title">Traveller builds the brief</p><p class="dm-step-text">Sam adds Tokyo (5 nights), Kyoto (3 nights) and Osaka (2 nights), then sets 2 adults, 1 child, Sat 18 Sep 2027 plus or minus 3 days, and a budget band of $6,000 to $10,000.</p></li>
-        <li class="dm-step dm-step-done"><p class="dm-step-when">Step 2</p><p class="dm-step-title">Brief arrives</p><p class="dm-step-text">No blocking gaps, so the brief goes to the consultant with the status Received, and Sam gets this email:</p>
-          <div class="dm-thread"><div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Email to Sam, straight after the brief is submitted</p><p class="dm-msg-text">Hi Sam, Example Travel Co here. We have your trip brief: 10 nights across 3 stops, leaving around Sat 18 Sep 2027. A consultant will look at it and come back with options. This was a brief only. Nothing has been booked or held.</p></div></div></li>
-        <li class="dm-step dm-step-done"><p class="dm-step-when">Step 3</p><p class="dm-step-title">Open items checked</p><p class="dm-step-text">One child is travelling, so the ages are asked for before pricing. The budget check passes: $10,000 for 3 travellers over 10 nights is above the example $150 per person per night.</p>
-          <div class="dm-thread"><div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Email to Sam</p><p class="dm-msg-text">Hi Sam, could you tell us the ages of the children travelling? We need them before we can price options.</p></div></div></li>
-        <li class="dm-step dm-step-now"><p class="dm-step-when">Step 4, now</p><p class="dm-step-title">Options sent</p><p class="dm-step-text">The consultant is researching. When they set Options sent, Sam gets: "Hi Sam, your options for Tokyo, Kyoto and Osaka are attached. Any price shown is one total for the group. Tell us which you prefer, or what to change."</p></li>
-        <li class="dm-step"><p class="dm-step-when">Step 5</p><p class="dm-step-title">Booked, or back to research</p><p class="dm-step-text">Once Sam accepts an option and the consultant books it in their own system, they set Booked and Sam gets: "Hi Sam, your trip is booked: Tokyo, Kyoto and Osaka. Your confirmation and documents are in the next email." If Sam changes the plan, the status returns to Researching and the brief is edited.</p></li>
-      </ol>
-    </div>
-    <div class="dm-card">
-      <h4 class="dm-card-title">If Sam or the consultant does something else</h4>
-      <ul class="dm-ta-alt">
-        <li><strong>Sam removes Kyoto.</strong> The stops become Tokyo, 5 nights, arrive Sat 18 Sep and Osaka, 2 nights, arrive Thu 23 Sep. Total 7 nights, back Sat 25 Sep 2027.</li>
-        <li><strong>Sam moves Osaka up.</strong> The order is Tokyo, Osaka, Kyoto, arriving Sat 18 Sep, Thu 23 Sep and Sat 25 Sep. The total stays at 10 nights.</li>
-        <li><strong>Sam adds a stop with 31 nights.</strong> The list does not change and the brief says: <span class="dm-ta-quote">Nights must be a whole number from 1 to 30</span>. A ninth stop is refused the same way: <span class="dm-ta-quote">A brief holds up to 8 stops (example limit)</span>.</li>
-        <li><strong>Sam sets adults to 0.</strong> The brief has a blocking gap, the status stays Received and Sam is asked for that one item: "Hi Sam, thanks for your brief. One thing before we can start: At least one adult is needed. Reply to this email with it and we will carry on." Two stops in a row at the same place, or a departure date that is not real or is outside 2027 to 2035, block the brief the same way.</li>
-        <li><strong>The consultant sets Options sent while the brief has a gap.</strong> The tracker stays at <span class="dm-pill dm-pill-fail">Researching</span> with the warning <span class="dm-ta-quote">Options cannot be sent while the brief has gaps</span>.</li>
-        <li><strong>Options sent, and no reply after 5 working days.</strong> The tracker is current at <span class="dm-pill dm-pill-wait">Options sent</span> and the office gets the task <span class="dm-ta-quote">Chase the traveller about the options sent</span>. The chase email reads: "Hi Sam, just checking you received the options for Tokyo, Kyoto and Osaka. Happy to change the stops, nights or budget. Nothing is booked until you say so."</li>
-        <li><strong>The budget band is too small for the trip.</strong> With Under $3,000 for 2 adults over 21 nights, the open item reads "Budget looks tight for 21 nights: confirm with the traveller", and the consultant confirms the budget before researching.</li>
-      </ul>
-    </div>
-    <p class="dm-note">Example values the business sets, not industry rules: up to 8 stops, 1 to 30 nights a stop, the three flexibility options, the five budget bands, a budget check at $150 per person per night (a threshold, not a price benchmark) and a chase after 5 working days. The example shows no prices. If you quote one, the ACCC says to show a single total that includes unavoidable fees. Emails here are previews only: if you message travellers, check the ACMA guidance on consent and unsubscribing.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-travel-agencies-budget">Budget for the group (example bands)</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-travel-agencies-budget" data-dm-key="budget">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Under $3,000">Under $3k</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="$6,000 to $10,000">$6k to $10k</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Not sure yet">Not sure yet</button>
+        </div>
+      </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-travel-agencies-date">Departure date</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-travel-agencies-date" data-dm-key="date">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="2027-09-18">Sat 18 Sep</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="none">Not given</button>
+        </div>
+      </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p>Sam sends a trip brief for Tokyo, Kyoto and Osaka: <strong data-dm-out="trip">10 nights for 3 travellers</strong>.</p>
+      <p data-dm-out="when">Sam can leave between Wed 15 Sep 2027 and Tue 21 Sep 2027.</p>
+      <p>Sam gets this email straight away:</p>
+      <p class="dm-s-msg" data-dm-out="text">Hi Sam, Example Travel Co here. We have your trip brief: 10 nights across 3 stops, leaving around Sat 18 Sep 2027. A consultant will look at it and come back with options. This was a brief only. Nothing has been booked or held.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Brief ready, one question to ask</p>
+      <p data-dm-out="detail">You need the children's ages before options can be priced.</p>
+      <p class="dm-s-office">Your consultant has to do: <strong data-dm-out="office">Ask Sam for the children's ages.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>

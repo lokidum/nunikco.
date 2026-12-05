@@ -11,8 +11,8 @@
   "card_blurb": "A room comparison, a booking engine handoff and a sold-out enquiry, with questions for providers.",
   "demo": {
     "name": "Room comparison and direct-booking handoff",
-    "heading": "Compare three rooms, hand off to booking, or fall back to an enquiry",
-    "lede": "Pick dates, guests and an access need. The example compares three rooms side by side, shows the total, passes the choice to a simulated booking engine, and shows the sold-out fallback. The hotel and the rooms are made up."
+    "heading": "The room page that gets guests to book direct",
+    "lede": "Choose the dates, whether a step-free room is needed and the room the guest likes. You see what they see, the message on screen and what is left for your front desk."
   },
   "faq_heading": "Questions hotel owners ask about taking bookings direct",
   "faq": [

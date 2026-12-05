@@ -7,227 +7,136 @@ import * as L from './adelaide.logic.js';
 
 const spec = JSON.parse(readFileSync(fileURLToPath(new URL('../content/adelaide.workflow.json', import.meta.url)), 'utf8'));
 const staticHtml = readFileSync(fileURLToPath(new URL('../content/adelaide.demo.html', import.meta.url)), 'utf8');
-const textOf = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-  .replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
-const rule = (n) => spec.rules.find((r) => r.startsWith('R' + n + '.'));
-const D = L.DEFAULTS;
+const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"');
+const textOf = (html) => unescape(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const ALL = L.PACKAGES.flatMap((p) => L.CARS.flatMap((trans) => L.SUBURBS.map((suburb) => ({ pkg: p.value, trans, suburb }))));
+const by = Object.fromEntries(spec.inputs.map((i) => [i.id, i]));
 
-// ── the spec's inputs, tables and messages, word for word ───────────────
+// ── spec agreement ──────────────────────────────────────────────────────
 
-test('inputs: options and defaults match the spec', () => {
-  const by = Object.fromEntries(spec.inputs.map((i) => [i.id, i]));
+test('choices are the spec options, with its defaults', () => {
   assert.deepEqual(L.PACKAGES.map((p) => p.label), by.pkg.options);
-  assert.equal(L.packageFor(D.pkg).label, by.pkg.default);
-  assert.deepEqual(L.CARS, by.trans.options);
-  assert.equal(D.trans, by.trans.default);
-  assert.deepEqual(L.SUBURBS, by.suburb.options);
-  assert.equal(D.suburb, by.suburb.default);
-  assert.deepEqual(L.DAYS, by.day.options);
-  assert.equal(D.day, by.day.default);
-  assert.equal(D.name, by.name.default);
-  assert.equal(L.NAME_MAX, by.name.maxlength);
-});
-
-test('R1: package table matches the spec', () => {
-  for (const [key, row] of Object.entries(spec.package_table)) {
-    const p = L.packageFor(key);
-    assert.equal(p.label, row.label);
-    assert.equal(p.phrase, row.phrase);
-    assert.equal(p.lessons, row.lessons);
-    assert.equal(p.price, row.example_price_aud);
+  for (const p of L.PACKAGES) {
+    const row = spec.package_table[p.value];
+    assert.equal(p.button, { 1: 'One', 5: 'Five', 10: 'Ten' }[row.lessons]);
+    assert.deepEqual([p.label, p.phrase, p.lessons, p.price], [row.label, row.phrase, row.lessons, row.example_price_aud]);
   }
-  assert.equal(L.packageFor('nope'), null);
-});
-
-test('phrase tables and replies match the spec', () => {
+  assert.deepEqual(L.CARS, by.trans.options);
   assert.deepEqual(L.TRANS_PHRASE, spec.phrase_tables.transmission);
-  assert.deepEqual(L.DAY_PHRASE, spec.phrase_tables.day);
-  const msg = Object.fromEntries(spec.messages.map((m) => [m.id, m]));
-  assert.equal(L.REPLY_LISTED, msg.school_reply_listed.text);
-  assert.equal(L.REPLY_OTHER, msg.school_reply_other.text);
-  assert.ok(msg.customer_prefill.text.endsWith(L.CLOSE));
-  assert.ok(rule(6).includes('"' + L.CLOSE + '"'));
-  assert.ok(rule(10).includes("'" + L.SENT_NOTE + "'"));
-  assert.ok(rule(10).includes("'" + L.CLOSED_NOTE + "'"));
-  assert.deepEqual(Object.keys(L.STATE_LABEL), spec.states);
+  for (const s of L.SUBURBS) assert.ok(by.suburb.options.includes(s), s);
+  assert.equal(L.OTHER, 'Somewhere else');
+  assert.deepEqual(Object.keys(L.SUBURB_BUTTON), L.SUBURBS);
+  assert.equal(L.PACKAGES.find((p) => p.value == L.DEFAULTS.pkg).label, by.pkg.default);
+  assert.equal(L.DEFAULTS.trans, by.trans.default);
+  assert.equal(L.DEFAULTS.suburb, by.suburb.default);
+  assert.equal(L.NAME, by.name.default);
+  assert.equal(L.DAY, spec.phrase_tables.day[by.day.default]);
+  assert.ok(spec.messages.find((m) => m.id == 'customer_prefill').text.endsWith(L.CLOSE));
 });
 
-// ── every test vector ───────────────────────────────────────────────────
+// ── the message (R2 to R6) ──────────────────────────────────────────────
 
-for (const v of spec.test_vectors) {
-  test('vector: ' + (v.case || 'sample run'), () => {
-    assert.equal(L.cleanName(v.inputs.name), v.clean_name);
-    const r = L.compose(v.inputs, ['open', 'send']);
-    assert.equal(r.name, v.clean_name);
-    assert.equal(r.message, v.message);
-    assert.equal(r.length, v.length);
-    assert.equal(r.message.length, v.length);
-    if (v.encoded) assert.equal(r.encoded, v.encoded);
-    assert.equal(decodeURIComponent(r.encoded), r.message);
-    if (v.checklist) assert.deepEqual(r.checklist, v.checklist);
+test('sample run message, word for word', () => {
+  assert.equal(L.result(L.DEFAULTS).text, spec.sample_run.results.message);
+});
+
+for (const v of spec.test_vectors.filter((x) => x.inputs.name == 'Sam' && x.inputs.day == by.day.default)) {
+  test('spec test vector: ' + (v.case || 'sample run'), () => {
+    assert.equal(L.message(v.inputs.pkg, v.inputs.trans, v.inputs.suburb), v.message);
   });
 }
 
-// ── the rules ───────────────────────────────────────────────────────────
+test('R4: a listed suburb is named in the message', () => {
+  assert.equal(L.message('single', 'Manual', 'Glenelg'),
+    "Hi, it's Sam. I'd like to book a single lesson in a manual car, picking up in Glenelg. I'm free on weekdays after 4 pm. What is your first available time?");
+});
+
+test('R5: somewhere else asks the question and names no suburb', () => {
+  const m = L.message('ten', 'Manual', 'Somewhere else');
+  assert.equal(m, "Hi, it's Sam. I'd like to book the ten-lesson pack in a manual car. My suburb isn't on your list, do you cover it? I'm free on weekdays after 4 pm. What is your first available time?");
+  assert.ok(!/Somewhere|picking up/.test(m));
+});
 
 test('R1: the price is never in the message', () => {
-  for (const p of L.PACKAGES) {
-    const r = L.compose({ ...D, pkg: p.value });
-    assert.equal(r.price, '$' + p.price);
-    assert.ok(!r.message.includes('$'));
-    assert.ok(!r.message.includes(String(p.price)));
-  }
+  for (const input of ALL) assert.ok(!/\$|\d{2,}/.test(L.result(input).text.replace('4 pm', '')));
 });
 
-test('R2: four parts joined by single spaces, in order', () => {
-  const ps = L.parts(D);
-  assert.deepEqual(ps.map((x) => x.key), ['greeting', 'request', 'availability', 'close']);
-  assert.equal(L.compose(D).message, ps.map((x) => x.text).join(' '));
-  assert.ok(!L.compose(D).message.includes('  '));
+// ── the result (R11, R12) ───────────────────────────────────────────────
+
+test('default: a ready request from Marion, office offers times and confirms payment', () => {
+  const r = L.result(L.DEFAULTS);
+  assert.equal(r.pick, 'the five-lesson pack ($350, an example price)');
+  assert.equal(r.outcome, 'A booking request from Marion, ready to answer');
+  assert.match(r.detail, /Tuesday 4:30 pm or Thursday 5:00 pm/); // school_reply_listed times
+  assert.equal(r.office, 'Offer two times with an automatic instructor and confirm how the pack is paid.');
 });
 
-test('R3: greeting with and without a name', () => {
-  assert.equal(L.parts({ ...D, name: 'Mia' })[0].text, "Hi, it's Mia.");
-  assert.equal(L.parts({ ...D, name: '' })[0].text, 'Hi there.');
-  assert.equal(L.parts({ ...D, name: undefined })[0].text, 'Hi there.');
-  assert.equal(L.parts({ ...D, name: null })[0].text, 'Hi there.');
+test('single lesson: the office mentions the packs instead of payment', () => {
+  const r = L.result({ ...L.DEFAULTS, pkg: 'single' });
+  assert.equal(r.pick, 'a single lesson ($75, an example price)');
+  assert.equal(r.office, 'Offer two times with an automatic instructor and mention the packs.');
 });
 
-test('R4 and R5: request for every suburb', () => {
-  for (const s of L.SUBURBS) {
-    const req = L.parts({ ...D, suburb: s })[1].text;
-    if (s === L.OTHER) {
-      assert.equal(req, "I'd like to book the five-lesson pack in an automatic car. My suburb isn't on your list, do you cover it?");
-      assert.ok(!req.includes(L.OTHER));
-    } else {
-      assert.equal(req, "I'd like to book the five-lesson pack in an automatic car, picking up in " + s + '.');
+test('car type changes the instructor the office offers', () => {
+  assert.match(L.result({ ...L.DEFAULTS, trans: 'Manual' }).office, /with a manual instructor/);
+  assert.match(L.result({ ...L.DEFAULTS, suburb: 'Somewhere else', trans: 'Manual' }).office, /with a manual instructor/);
+});
+
+test('somewhere else: a question first, the office checks the suburb', () => {
+  const r = L.result({ ...L.DEFAULTS, suburb: 'Somewhere else' });
+  assert.equal(r.outcome, "A question first: do you cover Sam's suburb?");
+  assert.match(r.detail, /two times or an honest no/); // school_reply_other
+  assert.equal(r.office, 'Check you cover the suburb, then offer two times with an automatic instructor or say no.');
+});
+
+test('unknown input falls back to the defaults', () => {
+  assert.deepEqual(L.result({}), L.result(L.DEFAULTS));
+  assert.deepEqual(L.result({ pkg: 'twenty', trans: 'Electric', suburb: 'Perth' }), L.result(L.DEFAULTS));
+});
+
+test('every combination gives complete, distinct, short sentences with no dashes', () => {
+  const seen = new Set();
+  for (const input of ALL) {
+    const r = L.result(input);
+    for (const k of ['pick', 'text', 'outcome', 'detail', 'office', 'say']) {
+      assert.ok(r[k] && !/[{}]|undefined|null/.test(r[k]), k + ' ' + JSON.stringify(input));
+      assert.ok(!/[–—]/.test(r[k]));
     }
+    assert.ok(r.detail.split(/\s+/).length <= 25);
+    assert.ok(r.office.split(/\s+/).length <= 25);
+    seen.add(r.text + r.office);
+  }
+  assert.equal(seen.size, ALL.length, 'every combination has its own result');
+});
+
+// ── the static example ──────────────────────────────────────────────────
+
+test('the static example is the default result, word for word', () => {
+  const r = L.result(L.DEFAULTS);
+  const outs = [...staticHtml.matchAll(/data-dm-out="(\w+)">([^<]*)</g)];
+  assert.deepEqual(outs.map((m) => m[1]).sort(), ['detail', 'office', 'outcome', 'pick', 'text']);
+  for (const [, k, v] of outs) assert.equal(unescape(v), r[k], k);
+});
+
+test('the static buttons are the logic choices, defaults checked', () => {
+  const groups = Object.fromEntries([...staticHtml.matchAll(/data-dm-key="(\w+)">([\s\S]*?)<\/div>/g)].map((m) => [m[1], m[2]]));
+  const want = { pkg: L.PACKAGES.map((p) => [p.value, p.button]), trans: L.CARS.map((c) => [c, c]), suburb: L.SUBURBS.map((s) => [s, L.SUBURB_BUTTON[s]]) };
+  assert.deepEqual(Object.keys(groups).sort(), Object.keys(want).sort());
+  for (const [k, opts] of Object.entries(want)) {
+    const btns = [...groups[k].matchAll(/aria-checked="(true|false)" tabindex="(0|-1)" data-dm-value="([^"]+)">([^<]+)</g)];
+    assert.deepEqual(btns.map((b) => [b[3], b[4]]), opts, k);
+    assert.deepEqual(btns.filter((b) => b[1] == 'true').map((b) => b[3]), [L.DEFAULTS[k]], k);
+    for (const b of btns) assert.equal(b[2], b[1] == 'true' ? '0' : '-1');
   }
 });
 
-test('R6: availability phrase for every option', () => {
-  for (const d of L.DAYS) assert.equal(L.parts({ ...D, day: d })[2].text, spec.phrase_tables.day[d]);
-});
-
-test('R7: name cleaning order and edges', () => {
-  assert.equal(L.cleanName('Sam'), 'Sam');
-  assert.equal(L.cleanName('sam'), 'sam'); // not re-capitalised
-  assert.equal(L.cleanName(''), '');
-  assert.equal(L.cleanName('    '), '');
-  assert.equal(L.cleanName('1234'), '');
-  assert.equal(L.cleanName('@#$%<>/'), '');
-  assert.equal(L.cleanName('<b>Sam</b>'), 'bSamb');
-  assert.equal(L.cleanName('Sam https://x.y'), 'Sam httpsxy');
-  assert.equal(L.cleanName('  Jo\t\n Ann  '), 'Jo Ann');
-  assert.equal(L.cleanName("D'Arcy-Lee"), "D'Arcy-Lee");
-  assert.equal(L.cleanName('Zoë'), 'Zoë');
-  assert.equal(L.cleanName('Łucja'), 'Łucja');
-  assert.equal(L.cleanName('Ana 2 Bea'), 'Ana Bea'); // digit removed, then spaces collapse
-  assert.equal(L.cleanName('a'.repeat(20)), 'a'.repeat(20));
-  assert.equal(L.cleanName('a'.repeat(21)), 'a'.repeat(20));
-  assert.equal(L.cleanName('Abcdefghijklmnopqrs tuv'), 'Abcdefghijklmnopqrs'); // cut at a space, end trimmed again
-  assert.equal(L.cleanName('x'.repeat(500)).length, 20);
-  assert.equal(L.cleanName(12), '');
-});
-
-test('R8: the message changes with every input', () => {
-  const base = L.compose(D).message;
-  for (const [k, v] of [['pkg', 'ten'], ['trans', 'Manual'], ['suburb', 'Glenelg'], ['day', 'Any day'], ['name', 'Kai']]) {
-    assert.notEqual(L.compose({ ...D, [k]: v }).message, base, k);
-  }
-});
-
-test('R9: encoding round trips and has no raw spaces', () => {
-  const r = L.compose({ ...D, name: "Jo-Ann O'Neil" });
-  assert.equal(decodeURIComponent(r.encoded), r.message);
-  assert.ok(!r.encoded.includes(' '));
-  assert.ok(!('link' in r));
-});
-
-test('R11: checklist branches', () => {
-  assert.deepEqual(L.checklist({ ...D, pkg: 'ten', trans: 'Manual', suburb: 'Modbury' }), [
-    'Reply with two times.',
-    'Offer an instructor who teaches manual lessons.',
-    'Suburb Modbury is in the example service area.',
-    'Pack of 10 lessons. Confirm how payment works before the first lesson.',
-  ]);
-  assert.equal(L.checklist({ ...D, pkg: 'single' })[3], 'One lesson. Offer a time and mention the packs.');
-});
-
-test('R12 and R13: states, reply and checklist only after a send', () => {
-  assert.equal(L.stateAfter([]), 'composing');
-  assert.equal(L.stateAfter(undefined), 'composing');
-  assert.equal(L.stateAfter(['open']), 'opened');
-  assert.equal(L.stateAfter(['open', 'send']), 'sent');
-  assert.equal(L.stateAfter(['open', 'close']), 'not_sent');
-  assert.equal(L.stateAfter(['send']), 'composing'); // cannot send what was never opened
-  assert.equal(L.stateAfter(['close']), 'composing');
-  assert.equal(L.stateAfter(['open', 'send', 'close']), 'sent');
-  assert.equal(L.stateAfter(['open', 'close', 'send']), 'not_sent');
-  const opened = L.compose(D, ['open']);
-  assert.equal(opened.state, 'opened');
-  assert.deepEqual(opened.checklist, []);
-  assert.equal(opened.reply, '');
-  const closed = L.compose(D, ['open', 'close']);
-  assert.deepEqual(closed.checklist, []);
-  assert.equal(closed.reply, '');
-  assert.equal(L.compose(D, ['open', 'send']).reply, L.REPLY_LISTED);
-  assert.equal(L.compose({ ...D, suburb: L.OTHER }, ['open', 'send']).reply, L.REPLY_OTHER);
-  for (const st of spec.states) assert.ok(L.STATE_LABEL[st] && !L.STATE_LABEL[st].includes('_'));
-});
-
-test('invalid inputs throw instead of composing a wrong message', () => {
-  assert.throws(() => L.parts({ ...D, pkg: 'twenty' }), RangeError);
-  assert.throws(() => L.parts({ ...D, trans: 'Electric' }), RangeError);
-  assert.throws(() => L.parts({ ...D, suburb: 'Hahndorf' }), RangeError);
-  assert.throws(() => L.parts({ ...D, day: 'Sundays' }), RangeError);
-});
-
-test('extreme name still gives a short, safe message', () => {
-  const r = L.compose({ ...D, name: '<script>' + '9'.repeat(1000) + 'Ann' });
-  assert.equal(r.name, 'scriptAnn');
-  assert.ok(!/[<>0-9]/.test(r.parts[0].text));
-});
-
-// ── the sample run, and that the static example shows it ────────────────
-
-test('sample run', () => {
-  const want = spec.sample_run.results;
-  const r = L.compose(D, ['open', 'send']);
-  assert.equal(r.name, want.cleaned_name);
-  assert.equal(r.message, want.message);
-  assert.equal(r.length, want.message_length_characters);
-  assert.equal(r.encoded, want.encoded_message);
-  assert.equal(r.state, want.state_after_send);
-  assert.deepEqual(r.checklist, want.school_checklist);
-  assert.equal(r.reply, want.school_reply);
-  assert.ok(want.example_price_shown.startsWith(r.price));
-  const alt = spec.sample_run.alternates.somewhere_else;
-  const a = L.compose({ ...D, ...alt.inputs_changed, pkg: 'single' }, ['open', 'send']);
-  assert.equal(a.message, alt.message);
-  assert.ok(a.checklist.includes(alt.school_checklist_extra));
-  assert.equal(L.compose(D, ['open', 'close']).state, spec.sample_run.alternates.closed_without_sending.state);
-});
-
-test('the static example shows the sample run exactly', () => {
-  const t = textOf(staticHtml);
-  const want = spec.sample_run.results;
-  const alt = spec.sample_run.alternates.somewhere_else;
-  const must = [
-    spec.sample_run.business, want.message, want.encoded_message, want.link_shape, want.school_reply,
-    String(want.message_length_characters) + ' characters', '$350', '$75', '$650',
-    ...want.school_checklist, alt.message, alt.school_checklist_extra, L.REPLY_OTHER,
-    L.SENT_NOTE, L.CLOSED_NOTE, 'South Australia',
-    ...Object.values(spec.sample_run.inputs).filter(Boolean),
-    ...L.SUBURBS, ...L.DAYS,
-  ];
-  for (const s of must) assert.ok(t.includes(s), 'static example is missing: ' + s);
-  for (const st of ['not_sent', 'composing', 'customer_prefill', 'R11']) assert.ok(!t.includes(st), 'internal key shown: ' + st);
-  assert.ok(!/[\u2013\u2014]/.test(staticHtml), 'no en or em dashes');
-  assert.ok(!/<form|<script|style=|hidden|<a /i.test(staticHtml));
-});
-
-test('no en or em dashes in the logic', () => {
-  const src = readFileSync(fileURLToPath(new URL('./adelaide.logic.js', import.meta.url)), 'utf8');
-  assert.ok(!/[\u2013\u2014]/.test(src));
+test('static example keeps to the simple pattern', () => {
+  const words = textOf(staticHtml).split(' ').length;
+  assert.ok(words >= 90 && words <= 160, words + ' words');
+  assert.match(staticHtml, /^<div class="dm-root dm-s" id="dm-adelaide" data-demo="adelaide" data-pattern="simple">/);
+  assert.equal((staticHtml.match(/class="dm-s-step"/g) || []).length, 3);
+  assert.ok(textOf(staticHtml).includes('Example with made-up details. Nothing is sent or saved.'));
+  assert.ok(!/data-dm-run|<form|<input|<select|<a\s|wa\.me|\shidden|style=|[–—]/.test(staticHtml));
+  for (const cl of staticHtml.matchAll(/class="([^"]+)"/g)) for (const c of cl[1].split(' ')) assert.match(c, /^dm/);
+  for (const id of staticHtml.matchAll(/\sid="([^"]+)"/g)) assert.match(id[1], /^dm-adelaide/);
 });

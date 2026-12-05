@@ -11,8 +11,8 @@
   "card_blurb": "A package recommender that matches vehicle, condition and time, with a mobile coverage check.",
   "demo": {
     "name": "Package recommender",
-    "heading": "Change the vehicle, the condition or the time and watch the packages re-rank",
-    "lede": "Pick a vehicle size, how dirty it is, the time the customer has and whether the car is dropped off or the crew comes to them. The cards re-order with the reason, the add-ons and a coverage check. Packages, minutes and the service area are made-up example values."
+    "heading": "Recommend the right package for the car",
+    "lede": "Choose how dirty the car is, how long the customer has and where they live. You see the package that goes first, what gets booked and what is left for your office."
   },
   "faq_heading": "Questions car detailers ask about packages and bookings",
   "faq": [

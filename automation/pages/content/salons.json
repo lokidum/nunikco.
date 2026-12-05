@@ -11,8 +11,8 @@
   "card_blurb": "A booking calendar that offers only gaps long enough for the service, and how colour time is handled.",
   "demo": {
     "name": "Duration-aware booking calendar",
-    "heading": "Pick a service and a stylist, then see which gaps are offered",
-    "lede": "A made-up day for three made-up stylists. Choose a service, a stylist and how colour development time is handled, and the grid greys out every gap that is too short. The durations and the diary are examples, not how your salon works."
+    "heading": "Only offer gaps long enough for the service",
+    "lede": "Choose a service and a stylist. You see which start times are offered, the text the client gets and what is left for your front desk."
   },
   "faq_heading": "Questions salon owners ask about online booking and long services",
   "faq": [

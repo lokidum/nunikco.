@@ -1,125 +1,36 @@
-<div class="dm-root" id="dm-industries" data-demo="industries">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage">
-    <div class="dm-cols">
-      <div class="dm-in-col">
-        <h3>An example plumbing business answers</h3>
-        <p class="dm-in-lede">The owner of an example plumbing business walks down the questions. Each answer rules out routes until one page is left. Two questions settle it, so the third is never asked.</p>
-        <ol class="dm-in-tree" aria-label="The route this example takes">
-          <li class="dm-in-node dm-in-done">
-            <p class="dm-label">Question 1 of up to 3</p>
-            <p class="dm-in-q">When a new customer first gets in touch, what do they want most?</p>
-            <ul class="dm-in-opts">
-              <li class="dm-in-opt dm-in-pick">Right away: something has failed and they need someone now <span class="dm-in-mark">Chosen</span></li>
-              <li class="dm-in-opt">They pick a time or a date</li>
-              <li class="dm-in-opt">They want a price before they decide</li>
-            </ul>
-          </li>
-          <li class="dm-in-node dm-in-done">
-            <p class="dm-label">Question 2 of up to 3</p>
-            <p class="dm-in-q">What has gone wrong for them?</p>
-            <ul class="dm-in-opts">
-              <li class="dm-in-opt">Power, wiring or the switchboard</li>
-              <li class="dm-in-opt dm-in-pick">Water: a burst pipe, leak, blocked drain or hot water <span class="dm-in-mark">Chosen</span></li>
-              <li class="dm-in-opt">A broken-down or crashed vehicle</li>
-              <li class="dm-in-opt">Something else</li>
-            </ul>
-          </li>
-          <li class="dm-in-node dm-in-end">
-            <div class="dm-card dm-in-result">
-              <p class="dm-label">Read this page first, after 2 questions</p>
-              <p class="dm-in-big"><a class="dm-in-link" href="/industries/trades/plumbing/">Plumbing</a></p>
-              <p>A burst pipe and a bathroom renovation need different first screens. The example reorders a mobile page by the urgency chosen, with the call button first for emergencies.</p>
-              <p class="dm-note">These routes are our own judgement. Many businesses get more than one kind of customer: run it again for each.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-      <div class="dm-in-col">
-        <div class="dm-card dm-in-board">
-          <h4 class="dm-card-title">Pages still possible: <span class="dm-in-count">1 of 18</span></h4>
-          <p class="dm-note">Every answer rules pages out. Struck through: ruled out. Filled: the page to read first.</p>
-          <div class="dm-in-group">
-            <p class="dm-label">Urgent call</p>
-            <ul class="dm-in-tiles">
-              <li class="dm-in-tile dm-in-gone">Electrical<span class="dm-sr"> (ruled out)</span></li>
-              <li class="dm-in-tile dm-in-hit">Plumbing<span class="dm-sr"> (the page to read first)</span></li>
-              <li class="dm-in-tile dm-in-gone">Towing<span class="dm-sr"> (ruled out)</span></li>
-            </ul>
-          </div>
-          <div class="dm-in-group">
-            <p class="dm-label">Reservation</p>
-            <ul class="dm-in-tiles">
-              <li class="dm-in-tile dm-in-gone">Restaurants<span class="dm-sr"> (ruled out)</span></li>
-              <li class="dm-in-tile dm-in-gone">Hotels<span class="dm-sr"> (ruled out)</span></li>
-              <li class="dm-in-tile dm-in-gone">Salons<span class="dm-sr"> (ruled out)</span></li>
-              <li class="dm-in-tile dm-in-gone">Massage Therapy<span class="dm-sr"> (ruled out)</span></li>
-              <li class="dm-in-tile dm-in-gone">Mechanics<span class="dm-sr"> (ruled out)</span></li>
-              <li class="dm-in-tile dm-in-gone">Car Detailing<span class="dm-sr"> (ruled out)</span></li>
-              <li class="dm-in-tile dm-in-gone">Pest Control<span class="dm-sr"> (ruled out)</span></li>
-            </ul>
-          </div>
-          <div class="dm-in-group">
-            <p class="dm-label">Quote request</p>
-            <ul class="dm-in-tiles">
-              <li class="dm-in-tile dm-in-gone">Cleaning<span class="dm-sr"> (ruled out)</span></li>
-              <li class="dm-in-tile dm-in-gone">Landscaping<span class="dm-sr"> (ruled out)</span></li>
-              <li class="dm-in-tile dm-in-gone">Removalists<span class="dm-sr"> (ruled out)</span></li>
-              <li class="dm-in-tile dm-in-gone">Scratch and Dent Repair<span class="dm-sr"> (ruled out)</span></li>
-              <li class="dm-in-tile dm-in-gone">Travel Agencies<span class="dm-sr"> (ruled out)</span></li>
-            </ul>
-          </div>
-          <div class="dm-in-group">
-            <p class="dm-label">Something else: a hub</p>
-            <ul class="dm-in-tiles">
-              <li class="dm-in-tile dm-in-gone">Trades<span class="dm-sr"> (ruled out)</span></li>
-              <li class="dm-in-tile dm-in-gone">Hospitality<span class="dm-sr"> (ruled out)</span></li>
-              <li class="dm-in-tile dm-in-gone">Automotive<span class="dm-sr"> (ruled out)</span></li>
-            </ul>
-          </div>
+<div class="dm-root dm-s" id="dm-industries" data-demo="industries" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-industries-reach">How new customers reach you</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-industries-reach" data-dm-key="reach">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="urgent">In a hurry</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="reservation">To book a time</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="quote">To ask for a price</button>
         </div>
       </div>
-    </div>
-    <div class="dm-card">
-      <h4 class="dm-card-title">Other routes, and what happens when an answer is missing</h4>
-      <ul class="dm-in-alt">
-        <li><strong>None of the listed jobs fits.</strong> An example business that quotes first:
-          <ol class="dm-in-walk">
-            <li>Answers "They want a price before they decide".</li>
-            <li>Answers "Something else" to What do they want priced?</li>
-            <li>Question 3 appears: Where does most of the work happen?
-              <ul class="dm-in-sub">
-                <li>"At the customer's property" (the Trades hub)</li>
-                <li>"At my venue, studio or shopfront" (the Hospitality hub)</li>
-                <li>"On or around a vehicle" (the Automotive hub)</li>
-              </ul>
-            </li>
-            <li>It picks the venue. After 3 questions the page to read first is Hospitality:
-              <p>"Your customers reach you wanting a price first and the work happens at your venue, studio or shopfront. The hospitality hub sets out the shortest booking path for a diner, an overnight guest and an appointment client."</p>
-              <p><a class="dm-in-link" href="/industries/hospitality/">Hospitality</a></p>
-            </li>
-          </ol>
-        </li>
-        <li><strong>A repeat visit.</strong> An example business:
-          <ol class="dm-in-walk">
-            <li>Answers "They pick a time or a date".</li>
-            <li>Answers "A repeat visit to the same property".</li>
-            <li>After 2 questions the page to read first is Pest Control:
-              <p>"A repeat visit depends on someone remembering. The example works out the next due date from the last treatment and previews the reminder text."</p>
-              <p><a class="dm-in-link" href="/industries/trades/pest-control/">Pest Control</a></p>
-            </li>
-          </ol>
-          <p>Pest control sits here because its page covers rebooking; a first-time pest enquiry may arrive by urgent call.</p>
-        </li>
-        <li><strong>No answer yet.</strong> Only Question 1 shows, no page is named, and the screen says "Choose one answer to continue".</li>
-        <li><strong>Something else, but Question 3 not answered.</strong> Still no page. The same prompt stays: "Choose one answer to continue".</li>
-        <li><strong>An earlier answer changes.</strong> Switching Question 1 from a quote to an urgent call clears Questions 2 and 3 and takes the recommendation away. Start again clears all three.</li>
-      </ul>
-    </div>
-    <p class="dm-note">Example answers only: no business is named and you answer about your own. At most three questions are ever asked. Choosing an answer only changes what is on screen.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-industries-place">Where the work happens</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-industries-place" data-dm-key="place">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="property">At their place</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="venue">At my premises</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="vehicle">On a vehicle</button>
+        </div>
+      </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p data-dm-out="match">Your customers reach you in a hurry and the work happens at the customer's property.</p>
+      <p>Those two answers point to one group of pages, and to the pages in it closest to your business.</p>
+      <p>These routes are our own judgement. Many businesses get more than one kind of customer: run it again for each.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Start with Trades</p>
+      <p data-dm-out="detail">The trades hub scores eight yes or no checks across finding you, first contact, quoting and follow-up, then names the weakest stage.</p>
+      <p class="dm-s-office">Then read: <strong data-dm-out="next">Electrical or Plumbing.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>

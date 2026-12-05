@@ -11,8 +11,8 @@
   "card_blurb": "A scope form that returns a written, quote-ready brief, with what to ask for each type of clean.",
   "demo": {
     "name": "Recurring-clean scope builder",
-    "heading": "Build a scope and copy the brief you would quote from",
-    "lede": "Choose a type of clean, a size, how often, how the team gets in and any add-ons. The example writes a brief with the questions still to ask and a copy button. It shows no prices, and the business and customer are made up."
+    "heading": "What to ask before you quote a clean",
+    "lede": "Choose the type of clean, its size and how the team gets in. You see the brief your office gets, whether it can quote straight away and what is left to ask."
   },
   "faq_heading": "Questions cleaning owners ask about quoting without a visit",
   "faq": [

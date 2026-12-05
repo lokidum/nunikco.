@@ -11,8 +11,8 @@
   "card_blurb": "A yes or no audit that finds the stage where trade enquiries go cold and the page that fixes it.",
   "demo": {
     "name": "Lead-leak audit",
-    "heading": "Answer eight checks and see which stage is losing you jobs",
-    "lede": "Answer yes or no to each check for a made-up business. The example counts each stage, names the weakest one and points to the trade page that fixes it. Nothing you press is sent or saved."
+    "heading": "Find where your trade jobs go quiet",
+    "lede": "Choose where your last lost job went quiet and whether that stage is handled the same way every time. You see the two checks for it and which trade example to read next."
   },
   "children_eyebrow": "Pick your fit",
   "children_heading": "Open the trade page that matches your weakest stage",

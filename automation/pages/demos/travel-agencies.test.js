@@ -5,247 +5,161 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as L from './travel-agencies.logic.js';
 
-const read = (p) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
-const spec = JSON.parse(read('../content/travel-agencies.workflow.json'));
-const staticHtml = read('../content/travel-agencies.demo.html');
-const textOf = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ');
-const input = (o) => ({ ...L.DEFAULTS, ...o });
-const asSpec = (r) => ({ ...r, window: r.leave });
+const spec = JSON.parse(readFileSync(fileURLToPath(new URL('../content/travel-agencies.workflow.json', import.meta.url)), 'utf8'));
+const staticHtml = readFileSync(fileURLToPath(new URL('../content/travel-agencies.demo.html', import.meta.url)), 'utf8');
+const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+const textOf = (html) => unescape(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const ALL = L.WHO.flatMap((w) => L.BUDGETS.flatMap((budget) => L.DATES.map((d) => ({ who: w.value, budget, date: d.value }))));
+const msg = (id) => spec.messages.find((m) => m.id == id).text;
+const byId = Object.fromEntries(spec.inputs.map((i) => [i.id, i]));
 
-// ── the spec's options and messages, word for word ──────────────────────
+// ── spec agreement ──────────────────────────────────────────────────────
 
-test('options, defaults and messages match the spec', () => {
-  const by = Object.fromEntries(spec.inputs.map((x) => [x.id, x]));
-  assert.deepEqual(L.PLACES, by.stops.item_fields[0].options);
-  assert.deepEqual(L.FLEX, by.flexibility.options);
-  assert.deepEqual(L.BUDGETS, by.budget.options);
-  assert.deepEqual(L.STATUS_LABELS, by.status.options);
-  assert.deepEqual(L.STATUSES, by.status.internal_values);
-  assert.deepEqual(L.STATUSES, spec.states);
-  assert.deepEqual(L.REPLIES, by.reply.options);
-  assert.equal(L.MAX_STOPS, by.stops.max_items);
-  assert.deepEqual(L.DEFAULTS.stops, by.stops.default);
-  for (const k of ['adults', 'children', 'departure', 'flexibility', 'budget', 'reply']) assert.equal(L.DEFAULTS[k], by[k].default, k);
-  assert.equal(L.DEFAULTS.status, 'researching');
-  assert.equal(by.departure.min, L.MIN_DATE);
-  assert.equal(by.departure.max, L.MAX_DATE);
-  for (const m of spec.messages) assert.equal(L.TEMPLATES[m.id], m.text, m.id);
-  assert.equal(Object.keys(L.TEMPLATES).length, spec.messages.length);
+test('the trip is the spec sample run', () => {
+  const s = spec.sample_run;
+  assert.deepEqual(L.STOPS, s.inputs.stops);
+  assert.equal(L.DEPARTURE, s.inputs.departure);
+  assert.equal(s.inputs.flexibility, 'Plus or minus 3 days');
+  assert.equal(L.totalNights(), s.results.total_nights);
+  assert.equal(L.NAME, s.traveller_first_name);
 });
 
-// ── every test vector ───────────────────────────────────────────────────
-
-for (const v of spec.test_vectors) {
-  test('vector: ' + v.case, () => {
-    const r = asSpec(L.evaluate(v.inputs));
-    for (const [k, want] of Object.entries(v.expected)) assert.deepEqual(r[k], want, k);
-  });
-}
-
-for (const v of spec.add_stop_vectors) {
-  test('add vector: ' + v.case, () => {
-    const before = JSON.stringify(v.list);
-    const r = L.addStop(v.list, v.add);
-    assert.equal(r.message, v.expected.message);
-    if (v.expected.list_unchanged) assert.deepEqual(r.list, v.list);
-    else assert.deepEqual(r.list, v.expected.list);
-    assert.equal(JSON.stringify(v.list), before, 'the list passed in is not changed');
-  });
-}
-
-for (const v of spec.move_vectors) {
-  test('move vector: ' + v.case, () => {
-    const list = v.list.map((place) => ({ place, nights: 2 }));
-    const out = 'remove' in v ? L.removeStop(list, v.remove) : L.moveStop(list, v.move.index, v.move.dir);
-    assert.deepEqual(out.map((x) => x.place), v.expected);
-  });
-}
-
-// ── the sample run and its alternates ───────────────────────────────────
-
-test('sample run: brief text is exactly the spec', () => {
-  const s = spec.sample_run.inputs;
-  assert.equal(L.briefText(s), spec.sample_run.brief_text);
-  assert.deepEqual(asSpec(L.evaluate(s)).window, spec.sample_run.results.window);
+test('choices are a subset of the spec, with its defaults', () => {
+  for (const b of L.BUDGETS) assert.ok(byId.budget.options.includes(b), b);
+  assert.equal(L.DEFAULTS.budget, byId.budget.default);
+  const def = L.WHO.find((w) => w.value == L.DEFAULTS.who);
+  assert.equal(def.adults, byId.adults.default);
+  assert.equal(def.children, byId.children.default);
+  for (const w of L.WHO) assert.ok(w.adults >= 1 && w.children <= byId.children.max);
+  assert.equal(L.DEFAULTS.date, byId.departure.default);
 });
 
-test('alternates: remove Kyoto, move Osaka up', () => {
-  const s = L.DEFAULTS;
-  const rm = L.evaluate({ ...s, stops: L.removeStop(s.stops, 1) });
-  assert.deepEqual(rm.itinerary, ['Tokyo, 5 nights, arrive Sat 18 Sep', 'Osaka, 2 nights, arrive Thu 23 Sep']);
-  assert.equal(rm.total_nights, 7);
-  assert.equal(rm.return_if_leaving_on_given_date, 'Sat 25 Sep 2027');
-  const up = L.evaluate({ ...s, stops: L.moveStop(s.stops, 2, 'up') });
-  assert.deepEqual(up.itinerary, ['Tokyo, 5 nights, arrive Sat 18 Sep', 'Osaka, 2 nights, arrive Thu 23 Sep', 'Kyoto, 3 nights, arrive Sat 25 Sep']);
-  assert.equal(up.total_nights, 10);
-  const ns = L.evaluate({ ...s, status: 'options_sent', reply: L.REPLIES[1] });
-  assert.deepEqual(ns.tracker, ['done', 'done', 'current', 'pending']);
-  assert.equal(ns.office_task, 'Chase the traveller about the options sent');
-  assert.equal(L.addStop(s.stops, { place: 'Rome', nights: 31 }).message, 'Nights must be a whole number from 1 to 30');
+test('the messages are word for word the spec messages', () => {
+  assert.equal(L.ACK, msg('ack_received'));
+  assert.equal(L.ASK, msg('ask_missing'));
 });
 
-test('sample run emails', () => {
-  const e = L.emails(L.DEFAULTS);
-  assert.deepEqual(e.map((x) => x.id), ['ack_received', 'ask_ages']);
-  assert.equal(e[0].text, 'Hi Sam, Example Travel Co here. We have your trip brief: 10 nights across 3 stops, leaving around Sat 18 Sep 2027. A consultant will look at it and come back with options. This was a brief only. Nothing has been booked or held.');
+// ── rules ───────────────────────────────────────────────────────────────
+
+test('R9: plus or minus 3 days window', () => {
+  assert.equal('Leave ' + L.flexWindow('2027-09-18'), spec.sample_run.results.window);
+  assert.equal(L.flexWindow('2027-11-05'), 'between Tue 2 Nov 2027 and Mon 8 Nov 2027');
 });
 
-// ── edges ───────────────────────────────────────────────────────────────
-
-test('R2: add rejects non-integers and bad values, accepts 1 and 30', () => {
-  for (const n of [0, -1, 31, 2.5, null, undefined, NaN, Infinity, '3']) assert.equal(L.addStop([], { place: 'Rome', nights: n }).message, L.NIGHTS_MSG, String(n));
-  assert.deepEqual(L.addStop([], { place: 'Rome', nights: 1 }).list, [{ place: 'Rome', nights: 1 }]);
-  const seven = Array.from({ length: 7 }, () => ({ place: 'Rome', nights: 1 }));
-  assert.equal(L.addStop(seven, { place: 'Porto', nights: 2 }).list.length, 8);
-  // A bad nights value is reported before a full list.
-  assert.equal(L.addStop([...seven, seven[0]], { place: 'Porto', nights: 0 }).message, L.NIGHTS_MSG);
+test('R8: budget check, exactly 150 is not flagged', () => {
+  assert.equal(L.tight('Under $3,000', 2, 10), false, '3000 / 20 = 150');
+  assert.equal(L.tight('Under $3,000', 3, 10), true);
+  assert.equal(L.tight('$3,000 to $6,000', 2, 20), false);
+  assert.equal(L.tight('Under $3,000', 2, 21), true);
+  assert.equal(L.tight('Over $10,000', 9, 30), false);
+  assert.equal(L.tight('Not sure yet', 9, 30), false);
+  assert.equal(L.tight('Under $3,000', 0, 10), false);
+  assert.equal(L.tight('Under $3,000', 2, 0), false);
 });
 
-test('R3 and R4: remove the last stop, moves out of range, single stop', () => {
-  const one = [{ place: 'Hobart', nights: 2 }];
-  assert.deepEqual(L.removeStop(one, 0), []);
-  assert.deepEqual(L.removeStop(one, 5), one);
-  assert.deepEqual(L.moveStop(one, 0, 'up'), one);
-  assert.deepEqual(L.moveStop(one, 0, 'down'), one);
-  assert.deepEqual(L.moveStop([], 0, 'down'), []);
-  const two = [{ place: 'Rome', nights: 1 }, { place: 'Porto', nights: 2 }];
-  assert.deepEqual(L.moveStop(two, 0, 'down').map((x) => x.place), ['Porto', 'Rome']);
-  assert.deepEqual(two.map((x) => x.place), ['Rome', 'Porto'], 'original unchanged');
+test('R7: open questions in spec order', () => {
+  const ids = (who, budget) => L.questions(L.WHO.find((w) => w.value == who), budget, 10).map((q) => q.id);
+  assert.deepEqual(ids('2 adults', '$6,000 to $10,000'), []);
+  assert.deepEqual(ids('2 adults', 'Under $3,000'), []);
+  assert.deepEqual(ids('2 adults', 'Not sure yet'), ['budget']);
+  assert.deepEqual(ids('2 adults, 1 child', '$6,000 to $10,000'), ['ages']);
+  assert.deepEqual(ids('2 adults, 1 child', 'Under $3,000'), ['ages', 'tight']);
+  assert.deepEqual(ids('2 adults, 2 children', 'Not sure yet'), ['ages', 'budget']);
 });
 
-test('R5: arrivals cross a year end, nights text', () => {
-  const r = L.evaluate(input({ stops: [{ place: 'Hobart', nights: 1 }, { place: 'Cairns', nights: 30 }], departure: '2035-12-31', children: 0 }));
-  assert.deepEqual(r.itinerary, ['Hobart, 1 night, arrive Mon 31 Dec', 'Cairns, 30 nights, arrive Tue 1 Jan']);
-  assert.equal(r.return_if_leaving_on_given_date, 'Thu 31 Jan 2036');
-  assert.equal(L.nightsText(1), '1 night');
-  assert.equal(L.nightsText(2), '2 nights');
+// ── the result ──────────────────────────────────────────────────────────
+
+test('sample run: brief ready, ask for the children\'s ages', () => {
+  const r = L.result(L.DEFAULTS);
+  assert.equal(r.trip, '10 nights for 3 travellers');
+  assert.equal(r.when, 'Sam can ' + spec.sample_run.results.window.replace(/^Leave/, 'leave') + '.');
+  assert.equal(r.outcome, 'Brief ready, one question to ask');
+  assert.equal(r.detail, "You need the children's ages before options can be priced.");
+  assert.ok(spec.sample_run.results.notes[0].endsWith('before options can be priced'), 'spec note wording');
+  assert.equal(r.office, "Ask Sam for the children's ages.");
+  assert.equal(r.text, 'Hi Sam, Example Travel Co here. We have your trip brief: 10 nights across 3 stops, leaving around Sat 18 Sep 2027. A consultant will look at it and come back with options. This was a brief only. Nothing has been booked or held.');
 });
 
-test('R6: gaps in order, every repeated pair, no adults', () => {
-  const r = L.evaluate(input({
-    stops: [{ place: 'Rome', nights: 1 }, { place: 'Rome', nights: 1 }, { place: 'Rome', nights: 1 }, { place: 'Porto', nights: 1 }, { place: 'Porto', nights: 1 }],
-    adults: 0, departure: '',
-  }));
-  assert.deepEqual(r.gaps, [
-    'Stops 1 and 2 are the same place: combine them',
-    'Stops 2 and 3 are the same place: combine them',
-    'Stops 4 and 5 are the same place: combine them',
-    'At least one adult is needed',
-    'Departure date is missing or outside 2027-01-01 to 2035-12-31',
-  ]);
-  assert.equal(r.ready, false);
-  // The same place apart is fine.
-  assert.deepEqual(L.evaluate(input({ stops: [{ place: 'Rome', nights: 1 }, { place: 'Porto', nights: 1 }, { place: 'Rome', nights: 1 }] })).gaps, []);
+test('nothing missing: start on the options', () => {
+  const r = L.result({ ...L.DEFAULTS, who: '2 adults' });
+  assert.equal(r.outcome, 'Brief ready to quote');
+  assert.equal(r.office, 'Start on the options.');
+  assert.equal(L.result({ ...L.DEFAULTS, who: '2 adults', budget: 'Under $3,000' }).outcome, 'Brief ready to quote');
 });
 
-test('R6 (d): date range edges and impossible dates', () => {
-  for (const d of ['2027-01-01', '2035-12-31', '2028-02-29']) assert.equal(L.validDate(d), true, d);
-  for (const d of ['2026-12-31', '2036-01-01', '2027-02-29', '2027-02-30', '', undefined, '18/09/2027']) assert.equal(L.validDate(d), false, String(d));
+test('tight budget and children: two questions', () => {
+  const r = L.result({ ...L.DEFAULTS, who: '2 adults, 2 children', budget: 'Under $3,000' });
+  assert.equal(r.trip, '10 nights for 4 travellers');
+  assert.equal(r.outcome, 'Brief ready, two questions to ask');
+  assert.match(r.detail, /below \$150 a person a night, an example check/);
+  assert.equal(r.office, "Ask Sam for the children's ages and a confirmed budget.");
 });
 
-test('R8: the budget check with children only, and with no upper edge', () => {
-  // 3000 / (1 * 21) is about 142.9: flagged even with no adults.
-  const kids = L.evaluate(input({ adults: 0, children: 1, budget: 'Under $3,000', stops: [{ place: 'Rome', nights: 21 }] }));
-  assert.ok(kids.notes.includes('Budget looks tight for 21 nights: confirm with the traveller'));
-  // 3000 / (1 * 20) is exactly 150: not flagged.
-  assert.deepEqual(L.evaluate(input({ adults: 1, children: 0, budget: 'Under $3,000', stops: [{ place: 'Rome', nights: 20 }] })).notes, []);
-  for (const b of ['Over $10,000', 'Not sure yet']) {
-    const r = L.evaluate(input({ adults: 9, children: 8, budget: b, stops: [{ place: 'Rome', nights: 30 }] }));
-    assert.ok(!r.notes.some((x) => x.startsWith('Budget looks tight')), b);
+test('budget not sure: ask for a rough budget', () => {
+  const r = L.result({ ...L.DEFAULTS, who: '2 adults', budget: 'Not sure yet' });
+  assert.equal(r.outcome, 'Brief ready, one question to ask');
+  assert.equal(r.office, 'Ask Sam for a rough budget.');
+});
+
+test('R6: no departure date blocks the brief and asks for it', () => {
+  for (const w of L.WHO) for (const budget of L.BUDGETS) {
+    const r = L.result({ who: w.value, budget, date: 'none' });
+    assert.equal(r.outcome, 'Brief not ready yet');
+    assert.equal(r.when, 'Sam has not said when to leave.');
+    assert.equal(r.text, 'Hi Sam, thanks for your brief. One thing before we can start: the date you would like to leave. Reply to this email with it and we will carry on.');
+    assert.equal(r.office, 'Nothing until Sam replies.');
   }
-  // No travellers and no stops: no check, no division by zero.
-  assert.deepEqual(L.evaluate(input({ adults: 0, children: 0, stops: [], budget: 'Under $3,000' })).notes, []);
 });
 
-test('R9: flexibility windows', () => {
-  const w = (f) => L.evaluate(input({ flexibility: f })).leave;
-  assert.equal(w('Exact dates'), 'Leave on Sat 18 Sep 2027');
-  assert.equal(w('Flexible within a month'), 'Leave between Sat 18 Sep 2027 and Mon 18 Oct 2027');
-  const bad = L.evaluate(input({ departure: '2027-13-01' }));
-  assert.equal(bad.leave, null);
-  assert.deepEqual(bad.arrivals, []);
-  assert.equal(bad.return_if_leaving_on_given_date, null);
-  assert.deepEqual(bad.itinerary, ['Tokyo, 5 nights', 'Kyoto, 3 nights', 'Osaka, 2 nights']);
+test('unknown input falls back to the defaults', () => {
+  assert.deepEqual(L.result({}), L.result(L.DEFAULTS));
+  assert.deepEqual(L.result({ who: '9 adults', budget: 'Free', date: '2027-02-30' }), L.result(L.DEFAULTS));
 });
 
-test('R10: booked falls back while there are gaps; chase only on options sent', () => {
-  const r = L.evaluate(input({ stops: [], status: 'booked' }));
-  assert.equal(r.effective_status, 'researching');
-  assert.equal(r.status_warning, L.WARNING);
-  assert.equal(L.evaluate(input({ status: 'booked', reply: L.REPLIES[1] })).office_task, null);
-  assert.equal(L.evaluate(input({ status: 'researching', reply: L.REPLIES[1] })).office_task, null);
-  assert.equal(L.evaluate(input({ stops: [], status: 'options_sent', reply: L.REPLIES[1] })).office_task, null);
-  assert.equal(L.evaluate(input({ status: 'received', stops: [] })).status_warning, null);
-});
-
-test('R11: brief text for gaps, no stops, singular travellers and a bad date', () => {
-  const s = input({ stops: [], adults: 1, children: 0, departure: '', budget: 'Not sure yet', status: 'options_sent' });
-  assert.equal(L.briefText(s), [
-    'Trip brief (example)',
-    'Travellers: 1 adult',
-    'Leave: date to be confirmed',
-    'Stops:',
-    'None yet',
-    'Total: 0 nights',
-    'Budget: Not sure yet for the group',
-    'Status: Researching',
-    'Open items:',
-    '- Add at least one stop',
-    '- Departure date is missing or outside 2027-01-01 to 2035-12-31',
-    '- Budget to discuss with the traveller',
-  ].join('\n'));
-  const t = L.briefText(input({ children: 3, departure: '2027-02-30' }));
-  assert.ok(t.includes('Travellers: 2 adults, 3 children'));
-  assert.ok(t.includes('\n1. Tokyo, 5 nights\n'));
-  assert.ok(t.includes('Total: 10 nights\n'));
-  assert.ok(L.briefText(input({ budget: 'Over $10,000', children: 0 })).endsWith('Open items:\n- None'));
-});
-
-test('emails follow the status and the gaps', () => {
-  const ids = (o) => L.emails(input(o)).map((x) => x.id);
-  assert.deepEqual(ids({ children: 0 }), ['ack_received']);
-  assert.deepEqual(ids({ status: 'options_sent' }), ['options_sent']);
-  assert.deepEqual(ids({ status: 'options_sent', reply: L.REPLIES[1] }), ['options_sent', 'chase']);
-  assert.deepEqual(ids({ status: 'booked' }), ['booked']);
-  const miss = L.emails(input({ adults: 0, status: 'booked' }));
-  assert.deepEqual(miss.map((x) => x.id), ['ask_missing']);
-  assert.equal(miss[0].text, 'Hi Sam, thanks for your brief. One thing before we can start: At least one adult is needed. Reply to this email with it and we will carry on.');
-  assert.equal(L.emails(input({ status: 'booked' }))[0].text, 'Hi Sam, your trip is booked: Tokyo, Kyoto and Osaka. Your confirmation and documents are in the next email.');
-  assert.equal(L.stopList(['Lisbon']), 'Lisbon');
-  assert.equal(L.stopList(['Lisbon', 'Porto']), 'Lisbon and Porto');
-  assert.equal(L.stopList([]), '');
-});
-
-test('ack_received uses the singular for one night and one stop', () => {
-  const ack = (stops) => L.emails(input({ stops, children: 0 }))[0];
-  const one = ack([{ place: 'Lisbon', nights: 1 }]);
-  assert.equal(one.id, 'ack_received');
-  assert.equal(one.text, 'Hi Sam, Example Travel Co here. We have your trip brief: 1 night across 1 stop, leaving around Sat 18 Sep 2027. A consultant will look at it and come back with options. This was a brief only. Nothing has been booked or held.');
-  assert.ok(ack([{ place: 'Tokyo', nights: 5 }]).text.includes(': 5 nights across 1 stop, '));
-  assert.ok(ack([{ place: 'Rome', nights: 1 }, { place: 'Porto', nights: 1 }]).text.includes(': 2 nights across 2 stops, '));
-  for (const m of L.emails(input({ stops: [{ place: 'Lisbon', nights: 1 }] }))) assert.ok(!/\{\w+\}/.test(m.text), 'no placeholder left in ' + m.id);
-  assert.equal(L.stopsText(1), '1 stop');
-  assert.equal(L.stopsText(8), '8 stops');
-});
-
-// ── the static example shows the sample run ─────────────────────────────
-
-test('the static example shows the sample run exactly', () => {
-  const t = textOf(staticHtml);
-  const R = spec.sample_run.results;
-  const must = [
-    ...R.itinerary.map((x) => x.split(', arrive ')[1]),
-    R.window, R.return_if_leaving_on_given_date, ...R.notes,
-    ...spec.sample_run.brief_text.split('\n'),
-    ...L.emails(L.DEFAULTS).map((x) => x.text),
-    L.NIGHTS_MSG, L.FULL_MSG, L.WARNING, L.CHASE_TASK,
-    'Example Travel Co', 'Plus or minus 3 days', '$6,000 to $10,000',
-  ];
-  for (const s of must) assert.ok(t.includes(s), 'static example is missing: ' + s);
-  for (const id of ['ask_missing', 'options_sent', 'chase', 'booked']) {
-    const one = L.emails(input({ status: id == 'booked' ? 'booked' : 'options_sent', reply: L.REPLIES[id == 'chase' ? 1 : 0], adults: id == 'ask_missing' ? 0 : 2 }));
-    const m = one.find((x) => x.id == id);
-    assert.ok(m && t.includes(m.text), 'static example is missing message ' + id);
+test('every combination gives short, complete sentences with no dashes', () => {
+  const seen = new Set();
+  for (const input of ALL) {
+    const r = L.result(input);
+    for (const k of ['trip', 'when', 'text', 'outcome', 'detail', 'office', 'say']) {
+      assert.ok(r[k] && !/[{}]|undefined|NaN/.test(r[k]), `${k} for ${JSON.stringify(input)}`);
+      assert.ok(!/[–—]/.test(r[k]));
+    }
+    assert.ok(r.detail.split(/\s+/).length <= 25);
+    assert.ok(/\.$/.test(r.office));
+    seen.add(r.outcome);
   }
-  assert.ok(!/[\u2013\u2014]/.test(staticHtml), 'no en or em dashes');
+  assert.equal(ALL.length, 18);
+  assert.deepEqual([...seen].sort(), ['Brief not ready yet', 'Brief ready to quote', 'Brief ready, one question to ask', 'Brief ready, two questions to ask']);
+});
+
+// ── the static example ──────────────────────────────────────────────────
+
+test('the static example is the default result, word for word', () => {
+  const r = L.result(L.DEFAULTS);
+  const outs = [...staticHtml.matchAll(/data-dm-out="(\w+)">([^<]*)</g)];
+  assert.deepEqual(outs.map((m) => m[1]).sort(), ['detail', 'office', 'outcome', 'text', 'trip', 'when']);
+  for (const [, k, v] of outs) assert.equal(unescape(v), r[k], k);
+});
+
+test('the static buttons are the logic choices, defaults checked', () => {
+  const groups = Object.fromEntries([...staticHtml.matchAll(/data-dm-key="(\w+)">([\s\S]*?)<\/div>/g)].map((m) => [m[1], m[2]]));
+  const want = { who: L.WHO.map((w) => [w.value, w.label]), budget: L.BUDGETS.map((b) => [b, L.BUDGET_LABELS[b]]), date: L.DATES.map((d) => [d.value, d.label]) };
+  assert.deepEqual(Object.keys(groups).sort(), Object.keys(want).sort());
+  for (const [k, opts] of Object.entries(want)) {
+    const btns = [...groups[k].matchAll(/aria-checked="(true|false)" tabindex="(0|-1)" data-dm-value="([^"]+)">([^<]+)</g)];
+    assert.deepEqual(btns.map((b) => [b[3], unescape(b[4])]), opts, k);
+    assert.deepEqual(btns.filter((b) => b[1] == 'true').map((b) => b[3]), [L.DEFAULTS[k]], k);
+    for (const b of btns) assert.equal(b[2], b[1] == 'true' ? '0' : '-1');
+  }
+});
+
+test('static example keeps to the simple pattern', () => {
+  const words = textOf(staticHtml).split(' ').length;
+  assert.ok(words >= 90 && words <= 160, words + ' words');
+  assert.match(staticHtml, /^<div class="dm-root dm-s" id="dm-travel-agencies" data-demo="travel-agencies" data-pattern="simple">/);
+  assert.equal((staticHtml.match(/class="dm-s-step"/g) || []).length, 3);
+  assert.ok(textOf(staticHtml).includes('Example with made-up details. Nothing is sent or saved.'));
+  assert.ok(!/data-dm-run|<form|<input|<select|\shidden|style=|[–—]/.test(staticHtml));
+  for (const cl of staticHtml.matchAll(/class="([^"]+)"/g)) for (const c of cl[1].split(' ')) assert.match(c, /^dm/);
+  for (const id of staticHtml.matchAll(/\sid="([^"]+)"/g)) assert.match(id[1], /^dm-travel-agencies/);
 });

@@ -5,288 +5,158 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as L from './scratch-and-dent.logic.js';
 
-const read = (p) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
-const spec = JSON.parse(read('../content/scratch-and-dent.workflow.json'));
-const staticHtml = read('../content/scratch-and-dent.demo.html');
-const css = read('./scratch-and-dent.css');
-const norm = (t) => t.replace(/\s+/g, ' ').trim();
-const textOf = (html) => norm(html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'"));
-const staticText = textOf(staticHtml);
-const inStatic = (t) => staticText.includes(norm(t));
-const cssVars = (sel) => {
-  const m = css.match(new RegExp('#dm-scratch-and-dent \\' + sel + '\\{([^}]*)\\}'));
-  assert.ok(m, 'no CSS rule for ' + sel);
-  return Object.fromEntries([...m[1].matchAll(/--dm-(\w+):(-?\d+)/g)].map((x) => [x[1], Number(x[2])]));
-};
-const input = (over) => ({ ...L.DEFAULTS, ...over });
+const spec = JSON.parse(readFileSync(fileURLToPath(new URL('../content/scratch-and-dent.workflow.json', import.meta.url)), 'utf8'));
+const staticHtml = readFileSync(fileURLToPath(new URL('../content/scratch-and-dent.demo.html', import.meta.url)), 'utf8');
+const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+const textOf = (html) => unescape(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const ALL = L.DAMAGES.flatMap((damage) => L.SENDS.map((sends) => ({ damage, sends })));
+const msg = (key) => spec.messages.find((m) => m.key == key).text;
 
-// ── the contract matches the spec ─────────────────────────────────────
+// ── rules R2 to R7 against the spec test vectors ────────────────────────
 
-test('inputs: options and defaults are word for word from the spec', () => {
-  const by = Object.fromEntries(spec.inputs.map((i) => [i.id, i]));
-  assert.deepEqual(L.DAMAGES, by.damage.options);
-  assert.deepEqual(L.PANELS, by.panel.options);
-  assert.deepEqual(L.QUALITIES, by.quality.options);
-  assert.deepEqual(L.REVIEWS, by.review.options);
-  assert.deepEqual(L.VISITS, by.visit.options);
-  assert.deepEqual(L.SLOTS, by.slot.options);
-  assert.deepEqual(L.PAYMENTS, by.payment.options);
-  assert.deepEqual(L.POSITIONS, by.done.options);
-  for (const i of spec.inputs) assert.deepEqual(L.DEFAULTS[i.id], i.default, i.id);
-});
-
-test('positions, required sets and geometry match the spec', () => {
-  for (const n of L.POSITIONS) {
-    assert.equal(L.LABELS[n], spec.position_labels[n]);
-    assert.equal(L.SHORT[n], spec.position_short_labels[n]);
-  }
-  assert.deepEqual(L.REQUIRED, spec.required_by_damage);
-  assert.deepEqual(L.ANCHORS, spec.svg.panel_anchors);
-  assert.deepEqual(L.VIEWBOX, spec.svg.viewBox.split(' ').map(Number));
-  // P2, P3, P4 and P6 are spread out from the spec's offsets so the 44 px hit areas do not overlap (QA finding 2).
-  for (const n of [1, 5]) {
-    const [a, b] = L.OFFSETS[n];
-    assert.ok(spec.svg.marker_offsets.includes(`P${n} (${a},${b})`), 'offset P' + n);
-  }
-});
-
-test('marker hit areas never overlap on any panel', () => {
-  // 44 px targets need centres 44 px apart. The diagram box is 258 px wide at a 320 px screen, so 48 units is enough there.
-  assert.ok(L.MIN_MARKER_GAP * (258 / L.VIEWBOX[2]) >= 44);
-  for (const panel of L.PANELS) {
-    for (const i of L.POSITIONS) {
-      for (const j of L.POSITIONS) {
-        if (j <= i) continue;
-        const [a, b] = [L.markerPos(panel, i), L.markerPos(panel, j)];
-        const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-        assert.ok(d >= L.MIN_MARKER_GAP, `${panel}: markers ${i} and ${j} are ${d.toFixed(1)} units apart`);
-      }
-    }
-  }
-});
-
-test('templates equal the spec messages', () => {
-  const tpl = (t) => t.replace('{list of missing}', '{missing}').replace('{list of retake}', '{retake}');
-  for (const m of spec.messages) assert.equal(L.TEMPLATES[m.key], tpl(m.text), m.key);
-  assert.deepEqual(L.QUALITY_PROBLEM, spec.message_variables.quality_problem);
-  assert.deepEqual(L.SLOT_TEXT, spec.message_variables.slot_text);
-  assert.deepEqual(L.PURPOSE, spec.message_variables.purpose);
-});
-
-// ── every test vector ─────────────────────────────────────────────────
-
-for (const tv of spec.test_vectors) {
-  test('vector ' + tv.name, () => {
-    const r = L.run(tv.inputs);
-    const e = tv.expect;
-    assert.deepEqual(r.required, e.required);
-    assert.equal(r.percent, e.percent);
-    assert.deepEqual(r.missing, e.missing);
-    assert.deepEqual(r.retake, e.retake);
-    assert.equal(r.status, e.status);
-    assert.equal(r.review_path, e.review_path);
-    assert.equal(r.final_state, e.final_state);
-    assert.deepEqual(r.messages, e.messages);
+for (const v of spec.test_vectors) {
+  test(`spec ${v.name}: percent, missing, retake and status`, () => {
+    const e = L.evaluate(v.inputs.damage, v.inputs.done, v.inputs.quality);
+    assert.deepEqual(e.required, v.expect.required);
+    assert.equal(e.percent, v.expect.percent);
+    assert.deepEqual(e.missing, v.expect.missing);
+    assert.deepEqual(e.retake, v.expect.retake);
+    assert.equal(e.status, v.expect.status);
   });
+  const first = v.expect.messages && v.expect.messages[0];
+  if (first && ['hold', 'ask_missing', 'retake'].includes(first.key)) {
+    test(`spec ${v.name}: the text is word for word`, () => {
+      const e = L.evaluate(v.inputs.damage, v.inputs.done, v.inputs.quality);
+      assert.equal(L.message(v.inputs.damage, v.inputs.panel, v.inputs.quality, e), first.text);
+    });
+  }
 }
 
-// ── rules and edges ───────────────────────────────────────────────────
-
-test('R3: only whole numbers 1 to 6 count, once each, ascending', () => {
-  assert.deepEqual(L.cleanDone([3, 3, 9, 0, 'x', 2]), [2, 3]);
-  assert.deepEqual(L.cleanDone([6, 1, 1.5, -1, 7, '4', null, undefined, NaN, Infinity]), [1, 6]);
-  assert.deepEqual(L.cleanDone([]), []);
-  assert.deepEqual(L.cleanDone(null), []);
-  assert.deepEqual(L.cleanDone('1,2,3'), []);
-  assert.deepEqual(L.cleanDone([5, 4, 3, 2, 1, 6, 6, 6]), [1, 2, 3, 4, 5, 6]);
+test('R3: only whole numbers 1 to 6 count, once each, in order', () => {
+  assert.deepEqual(L.cleanDone([3, 3, 9, 0, 'x', 2, 1.5, -1]), [2, 3]);
+  assert.deepEqual(L.cleanDone(undefined), []);
 });
 
-test('R4: percent is floored, never rounded up', () => {
-  assert.equal(L.percentOf([1, 2, 3, 4, 5], [1, 2, 3]), 60);
-  assert.equal(L.percentOf([1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5]), 83);
-  assert.equal(L.percentOf([1, 2, 3, 4, 5, 6], [1, 2, 3]), 50);
-  assert.equal(L.percentOf([1, 2, 3, 4, 5, 6], [1, 2, 3, 4]), 66);
-  assert.equal(L.percentOf([1, 2, 3, 4, 5, 6], [1]), 16);
-  assert.equal(L.percentOf([1, 2, 3, 6], [1, 2, 3]), 75);
-  assert.equal(L.percentOf([1, 2, 3, 4, 5], []), 0);
-  assert.equal(L.percentOf([], []), 0);
+test('R4: percent rounds down, so 100 only when complete', () => {
+  assert.equal(L.evaluate('Dent and scratch', [1, 2, 3, 4, 5], L.SHARP).percent, 83);
+  assert.equal(L.evaluate('Dent and scratch', [1, 2, 3], L.SHARP).percent, 50);
+  assert.equal(L.evaluate('Dent', [], L.SHARP).percent, 0);
 });
 
-test('R2: an optional photo shows as received but adds nothing', () => {
-  const r = L.run(input({ damage: 'Scratch', done: [4, 5] }));
-  assert.equal(r.percent, 0);
-  assert.deepEqual(r.extra, [4, 5]);
-  assert.equal(r.status, 'hold');
-  const p = L.positions(r);
-  assert.equal(p[3].state, 'extra');
-  assert.equal(p[3].text, 'Received, optional');
-  assert.equal(p[0].state, 'open');
-  const dent = L.positions(L.run(input()));
-  assert.equal(dent[5].state, 'skip');
-  assert.equal(dent[5].text, 'Optional');
+test('R6: a close-up not yet sent is missing, not a retake', () => {
+  const e = L.evaluate('Dent', [1, 2, 5], 'Blurry or too dark');
+  assert.deepEqual(e.missing, [3, 4]);
+  assert.deepEqual(e.retake, []);
 });
 
-test('R6: retake only for marked, required close-ups and low angle, and only when quality is poor', () => {
-  const sharp = L.run(input({ done: [1, 2, 3, 4, 5] }));
-  assert.deepEqual(sharp.retake, []);
-  const glare = L.run(input({ done: [1, 2, 3, 4, 5], quality: 'Glare or reflections' }));
-  assert.deepEqual(glare.retake, [3, 4]);
-  assert.equal(glare.status, 'retake');
-  // 6 is marked but optional for a dent, so it is not asked for again.
-  assert.deepEqual(L.run(input({ done: [1, 2, 3, 4, 5, 6], quality: 'Blurry or too dark' })).retake, [3, 4]);
-  // An unsent close-up is missing, not a retake.
-  const r = L.run(input({ done: [1, 2, 5], quality: 'Blurry or too dark' }));
-  assert.deepEqual(r.retake, []);
-  assert.deepEqual(r.missing, [3, 4]);
-  assert.equal(L.positions(glare)[2].state, 'redo');
+// ── spec agreement ──────────────────────────────────────────────────────
+
+test('choices, labels and messages come from the spec', () => {
+  const byId = Object.fromEntries(spec.inputs.map((i) => [i.id, i]));
+  assert.deepEqual(L.DAMAGES, byId.damage.options);
+  assert.equal(L.DEFAULTS.damage, byId.damage.default);
+  assert.ok(byId.panel.options.includes(L.PANEL));
+  assert.equal(L.PANEL, byId.panel.default);
+  assert.equal(L.NAME, spec.sample_run.customer_first_name);
+  for (const k of Object.keys(L.REQUIRED)) assert.deepEqual(L.REQUIRED[k], spec.required_by_damage[k]);
+  for (const k of Object.keys(L.LABELS)) assert.equal(L.LABELS[k], spec.position_labels[k]);
+  for (const k of Object.keys(L.QUALITY_PROBLEM)) assert.equal(L.QUALITY_PROBLEM[k], spec.message_variables.quality_problem[k]);
+  for (const k of Object.keys(L.MESSAGES)) assert.equal(L.MESSAGES[k], msg(k), k);
 });
 
-test('R7 and R8: hold with a retake block, the boundary at 50', () => {
-  const r = L.run(input({ done: [3], quality: 'Blurry or too dark' }));
-  assert.equal(r.percent, 20);
-  assert.equal(r.status, 'hold');
-  assert.equal(r.messages[0].text,
-    'Hi Jess, thanks for your enquiry about the dent on the driver-side front door. We have 20 percent of the photos we need, which is not enough to look at it yet. Please send:\n'
-    + '- The whole car from the corner nearest the damage, about three steps back\n- The whole panel, straight on\n- Low angle along the panel, so the light skims across the dent\n- The damage and the nearest panel edge or trim in one shot\n'
-    + 'Also retake these, as they came out blurry or too dark:\n- Close-up of the damage from about 30 cm\n'
-    + 'Stand in shade or even light, and wipe the panel first. You do not need to show the number plate. Send them here: photos.example.invalid/jess');
-  assert.equal(L.run(input({ damage: 'Scratch', done: [1, 2] })).status, 'ask_missing'); // 2 of 4 is exactly 50
-  assert.equal(L.run(input({ damage: 'Scratch', done: [1] })).status, 'hold'); // 25
-  assert.equal(L.run(input({ done: [1, 2] })).status, 'hold'); // 40
+test('sample run, round 1 and round 2: the default and the complete set', () => {
+  assert.equal(L.result(L.DEFAULTS).text, spec.sample_run.round_1.message);
+  const est = spec.sample_run.round_2.messages.find((m) => m.key == 'estimate').text;
+  assert.equal(L.result({ ...L.DEFAULTS, sends: 'All' }).text, est);
 });
 
-test('R13: only the hold message mentions the plate', () => {
-  const runs = [
-    L.run(input({ done: [] })), L.run(input()), L.run(input({ done: [1, 2, 3, 4, 5], quality: 'Glare or reflections' })),
-    L.run(input({ done: [1, 2, 3, 4, 5] })), L.run(input({ done: [1, 2, 3, 4, 5], review: 'Needs a look in person', visit: 'Workshop drop-off' })),
-  ];
-  for (const r of runs) {
-    for (const m of r.messages) assert.equal(/plate/.test(m.text), m.key === 'hold', m.key);
+// ── the result ──────────────────────────────────────────────────────────
+
+test('three photos: asks only for what is missing', () => {
+  assert.equal(L.result(L.DEFAULTS).outcome, 'Jess is asked for the two missing photos only');
+  assert.equal(L.result({ damage: 'Scratch', sends: 'Three' }).outcome, 'Jess is asked for the one missing photo only');
+  const both = L.result({ damage: 'Dent and scratch', sends: 'Three' });
+  assert.equal(both.outcome, 'Jess is asked for the three missing photos only');
+  assert.match(both.text, /We have 50 percent/);
+});
+
+test('all, blurry: retake the close-ups and low angle only', () => {
+  const r = L.result({ damage: 'Dent', sends: 'All, blurry' });
+  assert.equal(r.outcome, 'Jess retakes two photos, not the whole set');
+  assert.equal(r.detail, 'The other three are kept. Once the retakes are sharp, you can give an estimate.');
+  assert.match(r.text, /^Hi Jess, we have every photo of your dent on the driver-side front door, but some came out blurry or too dark\. Please retake:\n- Close-up of the damage from about 30 cm\n- Low angle along/);
+  assert.equal(L.result({ damage: 'Dent and scratch', sends: 'All, blurry' }).outcome, 'Jess retakes three photos, not the whole set');
+});
+
+test('all of them: ready for an estimate, a person still sets the price', () => {
+  for (const damage of L.DAMAGES) {
+    const r = L.result({ damage, sends: 'All' });
+    assert.equal(r.outcome, 'Ready for an estimate, first time');
+    assert.equal(r.office, 'Look at the photos and attach your estimate. No price is set for you.');
+    assert.match(r.text, /It is an estimate from photos, not a quote\./);
   }
-  for (const n of L.POSITIONS) assert.ok(!/plate/i.test(L.LABELS[n]));
 });
 
-test('R9 to R12: review, slot, visit and insurance paths', () => {
-  const ins = L.run(input({ done: [1, 2, 3, 4, 5], review: 'Needs a look in person', visit: 'Workshop drop-off', slot: '1 Tuesday morning', payment: 'Claiming on insurance' }));
-  assert.equal(ins.review_path, 'inspection');
-  assert.equal(ins.final_state, 'booked');
-  assert.equal(ins.messages[0].key, 'inspection');
-  assert.ok(ins.messages[0].text.includes('We cannot advise on your claim.'));
-  assert.deepEqual(ins.messages[1], { key: 'booked_workshop', text: 'Booked: Tuesday morning, to look at the car and give you a price. Please drop the car at our workshop at that time. The address is on your confirmation.' });
-  assert.ok(!ins.messages[1].text.includes('insurance'));
-  assert.equal(ins.task, null);
-  const wait = L.run(input({ done: [1, 2, 3, 4, 5], slot: '3 Neither suits' }));
-  assert.equal(wait.final_state, 'waitlisted');
-  assert.equal(wait.task, 'Phone the customer with the next three open times');
-  // Not ready: review, visit, slot and payment change nothing.
-  const a = L.run(input({ review: 'Needs a look in person', slot: '3 Neither suits', payment: 'Claiming on insurance', visit: 'Workshop drop-off' }));
-  assert.deepEqual(a.messages, L.run(input()).messages);
-  assert.equal(a.review_path, null);
-  assert.equal(a.task, null);
+test('the damage changes the list asked for', () => {
+  assert.match(L.result(L.DEFAULTS).need, /You ask for five photos \(an example list\): whole car, whole panel, close-up, low angle and panel edge\.$/);
+  assert.match(L.result({ ...L.DEFAULTS, damage: 'Scratch' }).need, /^Jess has a scratch on her driver-side front door\. You ask for four photos/);
+  assert.match(L.result({ ...L.DEFAULTS, damage: 'Dent and scratch' }).need, /a dent and a scratch .* six photos .* panel edge and coin for scale\.$/);
 });
 
-test('no price is ever shown or invented, and the avoided terms never appear', () => {
-  const all = [];
-  for (const d of L.DAMAGES) for (const q of L.QUALITIES) for (const rv of L.REVIEWS) for (const sl of L.SLOTS) for (const pay of L.PAYMENTS) {
-    for (const done of [[], [1], [1, 2, 3], [1, 2, 3, 4, 5, 6]]) {
-      const r = L.run({ damage: d, panel: 'Bonnet', done, quality: q, review: rv, visit: 'Mobile visit', slot: sl, payment: pay });
-      for (const m of r.messages) all.push(m.text);
-      assert.ok(r.percent >= 0 && r.percent <= 100);
-      assert.ok(L.STATUS_LABEL[r.final_state]);
-      assert.ok(!/[{}]/.test(r.messages.map((m) => m.text).join('')), 'unfilled placeholder');
+test('unknown input falls back to the defaults', () => {
+  assert.deepEqual(L.result({}), L.result(L.DEFAULTS));
+  assert.deepEqual(L.result({ damage: 'Hail', sends: 'Ten photos' }), L.result(L.DEFAULTS));
+});
+
+test('every combination gives complete, distinct sentences with no dashes or price', () => {
+  const seen = new Set();
+  for (const input of ALL) {
+    const r = L.result(input);
+    for (const k of ['need', 'sent', 'text', 'outcome', 'detail', 'office', 'say']) {
+      assert.ok(r[k] && !/[{}]|undefined|\.\./.test(r[k]), `${k} for ${JSON.stringify(input)}`);
+      assert.ok(!/[–—$]|instant quote|guaranteed|plate/i.test(r[k]), `${k} for ${JSON.stringify(input)}`);
     }
+    assert.ok(r.detail.split(/\s+/).length <= 20);
+    seen.add(r.need + r.text + r.outcome);
   }
-  const text = all.join('\n');
-  assert.ok(!/\$|\d+\.\d\d|dollar/.test(text));
-  for (const bad of spec.terminology.avoid) assert.ok(!text.toLowerCase().includes(bad.toLowerCase()), bad);
-  assert.ok(!/[–—]/.test(text));
+  assert.equal(seen.size, ALL.length);
 });
 
-test('invalid option values fall back to the defaults', () => {
-  const r = L.run({ damage: 'Rust', panel: 'Roof', done: [1, 2, 3], quality: '?', review: 9, visit: null, slot: '4', payment: undefined });
-  assert.deepEqual(r.input, L.DEFAULTS);
-  assert.equal(L.run(undefined).status, 'hold');
-  assert.equal(L.run({}).percent, 0);
+// ── the static example ──────────────────────────────────────────────────
+
+test('the static example is the default result, word for word', () => {
+  const r = L.result(L.DEFAULTS);
+  const outs = [...staticHtml.matchAll(/data-dm-out="(\w+)">([^<]*)</g)];
+  assert.deepEqual(outs.map((m) => m[1]).sort(), ['detail', 'need', 'office', 'outcome', 'sent', 'text']);
+  for (const [, k, v] of outs) assert.equal(unescape(v), r[k], k);
 });
 
-test('marker geometry: positions, percentages and the stylesheet agree', () => {
-  assert.deepEqual(L.markerPos('Driver-side front door', 1), [220, 110]);
-  assert.deepEqual(L.markerPos('Passenger-side rear quarter panel', 1), [-20, 240]);
-  assert.deepEqual(L.markerPos('Bonnet', 1), [40, 10]);
-  assert.deepEqual(L.markerPos('Front bumper corner', 6), [185, -17]);
-  assert.equal(L.markerPos('Roof', 1), null);
-  assert.equal(L.markerPos('Bonnet', 7), null);
-  for (const panel of L.PANELS) {
-    for (const n of L.POSITIONS) {
-      const [x, y] = L.markerPos(panel, n);
-      assert.ok(x >= -40 && x <= 240 && y >= -40 && y <= 440, panel + ' ' + n + ' inside the view box');
-      // The stylesheet places markers with the same formula from custom properties.
-      const v = { ...cssVars('.dm-sd-' + L.PANEL_CLASS[panel]), ...cssVars('.dm-sd-m' + n) };
-      const cx = v.ax + v.ox * v.a + v.lx * v.b;
-      const cy = v.ay + v.oy * v.a + v.ly * v.b;
-      assert.deepEqual([cx, cy], [x, y], 'CSS position ' + panel + ' ' + n);
-      const [l, t] = L.markerPercent(panel, n);
-      assert.ok(Math.abs((cx + 40) / 2.8 - l) < 0.01 && Math.abs((cy + 40) / 4.8 - t) < 0.01);
-    }
+test('the static buttons are the logic choices, defaults checked', () => {
+  const groups = Object.fromEntries([...staticHtml.matchAll(/data-dm-key="(\w+)">([\s\S]*?)<\/div>/g)].map((m) => [m[1], m[2]]));
+  const want = { damage: L.DAMAGES.map((d) => [d, L.DAMAGE_LABELS[d]]), sends: L.SENDS.map((o) => [o, o]) };
+  assert.deepEqual(Object.keys(groups).sort(), Object.keys(want).sort());
+  for (const [k, opts] of Object.entries(want)) {
+    const btns = [...groups[k].matchAll(/aria-checked="(true|false)" tabindex="(0|-1)" data-dm-value="([^"]+)">([^<]+)</g)];
+    assert.deepEqual(btns.map((b) => [b[3], b[4]]), opts, k);
+    assert.deepEqual(btns.filter((b) => b[1] == 'true').map((b) => b[3]), [L.DEFAULTS[k]], k);
+    for (const b of btns) assert.equal(b[2], b[1] == 'true' ? '0' : '-1');
   }
 });
 
-test('the static diagrams draw each ray from its marker to the door', () => {
-  const rays = [...staticHtml.matchAll(/<line x1="(-?\d+)" y1="(-?\d+)" x2="(-?\d+)" y2="(-?\d+)"\/>/g)].map((m) => m.slice(1).map(Number));
-  assert.equal(rays.length, 12);
-  const A = L.ANCHORS['Driver-side front door'].A;
-  rays.forEach((r, i) => assert.deepEqual(r, [...L.markerPos('Driver-side front door', (i % 6) + 1), ...A], 'ray ' + i));
+test('static example keeps to the simple pattern', () => {
+  const words = textOf(staticHtml).split(' ').length;
+  assert.ok(words >= 90 && words <= 160, words + ' words');
+  assert.match(staticHtml, /^<div class="dm-root dm-s" id="dm-scratch-and-dent" data-demo="scratch-and-dent" data-pattern="simple">/);
+  assert.equal((staticHtml.match(/class="dm-s-step"/g) || []).length, 3);
+  assert.equal((staticHtml.match(/class="dm-s-q"/g) || []).length, 2);
+  assert.ok(textOf(staticHtml).includes('Example with made-up details. Nothing is sent or saved.'));
+  assert.ok(!/data-dm-run|<form|<input|<select|<svg|\shidden|style=|[–—]/.test(staticHtml));
+  for (const cl of staticHtml.matchAll(/class="([^"]+)"/g)) for (const c of cl[1].split(' ')) assert.match(c, /^dm/);
+  for (const id of staticHtml.matchAll(/\sid="([^"]+)"/g)) assert.match(id[1], /^dm-scratch-and-dent/);
 });
 
-test('thread and sentence', () => {
-  const r = L.run(input({ done: [1, 2, 3, 4, 5] }));
-  const t = L.thread(r);
-  assert.equal(t.length, 3);
-  assert.deepEqual(t[1], { text: '2', meta: 'Jess replies', side: 'out' });
-  assert.equal(L.sentence(r), '100 percent. Estimate from photos. Booked.');
-  assert.equal(L.sentence(L.run(input())), '60 percent, 3 of 5 required photos. Asking for the missing photos.');
-  assert.equal(L.thread(L.run(input())).length, 1);
-});
-
-// ── the static example is the sample run ──────────────────────────────
-
-test('static example shows the sample run word for word', () => {
-  const sr = spec.sample_run;
-  const r1 = L.run({ ...sr.inputs, done: sr.round_1.done });
-  assert.equal(r1.percent, sr.round_1.percent);
-  assert.deepEqual(r1.missing, sr.round_1.missing);
-  assert.equal(r1.status, sr.round_1.status);
-  assert.equal(r1.messages[0].text, sr.round_1.message);
-  const r2 = L.run({ ...sr.inputs, done: sr.round_2.done });
-  assert.equal(r2.final_state, sr.round_2.final_state);
-  assert.equal(r2.review_path, sr.round_2.review_path);
-  assert.deepEqual(r2.messages, sr.round_2.messages);
-  for (const m of [...r1.messages, ...r2.messages]) assert.ok(inStatic(m.text), 'static lacks: ' + m.text.slice(0, 60));
-  for (const v of Object.values(sr.inputs)) assert.ok(inStatic(v), 'static lacks input ' + v);
-  assert.ok(inStatic('60 percent') && inStatic('100 percent'));
-  assert.ok(staticHtml.includes('aria-valuenow="60"') && staticHtml.includes('aria-valuenow="100"'));
-});
-
-test('static example shows the failure paths with the logic\'s exact messages', () => {
-  const alt = [
-    L.run(input({ done: [3] })),
-    L.run(input({ done: [1, 2, 3, 4, 5], quality: 'Glare or reflections' })),
-    L.run(input({ done: [1, 2, 3, 4, 5], review: 'Needs a look in person', visit: 'Workshop drop-off', slot: '1 Tuesday morning' })),
-    L.run(input({ done: [1, 2, 3, 4, 5], slot: '3 Neither suits' })),
-  ];
-  for (const r of alt) for (const m of r.messages) assert.ok(inStatic(m.text), 'static lacks: ' + m.text.slice(0, 70));
-  assert.ok(inStatic(L.TEMPLATES.insurance_line));
-  assert.ok(inStatic(L.WAITLIST_TASK));
-});
-
-test('static markup keeps the contract', () => {
-  assert.ok(!/[–—]/.test(staticHtml));
-  assert.ok(!/\sstyle=|<form|<script|<template|<noscript|\shidden[\s>=]|href="#/.test(staticHtml));
-  for (const m of staticHtml.matchAll(/class="([^"]+)"/g)) for (const c of m[1].split(/\s+/)) assert.ok(c.startsWith('dm-'), c);
-  for (const m of staticHtml.matchAll(/\sid="([^"]+)"/g)) assert.ok(m[1].startsWith('dm-scratch-and-dent'), m[1]);
-  for (const m of staticHtml.matchAll(/aria-hidden="true"/g)) {
-    const before = staticHtml.slice(0, m.index);
-    assert.ok(/<svg[^>]*$/.test(before), 'aria-hidden only on svg');
-  }
-  assert.ok(!/customer_confirmed|ask_missing|booked_mobile|review_path|\bR\d+\b/.test(staticText));
+test('the script only mounts the simple pattern', () => {
+  const js = readFileSync(fileURLToPath(new URL('./scratch-and-dent.js', import.meta.url)), 'utf8');
+  assert.match(js, /mountSimple\('scratch-and-dent', result\)/);
+  assert.ok(!/fetch|localStorage|sessionStorage|setTimeout|setInterval|XMLHttpRequest/.test(js + readFileSync(fileURLToPath(new URL('./scratch-and-dent.logic.js', import.meta.url)), 'utf8')));
 });

@@ -143,111 +143,46 @@
             <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
                 <div class="mb-10 md:mb-14 reveal-container">
                     <span class="t-accent text-xs font-bold tracking-[0.3em] uppercase reveal-item eyebrow-rule">Worked example</span>
-                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">Pick a service and a stylist, then see which gaps are offered</h2>
-                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">A made-up day for three made-up stylists. Choose a service, a stylist and how colour development time is handled, and the grid greys out every gap that is too short. The durations and the diary are examples, not how your salon works.</p>
+                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">Only offer gaps long enough for the service</h2>
+                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">Choose a service and a stylist. You see which start times are offered, the text the client gets and what is left for your front desk.</p>
                 </div>
-<div class="dm-root" id="dm-salons" data-demo="salons">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage" data-lenis-prevent>
-    <div class="dm-sa-lay">
-      <div class="dm-sa-side">
-        <h3>Jess books a full head colour</h3>
-        <p class="dm-sa-lede">Example Hair Studio, one made-up Saturday, three stylists. Jess has had colour here before. The grid checks the whole two hours against each diary before it offers a start time.</p>
-        <dl class="dm-dl">
-          <div class="dm-row"><dt>Service</dt><dd>Full head colour, 120 minutes</dd></div>
-          <div class="dm-row"><dt>Colour with this salon before?</dt><dd>Colour with us before</dd></div>
-          <div class="dm-row"><dt>While the colour develops, the stylist is</dt><dd>Blocked for the whole service</dd></div>
-          <div class="dm-row"><dt>Stylist</dt><dd>Any stylist</dd></div>
-        </dl>
-        <div class="dm-card dm-sa-sum">
-          <p class="dm-label">Start times offered</p>
-          <p class="dm-sa-big">7 start times</p>
-          <p>Earliest: <strong>11:00 Cal</strong></p>
-          <p class="dm-note">All seven: 11:00 Cal, 11:15 Cal, 11:30 Cal, 14:30 Bea, 14:45 Bea, 15:00 Bea, 15:00 Cal.</p>
+<div class="dm-root dm-s" id="dm-salons" data-demo="salons" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-salons-service">The service</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-salons-service" data-dm-key="service">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Full head colour">Colour</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Cut and blow-dry">Cut and blow-dry</button>
         </div>
       </div>
-      <div class="dm-sa-gridwrap">
-        <table class="dm-sa-grid">
-          <caption class="dm-sa-cap">Saturday at Example Hair Studio, 09:00 to 17:00, which start times fit a full head colour</caption>
-          <thead><tr><th scope="col" class="dm-sa-t"><span class="dm-sr">Start</span></th><th scope="col">Ari <span class="dm-sa-n">0 offered</span></th><th scope="col">Bea <span class="dm-sa-n">3 offered</span></th><th scope="col">Cal <span class="dm-sa-n">4 offered</span></th></tr></thead>
-          <tbody>
-            <tr><th scope="row" class="dm-sa-t">09:00</th><td class="dm-sa-c dm-sa-bk" rowspan="6"><span class="dm-sa-cell">Booked</span></td><td class="dm-sa-c dm-sa-bk" rowspan="3"><span class="dm-sa-cell">Booked</span></td><td class="dm-sa-c dm-sa-bk" rowspan="8"><span class="dm-sa-cell">Booked</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">09:15</th></tr>
-            <tr><th scope="row" class="dm-sa-t">09:30</th></tr>
-            <tr><th scope="row" class="dm-sa-t">09:45</th><td class="dm-sa-c dm-sa-ts"><span class="dm-sa-cell">Too short</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">10:00</th><td class="dm-sa-c dm-sa-bk" rowspan="8"><span class="dm-sa-cell">Booked</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">10:15</th></tr>
-            <tr><th scope="row" class="dm-sa-t">10:30</th><td class="dm-sa-c dm-sa-ts" rowspan="3"><span class="dm-sa-cell">Too short</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">10:45</th></tr>
-            <tr><th scope="row" class="dm-sa-t">11:00</th><td class="dm-sa-c dm-sa-of dm-sa-fp dm-sa-pick"><span class="dm-sa-cell">11:00 <span class="dm-sa-chosen">chosen</span></span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">11:15</th><td class="dm-sa-c dm-sa-bk" rowspan="2"><span class="dm-sa-cell">Booked</span></td><td class="dm-sa-c dm-sa-of dm-sa-fp"><span class="dm-sa-cell">11:15</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">11:30</th><td class="dm-sa-c dm-sa-of dm-sa-fp"><span class="dm-sa-cell">11:30</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">11:45</th><td class="dm-sa-c dm-sa-ts" rowspan="3"><span class="dm-sa-cell">Too short</span></td><td class="dm-sa-c dm-sa-nw dm-sa-fp" rowspan="5"><span class="dm-sa-cell">New booking</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">12:00</th><td class="dm-sa-c dm-sa-ts" rowspan="3"><span class="dm-sa-cell">Too short</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">12:15</th></tr>
-            <tr><th scope="row" class="dm-sa-t">12:30</th><td class="dm-sa-c dm-sa-bk" rowspan="6"><span class="dm-sa-cell">Booked</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">12:45</th><td class="dm-sa-c dm-sa-bk" rowspan="7"><span class="dm-sa-cell">Booked</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">13:00</th><td class="dm-sa-c dm-sa-ts" rowspan="2"><span class="dm-sa-cell">Too short</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">13:15</th></tr>
-            <tr><th scope="row" class="dm-sa-t">13:30</th><td class="dm-sa-c dm-sa-bk" rowspan="6"><span class="dm-sa-cell">Booked</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">13:45</th></tr>
-            <tr><th scope="row" class="dm-sa-t">14:00</th><td class="dm-sa-c dm-sa-ts" rowspan="2"><span class="dm-sa-cell">Too short</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">14:15</th></tr>
-            <tr><th scope="row" class="dm-sa-t">14:30</th><td class="dm-sa-c dm-sa-bk" rowspan="4"><span class="dm-sa-cell">Booked</span></td><td class="dm-sa-c dm-sa-of"><span class="dm-sa-cell">14:30</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">14:45</th><td class="dm-sa-c dm-sa-of"><span class="dm-sa-cell">14:45</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">15:00</th><td class="dm-sa-c dm-sa-of"><span class="dm-sa-cell">15:00</span></td><td class="dm-sa-c dm-sa-of"><span class="dm-sa-cell">15:00</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">15:15</th><td class="dm-sa-c dm-sa-ts" rowspan="7"><span class="dm-sa-cell">Too short</span></td><td class="dm-sa-c dm-sa-ts" rowspan="7"><span class="dm-sa-cell">Too short</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">15:30</th><td class="dm-sa-c dm-sa-ts" rowspan="6"><span class="dm-sa-cell">Too short</span></td></tr>
-            <tr><th scope="row" class="dm-sa-t">15:45</th></tr>
-            <tr><th scope="row" class="dm-sa-t">16:00</th></tr>
-            <tr><th scope="row" class="dm-sa-t">16:15</th></tr>
-            <tr><th scope="row" class="dm-sa-t">16:30</th></tr>
-            <tr><th scope="row" class="dm-sa-t">16:45</th></tr>
-          </tbody>
-        </table>
-        <ul class="dm-sa-key">
-          <li><span class="dm-sa-sw dm-sa-bk"></span>Booked: the stylist is with another client.</li>
-          <li><span class="dm-sa-sw dm-sa-ts"></span>Too short: the service would run into a booking or past 17:00.</li>
-          <li><span class="dm-sa-sw dm-sa-of"></span>A start time: offered, the client can tap it.</li>
-          <li><span class="dm-sa-sw dm-sa-fp"></span>Bar: the new booking, while the stylist works.</li>
-          <li><span class="dm-sa-sw dm-sa-dev"></span>Dashed bar: the stylist is free while the colour develops.</li>
-        </ul>
-      </div>
-      <div class="dm-card dm-sa-conf">
-        <h4 class="dm-card-title">Jess taps 11:00 with Cal</h4>
-        <dl class="dm-dl">
-          <div class="dm-row"><dt>Start</dt><dd>11:00</dd></div>
-          <div class="dm-row"><dt>End</dt><dd>13:00</dd></div>
-          <div class="dm-row"><dt>Service</dt><dd>Full head colour</dd></div>
-          <div class="dm-row"><dt>Stylist</dt><dd>Cal</dd></div>
-        </dl>
-        <div class="dm-thread">
-          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS (simulated), what would be sent</p><p class="dm-msg-text">Hi Jess, Example Hair Studio here. You are booked for full head colour with Cal at 11:00, finishing about 13:00. Reply to this text if you need to change it.</p></div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-salons-stylist">The stylist</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-salons-stylist" data-dm-key="stylist">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Any stylist">Anyone</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Ari">Ari</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Bea">Bea</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Cal">Cal</button>
         </div>
-        <p class="dm-note">Cal's column now shows the booking. Nothing is sent in this example.</p>
       </div>
-    </div>
-    <ol class="dm-steps">
-      <li class="dm-step dm-step-done"><p class="dm-step-title">Full head colour, any stylist</p><p class="dm-step-text">120 minutes: 30 applying, 45 developing, 45 to finish. Colour here before, so no consultation first.</p></li>
-      <li class="dm-step dm-step-done"><p class="dm-step-title">Every gap checked for two hours</p><p class="dm-step-text">Ari's gaps are 45, 45, 30 and 90 minutes, so Ari has none. Cal at 15:00 fits exactly. Every other free start says Too short.</p></li>
-      <li class="dm-step dm-step-done"><p class="dm-step-title">Jess taps 11:00 with Cal</p><p class="dm-step-text">11:00 to 13:00. The text goes out only if Jess agreed to texts.</p></li>
-      <li class="dm-step dm-step-fail"><p class="dm-step-title">If someone takes the time first</p><p class="dm-step-text">The grid is checked again and the nearest remaining times are offered. If nobody has a gap, the page moves to the next open day (this example has one day).</p></li>
-    </ol>
-    <div class="dm-card">
-      <h4 class="dm-card-title">Other choices on the same day</h4>
-      <ul class="dm-sa-list">
-        <li><strong>Stylist free while the colour develops.</strong> 8 start times, earliest 10:30 Ari: Ari sees another client 11:15 to 11:45 and finishes Jess 11:45 to 12:30. <q class="dm-sa-q">Stylist free between 11:00 and 11:45 while the colour develops.</q></li>
-        <li><strong>Jess asks for Ari.</strong> <q class="dm-sa-q">Ari has nothing long enough for full head colour today. The earliest time with someone else is 11:00 Cal.</q></li>
-        <li><strong>Jess is new to colour here.</strong> <q class="dm-sa-q">As you have not had colour with us before, we have booked a 30 minute colour consultation instead. Your stylist plans the colour with you and then books the colour appointment.</q> 37 start times, earliest 10:30 Ari.</li>
-        <li><strong>Rebook as last time</strong> (cut and blow-dry, Bea, 10:30): <q class="dm-sa-q">Your usual 10:30 with Bea is taken. Booked the nearest time after it: 12:00 to 12:45.</q> At 14:45 it would say <q class="dm-sa-q">Booked: cut and blow-dry with Bea, 14:45 to 15:30, the same as last time.</q> At 16:30 nothing is left, so the grid opens on Bea.</li>
-      </ul>
-    </div>
-    <p class="dm-note">Example values the salon sets, not how salons work: the services and durations (cut and blow-dry 45 minutes, consultation 30, colour 120), hours 09:00 to 17:00, the 15 minute grid, the stylists and bookings, consultation first, and the one-tap rebook.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p data-dm-out="need">Jess wants a full head colour, 120 minutes in the chair (an example length, you set your own).</p>
+      <p>The booking page only offers a start time when the stylist is free for all of it.</p>
+      <p data-dm-out="found">7 start times fit on Saturday. None are with Ari, whose longest gap is 90 minutes.</p>
+      <p>Jess takes the earliest and gets this text:</p>
+      <p class="dm-s-msg" data-dm-out="text">Hi Jess, Example Hair Studio here. You are booked for full head colour with Cal at 11:00, finishing about 13:00. Reply to this text if you need to change it.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Booked 11:00 to 13:00 with Cal</p>
+      <p data-dm-out="detail">No two-hour colour lands in a 45 minute gap, so the day runs to time.</p>
+      <p class="dm-s-office">Your front desk has to do: <strong>Nothing.</strong> Bookings taken by phone get the same check.</p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>
             </div>
         </section>

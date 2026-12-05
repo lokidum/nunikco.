@@ -143,121 +143,51 @@
             <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
                 <div class="mb-10 md:mb-14 reveal-container">
                     <span class="t-accent text-xs font-bold tracking-[0.3em] uppercase reveal-item eyebrow-rule">Worked example</span>
-                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">Change the vehicle, the condition or the time and watch the packages re-rank</h2>
-                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">Pick a vehicle size, how dirty it is, the time the customer has and whether the car is dropped off or the crew comes to them. The cards re-order with the reason, the add-ons and a coverage check. Packages, minutes and the service area are made-up example values.</p>
+                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">Recommend the right package for the car</h2>
+                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">Choose how dirty the car is, how long the customer has and where they live. You see the package that goes first, what gets booked and what is left for your office.</p>
                 </div>
-<div class="dm-root" id="dm-car-washing" data-demo="car-washing">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage" data-lenis-prevent>
-    <div class="dm-cols">
-      <div class="dm-cw-col">
-        <h3>Sam's muddy SUV, ranked before it is booked</h3>
-        <p class="dm-cw-lede">Sam opens the booking page of Example Detailing Co. and answers four questions, then the coverage check for a mobile job. The business, Sam and the suburbs are made up.</p>
-        <p class="dm-label">Step 1: Sam's answers</p>
-        <dl class="dm-dl">
-          <div class="dm-row"><dt>Vehicle size</dt><dd>SUV or dual-cab ute</dd></div>
-          <div class="dm-row"><dt>Condition</dt><dd>Heavy: mud, sand, pet hair or food spills</dd></div>
-          <div class="dm-row"><dt>Time available</dt><dd>Up to 5 hours</dd></div>
-          <div class="dm-row"><dt>Mobile or drop-off</dt><dd>Mobile</dd></div>
-        </dl>
-        <div class="dm-card">
-          <h4 class="dm-card-title">Step 3: coverage check, mobile only</h4>
-          <dl class="dm-dl">
-            <div class="dm-row"><dt>Suburb (mobile only)</dt><dd>Exampleton</dd></div>
-            <div class="dm-row"><dt>What the crew has on site (mobile only)</dt><dd>Tap, power and shade</dd></div>
-            <div class="dm-row"><dt>Result</dt><dd><span class="dm-pill dm-pill-ok">In the example area</span></dd></div>
-          </dl>
-          <p class="dm-note">Exampleton is in the example area and the site has a tap, power and shade, so every package can be booked as a mobile job. The office sees the suburb status: in area.</p>
-          <p class="dm-cw-water">Wash-water rules vary by state and council. Ask your state EPA and council what applies.</p>
+<div class="dm-root dm-s" id="dm-car-washing" data-demo="car-washing" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-car-washing-condition">How dirty Sam's SUV is</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-car-washing-condition" data-dm-key="condition">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Light: dusty outside, tidy inside">Just dusty</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Normal: a few weeks of use, inside and out">A few weeks</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Heavy: mud, sand, pet hair or food spills">Mud or pet hair</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Neglected: stains, smells or months of build-up">Stained</button>
         </div>
       </div>
-      <div class="dm-cw-col">
-        <p class="dm-label">Step 2: the cards, ranked for this car</p>
-        <p class="dm-cw-key">Each bar is the package time for an SUV. The upright line is Sam's 300 minute slot.</p>
-        <ol class="dm-cw-list">
-          <li class="dm-cw-card dm-cw-top">
-            <div class="dm-cw-head"><p class="dm-cw-rank"><span class="dm-sr">Rank </span>1</p><div class="dm-cw-name"><h4>Inside and out</h4><p class="dm-cw-min">180 minutes</p></div><span class="dm-pill dm-pill-ok">Can be booked</span></div>
-            <svg class="dm-cw-bar" viewBox="0 0 480 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="dm-cw-track" width="480" height="12"/><rect class="dm-cw-fill" width="180" height="12"/><rect class="dm-cw-slot" x="298" width="4" height="12"/></svg>
-            <p class="dm-cw-covers">Everything in Exterior refresh and Interior reset.</p>
-            <ul class="dm-cw-why"><li>Covers the inside and outside.</li><li>Built for this level of dirt.</li><li>Takes about 180 minutes, within your 300 minute slot.</li></ul>
-          </li>
-          <li class="dm-cw-card">
-            <div class="dm-cw-head"><p class="dm-cw-rank"><span class="dm-sr">Rank </span>2</p><div class="dm-cw-name"><h4>Deep detail</h4><p class="dm-cw-min">300 minutes</p></div><span class="dm-pill dm-pill-ok">Can be booked</span></div>
-            <svg class="dm-cw-bar" viewBox="0 0 480 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="dm-cw-track" width="480" height="12"/><rect class="dm-cw-fill" width="300" height="12"/><rect class="dm-cw-slot" x="298" width="4" height="12"/></svg>
-            <p class="dm-cw-covers">Everything in Inside and out, plus pet hair, seat and carpet stain attention, and wheel arches. Needs shade when done mobile.</p>
-            <ul class="dm-cw-why"><li>Covers the inside and outside.</li><li>More thorough than your car needs.</li><li>Takes about 300 minutes, within your 300 minute slot.</li></ul>
-          </li>
-          <li class="dm-cw-card">
-            <div class="dm-cw-head"><p class="dm-cw-rank"><span class="dm-sr">Rank </span>3</p><div class="dm-cw-name"><h4>Exterior refresh</h4><p class="dm-cw-min">90 minutes</p></div><span class="dm-pill dm-pill-ok">Can be booked</span></div>
-            <svg class="dm-cw-bar" viewBox="0 0 480 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="dm-cw-track" width="480" height="12"/><rect class="dm-cw-fill" width="90" height="12"/><rect class="dm-cw-slot" x="298" width="4" height="12"/></svg>
-            <p class="dm-cw-covers">Hand wash, wheels, windows, dry.</p>
-            <ul class="dm-cw-why"><li>Covers the outside only. The inside stays untouched.</li><li>Built for a much lighter state than yours.</li><li>Takes about 90 minutes, within your 300 minute slot.</li></ul>
-          </li>
-          <li class="dm-cw-card">
-            <div class="dm-cw-head"><p class="dm-cw-rank"><span class="dm-sr">Rank </span>4</p><div class="dm-cw-name"><h4>Interior reset</h4><p class="dm-cw-min">120 minutes</p></div><span class="dm-pill dm-pill-ok">Can be booked</span></div>
-            <svg class="dm-cw-bar" viewBox="0 0 480 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="dm-cw-track" width="480" height="12"/><rect class="dm-cw-fill" width="120" height="12"/><rect class="dm-cw-slot" x="298" width="4" height="12"/></svg>
-            <p class="dm-cw-covers">Vacuum, wipe surfaces, inside windows, mats.</p>
-            <ul class="dm-cw-why"><li>Covers the inside only. The outside stays untouched.</li><li>Built for a much lighter state than yours.</li><li>Takes about 120 minutes, within your 300 minute slot.</li></ul>
-          </li>
-        </ol>
-        <div class="dm-card">
-          <h4 class="dm-card-title">Add-ons for Inside and out</h4>
-          <ul class="dm-cw-why">
-            <li>Wheel arches and door jambs, +20 minutes, fits</li>
-            <li>Pet hair and sand removal, +45 minutes, fits</li>
-            <li>All together: 245 minutes, within the 300 minute slot.</li>
-          </ul>
-          <p class="dm-note">If Sam picked card 3 instead, the page would stop and say: "This leaves out: Covers the outside only. The inside stays untouched. Built for a much lighter state than yours. Confirm to continue."</p>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-car-washing-time">Time Sam has</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-car-washing-time" data-dm-key="time">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Up to 1.5 hours">1.5 hours</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Up to 3 hours">3 hours</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Up to 5 hours">5 hours</button>
         </div>
       </div>
-    </div>
-    <h4>From booking to arrival</h4>
-    <div class="dm-cols">
-      <ol class="dm-steps">
-        <li class="dm-step dm-step-done"><p class="dm-step-when">Step 4</p><p class="dm-step-title">Sam picks card 1 with no add-ons</p><p class="dm-step-text">Total 180 minutes. The calendar blocks 180 minutes for this job, not a standard hour.</p></li>
-        <li class="dm-step dm-step-done"><p class="dm-step-when">Step 4, on screen</p><p class="dm-step-title">Booking confirmed (state: booked)</p><p class="dm-step-text">"Example booking: Inside and out, 180 minutes, mobile. This covers the inside and outside. It is an example, nothing has been booked or sent."</p></li>
-        <li class="dm-step dm-step-done"><p class="dm-step-when">Step 5</p><p class="dm-step-title">Prep text to Sam, job card to the crew</p><p class="dm-step-text">If access is still unconfirmed the day before, the office gets a task to phone Sam.</p></li>
-        <li class="dm-step dm-step-fail"><p class="dm-step-when">Step 6</p><p class="dm-step-title">The crew finds the car worse than booked</p><p class="dm-step-text">Before starting, Sam gets the second text. Reply 1 adds 45 minutes; reply 2 keeps the booking. With no reply, the crew does the booked package as booked and notes what was left. The reply is kept on the job record.</p></li>
-      </ol>
-      <div class="dm-cw-col">
-        <div class="dm-phone" role="group" aria-label="Sam's phone (example)">
-          <p class="dm-phone-bar">Example Detailing Co.</p>
-          <div class="dm-phone-screen">
-            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS (simulated), after booking</p><p class="dm-msg-text">Hi Sam, Example Detailing Co. will arrive between the times booked for your Inside and out. Please clear personal items from the car, park where the crew can reach a tap and power, and keep pets inside.</p></div>
-            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS (simulated), crew on arrival</p><p class="dm-msg-text">Hi Sam, the car needs more than the booked Inside and out. Reply 1 to add Pet hair and sand removal for 45 extra minutes, or 2 to go ahead as booked. If we hear nothing we will do the booked package.</p></div>
-          </div>
-        </div>
-        <div class="dm-card">
-          <h4 class="dm-card-title">Job card the crew sees</h4>
-          <dl class="dm-dl">
-            <div class="dm-row"><dt>Vehicle size</dt><dd>SUV or dual-cab ute</dd></div>
-            <div class="dm-row"><dt>Stated condition</dt><dd>Heavy: mud, sand, pet hair or food spills</dd></div>
-            <div class="dm-row"><dt>Package</dt><dd>Inside and out</dd></div>
-            <div class="dm-row"><dt>Add-ons</dt><dd>None</dd></div>
-            <div class="dm-row"><dt>Total minutes</dt><dd>180</dd></div>
-            <div class="dm-row"><dt>Mobile or drop-off</dt><dd>Mobile, Exampleton</dd></div>
-            <div class="dm-row"><dt>Access notes</dt><dd>Tap, power and shade</dd></div>
-          </dl>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-car-washing-place">Where Sam lives</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-car-washing-place" data-dm-key="place">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Exampleton">In your area</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Testfield">Outside your area</button>
         </div>
       </div>
-    </div>
-    <h4>When it goes another way</h4>
-    <ul class="dm-cw-alt">
-      <li><strong>Suburb outside the area (Testfield).</strong> Every card says <span class="dm-pill dm-pill-fail">Not available</span> with "Mobile service is not offered in Testfield in this example." The banner reads: "Testfield is outside the example mobile area. Drop-off would put Inside and out first, at about 180 minutes."</li>
-      <li><strong>No tap or power on site.</strong> Every card is greyed and the banner reads: "Mobile needs a tap and power on site in this example. Drop-off would put Inside and out first, at about 180 minutes."</li>
-      <li><strong>Edge of the area (Demoburg, or suburb not listed).</strong> The cards that fit are tagged <span class="dm-pill dm-pill-wait">Request, office confirms</span> and the page says: "Your suburb is at the edge of the area. This is a request. The office confirms the time before it is booked." The state is requested until the office confirms, so Sam gets a text that the request is in, not the prep text: "Hi Sam, Example Detailing Co. has your request for Inside and out. The office will confirm a time before anything is booked. Nothing to do until then."</li>
-      <li><strong>Open sun on site.</strong> Deep detail drops to the bottom as Not available: "Deep detail needs shade for mobile jobs in this example."</li>
-      <li><strong>The right package does not fit the time.</strong> A van that is normally dirty, with 3 hours: Exterior refresh fits and ranks first, but the banner says "The package built for this car, Inside and out, needs about 195 minutes. Choose a longer slot." and offers Up to 5 hours. Choosing Exterior refresh anyway shows what it leaves out: the inside stays untouched.</li>
-      <li><strong>Nothing fits the time.</strong> A van that is normally dirty, with 1.5 hours: "Nothing fits a 90 minute slot for this vehicle. The shortest package is Exterior refresh at about 105 minutes. Choose a longer slot." Every card says <span class="dm-pill dm-pill-wait">Needs a longer slot</span>.</li>
-      <li><strong>An add-on does not fit.</strong> A sedan with normal dirt in 3 hours ranks Inside and out first at 165 minutes. Wheel arches and door jambs, +20 minutes, does not fit your slot, choose a longer one. The page offers the longer slot instead of overbooking.</li>
-      <li><strong>Sam cannot decide on the condition.</strong> The page says to pick the heavier description; the crew checks on arrival.</li>
-    </ul>
-    <p class="dm-note">Example values the business sets, not industry facts: package times of 60, 90, 150 and 270 minutes; 0, 15, 30 or 45 minutes more by vehicle size; slots of 90, 180, 300 and 480 minutes; add-ons of 20, 30 and 45 minutes; the match scores behind the order; the suburb list and the site rules. No prices are shown.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p>Sam answers these on your booking page. Your four packages are put in order for this car, and the top one is <strong data-dm-out="pick">Inside and out, about 180 minutes</strong> (example times, you set your own).</p>
+      <p data-dm-out="why">It does the inside and outside and is built for mud and pet hair.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Sam books Inside and out</p>
+      <p data-dm-out="detail">It fits in Sam's 5 hours, so it is booked straight away as a mobile job.</p>
+      <p class="dm-s-office">Your office has to do: <strong data-dm-out="office">Nothing. 180 minutes are held in your calendar.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>
             </div>
         </section>

@@ -1,42 +1,49 @@
-// Locations worked example: call-window planner.
-// Pure functions only. Implements rules R1 to R15 of content/locations.workflow.json.
-// Studio call hours and the window labels are example values, not published facts.
+// Locations worked example, simple pattern: pick where you are, the time of year and your
+// business hours; see how far ahead Canberra is, the call confirmation, and the shared hours.
+// Pure functions only. Follows rules R1 to R11 and R14 of content/locations.workflow.json.
+// The studio call hours (R4) are example values, not published hours.
 
-import { formatDate, parseISODate, weekday } from './kit.js';
+import { formatDate, parseISODate } from './kit.js';
 
-export const MIN_DATE = '2020-01-01';
-export const MAX_DATE = '2035-12-31';
-// Shown in the Australian date style, because the date field shows dd/mm/yyyy to Australian visitors.
-export const DATE_ERROR = 'Enter a date between 1 Jan 2020 and 31 Dec 2035.';
-
-// Input options, word for word from the spec.
-export const STATES = ['ACT', 'NSW', 'VIC', 'TAS', 'SA', 'QLD', 'NT', 'WA'];
-export const HOURS = ['8:00 to 16:00', '9:00 to 17:00', '10:00 to 18:00'];
+// The three questions. Values are what the logic uses; labels are what the buttons say.
+export const PLACES = [
+  { value: 'VIC', label: 'Melbourne' },
+  { value: 'QLD', label: 'Brisbane' },
+  { value: 'SA', label: 'Adelaide' },
+  { value: 'WA', label: 'Perth' },
+];
+// Two weekdays in 2027: one with daylight saving in the south east, one without.
+export const DATES = [
+  { value: '2027-01-18', label: 'January' },
+  { value: '2027-06-15', label: 'June' },
+];
+export const HOURS = [
+  { value: '8:00 to 16:00', label: '8 to 4' },
+  { value: '9:00 to 17:00', label: '9 to 5' },
+  { value: '10:00 to 18:00', label: '10 to 6' },
+];
 export const DEFAULTS = { state: 'WA', date: '2027-01-18', hours: '9:00 to 17:00' };
 
-// R1 zone, R8 city, R9 standard offset, R14 full name. Lined up by STATES index.
-export const ZONES = ['Australia/Sydney', 'Australia/Sydney', 'Australia/Melbourne', 'Australia/Hobart',
-  'Australia/Adelaide', 'Australia/Brisbane', 'Australia/Darwin', 'Australia/Perth'];
-export const CITIES = ['Canberra', 'Sydney', 'Melbourne', 'Hobart', 'Adelaide', 'Brisbane', 'Darwin', 'Perth'];
-export const STANDARD = [600, 600, 600, 600, 570, 600, 570, 480];
-export const NAMES = ['Australian Capital Territory', 'New South Wales', 'Victoria', 'Tasmania',
-  'South Australia', 'Queensland', 'Northern Territory', 'Western Australia'];
+// R1 zone, R8 city, R9 standard offset, R14 full name.
 export const CANBERRA_ZONE = 'Australia/Sydney';
+export const PLACE = {
+  VIC: { zone: 'Australia/Melbourne', city: 'Melbourne', standard: 600, name: 'Victoria' },
+  QLD: { zone: 'Australia/Brisbane', city: 'Brisbane', standard: 600, name: 'Queensland' },
+  SA: { zone: 'Australia/Adelaide', city: 'Adelaide', standard: 570, name: 'South Australia' },
+  WA: { zone: 'Australia/Perth', city: 'Perth', standard: 480, name: 'Western Australia' },
+};
 
 // R4 and R5: minutes after midnight.
 export const STUDIO = [540, 1020];
-export const HOUR_SPANS = [[480, 960], [540, 1020], [600, 1080]];
+export const SPANS = { '8:00 to 16:00': [480, 960], '9:00 to 17:00': [540, 1020], '10:00 to 18:00': [600, 1080] };
 
-export const CALL_TEXT = 'Hi, your 15 minute call is set for {canberra} Canberra time, which is {local} in {where}, on {date}. Example only. Nothing is sent.';
-// ACT: the visitor is on the Canberra clock, so the second clock is left out (R14).
-export const CALL_TEXT_ACT = 'Hi, your 15 minute call is set for {canberra} Canberra time on {date}. Example only. Nothing is sent.';
-// R12: calls are on weekdays, so a weekend date gets no confirmation email or call preview.
-export const WEEKEND_TEXT = 'Calls are on weekdays, so no call is set on this date. Pick a weekday to see the example confirmation.';
-export const NO_WINDOW_TEXT = 'There is no shared window on that day. Here are the nearest days that have one, or send your questions in writing and we will answer them in a single reply. Example only.';
+// The spec's call confirmation email, without its closing "Example only. Nothing is sent.",
+// which the demo's own note line already says.
+export const CALL_TEXT = 'Hi, your 15 minute call is set for {canberra} Canberra time, which is {local} in {where}, on {date}.';
 
 export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
 
-// R2: UTC offset in minutes of a time zone at an instant, from the Intl time zone database.
+/** R2: UTC offset in minutes of a time zone at an instant, from the Intl time zone database. */
 export function intlOffset(zone, utcMs) {
   const parts = {};
   for (const p of new Intl.DateTimeFormat('en-AU', {
@@ -46,15 +53,14 @@ export function intlOffset(zone, utcMs) {
   return Math.round((local - Math.floor(utcMs / 6e4) * 6e4) / 6e4);
 }
 
-// R11: 12 hour clock, minutes always two digits. Wraps past midnight.
+/** R11: "9:00 am", "12:00 pm", "5:30 pm", with a no-break space so a time never splits across lines. */
 export function clock(min) {
   const m = ((min % 1440) + 1440) % 1440;
   const h = Math.floor(m / 60);
-  return (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + (h < 12 ? ' am' : ' pm');
+  return (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + (h < 12 ? '\u00a0am' : '\u00a0pm');
 }
-export const span = (a, b) => clock(a) + ' to ' + clock(b);
 
-// '3 hours', '1 hour', '1 hour 30 minutes', '30 minutes'.
+/** "3 hours", "1 hour", "1 hour 30 minutes", "30 minutes". */
 export function duration(min) {
   const h = Math.floor(Math.abs(min) / 60);
   const m = Math.abs(min) % 60;
@@ -63,100 +69,53 @@ export function duration(min) {
   return [hs, ms].filter(Boolean).join(' ') || '0 minutes';
 }
 
-// 'UTC+11:00', 'UTC+9:30'.
-export function utcText(off) {
-  const a = Math.abs(off);
-  return 'UTC' + (off < 0 ? '-' : '+') + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0');
-}
-
-// R10.
-export function windowLabel(len) {
-  if (len >= 360) return { state: 'wide', label: 'Wide window' };
-  if (len >= 180) return { state: 'narrow', label: 'Narrow window' };
-  if (len >= 1) return { state: 'very_narrow', label: 'Very narrow window' };
-  return { state: 'no_overlap', label: 'No overlap' };
-}
-
-export function validDate(s) {
-  return typeof s == 'string' && !!parseISODate(s) && s >= MIN_DATE && s <= MAX_DATE;
-}
-
-// R8.
-export function gapSentence(i, diff) {
-  if (STATES[i] == 'ACT') return 'You are in Canberra, so there is no gap.';
-  if (!diff) return 'Canberra and ' + CITIES[i] + ' are on the same time on this date.';
-  return 'Canberra is ' + duration(diff) + (diff < 0 ? ' ahead of ' : ' behind ') + CITIES[i] + ' on this date.';
-}
-
-// R9. The spec gives no exact wording; this is the plainest sentence.
-export function dstSentence(i, canOff, stOff) {
-  const can = canOff == 660 ? 'Canberra is on daylight saving on this date.' : 'Canberra is not on daylight saving on this date.';
-  if (STATES[i] == 'ACT') return can;
-  return can + ' ' + (STATES[i] == 'NT' ? 'The ' : '') + NAMES[i] + (stOff > STANDARD[i] ? ' is too.' : ' is not.');
-}
-
-// "in Western Australia", "in the Northern Territory".
-export const inWhere = (i) => (STATES[i] == 'NT' || STATES[i] == 'ACT' ? 'the ' : '') + NAMES[i];
-
-// One full run. offsetFn(zone, utcMs) is injectable for tests; the page uses intlOffset.
-export function run(input, offsetFn = intlOffset) {
-  const i = STATES.indexOf(input.state);
-  const hi = HOURS.indexOf(input.hours);
-  if (i < 0 || hi < 0) throw new RangeError('Unknown option');
-  if (!validDate(input.date)) return { state: 'invalid_date', error: DATE_ERROR };
-
-  const p = parseISODate(input.date);
-  const at = Date.UTC(p.y, p.m - 1, p.d, 12, 0); // R2: 12:00 UTC on the chosen date
+/** R2, R3, R6, R10: the two clocks and the shared hours on one date. */
+export function overlap(state, date, hours, offsetFn = intlOffset) {
+  const p = parseISODate(date);
+  const at = Date.UTC(p.y, p.m - 1, p.d, 12, 0);
   const canOff = offsetFn(CANBERRA_ZONE, at);
-  const stOff = offsetFn(ZONES[i], at);
-  const diff = stOff - canOff; // R3
-  const [vs, ve] = HOUR_SPANS[hi];
-  const yours = [vs - diff, ve - diff]; // R6, on the Canberra clock
-  const start = Math.max(STUDIO[0], yours[0]);
-  const end = Math.min(STUDIO[1], yours[1]);
-  const len = Math.max(0, end - start);
-  const lab = windowLabel(len);
-  const wd = weekday(input.date);
-  const day = formatDate(input.date, { short: true });
-  const overlap = len ? [start, end] : null;
+  const stOff = offsetFn(PLACE[state].zone, at);
+  const diff = stOff - canOff;
+  const [vs, ve] = SPANS[hours];
+  const start = Math.max(STUDIO[0], vs - diff);
+  const end = Math.min(STUDIO[1], ve - diff);
+  return { canOff, stOff, diff, start, end, len: Math.max(0, end - start) };
+}
 
-  const r = {
-    i, diff, len, day,
-    state: lab.state,
-    label: lab.label,
-    name: NAMES[i],
-    city: CITIES[i],
-    canberraOffset: canOff,
-    stateOffset: stOff,
-    canberraOffsetText: utcText(canOff) + (canOff == 660 ? ' (daylight saving)' : ' (no daylight saving)'),
-    stateOffsetText: utcText(stOff) + (stOff > STANDARD[i] ? ' (daylight saving)' : ' (no daylight saving)'),
-    gap: gapSentence(i, diff),
-    dst: dstSentence(i, canOff, stOff),
-    studio: STUDIO,
-    yours,
-    overlap,
-    lengthText: len ? duration(len) : 'None',
-    // Text equivalents (R7), on both clocks.
-    rows: [
-      { key: 'studio', label: 'Studio call hours (example)', canberra: span(STUDIO[0], STUDIO[1]), local: span(STUDIO[0] + diff, STUDIO[1] + diff) },
-      { key: 'yours', label: 'Your business hours', canberra: span(yours[0], yours[1]), local: span(vs, ve) },
-      { key: 'overlap', label: 'Overlap, the call window', canberra: overlap ? span(start, end) : 'None', local: overlap ? span(start + diff, end + diff) : 'None' },
-    ],
-    // Ruler labels for the two clocks, every 6 hours of the Canberra day.
-    ticks: [0, 360, 720, 1080, 1440].map((m) => ({ canberra: clock(m), local: clock(m + diff) })),
-    weekend: wd == 0 || wd == 6
-      ? 'This date is a ' + (wd == 6 ? 'Saturday' : 'Sunday') + '. Calls are on weekdays, the chart shows how the two clocks line up on this date.'
-      : '',
-  };
-  const act = STATES[i] == 'ACT';
-  if (r.weekend) {
-    // R12: the bands and the window stay; no call is confirmed on a Saturday or Sunday.
-    r.message = WEEKEND_TEXT;
-  } else if (overlap) {
-    r.preview = 'Example call at ' + clock(start) + ' Canberra time' + (act ? '' : ', ' + clock(start + diff) + ' ' + NAMES[i] + ' time');
-    r.message = fill(act ? CALL_TEXT_ACT : CALL_TEXT, { canberra: clock(start), local: clock(start + diff), where: inWhere(i), date: day });
-  } else {
-    r.message = NO_WINDOW_TEXT;
-  }
+/**
+ * The whole result for one choice of inputs (the DEFAULTS shape), as plain sentences.
+ * Each key except `say` fills the element with the same data-dm-out name in the demo.
+ */
+export function result(input, offsetFn = intlOffset) {
+  const state = PLACE[input.state] ? input.state : DEFAULTS.state;
+  const date = DATES.some((x) => x.value == input.date) ? input.date : DEFAULTS.date;
+  const hours = SPANS[input.hours] ? input.hours : DEFAULTS.hours;
+  const P = PLACE[state];
+  const o = overlap(state, date, hours, offsetFn);
+  const day = formatDate(date, { short: true });
+
+  // R8 and R9, in one sentence.
+  const canDst = o.canOff == 660;
+  const stDst = o.stOff > P.standard;
+  const why = canDst == stDst
+    ? (canDst ? ', and both are on daylight saving.' : ', and neither is on daylight saving.')
+    : (canDst ? ', because Canberra is on daylight saving and ' + P.name + ' is not.'
+      : ', because ' + P.name + ' is on daylight saving and Canberra is not.');
+  const gap = (o.diff ? 'Canberra is ' + duration(o.diff) + ' ahead of ' + P.city : 'Canberra and ' + P.city + ' are on the same time') + ' on ' + day + why;
+
+  // Every choice here shares at least 4 hours (the tests check), so a call always fits.
+  // R14: the example call is at the start of the shared hours.
+  const local = (m) => clock(m + o.diff);
+  const r = { gap };
+  r.email = fill(CALL_TEXT, { canberra: clock(o.start), local: local(o.start), where: P.name, date: day });
+  r.outcome = duration(o.len) + ' a day to talk';
+  r.detail = o.diff
+    ? 'Calls fit from ' + local(o.start) + ' to ' + local(o.end) + ' your time, which is ' + clock(o.start) + ' to ' + clock(o.end) + ' in Canberra.'
+    : 'Calls fit from ' + clock(o.start) + ' to ' + clock(o.end) + ', the same on both clocks.';
+  // R10: under 360 minutes is a narrow window, so say when the studio finishes.
+  r.office = o.len >= 360
+    ? 'Pick any time in those hours.'
+    : 'Book before ' + local(o.end) + ' your time, when Canberra finishes for the day.';
+  r.say = r.gap + ' ' + r.outcome + '. ' + r.detail;
   return r;
 }

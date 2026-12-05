@@ -13,8 +13,8 @@
   "build_note": "We build an enquiry form that asks the five questions and shows the reasons, plus an [automation](/services/automation/) that sorts the result and sends the reply. You set the weights, bands and wording. Whether it links to your job software depends on what that software allows, and we check before we quote.",
   "demo": {
     "name": "Project-fit worksheet",
-    "heading": "Score an enquiry and see every reason behind the answer",
-    "lede": "Choose a project type, site access, slope, timing and budget band. The example adds up the points, lists the reason for each, says site visit, photo quote or not yet, and shows the questions to send back. The business, customer and bands are made up."
+    "heading": "Worth the drive, or ask for photos first?",
+    "lede": "Choose the job, the budget and when they want it. You see the score, why, and whether someone drives out, asks for photos or waits."
   },
   "faq_heading": "Questions landscapers ask about screening enquiries",
   "faq": [

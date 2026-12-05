@@ -1,57 +1,43 @@
-<div class="dm-root" id="dm-massage-parlours" data-demo="massage-parlours">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage">
-    <p class="dm-note dm-mp-menu">Example menu for a made-up business. Every treatment, length and access fact below is invented for the example and is not an industry fact. A real business lists its own.</p>
-    <div class="dm-cols">
-      <div class="dm-mp-col">
-        <h3>A new client at Example Massage Studio, Exampleton</h3>
-        <p class="dm-mp-lede">The client has not seen the menu before. They answer the three plain questions above it, and the matcher checks all seven example treatments. The studio, the suburb and the menu are made up.</p>
-        <dl class="dm-dl">
-          <div class="dm-row"><dt>What do you want from the session?</dt><dd>Firm pressure</dd></div>
-          <div class="dm-row"><dt>How long do you have?</dt><dd>45 minutes</dd></div>
-          <div class="dm-row"><dt>Step-free room</dt><dd>Not ticked</dd></div>
-          <div class="dm-row"><dt>Stay fully clothed</dt><dd>Not ticked</dd></div>
-          <div class="dm-row"><dt>Low-sensory room (quiet, soft light)</dt><dd>Not ticked</dd></div>
-        </dl>
-        <p class="dm-mp-health">This example asks no health questions and stores nothing. Your therapist will ask what they need to know when you arrive.</p>
-        <div class="dm-card">
-          <h4 class="dm-card-title">If the client chooses differently</h4>
-          <ul class="dm-mp-alt">
-            <li><strong>No preference and any length.</strong> All seven stay, and each one says: "No filters set, so every treatment stays."</li>
-            <li><strong>Firm pressure, 45 minutes, and Stay fully clothed ticked.</strong> 1 of 7 example treatments stay: Neck and shoulder focus. Deep tissue massage drops out with "Not done fully clothed."</li>
-            <li><strong>Unwind (light to medium pressure) and 20 minutes.</strong> The list empties, and the page does not leave it blank:
-              <div class="dm-mp-empty">
-                <p class="dm-mp-count-sm">0 of 7 example treatments stay.</p>
-                <p>No example treatment fits all of these. Changing one thing would bring some back:</p>
-                <ul class="dm-mp-loosen"><li>Change the length: 3 would stay.</li><li>Change the pressure or focus choice: 1 would stay.</li></ul>
-              </div>
-            </li>
-            <li><strong>Needs that no single change can meet.</strong> With this example menu one change always brings a treatment back. On a menu where none does, the page says: "No single change brings a treatment back. Try loosening two things, or contact the studio."</li>
-            <li><strong>The booking tool cannot open on a chosen treatment.</strong> The page shows the treatment and length in words for the client to select, and the owner checks what the tool supports.</li>
-            <li><strong>What the studio sees.</strong> A booking request with the treatment and length. No health details were collected on the way.</li>
-          </ul>
+<div class="dm-root dm-s" id="dm-massage-parlours" data-demo="massage-parlours" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-massage-parlours-goal">Pressure or focus</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-massage-parlours-goal" data-dm-key="goal">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="relax">Gentle</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="firm">Firm</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="area">One area</button>
         </div>
       </div>
-      <div class="dm-mp-col">
-        <div class="dm-mp-result">
-          <p class="dm-label">Result</p>
-          <p class="dm-mp-count">2 of 7 example treatments stay.</p>
-          <p class="dm-mp-key">Each treatment passes five checks in order: 1 pressure or focus, 2 length, 3 step-free room, 4 fully clothed, 5 low-sensory room. A filled number passed. A crossed number is where it dropped out. A faint number was not set or not reached.</p>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-massage-parlours-length">Time they have</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-massage-parlours-length" data-dm-key="length">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="30">30 min</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="45">45 min</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="60">60 min</button>
         </div>
-        <ol class="dm-mp-list">
-        <li class="dm-mp-item dm-mp-out"><div class="dm-mp-head"><h4 class="dm-mp-name">Seated chair massage</h4><p class="dm-mp-mark"><span class="dm-pill dm-pill-fail">Removed</span><span class="dm-mp-gates"><span class="dm-mp-g dm-mp-g-pass">1<span class="dm-sr"> Pressure or focus: passes.</span></span><span class="dm-mp-g dm-mp-g-fail">2<span class="dm-sr"> Length: removed here.</span></span><span class="dm-mp-g dm-mp-g-off">3<span class="dm-sr"> Step-free: not set.</span></span><span class="dm-mp-g dm-mp-g-off">4<span class="dm-sr"> Clothed: not set.</span></span><span class="dm-mp-g dm-mp-g-off">5<span class="dm-sr"> Low-sensory: not set.</span></span></span></p></div><p class="dm-mp-reason">Not offered at 45 minutes (offered at 20, 30 minutes).</p><p class="dm-mp-sum">Upper back, neck and shoulders on a massage chair. Over clothing.</p></li>
-        <li class="dm-mp-item dm-mp-out"><div class="dm-mp-head"><h4 class="dm-mp-name">Relaxation massage</h4><p class="dm-mp-mark"><span class="dm-pill dm-pill-fail">Removed</span><span class="dm-mp-gates"><span class="dm-mp-g dm-mp-g-fail">1<span class="dm-sr"> Pressure or focus: removed here.</span></span><span class="dm-mp-g dm-mp-g-skip">2<span class="dm-sr"> Length: not reached.</span></span><span class="dm-mp-g dm-mp-g-off">3<span class="dm-sr"> Step-free: not set.</span></span><span class="dm-mp-g dm-mp-g-off">4<span class="dm-sr"> Clothed: not set.</span></span><span class="dm-mp-g dm-mp-g-off">5<span class="dm-sr"> Low-sensory: not set.</span></span></span></p></div><p class="dm-mp-reason">Not listed as firm pressure.</p><p class="dm-mp-sum">Whole body, light to medium pressure. Undressed to your comfort, covered by a towel.</p></li>
-        <li class="dm-mp-item dm-mp-stay"><div class="dm-mp-head"><h4 class="dm-mp-name">Deep tissue massage</h4><p class="dm-mp-mark"><span class="dm-pill dm-pill-ok">Stays</span><span class="dm-mp-gates"><span class="dm-mp-g dm-mp-g-pass">1<span class="dm-sr"> Pressure or focus: passes.</span></span><span class="dm-mp-g dm-mp-g-pass">2<span class="dm-sr"> Length: passes.</span></span><span class="dm-mp-g dm-mp-g-off">3<span class="dm-sr"> Step-free: not set.</span></span><span class="dm-mp-g dm-mp-g-off">4<span class="dm-sr"> Clothed: not set.</span></span><span class="dm-mp-g dm-mp-g-off">5<span class="dm-sr"> Low-sensory: not set.</span></span></span></p></div><p class="dm-mp-sum">Whole body or the areas you choose, firm pressure.</p><p class="dm-mp-len">Length: 45 minutes</p><ul class="dm-mp-why"><li>Listed as firm pressure.</li><li>Offered at 45 minutes.</li></ul></li>
-        <li class="dm-mp-item dm-mp-stay"><div class="dm-mp-head"><h4 class="dm-mp-name">Neck and shoulder focus</h4><p class="dm-mp-mark"><span class="dm-pill dm-pill-ok">Stays</span><span class="dm-mp-gates"><span class="dm-mp-g dm-mp-g-pass">1<span class="dm-sr"> Pressure or focus: passes.</span></span><span class="dm-mp-g dm-mp-g-pass">2<span class="dm-sr"> Length: passes.</span></span><span class="dm-mp-g dm-mp-g-off">3<span class="dm-sr"> Step-free: not set.</span></span><span class="dm-mp-g dm-mp-g-off">4<span class="dm-sr"> Clothed: not set.</span></span><span class="dm-mp-g dm-mp-g-off">5<span class="dm-sr"> Low-sensory: not set.</span></span></span></p></div><p class="dm-mp-sum">Neck, shoulders and upper back only, firm pressure, over clothing.</p><p class="dm-mp-len">Length: 45 minutes</p><ul class="dm-mp-why"><li>Listed as firm pressure.</li><li>Offered at 45 minutes.</li></ul><div class="dm-mp-hand"><p class="dm-label">The client presses Book this</p><p>Hand-off (simulated): the booking page opens with Neck and shoulder focus, 45 minutes, already chosen. Nothing was sent or saved.</p></div></li>
-        <li class="dm-mp-item dm-mp-out"><div class="dm-mp-head"><h4 class="dm-mp-name">Remedial massage</h4><p class="dm-mp-mark"><span class="dm-pill dm-pill-fail">Removed</span><span class="dm-mp-gates"><span class="dm-mp-g dm-mp-g-pass">1<span class="dm-sr"> Pressure or focus: passes.</span></span><span class="dm-mp-g dm-mp-g-fail">2<span class="dm-sr"> Length: removed here.</span></span><span class="dm-mp-g dm-mp-g-off">3<span class="dm-sr"> Step-free: not set.</span></span><span class="dm-mp-g dm-mp-g-off">4<span class="dm-sr"> Clothed: not set.</span></span><span class="dm-mp-g dm-mp-g-off">5<span class="dm-sr"> Low-sensory: not set.</span></span></span></p></div><p class="dm-mp-reason">Not offered at 45 minutes (offered at 60, 90 minutes).</p><p class="dm-mp-sum">Time is spent where you ask for it. The therapist talks it through at the start. Treatment room is up one step.</p></li>
-        <li class="dm-mp-item dm-mp-out"><div class="dm-mp-head"><h4 class="dm-mp-name">Hot stone massage</h4><p class="dm-mp-mark"><span class="dm-pill dm-pill-fail">Removed</span><span class="dm-mp-gates"><span class="dm-mp-g dm-mp-g-fail">1<span class="dm-sr"> Pressure or focus: removed here.</span></span><span class="dm-mp-g dm-mp-g-skip">2<span class="dm-sr"> Length: not reached.</span></span><span class="dm-mp-g dm-mp-g-off">3<span class="dm-sr"> Step-free: not set.</span></span><span class="dm-mp-g dm-mp-g-off">4<span class="dm-sr"> Clothed: not set.</span></span><span class="dm-mp-g dm-mp-g-off">5<span class="dm-sr"> Low-sensory: not set.</span></span></span></p></div><p class="dm-mp-reason">Not listed as firm pressure.</p><p class="dm-mp-sum">Whole body with warm stones, light to medium pressure. Treatment room is up one step.</p></li>
-        <li class="dm-mp-item dm-mp-out"><div class="dm-mp-head"><h4 class="dm-mp-name">Foot massage</h4><p class="dm-mp-mark"><span class="dm-pill dm-pill-fail">Removed</span><span class="dm-mp-gates"><span class="dm-mp-g dm-mp-g-fail">1<span class="dm-sr"> Pressure or focus: removed here.</span></span><span class="dm-mp-g dm-mp-g-skip">2<span class="dm-sr"> Length: not reached.</span></span><span class="dm-mp-g dm-mp-g-off">3<span class="dm-sr"> Step-free: not set.</span></span><span class="dm-mp-g dm-mp-g-off">4<span class="dm-sr"> Clothed: not set.</span></span><span class="dm-mp-g dm-mp-g-off">5<span class="dm-sr"> Low-sensory: not set.</span></span></span></p></div><p class="dm-mp-reason">Not listed as firm pressure.</p><p class="dm-mp-sum">Feet and lower legs only, light to medium pressure. Shoes off, everything else stays on.</p></li>
-        </ol>
       </div>
-    </div>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-massage-parlours-need">Step-free room</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-massage-parlours-need" data-dm-key="need">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="none">Not needed</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="step_free">Needed</button>
+        </div>
+      </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p>Your treatment page checks seven example treatments (a made-up menu, you list your own) and keeps <strong data-dm-out="kept">two: Deep tissue massage, and Neck and shoulder focus</strong>.</p>
+      <p data-dm-out="why">Each one is listed as firm pressure and is offered at 45 minutes. The other five drop out, each with a one-line reason.</p>
+      <p>It asks no health questions and stores nothing.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Booked online: Deep tissue massage, 45 minutes</p>
+      <p data-dm-out="detail">The client picks Deep tissue massage, presses Book this, and the booking page opens with it already chosen. No phone call needed.</p>
+      <p class="dm-s-office">Your front desk has to do: <strong data-dm-out="office">Nothing. Your therapist asks what they need to know when the client arrives.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>

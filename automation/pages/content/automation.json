@@ -11,8 +11,8 @@
   "card_blurb": "Pick the first handoff to automate, with a safe enquiry pipeline you can copy.",
   "demo": {
     "name": "Enquiry-to-CRM pipeline",
-    "heading": "Send three enquiries through the pipeline and read what happened to each",
-    "lede": "One new enquiry, one duplicate and one incomplete go through the same stages and end in different places. Change the matching rule and the approval setting to see what slips through. The business and customers are made up."
+    "heading": "Where a new enquiry ends up in your CRM",
+    "lede": "Choose the enquiry, how the automation looks for an existing customer and what your office does. You see where it lands and what is left for a person."
   },
   "faq_heading": "Questions owners ask before automating a handoff",
   "faq": [

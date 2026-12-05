@@ -1,106 +1,70 @@
-// Trades hub worked example: the lead-leak audit. Pure functions only.
-// Everything here follows content/trades.workflow.json (rules R1 to R11).
+// Trades hub worked example, simple pattern: pick the stage where the last lost job went
+// quiet and whether that stage is handled the same way every time; see the two checks for
+// it, whether it leaks, and which trade example to read next.
+// Pure functions only. Follows rules R1, R5, R6, R7 and R9 of content/trades.workflow.json,
+// cut down to one stage at a time: the full eight-check audit is not on the page.
 
 export const BUSINESS = 'Example Trade Services';
-export const YES = 'Yes';
-export const NO = 'No';
 
-// R1: eight checks, two per stage, in this order. `q` is the question, `short` the to-do label.
-export const CHECKS = [
-  { id: 'F1', stage: 'found', q: 'On a phone, does the top of your page show your trade, the area you cover and a way to contact you without scrolling?', short: 'Top of mobile page shows trade, area and contact' },
-  { id: 'F2', stage: 'found', q: 'Does each job type you want more of have its own page or section that says what you do and where you do it?', short: 'Each job type has its own page or section' },
-  { id: 'C1', stage: 'first_contact', q: 'Do urgent enquiries and planned jobs go down different paths, such as a different number, form or reply?', short: 'Urgent and planned enquiries take different paths' },
-  { id: 'C2', stage: 'first_contact', q: 'Does every enquiry get a reply or an acknowledgement within a time you have set, including while you are on a job?', short: 'Every enquiry acknowledged within a set time' },
-  { id: 'Q1', stage: 'quote', q: 'Before you offer a price or a visit, do you ask for the details the job needs, such as size, access and photos?', short: 'Job details collected before a price or visit' },
-  { id: 'Q2', stage: 'quote', q: 'Do you have a way to decline or defer jobs that do not fit, such as too small, too far or wrong timing, before you drive out?', short: 'Poor-fit jobs declined or deferred before a visit' },
-  { id: 'U1', stage: 'follow_up', q: 'Does a quote that gets no reply get a follow-up on a day you decided in advance?', short: 'Quiet quotes chased on a set day' },
-  { id: 'U2', stage: 'follow_up', q: 'When a job finishes, does something prompt the next visit or the next service, instead of relying on memory?', short: 'Finished jobs prompt the next visit' },
-];
-
+// The two questions. Values are what the logic uses; labels are what the buttons say.
 export const STAGES = [
-  { id: 'found', label: 'Found', checks: ['F1', 'F2'] },
-  { id: 'first_contact', label: 'First contact', checks: ['C1', 'C2'] },
-  { id: 'quote', label: 'Quote', checks: ['Q1', 'Q2'] },
-  { id: 'follow_up', label: 'Follow-up', checks: ['U1', 'U2'] },
+  { value: 'found', label: 'First search' },
+  { value: 'first_contact', label: 'First contact' },
+  { value: 'quote', label: 'The quote' },
+  { value: 'follow_up', label: 'Follow-up' },
 ];
+export const HANDLED = ['Yes', 'Sometimes', 'No'];
+export const DEFAULTS = { stage: 'quote', handled: 'No' };
 
-// The spec's defaults, which are also the sample run.
-export const DEFAULTS = { F1: 'Yes', F2: 'No', C1: 'Yes', C2: 'No', Q1: 'No', Q2: 'No', U1: 'Yes', U2: 'No' };
+// What each stage is called in a sentence, and its two checks (spec inputs) in plain words.
+export const NAMES = { found: 'the first search', first_contact: 'first contact', quote: 'the quote', follow_up: 'follow-up' };
+export const CHECKS = {
+  found: 'Does the top of your page on a phone show your trade, your area and a way to contact you, and does each job type you want more of have its own page?',
+  first_contact: 'Do urgent and planned jobs go down different paths, and does every enquiry get a reply within a time you have set, even while you are on a job?',
+  quote: 'Before a price or a visit, do you ask for size, access and photos, and can you turn down a job that does not fit before you drive out?',
+  follow_up: 'Does a quote with no reply get a follow-up on a set day, and does a finished job prompt the next visit?',
+};
 
-// R6, R9: the trade pages, in the order the spec lists them.
-export const PAGES = [
-  { path: '/industries/trades/plumbing/', label: 'Call-first page layout', trade: 'Plumbing' },
-  { path: '/industries/trades/electrical/', label: 'Electrical job intake router', trade: 'Electrical' },
-  { path: '/industries/trades/cleaning/', label: 'Recurring-clean scope builder', trade: 'Cleaning' },
-  { path: '/industries/trades/landscaping/', label: 'Project-fit worksheet', trade: 'Landscaping' },
-  { path: '/industries/trades/pest-control/', label: 'Treatment reminder and rebooking', trade: 'Pest control' },
-];
+// R6 and R7: the trade page whose example shows the stage handled, and why (R9).
+export const PAGES = {
+  found: [{ path: '/industries/trades/plumbing/', trade: 'plumbing', why: 'what a page leads with' }],
+  first_contact: [{ path: '/industries/trades/electrical/', trade: 'electrical', why: 'urgent and planned jobs kept apart' }],
+  quote: [
+    { path: '/industries/trades/cleaning/', trade: 'cleaning', why: 'collecting the job details' },
+    { path: '/industries/trades/landscaping/', trade: 'landscaping', why: 'screening a job before a visit' },
+  ],
+  follow_up: [{ path: '/industries/trades/pest-control/', trade: 'pest control', why: 'reminders and a chase schedule' }],
+};
 
-export const NO_GAP = 'All eight checks are in place. The audit found no gap, so pick the trade page whose example you want to compare with yours.';
-export const UNDER = 'This counts what you already do. It is not a benchmark and says nothing about how many jobs you lose.';
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
-export const page = (path) => PAGES.find((p) => p.path === path) || null;
-export const stageLabel = (id) => (STAGES.find((s) => s.id === id) || {}).label || '';
-
-// Only an exact "Yes" or "No" counts as an answer; anything else is unanswered.
-export function clean(answers) {
-  const a = answers && typeof answers == 'object' ? answers : {};
-  const out = {};
-  for (const c of CHECKS) out[c.id] = a[c.id] === YES || a[c.id] === NO ? a[c.id] : null;
-  return out;
-}
-
-// R3: the prompt shown until all eight are answered. The spec's vector for 7 says "the last check".
-export function prompt(k) {
-  return k + ' of 8 answered. Answer ' + (k == 7 ? 'the last check' : 'the remaining checks') + ' to see your result.';
-}
-
-// R6: the page for a weak stage.
-export function route(stage, a) {
-  if (stage == 'found') return '/industries/trades/plumbing/';
-  if (stage == 'first_contact') return '/industries/trades/electrical/';
-  if (stage == 'follow_up') return '/industries/trades/pest-control/';
-  if (stage == 'quote') return a.Q1 === NO ? '/industries/trades/cleaning/' : '/industries/trades/landscaping/';
-  return null;
-}
-
-// The whole audit. Returns plain data. The message ends at the page names (the link cards
-// under it carry the paths), so no unbreakable URL sits in the prose.
-export function audit(answers) {
-  const a = clean(answers);
-  const answered = CHECKS.filter((c) => a[c.id]).length;
-  const scores = {};
-  for (const s of STAGES) scores[s.id] = s.checks.filter((id) => a[id] === YES).length;
-  const r = { answers: a, answered, scores, complete: answered == 8 };
-  if (!r.complete) {
-    return { ...r, state: 'incomplete', prompt: prompt(answered), total: null, weakest: null, page: null, also: null, message: '', links: [], todo: [] };
+/**
+ * The whole result for one choice of inputs (the DEFAULTS shape), as plain sentences.
+ * Each key except `say` fills the element with the same data-dm-out name in the demo.
+ */
+export function result(input) {
+  const stage = STAGES.some((s) => s.value == input.stage) ? input.stage : DEFAULTS.stage;
+  const handled = HANDLED.includes(input.handled) ? input.handled : DEFAULTS.handled;
+  const name = NAMES[stage];
+  const pages = PAGES[stage];
+  const r = { checks: CHECKS[stage] };
+  if (handled == HANDLED[0]) {
+    // R1 Yes: the business already does it, so this stage has no gap (as R5, no recommendation).
+    r.rule = 'Handled the same way every time, so both checks count as yes.';
+    r.outcome = 'No gap at ' + name;
+    r.detail = 'The job went quiet somewhere else. Pick another stage above, or compare yours with the ' + pages[0].trade + ' example.';
+    r.todo = 'Nothing at this stage.';
+  } else {
+    // R1 No: not done, or done only when someone remembers. R6 and R7 pick the page.
+    r.rule = handled == HANDLED[1]
+      ? 'Sometimes, or only when someone remembers, counts as no, so this is a leak.'
+      : 'With no set way, nothing catches the job here, so this is a leak.';
+    r.outcome = 'Your leak is ' + name;
+    r.detail = pages.length == 2
+      ? 'Read the ' + pages[0].trade + ' example first for ' + pages[0].why + ', then the ' + pages[1].trade + ' one for ' + pages[1].why + '.'
+      : 'Read the ' + pages[0].trade + ' example next. It shows ' + pages[0].why + '.';
+    r.todo = 'Set one step for ' + name + ' that happens every time.';
   }
-  // R2
-  const total = STAGES.reduce((n, s) => n + scores[s.id], 0);
-  r.total = total;
-  r.totalText = total + ' of 8 checks in place';
-  // R8: every No, grouped by stage, in check order.
-  r.todo = CHECKS.filter((c) => a[c.id] === NO).map((c) => ({ stage: stageLabel(c.stage), text: c.short }));
-  if (total == 8) {
-    // R5
-    return { ...r, state: 'no_gap', weakest: null, page: null, also: null, message: NO_GAP, links: PAGES.slice() };
-  }
-  // R4: lowest score, the earliest stage wins a tie.
-  let weak = STAGES[0];
-  for (const s of STAGES) if (scores[s.id] < scores[weak.id]) weak = s;
-  const path = route(weak.id, a);
-  // R7
-  const also = weak.id == 'quote' && a.Q1 === NO && a.Q2 === NO ? '/industries/trades/landscaping/' : null;
-  const message = 'Your weakest stage is ' + weak.label + ', with ' + scores[weak.id] + ' of 2 checks in place. Read the ' + page(path).label +
-    (also ? ' example first, then the ' + page(also).label + '.' : ' example next.');
-  return { ...r, state: 'gap_found', weakest: weak.id, page: path, also, message, links: also ? [page(path), page(also)] : [page(path)] };
+  r.say = cap(r.outcome) + '. ' + r.detail;
+  return r;
 }
-
-// One short line for the top of the pipe and the live region: the running total and the weakest stage.
-export function summary(r) {
-  if (!r.complete) return r.answered + ' of 8 answered';
-  return r.totalText + '. ' + (r.weakest ? 'Weakest stage: ' + stageLabel(r.weakest) + '.' : 'No gap found.');
-}
-
-// Labels a visitor reads instead of the spec's state names.
-export const STATE_LABEL = { incomplete: 'Not finished', gap_found: 'Gap found', no_gap: 'No gap found' };

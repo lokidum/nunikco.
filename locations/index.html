@@ -139,107 +139,52 @@
             <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
                 <div class="mb-10 md:mb-14 reveal-container">
                     <span class="t-accent text-xs font-bold tracking-[0.3em] uppercase reveal-item eyebrow-rule">Worked example</span>
-                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">Find the hours when your business and a Canberra call overlap</h2>
-                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">Pick your state or territory, a date and your business hours. The example works out the shared window from real time zone data, so daylight saving is right on any date. The hours are examples and nothing you pick is sent or saved.</p>
+                    <h2 class="font-headline italic text-4xl sm:text-5xl md:text-6xl tracking-tighter reveal-item t-text">Calls with Canberra that fit your working day</h2>
+                    <p class="t-muted text-sm md:text-base max-w-2xl mt-4 md:mt-5 reveal-item leading-relaxed">Choose your city, the time of year and your business hours. You see how far ahead Canberra is, the call email you get and the hours you share.</p>
                 </div>
-<div class="dm-root" id="dm-locations" data-demo="locations">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage" data-lenis-prevent>
-    <div class="dm-lc-head">
-      <h3>Example Owner in Perth looks for a call time</h3>
-      <p class="dm-lc-lede">Example Owner runs a made-up business in Western Australia and wants a 15 minute call with the studio in Canberra. The planner reads both clocks for the date from the time zone database and lays the two working days side by side.</p>
-      <dl class="dm-dl">
-        <div class="dm-row"><dt>Your state or territory</dt><dd>WA (Western Australia)</dd></div>
-        <div class="dm-row"><dt>Date to check</dt><dd>Mon 18 Jan 2027</dd></div>
-        <div class="dm-row"><dt>Your business hours (example)</dt><dd>9:00 to 17:00</dd></div>
-      </dl>
-    </div>
-    <div class="dm-cols">
-      <div class="dm-lc-col">
-        <div class="dm-card dm-lc-clocks">
-          <div class="dm-lc-pair">
-            <div class="dm-lc-clock"><p class="dm-label">Canberra</p><p class="dm-lc-off">UTC+11:00 (daylight saving)</p></div>
-            <div class="dm-lc-clock"><p class="dm-label">Perth, Western Australia</p><p class="dm-lc-off">UTC+8:00 (no daylight saving)</p></div>
-          </div>
-          <p class="dm-lc-gap">Canberra is 3 hours ahead of Perth on this date.</p>
-          <p class="dm-note">Canberra is on daylight saving on this date. Western Australia is not.</p>
-        </div>
-        <figure class="dm-lc-chart">
-          <figcaption class="dm-label">The Canberra day, midnight to midnight, Mon 18 Jan 2027</figcaption>
-          <p class="dm-lc-axis-name">Canberra clock</p>
-          <p class="dm-lc-ruler"><span>12:00 am</span><span>6:00 am</span><span>12:00 pm</span><span>6:00 pm</span><span>12:00 am</span></p>
-          <div class="dm-lc-band dm-lc-studio">
-            <p class="dm-lc-band-text"><span class="dm-lc-key"></span>Studio call hours (example): 9:00 am to 5:00 pm Canberra time</p>
-            <svg class="dm-lc-svg" viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="dm-lc-track" x="0" y="0" width="1440" height="24"/><path class="dm-lc-grid" d="M360 0V24M720 0V24M1080 0V24"/><rect class="dm-lc-fill" x="540" y="3" width="480" height="18"/></svg>
-          </div>
-          <div class="dm-lc-band dm-lc-yours">
-            <p class="dm-lc-band-text"><span class="dm-lc-key"></span>Your hours on Canberra time: 12:00 pm to 8:00 pm</p>
-            <svg class="dm-lc-svg" viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="dm-lc-track" x="0" y="0" width="1440" height="24"/><path class="dm-lc-grid" d="M360 0V24M720 0V24M1080 0V24"/><rect class="dm-lc-fill" x="720" y="3" width="480" height="18"/></svg>
-          </div>
-          <div class="dm-lc-band dm-lc-both">
-            <p class="dm-lc-band-text"><span class="dm-lc-key"></span>Overlap: 12:00 pm to 5:00 pm, 5 hours</p>
-            <svg class="dm-lc-svg" viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="dm-lc-track" x="0" y="0" width="1440" height="24"/><path class="dm-lc-grid" d="M360 0V24M720 0V24M1080 0V24"/><rect class="dm-lc-fill" x="720" y="3" width="300" height="18"/></svg>
-          </div>
-          <p class="dm-lc-ruler"><span>9:00 pm</span><span>3:00 am</span><span>9:00 am</span><span>3:00 pm</span><span>9:00 pm</span></p>
-          <p class="dm-lc-axis-name">Perth clock, at the same moments</p>
-        </figure>
-      </div>
-      <div class="dm-lc-col">
-        <table class="dm-lc-table">
-          <caption class="dm-label">The same bands on both clocks</caption>
-          <thead><tr><th scope="col">Band</th><th scope="col">Canberra time</th><th scope="col">Perth time</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Studio call hours (example)</th><td>9:00 am to 5:00 pm</td><td>6:00 am to 2:00 pm</td></tr>
-            <tr><th scope="row">Your business hours</th><td>12:00 pm to 8:00 pm</td><td>9:00 am to 5:00 pm</td></tr>
-            <tr><th scope="row">Overlap, the call window</th><td>12:00 pm to 5:00 pm</td><td>9:00 am to 2:00 pm</td></tr>
-          </tbody>
-        </table>
-        <div class="dm-card dm-lc-result">
-          <p class="dm-lc-verdict"><span class="dm-pill dm-pill-wait">Narrow window</span> <span>5 hours</span></p>
-          <p class="dm-lc-preview">Example call at 12:00 pm Canberra time, 9:00 am Western Australia time</p>
-          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Email (example, simulated), after a call time is picked</p><p class="dm-msg-text">Hi, your 15 minute call is set for 12:00 pm Canberra time, which is 9:00 am in Western Australia, on Mon 18 Jan 2027. Example only. Nothing is sent.</p></div>
+<div class="dm-root dm-s" id="dm-locations" data-demo="locations" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-locations-state">Where you are</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-locations-state" data-dm-key="state">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="VIC">Melbourne</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="QLD">Brisbane</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="SA">Adelaide</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="WA">Perth</button>
         </div>
       </div>
-    </div>
-    <div class="dm-card">
-      <h4 class="dm-card-title">How the job runs from Perth</h4>
-      <ol class="dm-steps">
-        <li class="dm-step dm-step-done"><p class="dm-step-title">Brief or call request</p><p class="dm-step-text">Example Owner sends a short brief or asks for a 15 minute call, and is told how the studio will reply and the hours it takes calls. The studio sees the state and the business hours. If no state is given, the studio asks for it before offering call times.</p></li>
-        <li class="dm-step dm-step-done"><p class="dm-step-title">Call time picked</p><p class="dm-step-text">The owner sees it in Perth time and Canberra time, with the date; the studio books it in Canberra time. If there is no shared window that day, the studio offers the nearest day with one, or moves the call to written questions.</p></li>
-        <li class="dm-step dm-step-now"><p class="dm-step-title">Call held</p><p class="dm-step-text">A written summary of what was agreed follows. The studio notes scope, open questions and what the owner supplies: logo files, photos, login details to their domain. If something cannot be supplied by the agreed date, the studio notes it and the date the work moves to.</p></li>
-        <li class="dm-step"><p class="dm-step-title">Build</p><p class="dm-step-text">Drafts to review online in the owner's own time, with a list of the decisions needed. Feedback comes in writing, each item marked done or not. With no feedback by the agreed day, the studio asks once, then holds the date open rather than guessing.</p></li>
-        <li class="dm-step"><p class="dm-step-title">Handover</p><p class="dm-step-text">A site the owner owns, with the domain, and written notes on how to change it. Without domain access, the site does not go live until the owner or their registrar can give it.</p></li>
-      </ol>
-    </div>
-    <div class="dm-cols">
-      <div class="dm-card">
-        <h4 class="dm-card-title">The same check with other inputs</h4>
-        <table class="dm-lc-table">
-          <thead><tr><th scope="col">Inputs</th><th scope="col">Answer</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">WA, Tue 15 Jun 2027, 9:00 to 17:00</th><td>Canberra is 2 hours ahead of Perth on this date. Overlap 11:00 am to 5:00 pm Canberra time, 9:00 am to 3:00 pm Perth time. Wide window.</td></tr>
-            <tr><th scope="row">QLD, Mon 18 Jan 2027, 9:00 to 17:00</th><td>Canberra is 1 hour ahead of Brisbane on this date. Overlap 10:00 am to 5:00 pm Canberra time. Wide window.</td></tr>
-            <tr><th scope="row">VIC, Mon 18 Jan 2027, 9:00 to 17:00</th><td>Canberra and Melbourne are on the same time on this date.</td></tr>
-            <tr><th scope="row">ACT, Mon 18 Jan 2027, 9:00 to 17:00</th><td>You are in Canberra, so there is no gap.</td></tr>
-          </tbody>
-        </table>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-locations-date">Time of year (2027)</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-locations-date" data-dm-key="date">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="2027-01-18">January</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="2027-06-15">June</button>
+        </div>
       </div>
-      <div class="dm-card">
-        <h4 class="dm-card-title">When it does not fit</h4>
-        <ul class="dm-lc-alt">
-          <li><strong>No shared window on the day.</strong> No call time is offered. The owner gets this email instead:
-            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Email (example, simulated), no shared window on the chosen day</p><p class="dm-msg-text">There is no shared window on that day. Here are the nearest days that have one, or send your questions in writing and we will answer them in a single reply. Example only.</p></div></li>
-          <li><strong>A weekend date.</strong> SA, Sat 3 Apr 2027: the window is worked out as usual, with the line "This date is a Saturday. Calls are on weekdays, the chart shows how the two clocks line up on this date." No call is set and no email goes out, only: "Calls are on weekdays, so no call is set on this date. Pick a weekday to see the example confirmation."</li>
-          <li><strong>A date that does not exist, such as 30 Feb 2027.</strong> No chart and no window, only: "Enter a date between 1 Jan 2020 and 31 Dec 2035."</li>
-        </ul>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-locations-hours">Your business hours</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-locations-hours" data-dm-key="hours">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="8:00 to 16:00">8 to 4</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="9:00 to 17:00">9 to 5</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="10:00 to 18:00">10 to 6</button>
+        </div>
       </div>
-    </div>
-    <p class="dm-note">Example values, not published hours: the studio's call hours of 9:00 am to 5:00 pm Canberra time, the business hours to pick from, and the window labels (wide from 6 hours, narrow from 3 hours, very narrow under that). Each state uses its main city clock; a town that keeps different time is a question for the studio.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p>The studio takes calls from <strong>9:00 am to 5:00 pm</strong> Canberra time (example hours). <span data-dm-out="gap">Canberra is 3 hours ahead of Perth on Mon 18 Jan 2027, because Canberra is on daylight saving and Western Australia is not.</span></p>
+      <p>You pick a time and get this email:</p>
+      <p class="dm-s-msg" data-dm-out="email">Hi, your 15 minute call is set for 12:00 pm Canberra time, which is 9:00 am in Western Australia, on Mon 18 Jan 2027.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">5 hours a day to talk</p>
+      <p data-dm-out="detail">Calls fit from 9:00 am to 2:00 pm your time, which is 12:00 pm to 5:00 pm in Canberra.</p>
+      <p class="dm-s-office">You have to do: <strong data-dm-out="office">Book before 2:00 pm your time, when Canberra finishes for the day.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>
             </div>
         </section>

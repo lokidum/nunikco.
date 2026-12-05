@@ -13,8 +13,8 @@
   "build_note": "One booking button on the first screen of a phone, a separate path for each row of the matrix, and an [automation](/services/automation/) that records which route each booking came from and sends confirmations with only the booking facts. What connects to your booking system depends on what that system allows.",
   "demo": {
     "name": "Booking-path matrix",
-    "heading": "Pick who is booking and how they find you, then read the shortest path to a confirmed booking",
-    "lede": "Choose a customer type and a way in. The example shows the steps that customer takes, what your staff see, what goes wrong, and which page to read next. The step counts are drawn for this example, and the business is made up."
+    "heading": "Count every step from finding you to a booking",
+    "lede": "Choose what the customer books, how they find you and whether their first pick is free. You see the steps they take, the confirmation they get and what you set up once."
   },
   "children_heading": "Five niche pages, one for each way a hospitality booking works",
   "children_eyebrow": "Niche pages",

@@ -1,23 +1,28 @@
-// Brisbane worked example: the disrupted-day rescheduler.
-// Pure functions only. Implements rules R2 to R15 of content/brisbane.workflow.json.
+// Brisbane worked example, simple pattern: pick the bad weather day, how long work stops
+// and how busy the next days are; see where the jobs go, one customer's text, and what
+// is left for the office. Pure functions only. Follows rules R3 to R11 of
+// content/brisbane.workflow.json with technician B working and the reason "severe weather".
 // Every number here (6 bookable hours, the jobs, the booked hours, three working days)
 // is an example value the business sets, not a fact about any industry (R1).
 
 import { addDays, formatDate, weekday } from './kit.js';
 
-export const BUSINESS = 'Example Roof and Gutter Co.';
 export const HOURS_PER_DAY = 6;
 export const TECHS = ['A', 'B', 'C'];
+export const REASON = 'severe weather';
 
-// Inputs, word for word from the spec (labels, options, defaults).
-export const STATUSES = ['Normal', 'Disrupted'];
-export const DAYS = ['2027-01-25', '2027-01-28', '2027-08-10'];
+// The three questions. Values are what the logic uses; labels are what the buttons say.
+export const DAYS = [
+  { value: '2027-01-25', label: '25 Jan' },
+  { value: '2027-01-28', label: '28 Jan' },
+  { value: '2027-08-10', label: '10 Aug' },
+];
 export const EXTENTS = ['Whole day', 'Morning only'];
-export const TECH_B = ['Working', 'Cannot get to work'];
-export const REASONS = ['Severe weather', 'Flooded roads'];
-export const LOADS = ['Usual', 'Heavy'];
-export const DEFAULTS = { day_status: 'Disrupted', day: '2027-01-25', extent: 'Whole day', technician_b: 'Working', reason: 'Severe weather', load: 'Usual' };
-export const DAY_ERROR = 'Choose a day to mark as disrupted.';
+export const LOADS = [
+  { value: 'Usual', label: 'Usual' },
+  { value: 'Heavy', label: 'Busy' },
+];
+export const DEFAULTS = { day: '2027-01-25', extent: 'Whole day', load: 'Usual' };
 
 // The example day's jobs (spec "jobs_on_the_day").
 export const JOBS = [
@@ -36,146 +41,107 @@ export const BOOKED = {
   Heavy: [{ A: 6, B: 4, C: 6 }, { A: 5, B: 5, C: 5 }, { A: 6, B: 6, C: 6 }],
 };
 
-// Example public holidays (spec "example_public_holidays").
-export const HOLIDAYS = { '2027-01-26': 'Australia Day (Queensland)', '2027-08-11': 'Royal Queensland Show, Brisbane area only' };
+// Example public holidays (spec), with the words the page uses for them.
+export const HOLIDAYS = {
+  '2027-01-26': 'Australia Day',
+  '2027-08-11': 'the Royal Queensland Show holiday in Brisbane',
+};
 
 // Messages, word for word from the spec.
 export const TEMPLATES = {
   moved: 'Hi {first_name}, Example Roof and Gutter Co. here. Because of {reason}, we have moved your {service} at {suburb} from {old_day} to {new_day}, {window}. Reply 1 to keep it or 2 for a different day. Reply STOP to opt out.',
   no_room: 'Hi {first_name}, Example Roof and Gutter Co. here. Because of {reason}, we cannot do your {service} at {suburb} on {old_day}. We will phone you to find a new day. Reply STOP to opt out.',
 };
-export const TASK_OFFER = 'Phone {first_name}: offer {new_day}, {window}';
-export const TASK_FIND = 'Phone {first_name} to find a new day';
-
-// Lines the spec requires on screen (R12, R13, R14).
-export const DECISION_LINE = 'The decision to stop work is yours. Weather warnings come from the Bureau of Meteorology and flood information from Brisbane City Council.';
-export const HOLIDAY_LINE = 'Check the Queensland public holidays page each year: some, like the Royal Queensland Show day, apply to the Brisbane area only.';
-
-// Human labels for the spec's states (never show the raw state names).
-export const STATE_LABELS = { normal: 'Normal', disrupted: 'Disrupted', moved: 'Moved', kept: 'Kept', needs_phone_call: 'Needs a phone call' };
 
 export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
 
 /** "Mon 25 Jan" */
 export const dayLabel = (iso) => formatDate(iso, { short: true, year: false });
 
-/** "8:00 am", "1:00 pm" */
-export function clock(hhmm) {
-  const [hr, min] = hhmm.split(':').map(Number);
-  return (hr % 12 || 12) + ':' + String(min).padStart(2, '0') + (hr < 12 ? ' am' : ' pm');
-}
-
-/** The lane heading: B is shown as out only once the day is marked (R2: a normal day changes nothing). */
-export const laneLabel = (t, r) => 'Technician ' + t + (t == 'B' && r.disrupted && r.s.technician_b == TECH_B[1] ? ', cannot get to work' : '');
-
-/**
- * The pill and line under a job on the board, from its state: kept, moved,
- * or needs_phone_call (unplaced, or placed but no text consent: the office phones).
- */
-export function fateOf(j) {
-  if (!j.affected) return { label: 'Kept', tone: '', text: '' };
-  if (!j.newTech) return { label: 'Needs a phone call', tone: 'fail', text: '' };
-  const to = ' to ' + j.newDay + ', technician ' + j.newTech;
-  return j.state == 'moved' ? { label: 'Moved', tone: 'ok', text: to } : { label: 'Moved, office phones', tone: 'wait', text: to + '. No text consent recorded' };
-}
-
 /** R8: before 12:00 is morning, otherwise afternoon. */
 export const windowOf = (start) => (start < '12:00' ? 'morning' : 'afternoon');
 
-/** R15: '' when the day can be used, otherwise the error. */
-export const checkDay = (day) => (DAYS.includes(day) ? '' : DAY_ERROR);
-
-/** R15: unknown values for every other input fall back to the defaults. */
-export function normalise(input) {
-  const s = { ...DEFAULTS, ...input };
-  const keep = (k, list) => { if (!list.includes(s[k])) s[k] = DEFAULTS[k]; };
-  keep('day_status', STATUSES);
-  keep('extent', EXTENTS);
-  keep('technician_b', TECH_B);
-  keep('reason', REASONS);
-  keep('load', LOADS);
-  return s;
-}
-
-/** R4: the next three weekdays after `day` that are not example public holidays, and what was skipped. */
+/** R4: the next three weekdays after `day` that are not example public holidays, and the holidays skipped. */
 export function nextWorkingDays(day) {
   const days = [];
-  const skipped = [];
+  const holidays = [];
   let d = day;
   while (days.length < 3) {
     d = addDays(d, 1);
     const w = weekday(d);
-    if (HOLIDAYS[d]) skipped.push({ date: d, why: HOLIDAYS[d] });
+    if (HOLIDAYS[d]) holidays.push(d);
     else if (w > 0 && w < 6) days.push(d);
   }
-  return { days, skipped };
+  return { days, holidays };
 }
 
-/** R5: spare hours per working day before anything is placed. */
-export const spareBefore = (load) => BOOKED[load].map((b) => ({ A: HOURS_PER_DAY - b.A, B: HOURS_PER_DAY - b.B, C: HOURS_PER_DAY - b.C }));
-
-/** R3 and R6: the affected jobs, in placement order. */
-export function affectedJobs(s) {
-  const bOut = s.technician_b == TECH_B[1];
-  return JOBS.filter((j) => (bOut && j.tech == 'B') || (j.type == 'outdoor' && (s.extent == EXTENTS[0] || j.start < '12:00')))
+/** R3 and R6: the affected jobs, in placement order (technician B is working in this example). */
+export function affectedJobs(extent) {
+  return JOBS.filter((j) => j.type == 'outdoor' && (extent == EXTENTS[0] || j.start < '12:00'))
     .sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : a.tech < b.tech ? -1 : 1));
 }
 
 /** R7: the order technicians are tried on one day. */
-export function tryOrder(own, spare) {
-  return [own, ...TECHS.filter((t) => t != own).sort((a, b) => spare[b] - spare[a] || (a < b ? -1 : 1))];
-}
+export const tryOrder = (own, spare) => [own, ...TECHS.filter((t) => t != own).sort((a, b) => spare[b] - spare[a] || (a < b ? -1 : 1))];
 
-/**
- * Work one disrupted day through. Returns { error } or:
- *   s          the normalised inputs
- *   disrupted  boolean (R2)
- *   oldDay     "Mon 25 Jan"
- *   days       [ISO x3] working days 1 to 3; dayLabels the same as "Wed 27 Jan"
- *   skipped    [{ date, why }] public holidays skipped on the way
- *   before     spare hours per day before placing; after: spare hours after placing
- *   jobs       every job with { state: 'kept' | 'moved' | 'needs_phone_call', affected, order, dayIndex, newTech, window, newDay }
- *   placed     affected jobs in placement order (same objects)
- *   messages   [{ job, name, template, text }]
- *   tasks      [{ job, task }]
- *   tray       affected jobs that could not be placed
- */
-export function run(input) {
-  const s = normalise(input);
-  const error = checkDay(s.day);
-  if (error) return { error };
-  const { days, skipped } = nextWorkingDays(s.day);
-  const before = spareBefore(s.load);
-  const after = before.map((x) => ({ ...x }));
-  const r = {
-    s, disrupted: s.day_status == 'Disrupted', oldDay: dayLabel(s.day), days, dayLabels: days.map(dayLabel), skipped,
-    before, after, placed: [], messages: [], tasks: [], tray: [],
-    jobs: JOBS.map((j) => ({ ...j, state: 'kept', affected: false, order: -1, dayIndex: -1, newTech: null, newDay: null, window: windowOf(j.start) })),
-  };
-  if (!r.disrupted) return r; // R2: nothing moves.
-
-  const reason = s.reason.toLowerCase();
-  affectedJobs(s).forEach((a, order) => {
-    const j = r.jobs.find((x) => x.id == a.id);
-    j.affected = true;
-    j.order = order;
-    for (let n = 0; n < 3 && !j.newTech; n++) {
-      const t = tryOrder(j.tech, after[n]).find((t) => after[n][t] >= j.hours);
+/** R5 to R11: place every affected job; returns the jobs with newDay, newTech, window, message and task. */
+export function place(day, extent, load) {
+  const { days } = nextWorkingDays(day);
+  const spare = BOOKED[load].map((b) => ({ A: HOURS_PER_DAY - b.A, B: HOURS_PER_DAY - b.B, C: HOURS_PER_DAY - b.C }));
+  return affectedJobs(extent).map((j) => {
+    const out = { ...j, newDay: null, newTech: null, window: windowOf(j.start) };
+    for (let n = 0; n < 3 && !out.newTech; n++) {
+      const t = tryOrder(j.tech, spare[n]).find((x) => spare[n][x] >= j.hours);
       if (t) {
-        after[n][t] -= j.hours;
-        j.dayIndex = n;
-        j.newTech = t;
-        j.newDay = r.dayLabels[n];
+        spare[n][t] -= j.hours;
+        out.newTech = t;
+        out.newDay = dayLabel(days[n]);
       }
     }
-    const v = { first_name: j.name, reason, service: j.service, suburb: j.suburb, old_day: r.oldDay, new_day: j.newDay, window: j.window };
-    // R9, R10, R11: one message or task per job, never a promised day it could not place.
-    if (j.consent) r.messages.push({ job: j.id, name: j.name, template: j.newTech ? 'moved' : 'no_room', text: fill(TEMPLATES[j.newTech ? 'moved' : 'no_room'], v) });
-    if (!j.newTech) r.tasks.push({ job: j.id, task: fill(TASK_FIND, v) });
-    else if (!j.consent) r.tasks.push({ job: j.id, task: fill(TASK_OFFER, v) });
-    j.state = j.newTech && j.consent ? 'moved' : 'needs_phone_call';
-    if (!j.newTech) r.tray.push(j);
-    r.placed.push(j);
+    const v = { first_name: j.name, reason: REASON, service: j.service, suburb: j.suburb, old_day: dayLabel(day), new_day: out.newDay, window: out.window };
+    out.message = j.consent ? fill(TEMPLATES[out.newTech ? 'moved' : 'no_room'], v) : null;
+    out.task = !out.newTech ? 'find' : !j.consent ? 'offer' : null;
+    return out;
   });
+}
+
+const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+const list = (xs) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]);
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+/**
+ * The whole result for one choice of inputs (the DEFAULTS shape), as plain sentences.
+ * Each key except `say` fills the element with the same data-dm-out name in the demo.
+ */
+export function result(input) {
+  const day = DAYS.some((x) => x.value == input.day) ? input.day : DEFAULTS.day;
+  const extent = EXTENTS.includes(input.extent) ? input.extent : DEFAULTS.extent;
+  const load = LOADS.some((x) => x.value == input.load) ? input.load : DEFAULTS.load;
+  const jobs = place(day, extent, load);
+  const { holidays } = nextWorkingDays(day);
+  const n = jobs.length;
+  const placed = jobs.filter((j) => j.newTech);
+  const first = jobs.find((j) => j.message);
+
+  const skip = holidays.length
+    ? dayLabel(holidays[0]) + ', ' + HOLIDAYS[holidays[0]] + ', is skipped.'
+    : 'The weekend is skipped.';
+  const r = {
+    day: dayLabel(day),
+    moves: 'The ' + NUM[n] + (extent == EXTENTS[1] ? ' morning' : '') + ' outdoor jobs move to whoever has spare hours (an example 6 a day) within three working days. ' + skip,
+    text: first.message,
+  };
+  if (placed.length == n) {
+    r.outcome = 'All ' + NUM[n] + ' jobs have a new day';
+    const others = jobs.filter((j) => j.message).length - 1;
+    r.detail = cap(NUM[others]) + ' other customer' + (others == 1 ? ' gets' : 's get') + ' a text like it. ' + (extent == EXTENTS[1] ? 'Afternoon and indoor jobs' : 'Indoor jobs') + ' stay as booked.';
+  } else {
+    r.outcome = cap(NUM[placed.length]) + ' of ' + NUM[n] + ' jobs ' + (placed.length == 1 ? 'has' : 'have') + ' a new day';
+    r.detail = 'The rest do not fit within three working days, so they are told you will phone instead.';
+  }
+  const offer = jobs.filter((j) => j.task == 'offer').map((j) => 'Phone ' + j.name + ', who gets no texts, about ' + j.newDay + ', ' + j.window + '.');
+  const find = jobs.filter((j) => j.task == 'find').map((j) => j.name);
+  r.office = [...offer, ...(find.length ? ['Phone ' + list(find) + ' to find a new day.'] : [])].join(' ') || 'Nothing.';
+  r.say = r.outcome + '. Office: ' + r.office;
   return r;
 }

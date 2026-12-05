@@ -111,6 +111,22 @@ def mark_nav(text, href):
     return text.replace(old, new)
 
 
+SECTION_RX = re.compile(r'<section class="(relative py-\d+ md:py-\d+)( frosted-section)?"')
+
+
+def alternate_sections(text):
+    """Make the page's bands strictly alternate: frosted, plain, frosted, ... after the hero."""
+    a, b = text.find("<main>"), text.find("</main>")
+    if a < 0 or b < 0:
+        return text
+    n = [0]
+
+    def swap(m):
+        n[0] += 1
+        return f'<section class="{m.group(1)}{" frosted-section" if n[0] % 2 else ""}"'
+    return text[:a] + SECTION_RX.sub(swap, text[a:b]) + text[b:]
+
+
 def registry():
     return json.loads((HERE / "pages.json").read_text(encoding="utf-8"))["pages"]
 
@@ -178,6 +194,7 @@ def main(argv):
             from v2 import inject_demo
             source = (ROOT / p["path"] / "index.html").read_text(encoding="utf-8")
             text, probs = inject_demo(p, source, check_fragment)
+            text = alternate_sections(text)
             if preview and not p["path"]:
                 # the home page uses relative asset paths; in a preview folder they must resolve from the site root
                 text = text.replace("<head>", '<head>\n    <base href="/"/>', 1)
@@ -199,6 +216,8 @@ def main(argv):
         except (AssertionError, FileNotFoundError, KeyError) as e:
             problems.append(f"{p['slug']}: {e}")
             continue
+        if text:
+            text = alternate_sections(text)
         if p.get("nav_active") and text:
             text = mark_nav(text, p["nav_active"])
         problems += probs

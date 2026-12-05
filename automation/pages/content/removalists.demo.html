@@ -1,104 +1,44 @@
-<div class="dm-root" id="dm-removalists" data-demo="removalists">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage">
-    <div class="dm-rm-head">
-      <h3>Tanvi's move brief</h3>
-      <p class="dm-rm-lede">Tanvi asks Example Removals to quote her move. She counts her rooms, ticks her bulky items, answers access and truck parking for each end, and gives a date. The brief turns that into the summary an estimator reads and the email she gets. Tanvi and the business are made up.</p>
-    </div>
-    <div class="dm-cols">
-      <div class="dm-rm-col">
-        <p class="dm-label">Rooms Tanvi counted</p>
-        <dl class="dm-rm-rooms">
-          <div class="dm-rm-room"><dt>Bedrooms</dt><dd class="dm-rm-n">3</dd></div>
-          <div class="dm-rm-room"><dt>Living and dining areas</dt><dd class="dm-rm-n">2</dd></div>
-          <div class="dm-rm-room"><dt>Study or home office</dt><dd class="dm-rm-n">1</dd></div>
-          <div class="dm-rm-room"><dt>Garage or shed</dt><dd class="dm-rm-n">1</dd></div>
-          <div class="dm-rm-room"><dt>Outdoor area</dt><dd class="dm-rm-n">0</dd></div>
-          <div class="dm-rm-room dm-rm-total"><dt>Total rooms</dt><dd class="dm-rm-n">7</dd></div>
-        </dl>
-        <p class="dm-label">Bulky items ticked</p>
-        <ul class="dm-rm-bulky">
-          <li class="dm-rm-item">Piano</li>
-          <li class="dm-rm-item">Large fridge or freezer</li>
-        </ul>
-        <div class="dm-rm-route">
-          <div class="dm-rm-end">
-            <h4>Pick-up</h4>
-            <dl class="dm-dl">
-              <div class="dm-row"><dt>Access to the home</dt><dd>Stairs inside <span class="dm-rm-tone dm-rm-tone-check">Check</span></dd></div>
-              <div class="dm-row"><dt>Truck parking</dt><dd>Parking restricted <span class="dm-rm-tone dm-rm-tone-check">Check</span></dd></div>
-            </dl>
-          </div>
-          <p class="dm-rm-truck">Example Removals truck</p>
-          <div class="dm-rm-end">
-            <h4>Delivery</h4>
-            <dl class="dm-dl">
-              <div class="dm-row"><dt>Access to the home</dt><dd>A few outside steps <span class="dm-rm-tone">Note</span></dd></div>
-              <div class="dm-row"><dt>Truck parking</dt><dd>Short carry from the truck <span class="dm-rm-tone">Note</span></dd></div>
-            </dl>
-          </div>
-        </div>
-        <dl class="dm-dl">
-          <div class="dm-row"><dt>Move date</dt><dd>Fri 14 May 2027</dd></div>
-          <div class="dm-row"><dt>How far the date can move</dt><dd>Flexible by a few days</dd></div>
-          <div class="dm-row"><dt>Date tied to a settlement or lease end</dt><dd>No</dd></div>
-        </dl>
-      </div>
-      <div class="dm-rm-col">
-        <div class="dm-card dm-rm-sheet">
-          <p class="dm-label">Move summary for the estimator</p>
-          <p class="dm-rm-verdict">Ask for photos or a video walk-through first</p>
-          <ol class="dm-rm-gauge">
-            <li class="dm-rm-zone"><span class="dm-rm-zn">0 checks</span> Ready to quote</li>
-            <li class="dm-rm-zone"><span class="dm-rm-zn">1 or 2</span> Confirm first</li>
-            <li class="dm-rm-zone dm-rm-on" aria-current="true"><span class="dm-rm-zn">3 or more</span> Photos first</li>
-          </ol>
-          <p class="dm-rm-state"><span class="dm-pill dm-pill-wait">Photos requested</span> <span>4 checks, 4 notes</span></p>
-          <dl class="dm-dl">
-            <div class="dm-row"><dt>Rooms</dt><dd>Bedrooms: 3; Living and dining areas: 2; Study or home office: 1; Garage or shed: 1</dd></div>
-            <div class="dm-row"><dt>Total rooms</dt><dd>7</dd></div>
-            <div class="dm-row"><dt>Bulky items</dt><dd>Piano, Large fridge or freezer</dd></div>
-            <div class="dm-row"><dt>Move date</dt><dd>Fri 14 May 2027</dd></div>
-          </dl>
-          <p class="dm-label">Flags, in order</p>
-          <ul class="dm-rm-flags">
-            <li class="dm-rm-flag dm-rm-flag-check"><span class="dm-rm-sev">Check</span> Pick-up: stairs inside. Ask how many flights and whether large items fit the stairwell.</li>
-            <li class="dm-rm-flag dm-rm-flag-check"><span class="dm-rm-sev">Check</span> Pick-up: truck parking is restricted. Ask the council or building manager what permit or booking is needed. Rules vary.</li>
-            <li class="dm-rm-flag"><span class="dm-rm-sev">Note</span> Delivery: a few outside steps. Note how many.</li>
-            <li class="dm-rm-flag"><span class="dm-rm-sev">Note</span> Delivery: short carry from the truck to the door.</li>
-            <li class="dm-rm-flag dm-rm-flag-check"><span class="dm-rm-sev">Check</span> Bulky items listed: 2. Notes below.</li>
-            <li class="dm-rm-flag"><span class="dm-rm-sev">Note</span> Piano: ask whether it is an upright or a grand, and which stairs it must use.</li>
-            <li class="dm-rm-flag"><span class="dm-rm-sev">Note</span> Large fridge or freezer: ask the model, and whether it fits through the doors at both ends.</li>
-            <li class="dm-rm-flag dm-rm-flag-check"><span class="dm-rm-sev">Check</span> Bulky items and stairs on the same move. Ask for photos of the stairwell.</li>
-          </ul>
-        </div>
-        <div class="dm-thread">
-          <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">Email to Tanvi, would be sent</p><p class="dm-msg-text">Hi Tanvi, thanks for your move brief. To quote properly we would like photos or a short video of: the stairs at pick-up; truck parking at pick-up; your bulky items (Piano, Large fridge or freezer). Reply with them when you can. Nothing is booked yet.</p></div>
+<div class="dm-root dm-s" id="dm-removalists" data-demo="removalists" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-removalists-access">Getting in at pick-up</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-removalists-access" data-dm-key="access">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Easy access">Easy access</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Stairs inside">Stairs inside</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Lift">Lift</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Restricted parking">Restricted parking</button>
         </div>
       </div>
-    </div>
-    <h4>What happens to Tanvi's brief</h4>
-    <ol class="dm-steps">
-      <li class="dm-step dm-step-done"><p class="dm-step-title">Brief submitted</p><p class="dm-step-text">7 rooms and a valid move date, so nothing is missing and the brief goes through. Tanvi sees that it was received.</p></li>
-      <li class="dm-step dm-step-done"><p class="dm-step-title">Summary built</p><p class="dm-step-text">Staff see the summary above: 4 checks to settle before quoting and 4 notes to record.</p></li>
-      <li class="dm-step dm-step-now" aria-current="step"><p class="dm-step-title">Routed by the flags: photos first</p><p class="dm-step-text">4 checks is 3 or more, so the email asks for photos or a short video. If none arrive, Tanvi gets one follow-up, then the enquiry is parked for the office to phone. It is not quoted blind.</p></li>
-      <li class="dm-step"><p class="dm-step-title">Written quote</p><p class="dm-step-text">Once the estimator has settled the checks, Tanvi gets a written, itemised quote that repeats the inventory, access and date assumptions from the brief. If she adds rooms or items later, the quote is reissued from an updated brief.</p></li>
-      <li class="dm-step"><p class="dm-step-title">Accepted: details in writing</p><p class="dm-step-text">Pick-up and delivery addresses, dates and times, how payment is made, and what happens on a delay. If Fri 14 May 2027 is no longer free, the office offers the next free days.</p></li>
-      <li class="dm-step"><p class="dm-step-title">Moving day</p><p class="dm-step-text">The crew lead walks through against the brief, with the access flags on the job sheet. If access differs, the crew lead calls the office before loading, Tanvi agrees any change before work starts, and the difference is added to the record.</p></li>
-    </ol>
-    <div class="dm-card">
-      <h4 class="dm-card-title">If the brief is different</h4>
-      <ul class="dm-rm-alt">
-        <li><strong>No rooms and no date.</strong> <span class="dm-pill dm-pill-fail">Brief incomplete</span> Tanvi sees "Add at least one room." and "Enter a valid move date." The brief is not sent, and no flags or message are made.</li>
-        <li><strong>One bedroom, ground level and truck at the door at both ends, flexible by a week or more, Wed 17 Mar 2027.</strong> 0 checks: <span class="dm-pill dm-pill-ok">Ready to quote from this brief</span> The email: "Hi Tanvi, thanks for your move brief. We have what we need and will send a written quote for Wed 17 Mar 2027."</li>
-        <li><strong>A lift at pick-up, no bulky items, a fixed date tied to a lease end, Sat 12 Jun 2027.</strong> 2 checks and 2 notes: <span class="dm-pill dm-pill-wait">Quote after confirming the flagged items</span> The email: "Hi Tanvi, thanks for your move brief. Before we send a written quote we need to confirm: the lift at pick-up; your settlement or lease date. We will contact you to go through them."</li>
-        <li><strong>Something the form cannot hold, such as a boat or a horse float.</strong> The office reads the free-text notes and the estimator decides.</li>
-      </ul>
-    </div>
-    <p class="dm-note">Example values the business sets, not industry facts: the room categories, the bulky items, the four access options at each end, and the thresholds of 0 checks, 1 or 2, and 3 or more. A check is something the estimator settles before quoting; a note is something to record. Whether a flag changes a quote, and by how much, is the estimator's call. Council permit, lift and parking rules vary by council and building. The example shows no volumes or prices.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-removalists-bulky">Bulky item</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-removalists-bulky" data-dm-key="bulky">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="None">None</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Piano">Piano</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Pool table">Pool table</button>
+        </div>
+      </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-removalists-date">Move date</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-removalists-date" data-dm-key="date">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Flexible">Flexible</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Settlement day">Settlement day</button>
+        </div>
+      </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p>Tanvi sends her move brief. It flags <strong data-dm-out="count">three things to check: the stairs, the piano and the piano on the stairs</strong>.</p>
+      <p>One or two checks means a call first, three or more means photos (example rules, you set your own). She gets this email:</p>
+      <p class="dm-s-msg" data-dm-out="text">Hi Tanvi, thanks for your move brief. To quote properly we would like photos or a short video of: the stairs at pick-up; your bulky items (Piano). Reply with them when you can. Nothing is booked yet.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Ask for photos or a video walk-through first</p>
+      <p data-dm-out="detail">The estimator quotes once the photos are in, so nothing is quoted blind.</p>
+      <p class="dm-s-office">Your office has to do: <strong data-dm-out="office">Phone Tanvi if no photos come after one follow-up.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>

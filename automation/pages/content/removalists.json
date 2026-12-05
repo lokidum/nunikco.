@@ -11,8 +11,8 @@
   "card_blurb": "A move brief that flags stairs, lifts, parking and bulky items before anyone quotes.",
   "demo": {
     "name": "Move brief",
-    "heading": "Count the rooms, flag the access, read the move summary",
-    "lede": "Set the rooms, bulky items, access and parking at each end, and the date. The example builds the summary an estimator would read and the message the customer gets. The business and customer are made up, and it shows no volumes or prices."
+    "heading": "What a removalist needs to know before quoting",
+    "lede": "Choose the access at pick-up, a bulky item and the move date. You see what needs checking, the email the customer gets and what is left for your office."
   },
   "faq_heading": "Questions removalists ask about quoting a move",
   "faq": [
