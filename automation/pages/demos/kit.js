@@ -135,6 +135,73 @@ export function mount(slug, init) {
   return { root, start, reset, announce };
 }
 
+// ── simple pattern (dm-s) ────────────────────────────────────────────────
+// The server HTML already shows the default choice and its result, so there is no
+// "Try it yourself" press. mountSimple only wires the choice buttons that are there:
+//   div[role=radiogroup][data-dm-key=<input>] > button.dm-s-opt[role=radio][data-dm-value]
+//   any element [data-dm-out=<name>]: its text is set from render(state)[name]
+// render(state) is the page's pure logic; `say` in its result is announced.
+
+const GROUP = '[data-dm-key]';
+
+export function mountSimple(slug, render) {
+  const root = document.getElementById('dm-' + slug);
+  if (!root) return null;
+  const region = h('div', { class: 'dm-sr', role: 'status', 'aria-live': 'polite' });
+  root.after(region);
+  const opts = (g) => [...g.querySelectorAll('[data-dm-value]')];
+  const state = () => {
+    const s = {};
+    root.querySelectorAll(GROUP).forEach((g) => {
+      const b = opts(g).find((x) => x.getAttribute('aria-checked') == 'true');
+      if (b) s[g.dataset.dmKey] = b.dataset.dmValue;
+    });
+    return s;
+  };
+  const check = (g, b) => opts(g).forEach((x) => {
+    x.setAttribute('aria-checked', x == b);
+    x.tabIndex = x == b ? 0 : -1;
+  });
+  function pick(b) {
+    const g = b.closest(GROUP);
+    const before = opts(g).find((x) => x.getAttribute('aria-checked') == 'true');
+    check(g, b);
+    try {
+      const r = render(state());
+      root.querySelectorAll('[data-dm-out]').forEach((el) => {
+        const v = r[el.dataset.dmOut];
+        if (v != null) el.textContent = v;
+      });
+      if (r.say) {
+        region.textContent = '';
+        setTimeout(() => { region.textContent = r.say; }, 80);
+      }
+    } catch (err) {
+      // Keep the page as it was: the old choice and the result that goes with it.
+      console.error('dm-' + slug, err);
+      if (before) check(g, before);
+    }
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-dm-value]');
+    if (b && root.contains(b)) pick(b);
+  });
+  root.addEventListener('keydown', (e) => {
+    const b = e.target.closest('[data-dm-value]');
+    if (!b) return;
+    const all = opts(b.closest(GROUP));
+    const i = all.indexOf(b);
+    const n = all.length;
+    const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+    if (to == null) return;
+    e.preventDefault();
+    const next = all[(to + n) % n];
+    next.focus();
+    pick(next);
+  });
+  return { root, state };
+}
+
 // ── DOM helpers ─────────────────────────────────────────────────────────
 
 export function append(el, kids) {

@@ -1,62 +1,43 @@
-<div class="dm-root" id="dm-pest-control" data-demo="pest-control">
-  <p class="dm-tag">Example</p>
-  <div class="dm-stage">
-    <div class="dm-cols">
-      <div class="dm-pc-col">
-        <h3>Priya's next ant treatment</h3>
-        <p class="dm-pc-lede">Example Pest Control treated Priya's house in Exampleton. When the technician closes the job, the loop works out every date below. The business, the customer and the suburb are made up.</p>
-        <dl class="dm-dl">
-          <div class="dm-row"><dt>Pest treated</dt><dd>Ants</dd></div>
-          <div class="dm-row"><dt>Property type</dt><dd>House, owner lives there</dd></div>
-          <div class="dm-row"><dt>Date of last treatment</dt><dd>Tue 16 Mar 2027</dd></div>
-          <div class="dm-row"><dt>Service interval (example)</dt><dd>6 months</dd></div>
-          <div class="dm-row"><dt>Text reminders</dt><dd>Agreed</dd></div>
-          <div class="dm-row"><dt>What the customer does</dt><dd>Replies 2 (second time offered)</dd></div>
-        </dl>
-        <div class="dm-card dm-pc-result">
-          <p class="dm-label">Next due date</p>
-          <p class="dm-pc-big">Thu 16 Sep 2027</p>
-          <p class="dm-pc-state">State: <span class="dm-pill dm-pill-ok">booked</span></p>
-          <p class="dm-note">The reminder goes to the customer who booked.</p>
-        </div>
-        <ol class="dm-steps">
-          <li class="dm-step dm-step-done"><p class="dm-step-when">Tue 16 Mar 2027</p><p class="dm-step-title">Treatment done, job closed</p><p class="dm-step-text">Next due date set: Thu 16 Sep 2027 (6 months after the treatment).</p></li>
-          <li class="dm-step dm-step-done"><p class="dm-step-when">Thu 2 Sep 2027</p><p class="dm-step-title">Reminder 1 sent to Priya</p><p class="dm-step-text">Three times offered: Thu 16 Sep, morning; Fri 17 Sep, afternoon; Mon 20 Sep, morning.</p></li>
-          <li class="dm-step dm-step-done"><p class="dm-step-when">After reminder 1</p><p class="dm-step-title">Priya replies 2: booked</p><p class="dm-step-text">Fri 17 Sep, afternoon (option 2). Reminder 2 (it would have gone on Thu 9 Sep 2027), the call task and the lapsed flag are cancelled.</p></li>
-          <li class="dm-step dm-step-done"><p class="dm-step-when">Thu 16 Sep 2027</p><p class="dm-step-title">Day-before text</p></li>
-          <li class="dm-step dm-step-done"><p class="dm-step-when">Fri 17 Sep 2027</p><p class="dm-step-title">Visit and treatment notice</p><p class="dm-step-text">Next due date counts from this visit: Fri 17 Mar 2028.</p></li>
-        </ol>
-      </div>
-      <div class="dm-pc-col">
-        <div class="dm-phone" role="group" aria-label="Priya's phone (example)">
-          <p class="dm-phone-bar">Example Pest Control</p>
-          <div class="dm-phone-screen">
-            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, Thu 2 Sep 2027, 9:00 am</p><p class="dm-msg-text">Hi Priya, Example Pest Control here. Your ant treatment at Exampleton is due on Thu 16 Sep 2027. Reply 1 for Thu 16 Sep, morning, 2 for Fri 17 Sep, afternoon, 3 for Mon 20 Sep, morning, or 4 for a different week. Reply STOP to opt out.</p></div>
-            <div class="dm-msg dm-msg-out"><p class="dm-msg-meta">Priya replies</p><p class="dm-msg-text">2</p></div>
-            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, straight after the reply</p><p class="dm-msg-text">Booked: ant treatment at Exampleton on Fri 17 Sep, afternoon. Reply CHANGE to move it. Reply STOP to opt out.</p></div>
-            <div class="dm-msg dm-msg-in"><p class="dm-msg-meta">SMS, Thu 16 Sep 2027, 9:00 am</p><p class="dm-msg-text">Reminder from Example Pest Control: ant treatment at Exampleton on Fri 17 Sep, afternoon. Reply with any access notes, such as a locked gate or a dog in the yard. Reply STOP to opt out.</p></div>
-          </div>
-        </div>
-        <div class="dm-card">
-          <h4 class="dm-card-title">Post-treatment notice (Queensland's list), given before the technician leaves</h4>
-          <p class="dm-pc-mail">Subject: Treatment notice for Exampleton. Example Pest Control contact details: [made-up business contact]. Technician licence number: [made-up number]. Product used (market name) and active constituent: [made-up product], [made-up constituent]. Where it was used: kitchen, laundry and outside the back door. When and for how long: Fri 17 Sep, afternoon, [made-up duration]. Signed and dated: [made-up technician], Fri 17 Sep 2027.</p>
+<div class="dm-root dm-s" id="dm-pest-control" data-demo="pest-control" data-pattern="simple">
+  <ol class="dm-s-steps">
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">You choose</h3>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-pest-control-pest">The pest</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-pest-control-pest" data-dm-key="pest">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Ants">Ants</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Cockroaches">Cockroaches</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Spiders">Spiders</button>
         </div>
       </div>
-    </div>
-    <div class="dm-card">
-      <h4 class="dm-card-title">If Priya does something else</h4>
-      <ul class="dm-pc-alt">
-        <li><strong>Does not reply.</strong> Reminder 2 goes on Thu 9 Sep 2027. On Thu 16 Sep 2027 the office gets a task: phone the customer. On Thu 30 Sep 2027 the state becomes <span class="dm-pill dm-pill-fail">lapsed</span>: no more automatic texts, and the property goes on the lapsed list for the owner to review.</li>
-        <li><strong>Replies 4.</strong> She gets: "No problem. Here are times for the following week: 1 for Thu 23 Sep, morning, 2 for Fri 24 Sep, afternoon, 3 for Mon 27 Sep, morning. Reply with a number. Reply STOP to opt out." The state is <span class="dm-pill dm-pill-wait">rescheduled</span> until she picks a number.</li>
-        <li><strong>Replies STOP.</strong> She gets "You will not get more texts from Example Pest Control." once. Every pending text is cancelled, the record says do not text, and the office still gets the call task on Thu 16 Sep 2027. The state is <span class="dm-pill dm-pill-fail">opted out</span>.</li>
-        <li><strong>No consent to text is recorded.</strong> No text is sent. On Thu 2 Sep 2027 the office gets the task: phone the customer to rebook.</li>
-        <li><strong>Fri 17 Sep, afternoon was taken by someone else after the reminder went out.</strong> Instead of the booking text she gets: "Sorry, that time has just been taken. The next times are 1 for Mon 20 Sep, morning, 2 for Tue 21 Sep, afternoon, 3 for Wed 22 Sep, morning. Reply with a number. Reply STOP to opt out."</li>
-      </ul>
-    </div>
-    <p class="dm-note">Example timings that the business sets, not industry rules: intervals of 6 weeks, 3, 6 or 12 months; reminder 1 fourteen days before the due date and reminder 2 seven days before; a call task on the due date; lapsed fourteen days after it; times offered Monday to Friday, mornings 8 am to 12 pm and afternoons 12 pm to 4 pm. A reminder, call task or lapsed date that falls on a weekend moves to the Monday; the due date itself never moves. Check your state regulator for record rules.</p>
-  </div>
-  <div class="dm-actions">
-    <button type="button" class="dm-btn dm-run" data-dm-run>Try it yourself</button>
-    <p class="dm-note">Example data only. Nothing you enter is sent or saved.</p>
-  </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-pest-control-last">Last treated (2027)</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-pest-control-last" data-dm-key="last">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="2027-03-16">16 Mar</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="2027-06-02">2 Jun</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="2027-09-01">1 Sep</button>
+        </div>
+      </div>
+      <div class="dm-s-q">
+        <p class="dm-s-q-label" id="dm-pest-control-action">The customer</p>
+        <div class="dm-s-opts" role="radiogroup" aria-labelledby="dm-pest-control-action" data-dm-key="action">
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="true" tabindex="0" data-dm-value="Books a time">Books a time</button>
+          <button type="button" class="dm-s-opt" role="radio" aria-checked="false" tabindex="-1" data-dm-value="Does not reply">Does not reply</button>
+        </div>
+      </div>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What happens</h3>
+      <p>Due again on <strong data-dm-out="due">Thu 16 Sep 2027</strong>, six months later (an example gap, you set your own).</p>
+      <p>On <span data-dm-out="sent">Thu 2 Sep 2027</span> Priya gets this text:</p>
+      <p class="dm-s-msg" data-dm-out="text">Hi Priya, Example Pest Control here. Your ant treatment at Exampleton is due on Thu 16 Sep 2027. Reply 1 for Thu 16 Sep, morning, 2 for Fri 17 Sep, afternoon, 3 for Mon 20 Sep, morning, or 4 for a different week. Reply STOP to opt out.</p>
+    </li>
+    <li class="dm-s-step">
+      <h3 class="dm-s-title">What you get</h3>
+      <p class="dm-s-big" data-dm-out="outcome">Booked for Fri 17 Sep, afternoon</p>
+      <p data-dm-out="detail">Priya replies 2. She gets a confirmation straight away and a reminder the day before.</p>
+      <p class="dm-s-office">Your office has to do: <strong data-dm-out="office">Nothing.</strong></p>
+    </li>
+  </ol>
+  <p class="dm-s-note">Example with made-up details. Nothing is sent or saved.</p>
 </div>

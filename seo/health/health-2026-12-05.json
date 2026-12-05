@@ -1,0 +1,3064 @@
+{
+  "site": "https://nunik.co",
+  "date": "2026-12-05",
+  "site_level": {
+    "http_to_https": true,
+    "http_error": null,
+    "hsts": false,
+    "robots_txt": 200,
+    "robots_blocks_all": false,
+    "crawler_access": {
+      "search_and_answers": {
+        "Googlebot": "allowed",
+        "Bingbot": "allowed",
+        "OAI-SearchBot": "allowed",
+        "ChatGPT-User": "allowed",
+        "PerplexityBot": "allowed",
+        "Perplexity-User": "allowed",
+        "Claude-SearchBot": "allowed",
+        "Claude-User": "allowed",
+        "Applebot": "allowed",
+        "DuckAssistBot": "allowed"
+      },
+      "training_only": {
+        "GPTBot": "allowed",
+        "ClaudeBot": "allowed",
+        "Google-Extended": "allowed",
+        "Applebot-Extended": "allowed",
+        "CCBot": "allowed",
+        "meta-externalagent": "allowed",
+        "Bytespider": "allowed",
+        "Amazonbot": "allowed"
+      }
+    },
+    "llms_txt": true,
+    "sitemap": "https://nunik.co/sitemap.xml",
+    "urls_checked": 45
+  },
+  "pages": [
+    {
+      "url": "https://nunik.co/",
+      "final_url": "https://nunik.co/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/",
+          "status": 200,
+          "ms": 162
+        }
+      ],
+      "ms": 162,
+      "error": null,
+      "issues": [],
+      "title": "Australian Web Design, Branding & Automation | Nunik Co.",
+      "title_len": 56,
+      "description": "Web design, branding and automation for Australian small businesses. Websites from $1,250 with no lock-in, built in Canberra for clients Australia-wide.",
+      "description_len": 152,
+      "canonical": "https://nunik.co/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Nunik Co., web design, branding and automation for Australian businesses"
+      ],
+      "words": 2843,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "ProfessionalService",
+        "Service",
+        "Service",
+        "Service",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/digital-transformation-australian-smbs-2026/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/research/page-speed-restaurant-booking-rates/",
+        "https://nunik.co/research/real-estate-lead-automation-2026/",
+        "https://nunik.co/research/trades-lose-clients-before-first-call/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/contact/",
+      "final_url": "https://nunik.co/contact/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/contact/",
+          "status": 200,
+          "ms": 401
+        }
+      ],
+      "ms": 401,
+      "error": null,
+      "issues": [],
+      "title": "Contact Nunik Co. | Send Us a Brief or Book a Call",
+      "title_len": 50,
+      "description": "Send Nunik Co. a short project brief, or book a 15-minute call. Automation, brand identity and high-performance web for businesses that move in the real world.",
+      "description_len": 159,
+      "canonical": "https://nunik.co/contact/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Send the brief."
+      ],
+      "words": 560,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "ContactPage",
+        "ProfessionalService",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/contact/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/contact/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/services/automation/",
+      "final_url": "https://nunik.co/services/automation/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/services/automation/",
+          "status": 200,
+          "ms": 392
+        }
+      ],
+      "ms": 392,
+      "error": null,
+      "issues": [],
+      "title": "Workflow Automation for Small Business | Nunik Co.",
+      "title_len": 50,
+      "description": "For small business owners: which handoffs to automate first, a six-stage enquiry pipeline you can copy, and questions to ask any automation builder.",
+      "description_len": 148,
+      "canonical": "https://nunik.co/services/automation/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Automate the handoffs that cost you time"
+      ],
+      "words": 2426,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/services/automation/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/services/automation/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/electrical/",
+        "https://nunik.co/industries/trades/pest-control/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/services/web/",
+      "final_url": "https://nunik.co/services/web/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/services/web/",
+          "status": 200,
+          "ms": 683
+        }
+      ],
+      "ms": 683,
+      "error": null,
+      "issues": [],
+      "title": "Small Business Website Design Australia | Nunik Co.",
+      "title_len": 51,
+      "description": "For Australian small business owners: count your pages, pick a site size and see the first-year cost line by line from published prices, with no GST.",
+      "description_len": 149,
+      "canonical": "https://nunik.co/services/web/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Websites built around the next customer action"
+      ],
+      "words": 2088,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/services/web/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/services/web/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/auto-repair/",
+        "https://nunik.co/industries/automotive/car-washing/",
+        "https://nunik.co/industries/automotive/removalists/",
+        "https://nunik.co/industries/automotive/scratch-and-dent/",
+        "https://nunik.co/industries/automotive/towing/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/hospitality/hotels/",
+        "https://nunik.co/industries/hospitality/massage-parlours/",
+        "https://nunik.co/industries/hospitality/restaurants/",
+        "https://nunik.co/industries/hospitality/salons/",
+        "https://nunik.co/industries/hospitality/travel-agencies/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/cleaning/",
+        "https://nunik.co/industries/trades/electrical/",
+        "https://nunik.co/industries/trades/landscaping/",
+        "https://nunik.co/industries/trades/pest-control/",
+        "https://nunik.co/industries/trades/plumbing/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/services/brand/",
+      "final_url": "https://nunik.co/services/brand/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/services/brand/",
+          "status": 200,
+          "ms": 1460
+        }
+      ],
+      "ms": 1460,
+      "error": null,
+      "issues": [],
+      "title": "Brand Identity Design for Small Business | Nunik Co.",
+      "title_len": 52,
+      "description": "For small business owners: what a brand identity job should hand over, how your team uses it in week one, and questions to ask any designer.",
+      "description_len": 140,
+      "canonical": "https://nunik.co/services/brand/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "A brand your team can actually use"
+      ],
+      "words": 2629,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/services/brand/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/services/brand/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/case-study-adelaide-confident-driving-academy/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/industries/",
+      "final_url": "https://nunik.co/industries/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/",
+          "status": 200,
+          "ms": 731
+        }
+      ],
+      "ms": 731,
+      "error": null,
+      "issues": [],
+      "title": "Websites and Automation by Industry | Nunik Co.",
+      "title_len": 47,
+      "description": "Not sure where to start? Sort your business by how customers reach you, an urgent call, a reservation or a quote request, and find the matching page.",
+      "description_len": 149,
+      "canonical": "https://nunik.co/industries/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Find the right setup for your business"
+      ],
+      "words": 1620,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/auto-repair/",
+        "https://nunik.co/industries/automotive/car-washing/",
+        "https://nunik.co/industries/automotive/removalists/",
+        "https://nunik.co/industries/automotive/scratch-and-dent/",
+        "https://nunik.co/industries/automotive/towing/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/hospitality/hotels/",
+        "https://nunik.co/industries/hospitality/massage-parlours/",
+        "https://nunik.co/industries/hospitality/restaurants/",
+        "https://nunik.co/industries/hospitality/salons/",
+        "https://nunik.co/industries/hospitality/travel-agencies/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/cleaning/",
+        "https://nunik.co/industries/trades/electrical/",
+        "https://nunik.co/industries/trades/landscaping/",
+        "https://nunik.co/industries/trades/pest-control/",
+        "https://nunik.co/industries/trades/plumbing/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/industries/trades/",
+      "final_url": "https://nunik.co/industries/trades/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/trades/",
+          "status": 200,
+          "ms": 622
+        }
+      ],
+      "ms": 622,
+      "error": null,
+      "issues": [],
+      "title": "Tradie Websites and Lead Handling | Nunik Co.",
+      "title_len": 45,
+      "description": "For tradies: score eight yes or no checks to find the stage where enquiries go cold, then open the trade page whose worked example fixes it.",
+      "description_len": 140,
+      "canonical": "https://nunik.co/industries/trades/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Turn trade enquiries into jobs you can quote"
+      ],
+      "words": 2017,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/trades/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/trades/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/cleaning/",
+        "https://nunik.co/industries/trades/electrical/",
+        "https://nunik.co/industries/trades/landscaping/",
+        "https://nunik.co/industries/trades/pest-control/",
+        "https://nunik.co/industries/trades/plumbing/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/brisbane/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/industries/trades/pest-control/",
+      "final_url": "https://nunik.co/industries/trades/pest-control/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/trades/pest-control/",
+          "status": 200,
+          "ms": 612
+        }
+      ],
+      "ms": 612,
+      "error": null,
+      "issues": [],
+      "title": "Pest Control Website Design and Rebooking | Nunik Co.",
+      "title_len": 53,
+      "description": "For pest control owners: a rebooking workflow you can copy, what Queensland, NSW and Victoria expect on a treatment record, and questions for providers.",
+      "description_len": 152,
+      "canonical": "https://nunik.co/industries/trades/pest-control/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Get the next pest treatment booked on time"
+      ],
+      "words": 2283,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/trades/pest-control/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/trades/pest-control/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/auto-repair/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/cleaning/",
+        "https://nunik.co/industries/trades/electrical/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/industries/trades/electrical/",
+      "final_url": "https://nunik.co/industries/trades/electrical/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/trades/electrical/",
+          "status": 200,
+          "ms": 616
+        }
+      ],
+      "ms": 616,
+      "error": null,
+      "issues": [],
+      "title": "Electrician Website Design and Job Intake | Nunik Co.",
+      "title_len": 53,
+      "description": "For electrical contractors: an intake rule that splits faults from planned work by time of day, certificates by state, and questions to ask any provider.",
+      "description_len": 153,
+      "canonical": "https://nunik.co/industries/trades/electrical/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Separate urgent call-outs from planned electrical jobs"
+      ],
+      "words": 2606,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/trades/electrical/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/trades/electrical/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/towing/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/pest-control/",
+        "https://nunik.co/industries/trades/plumbing/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/industries/trades/plumbing/",
+      "final_url": "https://nunik.co/industries/trades/plumbing/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/trades/plumbing/",
+          "status": 200,
+          "ms": 381
+        }
+      ],
+      "ms": 381,
+      "error": null,
+      "issues": [],
+      "title": "Plumber Website Design and Call-out Intake | Nunik Co.",
+      "title_len": 54,
+      "description": "For plumbing owners: what a plumber website should show first for a burst pipe, a blocked drain or a renovation, plus questions to ask any provider.",
+      "description_len": 148,
+      "canonical": "https://nunik.co/industries/trades/plumbing/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Get plumbing call-outs to the right crew"
+      ],
+      "words": 2106,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/trades/plumbing/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/trades/plumbing/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/towing/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/cleaning/",
+        "https://nunik.co/industries/trades/electrical/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/brisbane/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/industries/trades/cleaning/",
+      "final_url": "https://nunik.co/industries/trades/cleaning/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/trades/cleaning/",
+          "status": 200,
+          "ms": 1389
+        }
+      ],
+      "ms": 1389,
+      "error": null,
+      "issues": [],
+      "title": "Cleaning Business Website Design and Quotes | Nunik Co.",
+      "title_len": 55,
+      "description": "For cleaning business owners: the details to collect so you can quote a recurring or end of lease clean without a visit, and questions for any provider.",
+      "description_len": 152,
+      "canonical": "https://nunik.co/industries/trades/cleaning/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Quote recurring cleaning with the right details"
+      ],
+      "words": 2554,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/trades/cleaning/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/trades/cleaning/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/removalists/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/landscaping/",
+        "https://nunik.co/industries/trades/pest-control/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 4
+    },
+    {
+      "url": "https://nunik.co/industries/trades/landscaping/",
+      "final_url": "https://nunik.co/industries/trades/landscaping/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/trades/landscaping/",
+          "status": 200,
+          "ms": 352
+        }
+      ],
+      "ms": 352,
+      "error": null,
+      "issues": [],
+      "title": "Landscaping Website Design and Project Briefs | Nunik Co.",
+      "title_len": 57,
+      "description": "For landscapers: a five-factor worksheet that sorts enquiries into site visit, photo quote or not yet, plus questions to ask any provider.",
+      "description_len": 138,
+      "canonical": "https://nunik.co/industries/trades/landscaping/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Bring in landscaping briefs you can estimate"
+      ],
+      "words": 2360,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/trades/landscaping/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/trades/landscaping/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/scratch-and-dent/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/cleaning/",
+        "https://nunik.co/industries/trades/electrical/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/industries/hospitality/",
+      "final_url": "https://nunik.co/industries/hospitality/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/hospitality/",
+          "status": 200,
+          "ms": 1440
+        }
+      ],
+      "ms": 1440,
+      "error": null,
+      "issues": [],
+      "title": "Hospitality Website Design and Booking Flows | Nunik Co.",
+      "title_len": 56,
+      "description": "For restaurants, hotels, salons and massage businesses: pick the booking path that fits, see example step counts, and get questions to ask any provider.",
+      "description_len": 152,
+      "canonical": "https://nunik.co/industries/hospitality/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Make the next booking easy on mobile"
+      ],
+      "words": 1912,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/hospitality/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/hospitality/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/hospitality/hotels/",
+        "https://nunik.co/industries/hospitality/massage-parlours/",
+        "https://nunik.co/industries/hospitality/restaurants/",
+        "https://nunik.co/industries/hospitality/salons/",
+        "https://nunik.co/industries/hospitality/travel-agencies/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/google-business-profile-checklist/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/research/page-speed-restaurant-booking-rates/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/industries/hospitality/restaurants/",
+      "final_url": "https://nunik.co/industries/hospitality/restaurants/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/hospitality/restaurants/",
+          "status": 200,
+          "ms": 387
+        }
+      ],
+      "ms": 387,
+      "error": null,
+      "issues": [],
+      "title": "Restaurant Website Design and Reservations | Nunik Co.",
+      "title_len": 54,
+      "description": "For restaurant owners: count the taps from map listing to confirmed table, see where hours and allergen info sit, and get questions for any booking provider.",
+      "description_len": 157,
+      "canonical": "https://nunik.co/industries/hospitality/restaurants/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Let diners see the menu and book in seconds"
+      ],
+      "words": 2217,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/hospitality/restaurants/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/hospitality/restaurants/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/auto-repair/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/hospitality/hotels/",
+        "https://nunik.co/industries/hospitality/salons/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/industries/hospitality/salons/",
+      "final_url": "https://nunik.co/industries/hospitality/salons/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/hospitality/salons/",
+          "status": 200,
+          "ms": 1407
+        }
+      ],
+      "ms": 1407,
+      "error": null,
+      "issues": [],
+      "title": "Salon Website Design and Appointment Booking | Nunik Co.",
+      "title_len": 56,
+      "description": "For salon owners: how to offer only gaps long enough for the service, handle colour development time, and questions to ask any booking provider.",
+      "description_len": 144,
+      "canonical": "https://nunik.co/industries/hospitality/salons/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Help clients book the right salon service"
+      ],
+      "words": 2083,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/hospitality/salons/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/hospitality/salons/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/auto-repair/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/hospitality/massage-parlours/",
+        "https://nunik.co/industries/hospitality/restaurants/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/pest-control/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/industries/hospitality/hotels/",
+      "final_url": "https://nunik.co/industries/hospitality/hotels/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/hospitality/hotels/",
+          "status": 200,
+          "ms": 363
+        }
+      ],
+      "ms": 363,
+      "error": null,
+      "issues": [],
+      "title": "Hotel Website Design and Direct Booking | Nunik Co.",
+      "title_len": 51,
+      "description": "For hotel and motel owners: what a guest needs to see on a room page to book direct, a workflow you can copy, and questions for booking engine providers.",
+      "description_len": 153,
+      "canonical": "https://nunik.co/industries/hospitality/hotels/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Help guests choose a room and book direct"
+      ],
+      "words": 2387,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/hospitality/hotels/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/hospitality/hotels/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/hospitality/restaurants/",
+        "https://nunik.co/industries/hospitality/salons/",
+        "https://nunik.co/industries/hospitality/travel-agencies/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/industries/hospitality/travel-agencies/",
+      "final_url": "https://nunik.co/industries/hospitality/travel-agencies/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/hospitality/travel-agencies/",
+          "status": 200,
+          "ms": 651
+        }
+      ],
+      "ms": 651,
+      "error": null,
+      "issues": [],
+      "title": "Travel Agency Website Design and Trip Briefs | Nunik Co.",
+      "title_len": 56,
+      "description": "For travel agency owners: a trip brief workflow you can copy, what to collect before you quote, and questions to ask any website or automation provider.",
+      "description_len": 152,
+      "canonical": "https://nunik.co/industries/hospitality/travel-agencies/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Collect trip details before you start quoting"
+      ],
+      "words": 2386,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/hospitality/travel-agencies/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/hospitality/travel-agencies/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/removalists/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/hospitality/hotels/",
+        "https://nunik.co/industries/hospitality/restaurants/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/locations/perth/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/industries/hospitality/massage-parlours/",
+      "final_url": "https://nunik.co/industries/hospitality/massage-parlours/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/hospitality/massage-parlours/",
+          "status": 200,
+          "ms": 460
+        }
+      ],
+      "ms": 460,
+      "error": null,
+      "issues": [],
+      "title": "Massage Therapy Website Design and Bookings | Nunik Co.",
+      "title_len": 55,
+      "description": "For massage therapists: a treatment matcher you can copy, how to keep health details out of the booking form, and questions to ask any booking tool.",
+      "description_len": 148,
+      "canonical": "https://nunik.co/industries/hospitality/massage-parlours/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Help clients choose and book a massage"
+      ],
+      "words": 2400,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/hospitality/massage-parlours/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/hospitality/massage-parlours/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/hospitality/restaurants/",
+        "https://nunik.co/industries/hospitality/salons/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/cleaning/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/industries/automotive/",
+      "final_url": "https://nunik.co/industries/automotive/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/automotive/",
+          "status": 200,
+          "ms": 405
+        }
+      ],
+      "ms": 405,
+      "error": null,
+      "issues": [],
+      "title": "Automotive Website Design and Job Booking | Nunik Co.",
+      "title_len": 53,
+      "description": "For workshops, detailers, tow operators and removalists: compare a booking form, a photo quote and a dispatch line, then open the page that fits.",
+      "description_len": 145,
+      "canonical": "https://nunik.co/industries/automotive/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Get the right details for the right vehicle job"
+      ],
+      "words": 2046,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/automotive/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/automotive/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/auto-repair/",
+        "https://nunik.co/industries/automotive/car-washing/",
+        "https://nunik.co/industries/automotive/removalists/",
+        "https://nunik.co/industries/automotive/scratch-and-dent/",
+        "https://nunik.co/industries/automotive/towing/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/industries/automotive/auto-repair/",
+      "final_url": "https://nunik.co/industries/automotive/auto-repair/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/automotive/auto-repair/",
+          "status": 200,
+          "ms": 375
+        }
+      ],
+      "ms": 375,
+      "error": null,
+      "issues": [],
+      "title": "Mechanic Website Design and Service Bookings | Nunik Co.",
+      "title_len": 56,
+      "description": "For mechanics and workshop owners: a request-to-reminder booking loop you can copy, what to collect up front, and questions to put to any booking provider.",
+      "description_len": 155,
+      "canonical": "https://nunik.co/industries/automotive/auto-repair/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Book workshop jobs with the vehicle details up front"
+      ],
+      "words": 2477,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/automotive/auto-repair/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/automotive/auto-repair/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/scratch-and-dent/",
+        "https://nunik.co/industries/automotive/towing/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/pest-control/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/industries/automotive/scratch-and-dent/",
+      "final_url": "https://nunik.co/industries/automotive/scratch-and-dent/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/automotive/scratch-and-dent/",
+          "status": 200,
+          "ms": 639
+        }
+      ],
+      "ms": 639,
+      "error": null,
+      "issues": [],
+      "title": "Scratch and Dent Repair Website Design | Nunik Co.",
+      "title_len": 50,
+      "description": "For scratch and dent repairers: a photo checklist that makes enquiries quotable, what to ask any form or quoting tool, and where Nunik Co. prices sit.",
+      "description_len": 150,
+      "canonical": "https://nunik.co/industries/automotive/scratch-and-dent/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Get photos that make repair enquiries quotable"
+      ],
+      "words": 2776,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/automotive/scratch-and-dent/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/automotive/scratch-and-dent/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/auto-repair/",
+        "https://nunik.co/industries/automotive/car-washing/",
+        "https://nunik.co/industries/automotive/removalists/",
+        "https://nunik.co/industries/automotive/towing/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 4
+    },
+    {
+      "url": "https://nunik.co/industries/automotive/towing/",
+      "final_url": "https://nunik.co/industries/automotive/towing/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/automotive/towing/",
+          "status": 200,
+          "ms": 368
+        }
+      ],
+      "ms": 368,
+      "error": null,
+      "issues": [],
+      "title": "Towing Website Design and Dispatch Enquiries | Nunik Co.",
+      "title_len": 56,
+      "description": "For towing owners: ask location and safety first, handle callers outside your area, and see what Queensland, NSW and Victoria say about towing forms.",
+      "description_len": 149,
+      "canonical": "https://nunik.co/industries/automotive/towing/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Get the location before the dispatch call"
+      ],
+      "words": 2594,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/automotive/towing/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/automotive/towing/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/auto-repair/",
+        "https://nunik.co/industries/automotive/scratch-and-dent/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/electrical/",
+        "https://nunik.co/industries/trades/plumbing/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/industries/automotive/removalists/",
+      "final_url": "https://nunik.co/industries/automotive/removalists/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/automotive/removalists/",
+          "status": 200,
+          "ms": 362
+        }
+      ],
+      "ms": 362,
+      "error": null,
+      "issues": [],
+      "title": "Removalist Website Design and Moving Quotes | Nunik Co.",
+      "title_len": 55,
+      "description": "For removalists: a move brief that captures rooms, bulky items, stairs, lifts and parking at both ends, plus what customers are told to ask you.",
+      "description_len": 144,
+      "canonical": "https://nunik.co/industries/automotive/removalists/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Quote moves with access and inventory in hand"
+      ],
+      "words": 2370,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/automotive/removalists/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/automotive/removalists/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/scratch-and-dent/",
+        "https://nunik.co/industries/automotive/towing/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/cleaning/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/locations/perth/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 4
+    },
+    {
+      "url": "https://nunik.co/industries/automotive/car-washing/",
+      "final_url": "https://nunik.co/industries/automotive/car-washing/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/industries/automotive/car-washing/",
+          "status": 200,
+          "ms": 1134
+        }
+      ],
+      "ms": 1134,
+      "error": null,
+      "issues": [],
+      "title": "Car Detailing Website Design and Bookings | Nunik Co.",
+      "title_len": 53,
+      "description": "For car detailers: a booking flow that ranks packages by vehicle size, condition and time, checks mobile coverage, and questions to ask any provider.",
+      "description_len": 149,
+      "canonical": "https://nunik.co/industries/automotive/car-washing/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Help drivers choose the right detailing package"
+      ],
+      "words": 2666,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/industries/automotive/car-washing/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/industries/automotive/car-washing/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/auto-repair/",
+        "https://nunik.co/industries/automotive/scratch-and-dent/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/hospitality/salons/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/cleaning/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/locations/canberra/",
+      "final_url": "https://nunik.co/locations/canberra/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/locations/canberra/",
+          "status": 200,
+          "ms": 745
+        }
+      ],
+      "ms": 745,
+      "error": null,
+      "issues": [],
+      "title": "Web Design Canberra | Websites From $1,250 | Nunik Co.",
+      "title_len": 54,
+      "description": "Canberra web design and development from $1,250, no GST and no lock-in. Fast sites with booking, local SEO and AI search setup that bring in enquiries.",
+      "description_len": 151,
+      "canonical": "https://nunik.co/locations/canberra/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Web design in Canberra that turns searches into bookings."
+      ],
+      "words": 3075,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "ProfessionalService",
+        "WebPage",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/locations/canberra/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/locations/canberra/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/auto-repair/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/hospitality/restaurants/",
+        "https://nunik.co/industries/hospitality/salons/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/cleaning/",
+        "https://nunik.co/industries/trades/electrical/",
+        "https://nunik.co/industries/trades/landscaping/",
+        "https://nunik.co/industries/trades/pest-control/",
+        "https://nunik.co/industries/trades/plumbing/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/aeo-and-geo-explained-small-business/",
+        "https://nunik.co/research/case-study-adelaide-confident-driving-academy/",
+        "https://nunik.co/research/case-study-rams-driving-academy/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 7
+    },
+    {
+      "url": "https://nunik.co/services/",
+      "final_url": "https://nunik.co/services/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/services/",
+          "status": 200,
+          "ms": 753
+        }
+      ],
+      "ms": 753,
+      "error": null,
+      "issues": [],
+      "title": "Web Design, Branding & Automation Services | Nunik Co.",
+      "title_len": 54,
+      "description": "Not sure whether you need a website, a brand or automation first? See what each fixes, what to have ready and who owns what afterwards.",
+      "description_len": 135,
+      "canonical": "https://nunik.co/services/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Choose the service that fixes your bottleneck"
+      ],
+      "words": 1701,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/services/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/services/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/locations/",
+      "final_url": "https://nunik.co/locations/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/locations/",
+          "status": 200,
+          "ms": 995
+        }
+      ],
+      "ms": 995,
+      "error": null,
+      "issues": [],
+      "title": "Web Design Across Australia: Where We Work | Nunik Co.",
+      "title_len": 54,
+      "description": "Nunik Co. is a Canberra studio that works remotely with businesses anywhere in Australia. See how remote work runs and when your hours overlap a call.",
+      "description_len": 150,
+      "canonical": "https://nunik.co/locations/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Working with businesses across Australia"
+      ],
+      "words": 1828,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/locations/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/locations/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/adelaide/",
+        "https://nunik.co/locations/brisbane/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/locations/melbourne/",
+        "https://nunik.co/locations/perth/",
+        "https://nunik.co/locations/sydney/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/research/",
+      "final_url": "https://nunik.co/research/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/research/",
+          "status": 200,
+          "ms": 726
+        }
+      ],
+      "ms": 726,
+      "error": null,
+      "issues": [],
+      "title": "Research | Field Reports for Australian SMBs | Nunik Co.",
+      "title_len": 56,
+      "description": "Field reports from Nunik Co. on automation ROI, brand presentation and web performance across Australian real estate, trades, automotive and hospitality.",
+      "description_len": 153,
+      "canonical": "https://nunik.co/research/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Research"
+      ],
+      "words": 632,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/research/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/research/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/aeo-and-geo-explained-small-business/",
+        "https://nunik.co/research/case-study-adelaide-confident-driving-academy/",
+        "https://nunik.co/research/case-study-rams-driving-academy/",
+        "https://nunik.co/research/digital-transformation-australian-smbs-2026/",
+        "https://nunik.co/research/google-business-profile-checklist/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/research/how-to-get-more-google-reviews/",
+        "https://nunik.co/research/how-to-make-your-business-stand-out-2027/",
+        "https://nunik.co/research/page-speed-restaurant-booking-rates/",
+        "https://nunik.co/research/real-estate-lead-automation-2026/",
+        "https://nunik.co/research/trades-lose-clients-before-first-call/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/research/digital-transformation-australian-smbs-2026/",
+      "final_url": "https://nunik.co/research/digital-transformation-australian-smbs-2026/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/research/digital-transformation-australian-smbs-2026/",
+          "status": 200,
+          "ms": 643
+        }
+      ],
+      "ms": 643,
+      "error": null,
+      "issues": [],
+      "title": "Digital Transformation in Australian SMBs: 2026 Benchmarks",
+      "title_len": 58,
+      "description": "What digital adoption, automation ROI and brand investment actually look like across Australian real estate, trades, automotive and hospitality in 2026.",
+      "description_len": 152,
+      "canonical": "https://nunik.co/research/digital-transformation-australian-smbs-2026/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Digital Transformation in Australian SMBs, the 2026 benchmarks."
+      ],
+      "words": 1802,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/research/digital-transformation-australian-smbs-2026/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/research/digital-transformation-australian-smbs-2026/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/real-estate-lead-automation-2026/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/research/real-estate-lead-automation-2026/",
+      "final_url": "https://nunik.co/research/real-estate-lead-automation-2026/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/research/real-estate-lead-automation-2026/",
+          "status": 200,
+          "ms": 371
+        }
+      ],
+      "ms": 371,
+      "error": null,
+      "issues": [],
+      "title": "Real Estate Lead Automation: What Actually Works in 2026",
+      "title_len": 56,
+      "description": "A breakdown of which automation platforms and moves deliver the best ROI for Australian real estate agencies under 20 people in 2026.",
+      "description_len": 133,
+      "canonical": "https://nunik.co/research/real-estate-lead-automation-2026/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Real Estate Lead Automation, what actually works in 2026."
+      ],
+      "words": 1405,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/research/real-estate-lead-automation-2026/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/research/real-estate-lead-automation-2026/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/trades-lose-clients-before-first-call/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/research/trades-lose-clients-before-first-call/",
+      "final_url": "https://nunik.co/research/trades-lose-clients-before-first-call/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/research/trades-lose-clients-before-first-call/",
+          "status": 200,
+          "ms": 389
+        }
+      ],
+      "ms": 389,
+      "error": null,
+      "issues": [],
+      "title": "Why Trades Businesses Lose Clients Before the First Call",
+      "title_len": 56,
+      "description": "How brand presentation quietly decides conversion for plumbers, electricians and landscapers, long before anyone picks up the phone.",
+      "description_len": 132,
+      "canonical": "https://nunik.co/research/trades-lose-clients-before-first-call/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Why Trades Businesses Lose Clients before the first call."
+      ],
+      "words": 1477,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/research/trades-lose-clients-before-first-call/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/research/trades-lose-clients-before-first-call/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/page-speed-restaurant-booking-rates/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/research/page-speed-restaurant-booking-rates/",
+      "final_url": "https://nunik.co/research/page-speed-restaurant-booking-rates/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/research/page-speed-restaurant-booking-rates/",
+          "status": 200,
+          "ms": 368
+        }
+      ],
+      "ms": 368,
+      "error": null,
+      "issues": [],
+      "title": "Page Speed and Restaurant Booking Rates | Nunik Co.",
+      "title_len": 51,
+      "description": "What we found linking website load time to reservation volume across forty Australian hospitality venues, and why the booking button is all that matters.",
+      "description_len": 153,
+      "canonical": "https://nunik.co/research/page-speed-restaurant-booking-rates/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Page Speed and restaurant booking rates."
+      ],
+      "words": 1411,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/research/page-speed-restaurant-booking-rates/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/research/page-speed-restaurant-booking-rates/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/hospitality/restaurants/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/digital-transformation-australian-smbs-2026/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/book/",
+      "final_url": "https://nunik.co/book/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/book/",
+          "status": 200,
+          "ms": 379
+        }
+      ],
+      "ms": 379,
+      "error": null,
+      "issues": [],
+      "title": "Book a 15-Minute Strategy Call | Nunik Co.",
+      "title_len": 42,
+      "description": "Book a fifteen-minute call with Nunik Co. Pick a time, tell us what is slowing the business down, and get the right first move. Video, wherever you are.",
+      "description_len": 152,
+      "canonical": "https://nunik.co/book/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Book a call."
+      ],
+      "words": 211,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/book/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/book/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/research/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/locations/adelaide/",
+      "final_url": "https://nunik.co/locations/adelaide/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/locations/adelaide/",
+          "status": 200,
+          "ms": 373
+        }
+      ],
+      "ms": 373,
+      "error": null,
+      "issues": [],
+      "title": "Website Design Adelaide | From $1,250 | Nunik Co.",
+      "title_len": 49,
+      "description": "For Adelaide small businesses: how a Canberra studio works with you remotely, the 30 minute time difference, a WhatsApp booking flow to copy, and prices.",
+      "description_len": 153,
+      "canonical": "https://nunik.co/locations/adelaide/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Website design for Adelaide small businesses Easier to find, easier to book."
+      ],
+      "words": 2394,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/locations/adelaide/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/locations/adelaide/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/auto-repair/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/locations/perth/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/locations/sydney/",
+      "final_url": "https://nunik.co/locations/sydney/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/locations/sydney/",
+          "status": 200,
+          "ms": 373
+        }
+      ],
+      "ms": 373,
+      "error": null,
+      "issues": [],
+      "title": "Small Business Website Design Sydney | Nunik Co.",
+      "title_len": 48,
+      "description": "For Sydney small business owners: how a Canberra studio works with you remotely, how enquiries get routed by suburb, NSW checks and published prices.",
+      "description_len": 149,
+      "canonical": "https://nunik.co/locations/sydney/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Small business website design for Sydney That sends each enquiry to the right place."
+      ],
+      "words": 2521,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/locations/sydney/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/locations/sydney/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/towing/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/adelaide/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/locations/melbourne/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/locations/melbourne/",
+      "final_url": "https://nunik.co/locations/melbourne/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/locations/melbourne/",
+          "status": 200,
+          "ms": 574
+        }
+      ],
+      "ms": 574,
+      "error": null,
+      "issues": [],
+      "title": "Small Business Website Design Melbourne | Nunik Co.",
+      "title_len": 51,
+      "description": "For Melbourne venues: what your site should offer when you are booked out, how to set it against a Victorian licence capacity, and published prices.",
+      "description_len": 148,
+      "canonical": "https://nunik.co/locations/melbourne/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Small business website design for Melbourne That keeps taking bookings when you are full."
+      ],
+      "words": 2725,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/locations/melbourne/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/locations/melbourne/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/hospitality/hotels/",
+        "https://nunik.co/industries/hospitality/restaurants/",
+        "https://nunik.co/industries/hospitality/salons/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/locations/sydney/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/locations/brisbane/",
+      "final_url": "https://nunik.co/locations/brisbane/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/locations/brisbane/",
+          "status": 200,
+          "ms": 575
+        }
+      ],
+      "ms": 575,
+      "error": null,
+      "issues": [],
+      "title": "Small Business Website Design Brisbane | Nunik Co.",
+      "title_len": 50,
+      "description": "For Brisbane field businesses: a plan for moving a day's jobs when weather stops work, Queensland facts, and what a Canberra studio builds remotely.",
+      "description_len": 148,
+      "canonical": "https://nunik.co/locations/brisbane/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Small business website design for Brisbane That keeps customers informed when plans change."
+      ],
+      "words": 2599,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/locations/brisbane/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/locations/brisbane/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/landscaping/",
+        "https://nunik.co/industries/trades/pest-control/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/locations/melbourne/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/locations/perth/",
+      "final_url": "https://nunik.co/locations/perth/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/locations/perth/",
+          "status": 200,
+          "ms": 557
+        }
+      ],
+      "ms": 557,
+      "error": null,
+      "issues": [],
+      "title": "Small Business Website Design Perth | Nunik Co.",
+      "title_len": 47,
+      "description": "A Canberra studio with no Perth office: how remote work handles the 2 or 3 hour gap, a quote form that holds incomplete requests, and WA facts.",
+      "description_len": 143,
+      "canonical": "https://nunik.co/locations/perth/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Small business website design for Perth That gets the details before you quote."
+      ],
+      "words": 2428,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Service",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/locations/perth/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/locations/perth/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/automotive/removalists/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/industries/trades/cleaning/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/adelaide/",
+        "https://nunik.co/locations/brisbane/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/locations/sydney/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    },
+    {
+      "url": "https://nunik.co/research/how-to-get-more-google-reviews/",
+      "final_url": "https://nunik.co/research/how-to-get-more-google-reviews/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/research/how-to-get-more-google-reviews/",
+          "status": 200,
+          "ms": 566
+        }
+      ],
+      "ms": 566,
+      "error": null,
+      "issues": [],
+      "title": "How to Get More Google Reviews Without Breaking the Rules",
+      "title_len": 57,
+      "description": "How to get more Google reviews: 6 rule-friendly ways to ask, reply and keep reviews flowing, plus what not to do so your reviews don't get removed.",
+      "description_len": 147,
+      "canonical": "https://nunik.co/research/how-to-get-more-google-reviews/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "How to Get More Google Reviews Without Breaking the Rules"
+      ],
+      "words": 854,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/research/how-to-get-more-google-reviews/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/research/how-to-get-more-google-reviews/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/case-study-rams-driving-academy/",
+        "https://nunik.co/research/google-business-profile-checklist/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 3
+    },
+    {
+      "url": "https://nunik.co/research/case-study-rams-driving-academy/",
+      "final_url": "https://nunik.co/research/case-study-rams-driving-academy/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/research/case-study-rams-driving-academy/",
+          "status": 200,
+          "ms": 393
+        }
+      ],
+      "ms": 393,
+      "error": null,
+      "issues": [],
+      "title": "Driving School Website Case Study: Rams Driving Academy",
+      "title_len": 55,
+      "description": "Driving school website case study: how Rams Driving Academy reached 100+ Google reviews and, by the owner's count, about 5 new students a month.",
+      "description_len": 144,
+      "canonical": "https://nunik.co/research/case-study-rams-driving-academy/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Rams Driving Academy A Driving School Case Study"
+      ],
+      "words": 1023,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/research/case-study-rams-driving-academy/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/research/case-study-rams-driving-academy/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/aeo-and-geo-explained-small-business/",
+        "https://nunik.co/research/google-business-profile-checklist/",
+        "https://nunik.co/research/how-to-get-more-google-reviews/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 3
+    },
+    {
+      "url": "https://nunik.co/research/aeo-and-geo-explained-small-business/",
+      "final_url": "https://nunik.co/research/aeo-and-geo-explained-small-business/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/research/aeo-and-geo-explained-small-business/",
+          "status": 200,
+          "ms": 373
+        }
+      ],
+      "ms": 373,
+      "error": null,
+      "issues": [],
+      "title": "What Are AEO and GEO? How to Show Up in ChatGPT Answers",
+      "title_len": 55,
+      "description": "What is AEO and GEO? How to show up in ChatGPT, Google AI Overviews and Perplexity, the 7 things to do first, and how to check if AI tools mention you.",
+      "description_len": 151,
+      "canonical": "https://nunik.co/research/aeo-and-geo-explained-small-business/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "What Are AEO and GEO, and Does My Business Need Them?"
+      ],
+      "words": 870,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/research/aeo-and-geo-explained-small-business/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/research/aeo-and-geo-explained-small-business/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/case-study-rams-driving-academy/",
+        "https://nunik.co/research/google-business-profile-checklist/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 3
+    },
+    {
+      "url": "https://nunik.co/research/google-business-profile-checklist/",
+      "final_url": "https://nunik.co/research/google-business-profile-checklist/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/research/google-business-profile-checklist/",
+          "status": 200,
+          "ms": 480
+        }
+      ],
+      "ms": 480,
+      "error": null,
+      "issues": [],
+      "title": "Google Business Profile Checklist for Local Businesses",
+      "title_len": 54,
+      "description": "A Google Business Profile checklist for local businesses: ownership, categories, photos, posts and reviews, plus the mistakes that hold profiles back.",
+      "description_len": 150,
+      "canonical": "https://nunik.co/research/google-business-profile-checklist/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Google Business Profile Checklist for Local Businesses"
+      ],
+      "words": 739,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/research/google-business-profile-checklist/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/research/google-business-profile-checklist/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/case-study-adelaide-confident-driving-academy/",
+        "https://nunik.co/research/case-study-rams-driving-academy/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ]
+    },
+    {
+      "url": "https://nunik.co/research/case-study-adelaide-confident-driving-academy/",
+      "final_url": "https://nunik.co/research/case-study-adelaide-confident-driving-academy/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/research/case-study-adelaide-confident-driving-academy/",
+          "status": 200,
+          "ms": 584
+        }
+      ],
+      "ms": 584,
+      "error": null,
+      "issues": [],
+      "title": "Driving School Website Case Study: An Adelaide Rebrand",
+      "title_len": 54,
+      "description": "Driving school website case study: an Adelaide rebrand, a domain move with 301 redirects and a WhatsApp booking site with 150+ Google clicks in 28 days.",
+      "description_len": 152,
+      "canonical": "https://nunik.co/research/case-study-adelaide-confident-driving-academy/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "Adelaide Confident Driving Academy Case Study"
+      ],
+      "words": 1043,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/research/case-study-adelaide-confident-driving-academy/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/research/case-study-adelaide-confident-driving-academy/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/adelaide/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/aeo-and-geo-explained-small-business/",
+        "https://nunik.co/research/google-business-profile-checklist/",
+        "https://nunik.co/research/how-to-make-your-business-stand-out-2027/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 3
+    },
+    {
+      "url": "https://nunik.co/research/how-to-make-your-business-stand-out-2027/",
+      "final_url": "https://nunik.co/research/how-to-make-your-business-stand-out-2027/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/research/how-to-make-your-business-stand-out-2027/",
+          "status": 200,
+          "ms": 487
+        }
+      ],
+      "ms": 487,
+      "error": null,
+      "issues": [],
+      "title": "How to Make Your Business Stand Out: 10 Ways for 2027",
+      "title_len": 53,
+      "description": "How to make your business stand out in 2027: 10 practical ways Australian small businesses win more customers, from Google reviews to ChatGPT answers.",
+      "description_len": 150,
+      "canonical": "https://nunik.co/research/how-to-make-your-business-stand-out-2027/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "10 Ways to Make Your Business Stand Out in 2027"
+      ],
+      "words": 2356,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/research/how-to-make-your-business-stand-out-2027/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/research/how-to-make-your-business-stand-out-2027/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/adelaide/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/aeo-and-geo-explained-small-business/",
+        "https://nunik.co/research/case-study-adelaide-confident-driving-academy/",
+        "https://nunik.co/research/case-study-rams-driving-academy/",
+        "https://nunik.co/research/google-business-profile-checklist/",
+        "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+        "https://nunik.co/research/how-to-get-more-google-reviews/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 6
+    },
+    {
+      "url": "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+      "final_url": "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+      "status": 200,
+      "redirect_hops": 0,
+      "chain": [
+        {
+          "url": "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+          "status": 200,
+          "ms": 481
+        }
+      ],
+      "ms": 481,
+      "error": null,
+      "issues": [],
+      "title": "How Much Does a Website Cost in Australia in 2027?",
+      "title_len": 50,
+      "description": "How much does a website cost in Australia? Most local business sites sit in the low thousands plus hosting. See real prices and the ongoing costs.",
+      "description_len": 146,
+      "canonical": "https://nunik.co/research/how-much-does-a-website-cost-australia/",
+      "meta_robots": null,
+      "x_robots_tag": null,
+      "h1": [
+        "How Much Does a Small Business Website Cost in Australia in 2027?"
+      ],
+      "words": 1016,
+      "jsonld_blocks": 1,
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_invalid": 0,
+      "hreflang": [
+        [
+          "en-au",
+          "https://nunik.co/research/how-much-does-a-website-cost-australia/"
+        ],
+        [
+          "x-default",
+          "https://nunik.co/research/how-much-does-a-website-cost-australia/"
+        ]
+      ],
+      "lang": "en",
+      "imgs_missing_alt": 0,
+      "internal_links": [
+        "https://nunik.co/",
+        "https://nunik.co/book/",
+        "https://nunik.co/contact/",
+        "https://nunik.co/industries/",
+        "https://nunik.co/industries/automotive/",
+        "https://nunik.co/industries/hospitality/",
+        "https://nunik.co/industries/trades/",
+        "https://nunik.co/locations/",
+        "https://nunik.co/locations/canberra/",
+        "https://nunik.co/research/",
+        "https://nunik.co/research/case-study-rams-driving-academy/",
+        "https://nunik.co/research/trades-lose-clients-before-first-call/",
+        "https://nunik.co/services/",
+        "https://nunik.co/services/automation/",
+        "https://nunik.co/services/brand/",
+        "https://nunik.co/services/web/"
+      ],
+      "faq_questions": 5
+    }
+  ],
+  "duplicate_titles": {},
+  "duplicate_descriptions": {},
+  "orphans": [],
+  "internal_links_not_in_sitemap": [],
+  "broken_internal_links": [],
+  "structured_data_types": {
+    "BreadcrumbList": 44,
+    "FAQPage": 31,
+    "Service": 27,
+    "Article": 11,
+    "CollectionPage": 4,
+    "ProfessionalService": 3,
+    "WebPage": 2,
+    "ContactPage": 1
+  },
+  "blockers": []
+}

@@ -45,7 +45,7 @@ def strip_comments(text):
 
 def slugs():
     return sorted(p.stem for p in SRC.glob("*.js")
-                  if p.stem != "kit" and not p.name.endswith((".logic.js", ".test.js")))
+                  if p.stem != "kit" and not p.name.endswith((".logic.js", ".test.js")) and " " not in p.name)
 
 
 def check_sources(slug):

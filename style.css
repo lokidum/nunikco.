@@ -329,6 +329,19 @@ body {
 .contact-toggle-btn.is-active { background: var(--accent); color: #fff; }
 [data-contact-panel][hidden] { display: none !important; }
 
+/* FAQ: folded by default with native <details>, so the answers stay in the page for search engines and AI. */
+.faq-list { display: grid; gap: 0.75rem; max-width: 60rem; }
+.faq-item > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.5rem; cursor: pointer; list-style: none; }
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item > summary::after { content: "+"; flex: none; font-size: 1.5rem; line-height: 1; color: var(--accent); }
+.faq-item[open] > summary::after { content: "\2212"; }
+.faq-item > summary h3 { margin: 0; }
+.faq-item > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 0.75rem; }
+.faq-item > p { padding: 0 1.5rem 1.4rem; margin: 0; }
+.research-article .faq-item { border-bottom: 1px solid var(--divider); }
+.research-article .faq-item > summary { padding: 1rem 0; }
+.research-article .faq-item > p { padding: 0 0 1.25rem; }
+
 /* Utilities the prebuilt Tailwind file does not contain. */
 .leading-\[1\.05\] { line-height: 1.05; }
 .gap-x-6 { column-gap: 1.5rem; }

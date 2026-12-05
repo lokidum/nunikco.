@@ -55,6 +55,7 @@ class Page(HTMLParser):
         self._cap = None
         self._buf = []
         self._demo_depth = None
+        self.demo_simple = False  # root has data-pattern="simple" (the short three-step demo)
         self._shared_depth = None  # inside a block the build marks as shared boilerplate
 
     def handle_starttag(self, tag, attrs):
@@ -85,6 +86,7 @@ class Page(HTMLParser):
                 self.classes_main.add(c)
         if "dm-root" in (a.get("class") or "").split():
             self._demo_depth = len(self._stack)
+            self.demo_simple = a.get("data-pattern") == "simple"
         if "data-shared" in a and self._shared_depth is None:
             self._shared_depth = len(self._stack)
 
@@ -300,7 +302,7 @@ def main(argv):
         if "dm-root" in p.classes_main:
             if "example" not in demo_text.lower():
                 err(path, "demo is not labelled Example")
-            if len(demo_text.split()) < 120:
+            if len(demo_text.split()) < (60 if p.demo_simple else 120):
                 err(path, f"demo has only {len(demo_text.split())} visible words")
             for src in re.findall(r'<script defer src="(/demos/[^"]+\.min\.js)"', p.raw):
                 f = ROOT / src.lstrip("/")

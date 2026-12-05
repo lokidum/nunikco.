@@ -1,3 +1,6 @@
 automation/lead-recovery/server/.env
 automation/research-queue/.commit-message
 _preview/
+# Finder or iCloud conflict copies ("name 2.ext")
+* 2.*
+* 2

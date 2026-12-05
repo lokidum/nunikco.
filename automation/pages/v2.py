@@ -213,10 +213,11 @@ def body_sections(body, start_frosted):
 
 def faq_section(c, frosted):
     cards = "\n".join(
-        f'                    <div class="glass-card rounded-xl p-6 md:p-8 reveal-item"><h3 class="font-headline italic text-xl md:text-2xl t-text mb-3">{esc(f["q"])}</h3>'
-        f'<p class="text-sm t-muted leading-relaxed">{esc(f["a"])}</p></div>' for f in c["faq"])
+        # native <details>: folded for visitors, but the answer is in the HTML for search engines and AI assistants
+        f'                    <details class="faq-item glass-card rounded-xl reveal-item"><summary><h3 class="font-headline italic text-xl md:text-2xl t-text">{esc(f["q"])}</h3></summary>'
+        f'<p class="text-sm t-muted leading-relaxed">{esc(f["a"])}</p></details>' for f in c["faq"])
     inner = (heading_block("Common questions", c["faq_heading"]) + "\n"
-             + '                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8 reveal-container">\n' + cards + "\n                </div>")
+             + '                <div class="faq-list reveal-container">\n' + cards + "\n                </div>")
     return section(inner, frosted)
 
 
@@ -422,8 +423,9 @@ def check_demo(s, c, demo, check_fragment):
                 probs.append(f"{s}.demo.html: id {i!r} must start with dm-{s}")
         if not re.search(rf'id="dm-{re.escape(s)}"[^>]*data-demo="{re.escape(s)}"|data-demo="{re.escape(s)}"[^>]*id="dm-{re.escape(s)}"', demo):
             probs.append(f'{s}.demo.html: root element needs id="dm-{s}" and data-demo="{s}"')
-        if words(demo) < 120:
-            probs.append(f"{s}.demo.html: only {words(demo)} words visible (120 at least)")
+        least = 60 if re.search(r'<div\b[^>]*\bclass="dm-root\b[^>]*\bdata-pattern="simple"', demo) else 120
+        if words(demo) < least:
+            probs.append(f"{s}.demo.html: only {words(demo)} words visible ({least} at least)")
         if "example" not in re.sub(r"<[^>]+>", " ", demo).lower():
             probs.append(f"{s}.demo.html: the word Example must label the sample data")
         if not c.get("demo") or not all(c["demo"].get(k) for k in ("heading", "lede", "name")):
