@@ -313,7 +313,7 @@ def main(argv):
                 for rx in BUNDLE_BANNED:
                     if re.search(rx, code):
                         err(path, f"{src} contains /{rx}/")
-        elif strict(path) and path in v2_paths and path != "about":
+        elif strict(path) and path in v2_paths and path != "about" and not path.startswith("products"):
             err(path, "rebuilt page has no worked example yet")
 
     # ── across pages ──

@@ -325,6 +325,36 @@
       "mode": "v2",
       "lastmod": "2026-12-05",
       "primary_query": "about nunik co"
+    },
+    {
+      "slug": "products",
+      "path": "products",
+      "kind": "products",
+      "parent": null,
+      "label": "Products",
+      "mode": "v2",
+      "lastmod": "2026-12-08",
+      "primary_query": "nunik co products"
+    },
+    {
+      "slug": "tickd",
+      "path": "products/tickd",
+      "kind": "product",
+      "parent": "products",
+      "label": "Tickd",
+      "mode": "v2",
+      "lastmod": "2026-12-08",
+      "primary_query": "licence and certificate expiry tracking software australia"
+    },
+    {
+      "slug": "thali",
+      "path": "products/thali",
+      "kind": "product",
+      "parent": "products",
+      "label": "Thali",
+      "mode": "v2",
+      "lastmod": "2026-12-08",
+      "primary_query": "qr code table ordering system australia"
     }
   ]
 }

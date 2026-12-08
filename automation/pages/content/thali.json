@@ -1,0 +1,74 @@
+{
+  "title": "Thali: QR Menu and Table Ordering for Venues | Nunik Co.",
+  "description": "Thali is Nunik Co.'s QR menu, table ordering, kitchen display and guest list product for Australian cafes and restaurants. No commission on orders.",
+  "eyebrow": "Product",
+  "h1": "Thali runs the menu, the orders and the guest list",
+  "h1_em": null,
+  "intro": "Thali is QR menu, table ordering, kitchen display and guest list software for Australian cafes, restaurants and bars. Guests scan a code at the table and order in their browser, with no app and no account. The kitchen sees each item at its station. Plans start at A$49 a month with unlimited users and no commission on orders.",
+  "cta_label": "Visit thali.nunik.co",
+  "cta_href": "https://thali.nunik.co/",
+  "card_blurb": "A QR menu, table ordering, a kitchen display and a consent based guest list for cafes, restaurants and bars.",
+  "book_lede": "Fifteen minutes. Tell us how your venue takes orders today and we will show you how it looks in Thali.",
+  "allowed_amounts": [
+    "$49",
+    "$99",
+    "$179"
+  ],
+  "product": {
+    "name": "Thali",
+    "url": "https://thali.nunik.co/",
+    "category": "Restaurant ordering and guest management",
+    "features": [
+      "Branded QR menu with photos, dietary filters and allergen notes",
+      "Order to table or counter with no app download and no account",
+      "Kitchen display with station routing and prep timers",
+      "Guest list with separate, recorded marketing consent",
+      "Automated welcome, birthday and win back flows",
+      "Unlimited users on every plan"
+    ],
+    "offers": [
+      {
+        "name": "Starter",
+        "price": 49
+      },
+      {
+        "name": "Growth",
+        "price": 99
+      },
+      {
+        "name": "Pro",
+        "price": 179
+      }
+    ]
+  },
+  "faq_heading": "Questions about Thali",
+  "faq": [
+    {
+      "q": "How much does Thali cost?",
+      "a": "Starter is A$49 a month, Growth is A$99 and Pro is A$179, per business. Every plan includes unlimited users, and there is no commission on any order."
+    },
+    {
+      "q": "Do my guests need to download an app?",
+      "a": "No. The menu opens in the guest's browser from a QR code, with no account and no card details until they choose to pay."
+    },
+    {
+      "q": "Do you take a commission or charge my guests?",
+      "a": "No. Thali takes nothing per order and your guests pay the menu price. Card processing runs through your own Stripe account, so the fees stay yours and visible."
+    },
+    {
+      "q": "Do I need to buy new hardware?",
+      "a": "No. The kitchen display runs in a browser on a tablet or screen you already own, and the QR table sheets print from the same menu you edit."
+    },
+    {
+      "q": "What happens to my data if I leave?",
+      "a": "Plans are month to month, and you can export guests, orders and menus to CSV at any time."
+    }
+  ],
+  "related": [
+    "[All Nunik Co. products](/products/) shows Thali beside Tickd.",
+    "[Tickd](/products/tickd/) is our licence and certificate expiry tracker, which venues use for food safety, liquor licensing and insurance.",
+    "Our [restaurants page](/industries/hospitality/restaurants/) covers the website side of the same problem: getting from the menu to a table.",
+    "The [hospitality hub](/industries/hospitality/) compares the booking path for diners, overnight guests and appointments.",
+    "[About Nunik Co.](/about/) explains who builds Thali."
+  ]
+}

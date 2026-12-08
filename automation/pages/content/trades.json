@@ -23,7 +23,8 @@
     "[Plumbers deciding what a mobile page shows first](/industries/trades/plumbing/) is the place to start if your weakest stage is being found.",
     "[Electricians splitting urgent faults from planned jobs](/industries/trades/electrical/) shows the first-contact fix, and the same split suits any trade with emergencies.",
     "[Restaurants, salons and hotels](/industries/hospitality/) and [workshops, towing and removalists](/industries/automotive/) have their own hubs if your customers book rather than request quotes.",
-    "When weather cancels a day of jobs, the [Brisbane page](/locations/brisbane/) works through moving them and telling every customer."
+    "When weather cancels a day of jobs, the [Brisbane page](/locations/brisbane/) works through moving them and telling every customer.",
+    "[Tickd](/products/tickd/) is our own product for tracking licences, tickets and insurance so nothing lapses before a job."
   ],
   "build_heading": "Tradie websites: what we build for the four enquiry stages",
   "build_note": "A [website](/services/web/) that leads with the job and the area and sends urgent and planned enquiries different ways, plus automation that acknowledges each enquiry, asks for quote details and schedules the chase, built with n8n workflows and GoHighLevel.",

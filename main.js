@@ -1932,6 +1932,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ["Book a 15-minute call", "/book/", "Pick a time"],
             ["Send a brief", "/contact/", "Write it down instead"],
             ["About Nunik Co.", "/about/", "Who runs it and how we work"],
+            ["Products", "/products/", "Tickd and Thali, our own software"],
             ["Where we work", "/locations/", "Canberra and across Australia"],
             ["Adelaide", "/locations/adelaide/", ""], ["Sydney", "/locations/sydney/", ""],
             ["Melbourne", "/locations/melbourne/", ""], ["Brisbane", "/locations/brisbane/", ""], ["Perth", "/locations/perth/", ""],

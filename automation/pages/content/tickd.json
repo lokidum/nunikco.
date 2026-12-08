@@ -1,0 +1,73 @@
+{
+  "title": "Tickd: Licence and Certificate Expiry Tracking | Nunik Co.",
+  "description": "Tickd is Nunik Co.'s expiry tracker for Australian trades and hospitality: one register for licences, tickets, insurance and registrations, with reminders.",
+  "eyebrow": "Product",
+  "h1": "Tickd keeps every licence, ticket and policy current",
+  "h1_em": null,
+  "intro": "Tickd is a licence, certificate, insurance and registration expiry tracker for Australian trades and hospitality businesses. It stores each document against the person, vehicle, site or supplier it belongs to, then reminds the holder and the manager before it lapses. Plans start at A$49 a month with unlimited users, and the 14 day trial needs no card.",
+  "cta_label": "Visit tickd.nunik.co",
+  "cta_href": "https://tickd.nunik.co/",
+  "card_blurb": "One register for every licence, ticket, insurance policy and registration, with reminders before each one expires.",
+  "book_lede": "Fifteen minutes. Tell us what you track today and we will show you how it looks in Tickd.",
+  "allowed_amounts": [
+    "$49",
+    "$99",
+    "$179"
+  ],
+  "product": {
+    "name": "Tickd",
+    "url": "https://tickd.nunik.co/",
+    "category": "Compliance tracking",
+    "features": [
+      "One register for licences, tickets, certificates, insurance policies and registrations",
+      "Reminders at 60, 30, 14, 7, 1 and 0 days before expiry",
+      "Secure upload links so subcontractors can submit documents without an account",
+      "Shareable compliance pack links for head contractors and auditors",
+      "CSV import and one click data export",
+      "Unlimited users on every plan"
+    ],
+    "offers": [
+      {
+        "name": "Starter",
+        "price": 49
+      },
+      {
+        "name": "Growth",
+        "price": 99
+      },
+      {
+        "name": "Pro",
+        "price": 179
+      }
+    ]
+  },
+  "faq_heading": "Questions about Tickd",
+  "faq": [
+    {
+      "q": "What is Tickd?",
+      "a": "Tickd is an Australian compliance register for trades and hospitality. It stores every licence, ticket, certificate, insurance policy and registration against the person, vehicle or site it belongs to, then reminds you before it expires."
+    },
+    {
+      "q": "How much does Tickd cost?",
+      "a": "Starter is A$49 a month, Growth is A$99 and Pro is A$179, with two months free on annual billing. Every plan includes unlimited users, and the 14 day trial needs no card."
+    },
+    {
+      "q": "How do the reminders work?",
+      "a": "Each business sets reminder offsets in days. The default is 60, 30, 14, 7, 1 and 0 days before expiry. Reminders arrive by email, by SMS on Growth and Pro, and on the dashboard."
+    },
+    {
+      "q": "Do subcontractors need an account?",
+      "a": "No. A secure upload link lets a subcontractor submit a certificate without signing in. Growth and Pro also include a subcontractor portal and shareable compliance pack links."
+    },
+    {
+      "q": "Can I import my existing spreadsheet?",
+      "a": "Yes. Upload a CSV of people, assets and items and Tickd maps the columns for you."
+    }
+  ],
+  "related": [
+    "[All Nunik Co. products](/products/) shows Tickd beside Thali.",
+    "[Thali](/products/thali/) is our QR ordering and guest list product for cafes and restaurants.",
+    "Our [trades pages](/industries/trades/) cover the websites and enquiry handling for the businesses Tickd is built for, including [electrical contractors](/industries/trades/electrical/).",
+    "[About Nunik Co.](/about/) explains who builds Tickd."
+  ]
+}

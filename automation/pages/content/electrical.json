@@ -43,7 +43,8 @@
     "[Towing operators asking a stranded driver the right questions in order](/industries/automotive/towing/) also have to stop an out-of-scope call becoming a job.",
     "[Why trades businesses lose clients before the first call](/research/trades-lose-clients-before-first-call/) covers the stage before this form.",
     "[How fast to reply to a lead](/research/how-fast-should-you-reply-to-a-lead/) helps you decide the callback times you promise.",
-    "The [trades hub](/industries/trades/) lists the other trades we have written pages for."
+    "The [trades hub](/industries/trades/) lists the other trades we have written pages for.",
+    "[Tickd](/products/tickd/) is our own expiry tracker for licences, tickets and insurance, with reminders before each one lapses."
   ],
   "build_heading": "Electrician website design: what we build for the three doors and the clock",
   "build_note": "We would build the three doors, the danger stop and the hours rule on the website, then an [automation](/services/automation/) that turns each answer into a job card and the right text for the customer. Whether it connects to your job software depends on what that software allows, so we check first."

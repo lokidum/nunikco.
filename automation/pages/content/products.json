@@ -1,0 +1,24 @@
+{
+  "title": "Products by Nunik Co. | Tickd and Thali",
+  "description": "Two software products built and supported by Nunik Co. in Canberra: Tickd for licence and certificate expiry tracking, and Thali for QR table ordering.",
+  "eyebrow": "Products",
+  "h1": "Software we build and run ourselves",
+  "h1_em": null,
+  "intro": "Nunik Co. makes two software products for Australian small businesses. Tickd tracks every licence, certificate, insurance policy and registration and reminds you before it lapses. Thali gives cafes and restaurants a QR menu, table ordering, a kitchen display and a guest list. Both are built and supported in Canberra, with plans from A$49 a month.",
+  "cta_label": "Book a 15-minute call",
+  "children_eyebrow": "The products",
+  "children_heading": "Two products, each for one job",
+  "children_lede": "Each product has its own site where you can read the detail, see the plans and get started.",
+  "book_lede": "Fifteen minutes. Tell us how you work today and we will show you the product that fits.",
+  "allowed_amounts": [
+    "$49",
+    "$99",
+    "$179"
+  ],
+  "related": [
+    "[About Nunik Co.](/about/) covers who builds these products and how the studio works.",
+    "Tickd suits the businesses on our [trades pages](/industries/trades/), where licences, tickets and insurance decide who gets on site.",
+    "Thali suits the venues on our [restaurants page](/industries/hospitality/restaurants/) and the wider [hospitality hub](/industries/hospitality/).",
+    "Need something built for your business alone? Start with [which service you need first](/services/)."
+  ]
+}

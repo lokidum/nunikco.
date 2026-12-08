@@ -107,9 +107,9 @@ def internal_ok(href):
 
 
 KNOWN_PATHS = set()
-FAQ_KINDS = ("niche", "city", "service")
+FAQ_KINDS = ("niche", "city", "service", "product")
 BUILD_KINDS = ("niche", "hub", "city", "service")  # pages that end with "what we build" and the standard terms
-LIST_KINDS = ("index", "locations", "services", "about")  # pages that list other pages: no FAQ, CollectionPage schema
+LIST_KINDS = ("index", "locations", "services", "about", "products")  # pages that list other pages: no FAQ, CollectionPage schema
 
 
 # ── pieces ──────────────────────────────────────────────────────────────
@@ -144,6 +144,8 @@ def hero(c, items, has_demo=True):
         first, second = (c["cta_label"], "#book"), ("See the worked example", "#demo")
     else:
         first, second = (c["cta_label"], "#book"), ("Send a brief instead", "/contact/")
+    if c.get("cta_href"):  # a product page: the first link goes to the product's own site
+        first, second = (c["cta_label"], c["cta_href"]), ("Book a 15-minute call", "#book")
     h1 = esc(c["h1"]) + (f"<br><em>{esc(c['h1_em'])}</em>" if c.get("h1_em") else "")
     return f'''        <section class="page-hero relative px-6 md:px-12 lg:px-24">
             <div class="max-w-[1440px] mx-auto">
@@ -331,6 +333,15 @@ def jsonld(page, c, items, url):
     if page["kind"] in LIST_KINDS:
         first = {"@type": "AboutPage" if page["kind"] == "about" else "CollectionPage", "@id": f"{url}#page", "name": c["h1"], "description": c["description"],
                  "url": url, "inLanguage": "en-AU", "publisher": ORG}
+    elif page["kind"] == "product":
+        pr = c["product"]
+        first = {"@type": "SoftwareApplication", "@id": pr["url"] + "#software", "name": pr["name"], "url": pr["url"],
+                 "applicationCategory": "BusinessApplication", "applicationSubCategory": pr["category"],
+                 "operatingSystem": "Any modern web browser", "inLanguage": "en-AU", "description": c["description"],
+                 "publisher": ORG, "areaServed": area, "mainEntityOfPage": url, "featureList": pr["features"],
+                 "offers": [{"@type": "Offer", "name": o["name"] + " plan", "price": o["price"], "priceCurrency": "AUD",
+                             "category": "subscription", "url": pr["url"] + "#pricing",
+                             "availability": "https://schema.org/InStock"} for o in pr["offers"]]}
     else:
         first = {"@type": "Service", "@id": f"{url}#service", "name": c["service_name"], "serviceType": c["service_type"],
                  "provider": ORG, "areaServed": area, "description": c["description"], "url": url}
@@ -351,11 +362,13 @@ def jsonld(page, c, items, url):
 def check_content(page, c, body, demo, check_fragment):
     s, probs = page["slug"], []
     need = ["title", "description", "h1", "eyebrow", "intro", "cta_label", "related"]
-    if page["kind"] not in LIST_KINDS:
+    if page["kind"] == "product":
+        need += ["product", "cta_href"]
+    elif page["kind"] not in LIST_KINDS:
         need += ["service_name", "service_type"]
     if page["kind"] in FAQ_KINDS:
         need += ["faq", "faq_heading"]
-    if page["kind"] in ("niche", "city", "hub", "service"):
+    if page["kind"] in ("niche", "city", "hub", "service", "product"):
         need += ["card_blurb"]
     if page["kind"] in ("hub",) + LIST_KINDS and page["kind"] != "about":
         need += ["children_heading"]
@@ -497,7 +510,7 @@ def render_v2(template, page, pages, fill, check_fragment, toggle_links=None):
     if demo is not None:
         parts.append(demo_section(c, demo, frosted))
         frosted = not frosted
-    if page["kind"] in ("hub", "locations", "services"):
+    if page["kind"] in ("hub", "locations", "services", "products"):
         parts.append(child_cards(page, pages, contents, frosted))
         frosted = not frosted
     if page["kind"] == "index":
