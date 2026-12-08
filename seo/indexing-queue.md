@@ -6,6 +6,36 @@ Request indexing in Search Console (URL inspection, then Request indexing), abou
 - https://nunik.co/services/web/
 
 ## To do
+- https://nunik.co/products/
+- https://nunik.co/products/tickd/
+- https://nunik.co/products/thali/
+- https://tickd.nunik.co/features
+- https://tickd.nunik.co/features/expiry-reminders
+- https://tickd.nunik.co/features/licence-register
+- https://tickd.nunik.co/features/subcontractor-portal
+- https://tickd.nunik.co/features/compliance-packs
+- https://tickd.nunik.co/features/requirement-rules
+- https://tickd.nunik.co/for/electricians
+- https://tickd.nunik.co/for/plumbers
+- https://tickd.nunik.co/for/builders
+- https://tickd.nunik.co/for/hospitality
+- https://tickd.nunik.co/pricing
+- https://tickd.nunik.co/faq
+- https://tickd.nunik.co/about
+- https://tickd.nunik.co/contact
+- https://thali.nunik.co/features
+- https://thali.nunik.co/features/qr-menu-ordering
+- https://thali.nunik.co/features/kitchen-display
+- https://thali.nunik.co/features/pay-at-table
+- https://thali.nunik.co/features/guest-list
+- https://thali.nunik.co/features/campaigns-loyalty
+- https://thali.nunik.co/for/cafes
+- https://thali.nunik.co/for/restaurants
+- https://thali.nunik.co/for/bars-pubs
+- https://thali.nunik.co/pricing
+- https://thali.nunik.co/faq
+- https://thali.nunik.co/about
+- https://thali.nunik.co/contact
 - https://nunik.co/industries/automotive/auto-repair/
 - https://nunik.co/industries/automotive/car-washing/
 - https://nunik.co/industries/automotive/removalists/
@@ -53,3 +83,5 @@ Request indexing in Search Console (URL inspection, then Request indexing), abou
 - https://nunik.co/industries/automotive/ (2026-12-07)
 - https://nunik.co/industries/trades/pest-control/ (2026-12-07)
 - https://nunik.co/industries/trades/plumbing/ (2026-12-07)
+- https://tickd.nunik.co/ (2026-12-08)
+- https://thali.nunik.co/ (2026-12-08)
