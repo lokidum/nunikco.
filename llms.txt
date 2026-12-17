@@ -56,6 +56,7 @@ Direct booking link: https://cal.com/nunikco/strategy-call
 
 ## Research
 Field reports from client work across Australian SMBs. Index: https://nunik.co/research/
+- [AI Receptionist for Tradies: What It Is and Is It Worth It?](https://nunik.co/research/ai-receptionist-for-tradies/): What an AI receptionist for tradies does, what it can't do, and a quick test to tell if it's worth it when you miss calls on the tools or after hours. Published December 2026.
 - [Small Business Automation: 7 Automations to Set Up First](https://nunik.co/research/small-business-automations-to-set-up-first/): Small business automation, simply: the 7 to set up first, from instant enquiry replies to review requests, and the three that make the biggest difference. Published December 2026.
 - [Lead Response Time: How Fast Should You Reply to a Lead?](https://nunik.co/research/how-fast-should-you-reply-to-a-lead/): Lead response time targets for small businesses: an instant acknowledgement, a personal reply within the hour, and six ways to reply faster when busy. Published December 2026.
 - [Lead Generation for Small Business and Client Onboarding](https://nunik.co/research/lead-generation-and-client-onboarding/): Lead generation for small business in Australia: get found, capture enquiries, reply fast and onboard clients well. Includes a checklist and automations. Published December 2026.
