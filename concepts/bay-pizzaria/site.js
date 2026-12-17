@@ -1,0 +1,28 @@
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],m=n=>'$'+(n%1?n.toFixed(2):n);
+const B=JSON.parse($('#data').textContent),K='bay-concept-order';let O=[];try{O=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+O=O.filter(l=>l&&B.items[l.id]);const save=()=>{try{localStorage.setItem(K,JSON.stringify(O))}catch(e){}badge()};
+const badge=()=>{const n=O.reduce((a,l)=>a+l.q,0);$$('.count').forEach(c=>{c.dataset.n=n;c.textContent=n||''})};
+const add=id=>{const l=O.find(l=>l.id===id&&!l.gf&&!l.x.length);l?l.q++:O.push({id,q:1,gf:0,x:[]});save()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;add(b.dataset.add);if(b.classList.contains('add')){const t=b.dataset.t||(b.dataset.t=b.textContent);b.textContent='Added';clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=t,1300)}render();$('#live')&&($('#live').textContent=B.items[b.dataset.add].n+' added')});
+const bg=$('.burger'),nv=$('.top nav');bg.onclick=()=>{const o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.textContent=o?'Close':'Menu'};
+// open or closed, always in South Australian time
+const now=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Adelaide',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday.slice(0,3)),iso:`${p.year}-${p.month}-${p.day}`,h:+p.hour+p.minute/60}};
+const hrs=(iso,d)=>iso in B.special?B.special[iso]:B.week[d],t12=h=>(h>12?h-12:h)+(h>=12?'pm':'am'),N=now(),td=hrs(N.iso,N.d);
+let s,on=0;if(td&&N.h>=td[0]&&N.h<td[1]){on=1;s='Open now until '+t12(td[1])}else if(td&&N.h<td[0])s='Opens today at '+t12(td[0]);else{for(let i=1;i<9;i++){const x=new Date(N.iso+'T12:00Z');x.setUTCDate(x.getUTCDate()+i);const h=hrs(x.toISOString().slice(0,10),x.getUTCDay());if(h){s='Closed now. Opens '+(i==1?'tomorrow':['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][x.getUTCDay()])+' at '+t12(h[0]);break}}}
+$$('.status').forEach(e=>{e.classList.toggle('on',!!on);$('span',e).textContent=s});$$('.hrs tr[data-d="'+N.d+'"]').forEach(r=>r.classList.add('now'));
+// menu search, vegetarian filter and section tracking
+const q=$('#q');if(q){const v=$('#veg'),go=()=>{const t=q.value.trim().toLowerCase();let n=0;$$('.item').forEach(i=>{const k=(!t||i.dataset.s.includes(t))&&(!v.checked||i.dataset.v);i.hidden=!k;n+=!!k});$$('.cat').forEach(c=>c.hidden=!$('.item:not([hidden])',c));$('.none').hidden=n>0;$('#extras').hidden=!!(t||v.checked)};q.oninput=v.onchange=go;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.cats a').forEach(a=>{const o=a.hash==='#'+e.target.id;a.classList.toggle('on',o);if(o)a.parentNode.scrollTo({left:a.offsetLeft-40,behavior:'smooth'})})}),{rootMargin:'-25% 0px -70%'});$$('.cat,#extras').forEach(c=>io.observe(c))}
+// order docket
+const price=l=>l.q*(B.items[l.id].p+(l.gf?4:0)+l.x.reduce((a,i)=>a+B.adds[i][1],0));
+function render(){const D=$('#lines');if(!D)return;D.textContent='';if(!O.length){D.innerHTML='<p>Nothing here yet. Tap the plus next to anything you fancy.</p>'}
+O.forEach((l,i)=>{const it=B.items[l.id],d=document.createElement('div');d.className='dl';const opts=B.adds.map((a,j)=>l.x.includes(j)?'':`<option value="${j}">${a[0]} ${a[1]?'+'+m(a[1]):'free'}</option>`).join('');
+d.innerHTML=`<div class="t"><span>${it.n}</span><span>${m(price(l))}</span></div><div class="c"><span class="qty"><button type="button" data-k="-" aria-label="One less ${it.n}">–</button><span>${l.q}</span><button type="button" data-k="+" aria-label="One more ${it.n}">+</button></span>${it.z?`<label class="tog"><input type="checkbox" ${l.gf?'checked':''}>Gluten free +$4</label><select aria-label="Add extras to ${it.n}"><option value="">Add extras</option>${opts}</select>`:''}${l.x.map(j=>`<button type="button" class="ex" data-x="${j}" aria-label="Remove ${B.adds[j][0]}">${B.adds[j][0]} ×</button>`).join('')}</div>`;
+d.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){l.q+=b.dataset.k=='+'?1:-1;if(l.q<1)O.splice(i,1)}else l.x=l.x.filter(j=>j!=b.dataset.x);save();render()};
+d.onchange=e=>{if(e.target.type==='checkbox')l.gf=e.target.checked?1:0;else if(e.target.value!=='')l.x.push(+e.target.value);save();render()};D.append(d)});
+$('#total').textContent=m(O.reduce((a,l)=>a+price(l),0));$('#send').disabled=!O.length;$('#done').hidden=true}
+const say=(el,t)=>{el.textContent=t;el.parentNode.hidden=false;el.parentNode.scrollIntoView({block:'nearest',behavior:'smooth'})};
+const of=$('#of');if(of){of.onsubmit=e=>{e.preventDefault();const f=new FormData(of);say($('#done .out'),`Takeaway order for ${f.get('name')}\nPick up: ${f.get('when')}\n\n`+O.map(l=>`${l.q} x ${B.items[l.id].n}${l.gf?', gluten free':''}${l.x.length?', add '+l.x.map(j=>B.adds[j][0].toLowerCase()).join(', '):''}  ${m(price(l))}`).join('\n')+`\n\nTotal ${$('#total').textContent}`+(f.get('note')?'\nNote: '+f.get('note'):''))}}
+const ff=$('#ff');if(ff)ff.onsubmit=e=>{e.preventDefault();const f=new FormData(ff),d=f.get('date');say($('#done .out'),`Hi, it's ${f.get('name')}.\nWe're planning: ${f.get('what').toLowerCase()}\nHow many: ${f.get('n')}\nDate: ${d?new Date(d+'T12:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'}):'not sure yet'}\nBest number: ${f.get('ph')}${f.get('note')?'\n'+f.get('note'):''}`)};
+$$('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($('#done .out').textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text to copy'}});
+badge();render()})();
