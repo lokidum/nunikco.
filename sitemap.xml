@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://nunik.co/research/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -255,6 +255,12 @@
   </url>
   <!-- pages:end -->
 <!-- queue:start -->
+  <url>
+    <loc>https://nunik.co/research/how-much-should-a-small-business-spend-on-ads/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
     <loc>https://nunik.co/research/how-to-run-ads-for-a-local-business/</loc>
     <lastmod>2026-12-23</lastmod>
